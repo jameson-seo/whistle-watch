@@ -1,0 +1,3398 @@
+{
+ "total": [
+  {
+   "team": "DET",
+   "for": 228,
+   "against": 162,
+   "net": 66,
+   "games": 290,
+   "net_per_100": 22.75862,
+   "z": 3.34204
+  },
+  {
+   "team": "MIN",
+   "for": 269,
+   "against": 219,
+   "net": 50,
+   "games": 320,
+   "net_per_100": 15.625,
+   "z": 2.26339
+  },
+  {
+   "team": "MIA",
+   "for": 257,
+   "against": 217,
+   "net": 40,
+   "games": 344,
+   "net_per_100": 11.62791,
+   "z": 1.83726
+  },
+  {
+   "team": "MEM",
+   "for": 228,
+   "against": 196,
+   "net": 32,
+   "games": 308,
+   "net_per_100": 10.38961,
+   "z": 1.55406
+  },
+  {
+   "team": "IND",
+   "for": 238,
+   "against": 207,
+   "net": 31,
+   "games": 342,
+   "net_per_100": 9.06433,
+   "z": 1.46954
+  },
+  {
+   "team": "OKC",
+   "for": 226,
+   "against": 202,
+   "net": 24,
+   "games": 309,
+   "net_per_100": 7.76699,
+   "z": 1.16008
+  },
+  {
+   "team": "GSW",
+   "for": 176,
+   "against": 159,
+   "net": 17,
+   "games": 282,
+   "net_per_100": 6.02837,
+   "z": 0.92881
+  },
+  {
+   "team": "HOU",
+   "for": 221,
+   "against": 210,
+   "net": 11,
+   "games": 307,
+   "net_per_100": 3.58306,
+   "z": 0.52985
+  },
+  {
+   "team": "TOR",
+   "for": 217,
+   "against": 209,
+   "net": 8,
+   "games": 329,
+   "net_per_100": 2.43161,
+   "z": 0.3876
+  },
+  {
+   "team": "WAS",
+   "for": 213,
+   "against": 209,
+   "net": 4,
+   "games": 289,
+   "net_per_100": 1.38408,
+   "z": 0.19472
+  },
+  {
+   "team": "BKN",
+   "for": 203,
+   "against": 199,
+   "net": 4,
+   "games": 324,
+   "net_per_100": 1.23457,
+   "z": 0.1995
+  },
+  {
+   "team": "ORL",
+   "for": 180,
+   "against": 179,
+   "net": 1,
+   "games": 301,
+   "net_per_100": 0.33223,
+   "z": 0.05278
+  },
+  {
+   "team": "NOP",
+   "for": 194,
+   "against": 193,
+   "net": 1,
+   "games": 322,
+   "net_per_100": 0.31056,
+   "z": 0.05083
+  },
+  {
+   "team": "PHX",
+   "for": 196,
+   "against": 197,
+   "net": -1,
+   "games": 304,
+   "net_per_100": -0.32895,
+   "z": -0.05044
+  },
+  {
+   "team": "ATL",
+   "for": 190,
+   "against": 193,
+   "net": -3,
+   "games": 314,
+   "net_per_100": -0.95541,
+   "z": -0.15329
+  },
+  {
+   "team": "BOS",
+   "for": 195,
+   "against": 200,
+   "net": -5,
+   "games": 320,
+   "net_per_100": -1.5625,
+   "z": -0.25158
+  },
+  {
+   "team": "SAC",
+   "for": 208,
+   "against": 214,
+   "net": -6,
+   "games": 350,
+   "net_per_100": -1.71429,
+   "z": -0.29208
+  },
+  {
+   "team": "LAL",
+   "for": 183,
+   "against": 191,
+   "net": -8,
+   "games": 296,
+   "net_per_100": -2.7027,
+   "z": -0.41367
+  },
+  {
+   "team": "POR",
+   "for": 189,
+   "against": 199,
+   "net": -10,
+   "games": 316,
+   "net_per_100": -3.16456,
+   "z": -0.50767
+  },
+  {
+   "team": "CLE",
+   "for": 192,
+   "against": 202,
+   "net": -10,
+   "games": 289,
+   "net_per_100": -3.46021,
+   "z": -0.50379
+  },
+  {
+   "team": "CHA",
+   "for": 194,
+   "against": 205,
+   "net": -11,
+   "games": 313,
+   "net_per_100": -3.51438,
+   "z": -0.55069
+  },
+  {
+   "team": "LAC",
+   "for": 171,
+   "against": 184,
+   "net": -13,
+   "games": 284,
+   "net_per_100": -4.57746,
+   "z": -0.68997
+  },
+  {
+   "team": "DAL",
+   "for": 234,
+   "against": 247,
+   "net": -13,
+   "games": 334,
+   "net_per_100": -3.89222,
+   "z": -0.59275
+  },
+  {
+   "team": "NYK",
+   "for": 223,
+   "against": 236,
+   "net": -13,
+   "games": 304,
+   "net_per_100": -4.27632,
+   "z": -0.60679
+  },
+  {
+   "team": "CHI",
+   "for": 210,
+   "against": 225,
+   "net": -15,
+   "games": 335,
+   "net_per_100": -4.47761,
+   "z": -0.71919
+  },
+  {
+   "team": "SAS",
+   "for": 171,
+   "against": 187,
+   "net": -16,
+   "games": 303,
+   "net_per_100": -5.28053,
+   "z": -0.84563
+  },
+  {
+   "team": "PHI",
+   "for": 208,
+   "against": 242,
+   "net": -34,
+   "games": 313,
+   "net_per_100": -10.86262,
+   "z": -1.60278
+  },
+  {
+   "team": "UTA",
+   "for": 170,
+   "against": 211,
+   "net": -41,
+   "games": 293,
+   "net_per_100": -13.99317,
+   "z": -2.10049
+  },
+  {
+   "team": "DEN",
+   "for": 208,
+   "against": 253,
+   "net": -45,
+   "games": 337,
+   "net_per_100": -13.35312,
+   "z": -2.09586
+  },
+  {
+   "team": "MIL",
+   "for": 144,
+   "against": 189,
+   "net": -45,
+   "games": 284,
+   "net_per_100": -15.84507,
+   "z": -2.46598
+  }
+ ],
+ "by_season": [
+  {
+   "team": "LAC",
+   "season": 2015,
+   "for": 8,
+   "against": 5,
+   "net": 3,
+   "games": 5
+  },
+  {
+   "team": "WAS",
+   "season": 2015,
+   "for": 10,
+   "against": 10,
+   "net": 0,
+   "games": 7
+  },
+  {
+   "team": "BOS",
+   "season": 2015,
+   "for": 7,
+   "against": 7,
+   "net": 0,
+   "games": 7
+  },
+  {
+   "team": "OKC",
+   "season": 2016,
+   "for": 22,
+   "against": 27,
+   "net": -5,
+   "games": 31
+  },
+  {
+   "team": "POR",
+   "season": 2017,
+   "for": 22,
+   "against": 27,
+   "net": -5,
+   "games": 39
+  },
+  {
+   "team": "GSW",
+   "season": 2017,
+   "for": 9,
+   "against": 15,
+   "net": -6,
+   "games": 16
+  },
+  {
+   "team": "SAS",
+   "season": 2017,
+   "for": 15,
+   "against": 15,
+   "net": 0,
+   "games": 26
+  },
+  {
+   "team": "CHA",
+   "season": 2017,
+   "for": 14,
+   "against": 15,
+   "net": -1,
+   "games": 28
+  },
+  {
+   "team": "MIL",
+   "season": 2018,
+   "for": 10,
+   "against": 18,
+   "net": -8,
+   "games": 35
+  },
+  {
+   "team": "PHI",
+   "season": 2018,
+   "for": 21,
+   "against": 16,
+   "net": 5,
+   "games": 27
+  },
+  {
+   "team": "DET",
+   "season": 2018,
+   "for": 26,
+   "against": 9,
+   "net": 17,
+   "games": 26
+  },
+  {
+   "team": "SAC",
+   "season": 2018,
+   "for": 19,
+   "against": 15,
+   "net": 4,
+   "games": 33
+  },
+  {
+   "team": "IND",
+   "season": 2018,
+   "for": 19,
+   "against": 16,
+   "net": 3,
+   "games": 35
+  },
+  {
+   "team": "TOR",
+   "season": 2018,
+   "for": 22,
+   "against": 27,
+   "net": -5,
+   "games": 33
+  },
+  {
+   "team": "NOP",
+   "season": 2018,
+   "for": 12,
+   "against": 15,
+   "net": -3,
+   "games": 34
+  },
+  {
+   "team": "DEN",
+   "season": 2019,
+   "for": 23,
+   "against": 31,
+   "net": -8,
+   "games": 34
+  },
+  {
+   "team": "ORL",
+   "season": 2019,
+   "for": 19,
+   "against": 24,
+   "net": -5,
+   "games": 30
+  },
+  {
+   "team": "CLE",
+   "season": 2019,
+   "for": 24,
+   "against": 20,
+   "net": 4,
+   "games": 20
+  },
+  {
+   "team": "CHI",
+   "season": 2020,
+   "for": 24,
+   "against": 20,
+   "net": 4,
+   "games": 25
+  },
+  {
+   "team": "DAL",
+   "season": 2020,
+   "for": 24,
+   "against": 23,
+   "net": 1,
+   "games": 30
+  },
+  {
+   "team": "UTA",
+   "season": 2020,
+   "for": 16,
+   "against": 14,
+   "net": 2,
+   "games": 28
+  },
+  {
+   "team": "MEM",
+   "season": 2020,
+   "for": 20,
+   "against": 9,
+   "net": 11,
+   "games": 20
+  },
+  {
+   "team": "IND",
+   "season": 2021,
+   "for": 20,
+   "against": 14,
+   "net": 6,
+   "games": 29
+  },
+  {
+   "team": "DET",
+   "season": 2021,
+   "for": 12,
+   "against": 12,
+   "net": 0,
+   "games": 22
+  },
+  {
+   "team": "MIL",
+   "season": 2021,
+   "for": 11,
+   "against": 13,
+   "net": -2,
+   "games": 18
+  },
+  {
+   "team": "SAC",
+   "season": 2021,
+   "for": 14,
+   "against": 15,
+   "net": -1,
+   "games": 29
+  },
+  {
+   "team": "TOR",
+   "season": 2021,
+   "for": 16,
+   "against": 11,
+   "net": 5,
+   "games": 26
+  },
+  {
+   "team": "PHI",
+   "season": 2021,
+   "for": 15,
+   "against": 21,
+   "net": -6,
+   "games": 21
+  },
+  {
+   "team": "NOP",
+   "season": 2021,
+   "for": 20,
+   "against": 15,
+   "net": 5,
+   "games": 30
+  },
+  {
+   "team": "BKN",
+   "season": 2022,
+   "for": 24,
+   "against": 20,
+   "net": 4,
+   "games": 31
+  },
+  {
+   "team": "ATL",
+   "season": 2022,
+   "for": 15,
+   "against": 20,
+   "net": -5,
+   "games": 27
+  },
+  {
+   "team": "MIN",
+   "season": 2022,
+   "for": 28,
+   "against": 19,
+   "net": 9,
+   "games": 21
+  },
+  {
+   "team": "HOU",
+   "season": 2022,
+   "for": 13,
+   "against": 12,
+   "net": 1,
+   "games": 21
+  },
+  {
+   "team": "ATL",
+   "season": 2023,
+   "for": 25,
+   "against": 25,
+   "net": 0,
+   "games": 33
+  },
+  {
+   "team": "HOU",
+   "season": 2023,
+   "for": 14,
+   "against": 14,
+   "net": 0,
+   "games": 24
+  },
+  {
+   "team": "BKN",
+   "season": 2023,
+   "for": 20,
+   "against": 22,
+   "net": -2,
+   "games": 30
+  },
+  {
+   "team": "MIN",
+   "season": 2023,
+   "for": 31,
+   "against": 25,
+   "net": 6,
+   "games": 33
+  },
+  {
+   "team": "DAL",
+   "season": 2024,
+   "for": 17,
+   "against": 14,
+   "net": 3,
+   "games": 24
+  },
+  {
+   "team": "CHI",
+   "season": 2024,
+   "for": 20,
+   "against": 25,
+   "net": -5,
+   "games": 33
+  },
+  {
+   "team": "MEM",
+   "season": 2024,
+   "for": 14,
+   "against": 17,
+   "net": -3,
+   "games": 24
+  },
+  {
+   "team": "UTA",
+   "season": 2024,
+   "for": 16,
+   "against": 13,
+   "net": 3,
+   "games": 20
+  },
+  {
+   "team": "CHA",
+   "season": 2025,
+   "for": 13,
+   "against": 14,
+   "net": -1,
+   "games": 33
+  },
+  {
+   "team": "POR",
+   "season": 2025,
+   "for": 9,
+   "against": 5,
+   "net": 4,
+   "games": 21
+  },
+  {
+   "team": "GSW",
+   "season": 2025,
+   "for": 12,
+   "against": 8,
+   "net": 4,
+   "games": 31
+  },
+  {
+   "team": "SAS",
+   "season": 2025,
+   "for": 5,
+   "against": 13,
+   "net": -8,
+   "games": 26
+  },
+  {
+   "team": "BOS",
+   "season": 2026,
+   "for": 6,
+   "against": 15,
+   "net": -9,
+   "games": 23
+  },
+  {
+   "team": "LAC",
+   "season": 2026,
+   "for": 4,
+   "against": 13,
+   "net": -9,
+   "games": 25
+  },
+  {
+   "team": "WAS",
+   "season": 2026,
+   "for": 4,
+   "against": 7,
+   "net": -3,
+   "games": 18
+  },
+  {
+   "team": "TOR",
+   "season": 2027,
+   "for": 7,
+   "against": 3,
+   "net": 4,
+   "games": 7
+  },
+  {
+   "team": "NOP",
+   "season": 2027,
+   "for": 4,
+   "against": 4,
+   "net": 0,
+   "games": 10
+  },
+  {
+   "team": "SAC",
+   "season": 2027,
+   "for": 0,
+   "against": 3,
+   "net": -3,
+   "games": 3
+  },
+  {
+   "team": "IND",
+   "season": 2027,
+   "for": 2,
+   "against": 6,
+   "net": -4,
+   "games": 8
+  },
+  {
+   "team": "MIL",
+   "season": 2027,
+   "for": 2,
+   "against": 2,
+   "net": 0,
+   "games": 4
+  },
+  {
+   "team": "PHI",
+   "season": 2027,
+   "for": 3,
+   "against": 5,
+   "net": -2,
+   "games": 8
+  },
+  {
+   "team": "DET",
+   "season": 2027,
+   "for": 5,
+   "against": 3,
+   "net": 2,
+   "games": 4
+  },
+  {
+   "team": "HOU",
+   "season": 2015,
+   "for": 4,
+   "against": 10,
+   "net": -6,
+   "games": 9
+  },
+  {
+   "team": "ATL",
+   "season": 2015,
+   "for": 0,
+   "against": 1,
+   "net": -1,
+   "games": 6
+  },
+  {
+   "team": "MIN",
+   "season": 2015,
+   "for": 13,
+   "against": 6,
+   "net": 7,
+   "games": 5
+  },
+  {
+   "team": "BKN",
+   "season": 2015,
+   "for": 9,
+   "against": 6,
+   "net": 3,
+   "games": 9
+  },
+  {
+   "team": "UTA",
+   "season": 2016,
+   "for": 20,
+   "against": 32,
+   "net": -12,
+   "games": 29
+  },
+  {
+   "team": "MEM",
+   "season": 2016,
+   "for": 28,
+   "against": 24,
+   "net": 4,
+   "games": 29
+  },
+  {
+   "team": "CHI",
+   "season": 2016,
+   "for": 21,
+   "against": 21,
+   "net": 0,
+   "games": 31
+  },
+  {
+   "team": "DAL",
+   "season": 2016,
+   "for": 39,
+   "against": 43,
+   "net": -4,
+   "games": 31
+  },
+  {
+   "team": "MIL",
+   "season": 2017,
+   "for": 10,
+   "against": 11,
+   "net": -1,
+   "games": 25
+  },
+  {
+   "team": "SAC",
+   "season": 2017,
+   "for": 28,
+   "against": 21,
+   "net": 7,
+   "games": 35
+  },
+  {
+   "team": "DET",
+   "season": 2017,
+   "for": 23,
+   "against": 9,
+   "net": 14,
+   "games": 22
+  },
+  {
+   "team": "NOP",
+   "season": 2017,
+   "for": 16,
+   "against": 24,
+   "net": -8,
+   "games": 28
+  },
+  {
+   "team": "PHI",
+   "season": 2017,
+   "for": 15,
+   "against": 20,
+   "net": -5,
+   "games": 27
+  },
+  {
+   "team": "IND",
+   "season": 2017,
+   "for": 14,
+   "against": 18,
+   "net": -4,
+   "games": 25
+  },
+  {
+   "team": "TOR",
+   "season": 2017,
+   "for": 19,
+   "against": 25,
+   "net": -6,
+   "games": 29
+  },
+  {
+   "team": "POR",
+   "season": 2018,
+   "for": 27,
+   "against": 19,
+   "net": 8,
+   "games": 34
+  },
+  {
+   "team": "CHA",
+   "season": 2018,
+   "for": 16,
+   "against": 18,
+   "net": -2,
+   "games": 29
+  },
+  {
+   "team": "SAS",
+   "season": 2018,
+   "for": 14,
+   "against": 19,
+   "net": -5,
+   "games": 30
+  },
+  {
+   "team": "GSW",
+   "season": 2018,
+   "for": 7,
+   "against": 12,
+   "net": -5,
+   "games": 22
+  },
+  {
+   "team": "MIA",
+   "season": 2019,
+   "for": 29,
+   "against": 19,
+   "net": 10,
+   "games": 33
+  },
+  {
+   "team": "NYK",
+   "season": 2019,
+   "for": 24,
+   "against": 20,
+   "net": 4,
+   "games": 26
+  },
+  {
+   "team": "LAL",
+   "season": 2019,
+   "for": 20,
+   "against": 27,
+   "net": -7,
+   "games": 32
+  },
+  {
+   "team": "PHX",
+   "season": 2019,
+   "for": 27,
+   "against": 21,
+   "net": 6,
+   "games": 25
+  },
+  {
+   "team": "OKC",
+   "season": 2020,
+   "for": 33,
+   "against": 19,
+   "net": 14,
+   "games": 35
+  },
+  {
+   "team": "GSW",
+   "season": 2021,
+   "for": 16,
+   "against": 12,
+   "net": 4,
+   "games": 22
+  },
+  {
+   "team": "SAS",
+   "season": 2021,
+   "for": 19,
+   "against": 13,
+   "net": 6,
+   "games": 29
+  },
+  {
+   "team": "POR",
+   "season": 2021,
+   "for": 9,
+   "against": 13,
+   "net": -4,
+   "games": 31
+  },
+  {
+   "team": "CHA",
+   "season": 2021,
+   "for": 12,
+   "against": 15,
+   "net": -3,
+   "games": 23
+  },
+  {
+   "team": "BOS",
+   "season": 2022,
+   "for": 20,
+   "against": 17,
+   "net": 3,
+   "games": 29
+  },
+  {
+   "team": "LAC",
+   "season": 2022,
+   "for": 25,
+   "against": 20,
+   "net": 5,
+   "games": 30
+  },
+  {
+   "team": "WAS",
+   "season": 2022,
+   "for": 16,
+   "against": 28,
+   "net": -12,
+   "games": 31
+  },
+  {
+   "team": "WAS",
+   "season": 2023,
+   "for": 12,
+   "against": 15,
+   "net": -3,
+   "games": 25
+  },
+  {
+   "team": "LAC",
+   "season": 2023,
+   "for": 21,
+   "against": 15,
+   "net": 6,
+   "games": 25
+  },
+  {
+   "team": "BOS",
+   "season": 2023,
+   "for": 30,
+   "against": 24,
+   "net": 6,
+   "games": 26
+  },
+  {
+   "team": "OKC",
+   "season": 2024,
+   "for": 15,
+   "against": 7,
+   "net": 8,
+   "games": 23
+  },
+  {
+   "team": "IND",
+   "season": 2025,
+   "for": 11,
+   "against": 14,
+   "net": -3,
+   "games": 30
+  },
+  {
+   "team": "NOP",
+   "season": 2025,
+   "for": 12,
+   "against": 4,
+   "net": 8,
+   "games": 26
+  },
+  {
+   "team": "SAC",
+   "season": 2025,
+   "for": 15,
+   "against": 8,
+   "net": 7,
+   "games": 32
+  },
+  {
+   "team": "PHI",
+   "season": 2025,
+   "for": 11,
+   "against": 13,
+   "net": -2,
+   "games": 27
+  },
+  {
+   "team": "TOR",
+   "season": 2025,
+   "for": 9,
+   "against": 9,
+   "net": 0,
+   "games": 25
+  },
+  {
+   "team": "MIL",
+   "season": 2025,
+   "for": 12,
+   "against": 12,
+   "net": 0,
+   "games": 33
+  },
+  {
+   "team": "DET",
+   "season": 2025,
+   "for": 11,
+   "against": 9,
+   "net": 2,
+   "games": 29
+  },
+  {
+   "team": "HOU",
+   "season": 2026,
+   "for": 18,
+   "against": 26,
+   "net": -8,
+   "games": 32
+  },
+  {
+   "team": "MIN",
+   "season": 2026,
+   "for": 14,
+   "against": 13,
+   "net": 1,
+   "games": 27
+  },
+  {
+   "team": "BKN",
+   "season": 2026,
+   "for": 8,
+   "against": 1,
+   "net": 7,
+   "games": 20
+  },
+  {
+   "team": "ATL",
+   "season": 2026,
+   "for": 7,
+   "against": 9,
+   "net": -2,
+   "games": 26
+  },
+  {
+   "team": "SAS",
+   "season": 2027,
+   "for": 0,
+   "against": 5,
+   "net": -5,
+   "games": 6
+  },
+  {
+   "team": "POR",
+   "season": 2027,
+   "for": 4,
+   "against": 2,
+   "net": 2,
+   "games": 6
+  },
+  {
+   "team": "GSW",
+   "season": 2027,
+   "for": 1,
+   "against": 1,
+   "net": 0,
+   "games": 6
+  },
+  {
+   "team": "CHA",
+   "season": 2027,
+   "for": 7,
+   "against": 5,
+   "net": 2,
+   "games": 9
+  },
+  {
+   "team": "OKC",
+   "season": 2015,
+   "for": 9,
+   "against": 3,
+   "net": 6,
+   "games": 8
+  },
+  {
+   "team": "LAC",
+   "season": 2016,
+   "for": 18,
+   "against": 22,
+   "net": -4,
+   "games": 30
+  },
+  {
+   "team": "WAS",
+   "season": 2016,
+   "for": 24,
+   "against": 22,
+   "net": 2,
+   "games": 22
+  },
+  {
+   "team": "BOS",
+   "season": 2016,
+   "for": 15,
+   "against": 19,
+   "net": -4,
+   "games": 25
+  },
+  {
+   "team": "DEN",
+   "season": 2017,
+   "for": 15,
+   "against": 13,
+   "net": 2,
+   "games": 22
+  },
+  {
+   "team": "CLE",
+   "season": 2017,
+   "for": 12,
+   "against": 13,
+   "net": -1,
+   "games": 16
+  },
+  {
+   "team": "ORL",
+   "season": 2017,
+   "for": 9,
+   "against": 11,
+   "net": -2,
+   "games": 22
+  },
+  {
+   "team": "MIA",
+   "season": 2018,
+   "for": 34,
+   "against": 29,
+   "net": 5,
+   "games": 44
+  },
+  {
+   "team": "LAL",
+   "season": 2018,
+   "for": 13,
+   "against": 16,
+   "net": -3,
+   "games": 30
+  },
+  {
+   "team": "PHX",
+   "season": 2018,
+   "for": 16,
+   "against": 17,
+   "net": -1,
+   "games": 22
+  },
+  {
+   "team": "NYK",
+   "season": 2018,
+   "for": 17,
+   "against": 19,
+   "net": -2,
+   "games": 23
+  },
+  {
+   "team": "GSW",
+   "season": 2019,
+   "for": 13,
+   "against": 15,
+   "net": -2,
+   "games": 26
+  },
+  {
+   "team": "CHA",
+   "season": 2019,
+   "for": 23,
+   "against": 24,
+   "net": -1,
+   "games": 29
+  },
+  {
+   "team": "SAS",
+   "season": 2019,
+   "for": 22,
+   "against": 19,
+   "net": 3,
+   "games": 30
+  },
+  {
+   "team": "POR",
+   "season": 2019,
+   "for": 28,
+   "against": 14,
+   "net": 14,
+   "games": 25
+  },
+  {
+   "team": "MIN",
+   "season": 2020,
+   "for": 15,
+   "against": 14,
+   "net": 1,
+   "games": 17
+  },
+  {
+   "team": "BKN",
+   "season": 2020,
+   "for": 25,
+   "against": 20,
+   "net": 5,
+   "games": 32
+  },
+  {
+   "team": "HOU",
+   "season": 2020,
+   "for": 10,
+   "against": 17,
+   "net": -7,
+   "games": 20
+  },
+  {
+   "team": "ATL",
+   "season": 2020,
+   "for": 14,
+   "against": 10,
+   "net": 4,
+   "games": 23
+  },
+  {
+   "team": "MIA",
+   "season": 2021,
+   "for": 19,
+   "against": 14,
+   "net": 5,
+   "games": 25
+  },
+  {
+   "team": "PHX",
+   "season": 2021,
+   "for": 14,
+   "against": 23,
+   "net": -9,
+   "games": 32
+  },
+  {
+   "team": "LAL",
+   "season": 2021,
+   "for": 21,
+   "against": 12,
+   "net": 9,
+   "games": 24
+  },
+  {
+   "team": "NYK",
+   "season": 2021,
+   "for": 29,
+   "against": 18,
+   "net": 11,
+   "games": 30
+  },
+  {
+   "team": "CHI",
+   "season": 2022,
+   "for": 23,
+   "against": 24,
+   "net": -1,
+   "games": 31
+  },
+  {
+   "team": "MEM",
+   "season": 2022,
+   "for": 28,
+   "against": 15,
+   "net": 13,
+   "games": 23
+  },
+  {
+   "team": "DAL",
+   "season": 2022,
+   "for": 16,
+   "against": 20,
+   "net": -4,
+   "games": 23
+  },
+  {
+   "team": "UTA",
+   "season": 2022,
+   "for": 19,
+   "against": 12,
+   "net": 7,
+   "games": 27
+  },
+  {
+   "team": "DAL",
+   "season": 2023,
+   "for": 32,
+   "against": 33,
+   "net": -1,
+   "games": 41
+  },
+  {
+   "team": "CHI",
+   "season": 2023,
+   "for": 16,
+   "against": 16,
+   "net": 0,
+   "games": 28
+  },
+  {
+   "team": "UTA",
+   "season": 2023,
+   "for": 14,
+   "against": 24,
+   "net": -10,
+   "games": 37
+  },
+  {
+   "team": "MEM",
+   "season": 2023,
+   "for": 16,
+   "against": 19,
+   "net": -3,
+   "games": 24
+  },
+  {
+   "team": "ATL",
+   "season": 2024,
+   "for": 22,
+   "against": 12,
+   "net": 10,
+   "games": 29
+  },
+  {
+   "team": "MIN",
+   "season": 2024,
+   "for": 23,
+   "against": 16,
+   "net": 7,
+   "games": 27
+  },
+  {
+   "team": "BKN",
+   "season": 2024,
+   "for": 10,
+   "against": 12,
+   "net": -2,
+   "games": 30
+  },
+  {
+   "team": "HOU",
+   "season": 2024,
+   "for": 28,
+   "against": 25,
+   "net": 3,
+   "games": 27
+  },
+  {
+   "team": "CLE",
+   "season": 2025,
+   "for": 6,
+   "against": 11,
+   "net": -5,
+   "games": 28
+  },
+  {
+   "team": "DEN",
+   "season": 2025,
+   "for": 7,
+   "against": 8,
+   "net": -1,
+   "games": 27
+  },
+  {
+   "team": "ORL",
+   "season": 2025,
+   "for": 16,
+   "against": 12,
+   "net": 4,
+   "games": 26
+  },
+  {
+   "team": "OKC",
+   "season": 2026,
+   "for": 7,
+   "against": 9,
+   "net": -2,
+   "games": 23
+  },
+  {
+   "team": "NYK",
+   "season": 2027,
+   "for": 5,
+   "against": 8,
+   "net": -3,
+   "games": 10
+  },
+  {
+   "team": "MIA",
+   "season": 2027,
+   "for": 8,
+   "against": 3,
+   "net": 5,
+   "games": 7
+  },
+  {
+   "team": "LAL",
+   "season": 2027,
+   "for": 5,
+   "against": 3,
+   "net": 2,
+   "games": 6
+  },
+  {
+   "team": "PHX",
+   "season": 2027,
+   "for": 3,
+   "against": 5,
+   "net": -2,
+   "games": 6
+  },
+  {
+   "team": "NOP",
+   "season": 2015,
+   "for": 14,
+   "against": 10,
+   "net": 4,
+   "games": 9
+  },
+  {
+   "team": "DET",
+   "season": 2015,
+   "for": 4,
+   "against": 4,
+   "net": 0,
+   "games": 7
+  },
+  {
+   "team": "PHI",
+   "season": 2015,
+   "for": 6,
+   "against": 9,
+   "net": -3,
+   "games": 11
+  },
+  {
+   "team": "SAC",
+   "season": 2015,
+   "for": 4,
+   "against": 5,
+   "net": -1,
+   "games": 6
+  },
+  {
+   "team": "IND",
+   "season": 2015,
+   "for": 12,
+   "against": 8,
+   "net": 4,
+   "games": 10
+  },
+  {
+   "team": "MIL",
+   "season": 2015,
+   "for": 8,
+   "against": 9,
+   "net": -1,
+   "games": 11
+  },
+  {
+   "team": "TOR",
+   "season": 2015,
+   "for": 5,
+   "against": 2,
+   "net": 3,
+   "games": 9
+  },
+  {
+   "team": "NYK",
+   "season": 2016,
+   "for": 38,
+   "against": 25,
+   "net": 13,
+   "games": 27
+  },
+  {
+   "team": "PHX",
+   "season": 2016,
+   "for": 13,
+   "against": 18,
+   "net": -5,
+   "games": 25
+  },
+  {
+   "team": "MIA",
+   "season": 2016,
+   "for": 26,
+   "against": 29,
+   "net": -3,
+   "games": 28
+  },
+  {
+   "team": "LAL",
+   "season": 2016,
+   "for": 10,
+   "against": 16,
+   "net": -6,
+   "games": 20
+  },
+  {
+   "team": "HOU",
+   "season": 2017,
+   "for": 19,
+   "against": 26,
+   "net": -7,
+   "games": 26
+  },
+  {
+   "team": "MIN",
+   "season": 2017,
+   "for": 24,
+   "against": 19,
+   "net": 5,
+   "games": 31
+  },
+  {
+   "team": "ATL",
+   "season": 2017,
+   "for": 25,
+   "against": 20,
+   "net": 5,
+   "games": 28
+  },
+  {
+   "team": "BKN",
+   "season": 2017,
+   "for": 17,
+   "against": 18,
+   "net": -1,
+   "games": 23
+  },
+  {
+   "team": "BOS",
+   "season": 2018,
+   "for": 14,
+   "against": 17,
+   "net": -3,
+   "games": 30
+  },
+  {
+   "team": "WAS",
+   "season": 2018,
+   "for": 40,
+   "against": 18,
+   "net": 22,
+   "games": 30
+  },
+  {
+   "team": "LAC",
+   "season": 2018,
+   "for": 16,
+   "against": 13,
+   "net": 3,
+   "games": 25
+  },
+  {
+   "team": "DAL",
+   "season": 2019,
+   "for": 21,
+   "against": 19,
+   "net": 2,
+   "games": 30
+  },
+  {
+   "team": "UTA",
+   "season": 2019,
+   "for": 7,
+   "against": 17,
+   "net": -10,
+   "games": 18
+  },
+  {
+   "team": "MEM",
+   "season": 2019,
+   "for": 35,
+   "against": 29,
+   "net": 6,
+   "games": 33
+  },
+  {
+   "team": "CHI",
+   "season": 2019,
+   "for": 20,
+   "against": 18,
+   "net": 2,
+   "games": 25
+  },
+  {
+   "team": "ORL",
+   "season": 2020,
+   "for": 13,
+   "against": 13,
+   "net": 0,
+   "games": 21
+  },
+  {
+   "team": "DEN",
+   "season": 2020,
+   "for": 20,
+   "against": 32,
+   "net": -12,
+   "games": 27
+  },
+  {
+   "team": "CLE",
+   "season": 2020,
+   "for": 18,
+   "against": 20,
+   "net": -2,
+   "games": 23
+  },
+  {
+   "team": "WAS",
+   "season": 2021,
+   "for": 17,
+   "against": 23,
+   "net": -6,
+   "games": 30
+  },
+  {
+   "team": "BOS",
+   "season": 2021,
+   "for": 21,
+   "against": 14,
+   "net": 7,
+   "games": 34
+  },
+  {
+   "team": "LAC",
+   "season": 2021,
+   "for": 4,
+   "against": 9,
+   "net": -5,
+   "games": 22
+  },
+  {
+   "team": "SAS",
+   "season": 2022,
+   "for": 19,
+   "against": 26,
+   "net": -7,
+   "games": 28
+  },
+  {
+   "team": "POR",
+   "season": 2022,
+   "for": 13,
+   "against": 17,
+   "net": -4,
+   "games": 21
+  },
+  {
+   "team": "CHA",
+   "season": 2022,
+   "for": 21,
+   "against": 23,
+   "net": -2,
+   "games": 29
+  },
+  {
+   "team": "GSW",
+   "season": 2022,
+   "for": 19,
+   "against": 16,
+   "net": 3,
+   "games": 28
+  },
+  {
+   "team": "POR",
+   "season": 2023,
+   "for": 18,
+   "against": 14,
+   "net": 4,
+   "games": 27
+  },
+  {
+   "team": "SAS",
+   "season": 2023,
+   "for": 17,
+   "against": 14,
+   "net": 3,
+   "games": 19
+  },
+  {
+   "team": "CHA",
+   "season": 2023,
+   "for": 21,
+   "against": 19,
+   "net": 2,
+   "games": 30
+  },
+  {
+   "team": "GSW",
+   "season": 2023,
+   "for": 25,
+   "against": 18,
+   "net": 7,
+   "games": 28
+  },
+  {
+   "team": "CLE",
+   "season": 2024,
+   "for": 12,
+   "against": 8,
+   "net": 4,
+   "games": 27
+  },
+  {
+   "team": "DEN",
+   "season": 2024,
+   "for": 18,
+   "against": 9,
+   "net": 9,
+   "games": 30
+  },
+  {
+   "team": "ORL",
+   "season": 2024,
+   "for": 14,
+   "against": 22,
+   "net": -8,
+   "games": 22
+  },
+  {
+   "team": "BKN",
+   "season": 2025,
+   "for": 13,
+   "against": 8,
+   "net": 5,
+   "games": 27
+  },
+  {
+   "team": "MIN",
+   "season": 2025,
+   "for": 10,
+   "against": 14,
+   "net": -4,
+   "games": 33
+  },
+  {
+   "team": "HOU",
+   "season": 2025,
+   "for": 11,
+   "against": 10,
+   "net": 1,
+   "games": 35
+  },
+  {
+   "team": "ATL",
+   "season": 2025,
+   "for": 10,
+   "against": 9,
+   "net": 1,
+   "games": 28
+  },
+  {
+   "team": "MIL",
+   "season": 2026,
+   "for": 13,
+   "against": 16,
+   "net": -3,
+   "games": 25
+  },
+  {
+   "team": "NOP",
+   "season": 2026,
+   "for": 14,
+   "against": 6,
+   "net": 8,
+   "games": 27
+  },
+  {
+   "team": "DET",
+   "season": 2026,
+   "for": 19,
+   "against": 17,
+   "net": 2,
+   "games": 29
+  },
+  {
+   "team": "IND",
+   "season": 2026,
+   "for": 11,
+   "against": 6,
+   "net": 5,
+   "games": 24
+  },
+  {
+   "team": "PHI",
+   "season": 2026,
+   "for": 18,
+   "against": 20,
+   "net": -2,
+   "games": 27
+  },
+  {
+   "team": "SAC",
+   "season": 2026,
+   "for": 13,
+   "against": 11,
+   "net": 2,
+   "games": 27
+  },
+  {
+   "team": "TOR",
+   "season": 2026,
+   "for": 11,
+   "against": 7,
+   "net": 4,
+   "games": 18
+  },
+  {
+   "team": "WAS",
+   "season": 2027,
+   "for": 6,
+   "against": 7,
+   "net": -1,
+   "games": 8
+  },
+  {
+   "team": "BOS",
+   "season": 2027,
+   "for": 6,
+   "against": 5,
+   "net": 1,
+   "games": 8
+  },
+  {
+   "team": "LAC",
+   "season": 2027,
+   "for": 1,
+   "against": 6,
+   "net": -5,
+   "games": 6
+  },
+  {
+   "team": "CLE",
+   "season": 2015,
+   "for": 6,
+   "against": 6,
+   "net": 0,
+   "games": 8
+  },
+  {
+   "team": "ORL",
+   "season": 2015,
+   "for": 8,
+   "against": 3,
+   "net": 5,
+   "games": 8
+  },
+  {
+   "team": "DEN",
+   "season": 2015,
+   "for": 10,
+   "against": 10,
+   "net": 0,
+   "games": 6
+  },
+  {
+   "team": "SAS",
+   "season": 2016,
+   "for": 12,
+   "against": 9,
+   "net": 3,
+   "games": 23
+  },
+  {
+   "team": "CHA",
+   "season": 2016,
+   "for": 19,
+   "against": 24,
+   "net": -5,
+   "games": 27
+  },
+  {
+   "team": "POR",
+   "season": 2016,
+   "for": 16,
+   "against": 19,
+   "net": -3,
+   "games": 22
+  },
+  {
+   "team": "GSW",
+   "season": 2016,
+   "for": 21,
+   "against": 18,
+   "net": 3,
+   "games": 21
+  },
+  {
+   "team": "OKC",
+   "season": 2017,
+   "for": 16,
+   "against": 12,
+   "net": 4,
+   "games": 27
+  },
+  {
+   "team": "UTA",
+   "season": 2018,
+   "for": 14,
+   "against": 16,
+   "net": -2,
+   "games": 21
+  },
+  {
+   "team": "DAL",
+   "season": 2018,
+   "for": 27,
+   "against": 30,
+   "net": -3,
+   "games": 35
+  },
+  {
+   "team": "MEM",
+   "season": 2018,
+   "for": 23,
+   "against": 15,
+   "net": 8,
+   "games": 32
+  },
+  {
+   "team": "CHI",
+   "season": 2018,
+   "for": 23,
+   "against": 23,
+   "net": 0,
+   "games": 33
+  },
+  {
+   "team": "BOS",
+   "season": 2019,
+   "for": 25,
+   "against": 21,
+   "net": 4,
+   "games": 29
+  },
+  {
+   "team": "WAS",
+   "season": 2019,
+   "for": 25,
+   "against": 31,
+   "net": -6,
+   "games": 27
+  },
+  {
+   "team": "LAC",
+   "season": 2019,
+   "for": 18,
+   "against": 23,
+   "net": -5,
+   "games": 27
+  },
+  {
+   "team": "NOP",
+   "season": 2020,
+   "for": 16,
+   "against": 18,
+   "net": -2,
+   "games": 27
+  },
+  {
+   "team": "MIL",
+   "season": 2020,
+   "for": 5,
+   "against": 12,
+   "net": -7,
+   "games": 14
+  },
+  {
+   "team": "IND",
+   "season": 2020,
+   "for": 18,
+   "against": 23,
+   "net": -5,
+   "games": 28
+  },
+  {
+   "team": "PHI",
+   "season": 2020,
+   "for": 19,
+   "against": 14,
+   "net": 5,
+   "games": 27
+  },
+  {
+   "team": "DET",
+   "season": 2020,
+   "for": 13,
+   "against": 11,
+   "net": 2,
+   "games": 22
+  },
+  {
+   "team": "SAC",
+   "season": 2020,
+   "for": 23,
+   "against": 24,
+   "net": -1,
+   "games": 30
+  },
+  {
+   "team": "TOR",
+   "season": 2020,
+   "for": 18,
+   "against": 14,
+   "net": 4,
+   "games": 27
+  },
+  {
+   "team": "DAL",
+   "season": 2021,
+   "for": 9,
+   "against": 9,
+   "net": 0,
+   "games": 21
+  },
+  {
+   "team": "MEM",
+   "season": 2021,
+   "for": 11,
+   "against": 16,
+   "net": -5,
+   "games": 26
+  },
+  {
+   "team": "UTA",
+   "season": 2021,
+   "for": 14,
+   "against": 23,
+   "net": -9,
+   "games": 21
+  },
+  {
+   "team": "CHI",
+   "season": 2021,
+   "for": 12,
+   "against": 16,
+   "net": -4,
+   "games": 26
+  },
+  {
+   "team": "MIA",
+   "season": 2022,
+   "for": 26,
+   "against": 25,
+   "net": 1,
+   "games": 22
+  },
+  {
+   "team": "LAL",
+   "season": 2022,
+   "for": 29,
+   "against": 20,
+   "net": 9,
+   "games": 34
+  },
+  {
+   "team": "NYK",
+   "season": 2022,
+   "for": 10,
+   "against": 33,
+   "net": -23,
+   "games": 26
+  },
+  {
+   "team": "PHX",
+   "season": 2022,
+   "for": 17,
+   "against": 14,
+   "net": 3,
+   "games": 26
+  },
+  {
+   "team": "NYK",
+   "season": 2023,
+   "for": 23,
+   "against": 29,
+   "net": -6,
+   "games": 36
+  },
+  {
+   "team": "PHX",
+   "season": 2023,
+   "for": 14,
+   "against": 17,
+   "net": -3,
+   "games": 28
+  },
+  {
+   "team": "MIA",
+   "season": 2023,
+   "for": 30,
+   "against": 27,
+   "net": 3,
+   "games": 40
+  },
+  {
+   "team": "LAL",
+   "season": 2023,
+   "for": 27,
+   "against": 28,
+   "net": -1,
+   "games": 32
+  },
+  {
+   "team": "DET",
+   "season": 2024,
+   "for": 12,
+   "against": 11,
+   "net": 1,
+   "games": 20
+  },
+  {
+   "team": "PHI",
+   "season": 2024,
+   "for": 12,
+   "against": 23,
+   "net": -11,
+   "games": 23
+  },
+  {
+   "team": "TOR",
+   "season": 2024,
+   "for": 17,
+   "against": 15,
+   "net": 2,
+   "games": 29
+  },
+  {
+   "team": "NOP",
+   "season": 2024,
+   "for": 7,
+   "against": 13,
+   "net": -6,
+   "games": 20
+  },
+  {
+   "team": "SAC",
+   "season": 2024,
+   "for": 17,
+   "against": 16,
+   "net": 1,
+   "games": 28
+  },
+  {
+   "team": "MIL",
+   "season": 2024,
+   "for": 12,
+   "against": 13,
+   "net": -1,
+   "games": 25
+  },
+  {
+   "team": "IND",
+   "season": 2024,
+   "for": 16,
+   "against": 11,
+   "net": 5,
+   "games": 28
+  },
+  {
+   "team": "OKC",
+   "season": 2025,
+   "for": 4,
+   "against": 3,
+   "net": 1,
+   "games": 12
+  },
+  {
+   "team": "DEN",
+   "season": 2026,
+   "for": 14,
+   "against": 15,
+   "net": -1,
+   "games": 37
+  },
+  {
+   "team": "CLE",
+   "season": 2026,
+   "for": 15,
+   "against": 14,
+   "net": 1,
+   "games": 27
+  },
+  {
+   "team": "ORL",
+   "season": 2026,
+   "for": 15,
+   "against": 17,
+   "net": -2,
+   "games": 37
+  },
+  {
+   "team": "UTA",
+   "season": 2027,
+   "for": 7,
+   "against": 4,
+   "net": 3,
+   "games": 9
+  },
+  {
+   "team": "CHI",
+   "season": 2027,
+   "for": 6,
+   "against": 4,
+   "net": 2,
+   "games": 10
+  },
+  {
+   "team": "DAL",
+   "season": 2027,
+   "for": 4,
+   "against": 5,
+   "net": -1,
+   "games": 7
+  },
+  {
+   "team": "MEM",
+   "season": 2027,
+   "for": 5,
+   "against": 2,
+   "net": 3,
+   "games": 7
+  },
+  {
+   "team": "LAL",
+   "season": 2015,
+   "for": 7,
+   "against": 10,
+   "net": -3,
+   "games": 9
+  },
+  {
+   "team": "MIA",
+   "season": 2015,
+   "for": 2,
+   "against": 3,
+   "net": -1,
+   "games": 7
+  },
+  {
+   "team": "PHX",
+   "season": 2015,
+   "for": 11,
+   "against": 11,
+   "net": 0,
+   "games": 7
+  },
+  {
+   "team": "NYK",
+   "season": 2015,
+   "for": 5,
+   "against": 12,
+   "net": -7,
+   "games": 9
+  },
+  {
+   "team": "IND",
+   "season": 2016,
+   "for": 38,
+   "against": 24,
+   "net": 14,
+   "games": 33
+  },
+  {
+   "team": "SAC",
+   "season": 2016,
+   "for": 19,
+   "against": 16,
+   "net": 3,
+   "games": 26
+  },
+  {
+   "team": "MIL",
+   "season": 2016,
+   "for": 17,
+   "against": 26,
+   "net": -9,
+   "games": 25
+  },
+  {
+   "team": "TOR",
+   "season": 2016,
+   "for": 27,
+   "against": 28,
+   "net": -1,
+   "games": 31
+  },
+  {
+   "team": "PHI",
+   "season": 2016,
+   "for": 14,
+   "against": 20,
+   "net": -6,
+   "games": 21
+  },
+  {
+   "team": "DET",
+   "season": 2016,
+   "for": 28,
+   "against": 22,
+   "net": 6,
+   "games": 27
+  },
+  {
+   "team": "NOP",
+   "season": 2016,
+   "for": 15,
+   "against": 23,
+   "net": -8,
+   "games": 30
+  },
+  {
+   "team": "UTA",
+   "season": 2017,
+   "for": 17,
+   "against": 24,
+   "net": -7,
+   "games": 27
+  },
+  {
+   "team": "DAL",
+   "season": 2017,
+   "for": 15,
+   "against": 15,
+   "net": 0,
+   "games": 26
+  },
+  {
+   "team": "CHI",
+   "season": 2017,
+   "for": 22,
+   "against": 21,
+   "net": 1,
+   "games": 28
+  },
+  {
+   "team": "MEM",
+   "season": 2017,
+   "for": 24,
+   "against": 23,
+   "net": 1,
+   "games": 35
+  },
+  {
+   "team": "OKC",
+   "season": 2018,
+   "for": 27,
+   "against": 26,
+   "net": 1,
+   "games": 35
+  },
+  {
+   "team": "BKN",
+   "season": 2019,
+   "for": 22,
+   "against": 32,
+   "net": -10,
+   "games": 29
+  },
+  {
+   "team": "MIN",
+   "season": 2019,
+   "for": 30,
+   "against": 24,
+   "net": 6,
+   "games": 27
+  },
+  {
+   "team": "HOU",
+   "season": 2019,
+   "for": 38,
+   "against": 19,
+   "net": 19,
+   "games": 30
+  },
+  {
+   "team": "ATL",
+   "season": 2019,
+   "for": 19,
+   "against": 21,
+   "net": -2,
+   "games": 23
+  },
+  {
+   "team": "POR",
+   "season": 2020,
+   "for": 16,
+   "against": 27,
+   "net": -11,
+   "games": 28
+  },
+  {
+   "team": "CHA",
+   "season": 2020,
+   "for": 20,
+   "against": 20,
+   "net": 0,
+   "games": 28
+  },
+  {
+   "team": "GSW",
+   "season": 2020,
+   "for": 9,
+   "against": 7,
+   "net": 2,
+   "games": 15
+  },
+  {
+   "team": "SAS",
+   "season": 2020,
+   "for": 22,
+   "against": 18,
+   "net": 4,
+   "games": 29
+  },
+  {
+   "team": "OKC",
+   "season": 2021,
+   "for": 12,
+   "against": 8,
+   "net": 4,
+   "games": 21
+  },
+  {
+   "team": "CLE",
+   "season": 2022,
+   "for": 24,
+   "against": 31,
+   "net": -7,
+   "games": 33
+  },
+  {
+   "team": "ORL",
+   "season": 2022,
+   "for": 22,
+   "against": 18,
+   "net": 4,
+   "games": 27
+  },
+  {
+   "team": "DEN",
+   "season": 2022,
+   "for": 19,
+   "against": 30,
+   "net": -11,
+   "games": 29
+  },
+  {
+   "team": "CLE",
+   "season": 2023,
+   "for": 26,
+   "against": 22,
+   "net": 4,
+   "games": 29
+  },
+  {
+   "team": "ORL",
+   "season": 2023,
+   "for": 21,
+   "against": 16,
+   "net": 5,
+   "games": 27
+  },
+  {
+   "team": "DEN",
+   "season": 2023,
+   "for": 17,
+   "against": 26,
+   "net": -9,
+   "games": 28
+  },
+  {
+   "team": "SAS",
+   "season": 2024,
+   "for": 11,
+   "against": 20,
+   "net": -9,
+   "games": 29
+  },
+  {
+   "team": "POR",
+   "season": 2024,
+   "for": 16,
+   "against": 21,
+   "net": -5,
+   "games": 28
+  },
+  {
+   "team": "GSW",
+   "season": 2024,
+   "for": 22,
+   "against": 16,
+   "net": 6,
+   "games": 30
+  },
+  {
+   "team": "CHA",
+   "season": 2024,
+   "for": 18,
+   "against": 16,
+   "net": 2,
+   "games": 23
+  },
+  {
+   "team": "MEM",
+   "season": 2025,
+   "for": 10,
+   "against": 11,
+   "net": -1,
+   "games": 26
+  },
+  {
+   "team": "CHI",
+   "season": 2025,
+   "for": 6,
+   "against": 9,
+   "net": -3,
+   "games": 22
+  },
+  {
+   "team": "DAL",
+   "season": 2025,
+   "for": 10,
+   "against": 9,
+   "net": 1,
+   "games": 29
+  },
+  {
+   "team": "UTA",
+   "season": 2025,
+   "for": 5,
+   "against": 12,
+   "net": -7,
+   "games": 25
+  },
+  {
+   "team": "PHX",
+   "season": 2026,
+   "for": 21,
+   "against": 7,
+   "net": 14,
+   "games": 30
+  },
+  {
+   "team": "MIA",
+   "season": 2026,
+   "for": 8,
+   "against": 6,
+   "net": 2,
+   "games": 21
+  },
+  {
+   "team": "LAL",
+   "season": 2026,
+   "for": 12,
+   "against": 3,
+   "net": 9,
+   "games": 19
+  },
+  {
+   "team": "NYK",
+   "season": 2026,
+   "for": 9,
+   "against": 4,
+   "net": 5,
+   "games": 19
+  },
+  {
+   "team": "OKC",
+   "season": 2027,
+   "for": 1,
+   "against": 3,
+   "net": -2,
+   "games": 5
+  },
+  {
+   "team": "GSW",
+   "season": 2015,
+   "for": 5,
+   "against": 5,
+   "net": 0,
+   "games": 8
+  },
+  {
+   "team": "POR",
+   "season": 2015,
+   "for": 2,
+   "against": 7,
+   "net": -5,
+   "games": 6
+  },
+  {
+   "team": "SAS",
+   "season": 2015,
+   "for": 6,
+   "against": 4,
+   "net": 2,
+   "games": 3
+  },
+  {
+   "team": "CHA",
+   "season": 2015,
+   "for": 4,
+   "against": 4,
+   "net": 0,
+   "games": 4
+  },
+  {
+   "team": "ORL",
+   "season": 2016,
+   "for": 23,
+   "against": 22,
+   "net": 1,
+   "games": 32
+  },
+  {
+   "team": "CLE",
+   "season": 2016,
+   "for": 22,
+   "against": 27,
+   "net": -5,
+   "games": 22
+  },
+  {
+   "team": "DEN",
+   "season": 2016,
+   "for": 29,
+   "against": 17,
+   "net": 12,
+   "games": 33
+  },
+  {
+   "team": "BOS",
+   "season": 2017,
+   "for": 21,
+   "against": 20,
+   "net": 1,
+   "games": 34
+  },
+  {
+   "team": "WAS",
+   "season": 2017,
+   "for": 26,
+   "against": 25,
+   "net": 1,
+   "games": 39
+  },
+  {
+   "team": "LAC",
+   "season": 2017,
+   "for": 19,
+   "against": 15,
+   "net": 4,
+   "games": 19
+  },
+  {
+   "team": "HOU",
+   "season": 2018,
+   "for": 13,
+   "against": 13,
+   "net": 0,
+   "games": 22
+  },
+  {
+   "team": "ATL",
+   "season": 2018,
+   "for": 18,
+   "against": 20,
+   "net": -2,
+   "games": 33
+  },
+  {
+   "team": "MIN",
+   "season": 2018,
+   "for": 19,
+   "against": 22,
+   "net": -3,
+   "games": 31
+  },
+  {
+   "team": "BKN",
+   "season": 2018,
+   "for": 20,
+   "against": 33,
+   "net": -13,
+   "games": 33
+  },
+  {
+   "team": "OKC",
+   "season": 2019,
+   "for": 28,
+   "against": 27,
+   "net": 1,
+   "games": 32
+  },
+  {
+   "team": "NYK",
+   "season": 2020,
+   "for": 17,
+   "against": 24,
+   "net": -7,
+   "games": 28
+  },
+  {
+   "team": "PHX",
+   "season": 2020,
+   "for": 18,
+   "against": 15,
+   "net": 3,
+   "games": 26
+  },
+  {
+   "team": "MIA",
+   "season": 2020,
+   "for": 24,
+   "against": 24,
+   "net": 0,
+   "games": 28
+  },
+  {
+   "team": "LAL",
+   "season": 2020,
+   "for": 12,
+   "against": 16,
+   "net": -4,
+   "games": 19
+  },
+  {
+   "team": "ATL",
+   "season": 2021,
+   "for": 8,
+   "against": 13,
+   "net": -5,
+   "games": 23
+  },
+  {
+   "team": "HOU",
+   "season": 2021,
+   "for": 6,
+   "against": 7,
+   "net": -1,
+   "games": 19
+  },
+  {
+   "team": "MIN",
+   "season": 2021,
+   "for": 24,
+   "against": 16,
+   "net": 8,
+   "games": 31
+  },
+  {
+   "team": "BKN",
+   "season": 2021,
+   "for": 14,
+   "against": 8,
+   "net": 6,
+   "games": 30
+  },
+  {
+   "team": "TOR",
+   "season": 2022,
+   "for": 29,
+   "against": 24,
+   "net": 5,
+   "games": 34
+  },
+  {
+   "team": "IND",
+   "season": 2022,
+   "for": 28,
+   "against": 19,
+   "net": 9,
+   "games": 33
+  },
+  {
+   "team": "SAC",
+   "season": 2022,
+   "for": 15,
+   "against": 19,
+   "net": -4,
+   "games": 33
+  },
+  {
+   "team": "PHI",
+   "season": 2022,
+   "for": 29,
+   "against": 33,
+   "net": -4,
+   "games": 31
+  },
+  {
+   "team": "DET",
+   "season": 2022,
+   "for": 21,
+   "against": 14,
+   "net": 7,
+   "games": 27
+  },
+  {
+   "team": "MIL",
+   "season": 2022,
+   "for": 16,
+   "against": 18,
+   "net": -2,
+   "games": 21
+  },
+  {
+   "team": "NOP",
+   "season": 2022,
+   "for": 19,
+   "against": 18,
+   "net": 1,
+   "games": 22
+  },
+  {
+   "team": "MIL",
+   "season": 2023,
+   "for": 14,
+   "against": 21,
+   "net": -7,
+   "games": 22
+  },
+  {
+   "team": "TOR",
+   "season": 2023,
+   "for": 18,
+   "against": 23,
+   "net": -5,
+   "games": 32
+  },
+  {
+   "team": "PHI",
+   "season": 2023,
+   "for": 27,
+   "against": 23,
+   "net": 4,
+   "games": 31
+  },
+  {
+   "team": "DET",
+   "season": 2023,
+   "for": 24,
+   "against": 20,
+   "net": 4,
+   "games": 25
+  },
+  {
+   "team": "IND",
+   "season": 2023,
+   "for": 33,
+   "against": 29,
+   "net": 4,
+   "games": 35
+  },
+  {
+   "team": "SAC",
+   "season": 2023,
+   "for": 23,
+   "against": 31,
+   "net": -8,
+   "games": 34
+  },
+  {
+   "team": "NOP",
+   "season": 2023,
+   "for": 22,
+   "against": 14,
+   "net": 8,
+   "games": 26
+  },
+  {
+   "team": "PHX",
+   "season": 2024,
+   "for": 14,
+   "against": 21,
+   "net": -7,
+   "games": 28
+  },
+  {
+   "team": "MIA",
+   "season": 2024,
+   "for": 11,
+   "against": 15,
+   "net": -4,
+   "games": 27
+  },
+  {
+   "team": "NYK",
+   "season": 2024,
+   "for": 15,
+   "against": 11,
+   "net": 4,
+   "games": 21
+  },
+  {
+   "team": "LAL",
+   "season": 2024,
+   "for": 12,
+   "against": 18,
+   "net": -6,
+   "games": 26
+  },
+  {
+   "team": "BOS",
+   "season": 2025,
+   "for": 10,
+   "against": 12,
+   "net": -2,
+   "games": 26
+  },
+  {
+   "team": "LAC",
+   "season": 2025,
+   "for": 6,
+   "against": 7,
+   "net": -1,
+   "games": 25
+  },
+  {
+   "team": "WAS",
+   "season": 2025,
+   "for": 6,
+   "against": 5,
+   "net": 1,
+   "games": 16
+  },
+  {
+   "team": "CHA",
+   "season": 2026,
+   "for": 6,
+   "against": 8,
+   "net": -2,
+   "games": 21
+  },
+  {
+   "team": "GSW",
+   "season": 2026,
+   "for": 17,
+   "against": 16,
+   "net": 1,
+   "games": 29
+  },
+  {
+   "team": "POR",
+   "season": 2026,
+   "for": 9,
+   "against": 14,
+   "net": -5,
+   "games": 28
+  },
+  {
+   "team": "SAS",
+   "season": 2026,
+   "for": 9,
+   "against": 12,
+   "net": -3,
+   "games": 25
+  },
+  {
+   "team": "HOU",
+   "season": 2027,
+   "for": 2,
+   "against": 2,
+   "net": 0,
+   "games": 5
+  },
+  {
+   "team": "ATL",
+   "season": 2027,
+   "for": 2,
+   "against": 6,
+   "net": -4,
+   "games": 9
+  },
+  {
+   "team": "MIN",
+   "season": 2027,
+   "for": 7,
+   "against": 4,
+   "net": 3,
+   "games": 6
+  },
+  {
+   "team": "BKN",
+   "season": 2027,
+   "for": 4,
+   "against": 3,
+   "net": 1,
+   "games": 5
+  },
+  {
+   "team": "MEM",
+   "season": 2015,
+   "for": 6,
+   "against": 6,
+   "net": 0,
+   "games": 6
+  },
+  {
+   "team": "CHI",
+   "season": 2015,
+   "for": 4,
+   "against": 12,
+   "net": -8,
+   "games": 10
+  },
+  {
+   "team": "UTA",
+   "season": 2015,
+   "for": 4,
+   "against": 6,
+   "net": -2,
+   "games": 8
+  },
+  {
+   "team": "DAL",
+   "season": 2015,
+   "for": 10,
+   "against": 9,
+   "net": 1,
+   "games": 8
+  },
+  {
+   "team": "ATL",
+   "season": 2016,
+   "for": 25,
+   "against": 27,
+   "net": -2,
+   "games": 26
+  },
+  {
+   "team": "HOU",
+   "season": 2016,
+   "for": 45,
+   "against": 29,
+   "net": 16,
+   "games": 37
+  },
+  {
+   "team": "MIN",
+   "season": 2016,
+   "for": 31,
+   "against": 27,
+   "net": 4,
+   "games": 31
+  },
+  {
+   "team": "BKN",
+   "season": 2016,
+   "for": 17,
+   "against": 16,
+   "net": 1,
+   "games": 25
+  },
+  {
+   "team": "PHX",
+   "season": 2017,
+   "for": 19,
+   "against": 19,
+   "net": 0,
+   "games": 24
+  },
+  {
+   "team": "LAL",
+   "season": 2017,
+   "for": 9,
+   "against": 11,
+   "net": -2,
+   "games": 23
+  },
+  {
+   "team": "NYK",
+   "season": 2017,
+   "for": 21,
+   "against": 23,
+   "net": -2,
+   "games": 25
+  },
+  {
+   "team": "MIA",
+   "season": 2017,
+   "for": 28,
+   "against": 15,
+   "net": 13,
+   "games": 31
+  },
+  {
+   "team": "ORL",
+   "season": 2018,
+   "for": 9,
+   "against": 8,
+   "net": 1,
+   "games": 24
+  },
+  {
+   "team": "CLE",
+   "season": 2018,
+   "for": 11,
+   "against": 12,
+   "net": -1,
+   "games": 30
+  },
+  {
+   "team": "DEN",
+   "season": 2018,
+   "for": 18,
+   "against": 34,
+   "net": -16,
+   "games": 33
+  },
+  {
+   "team": "MIL",
+   "season": 2019,
+   "for": 14,
+   "against": 18,
+   "net": -4,
+   "games": 26
+  },
+  {
+   "team": "DET",
+   "season": 2019,
+   "for": 30,
+   "against": 21,
+   "net": 9,
+   "games": 30
+  },
+  {
+   "team": "TOR",
+   "season": 2019,
+   "for": 19,
+   "against": 21,
+   "net": -2,
+   "games": 29
+  },
+  {
+   "team": "PHI",
+   "season": 2019,
+   "for": 18,
+   "against": 25,
+   "net": -7,
+   "games": 32
+  },
+  {
+   "team": "NOP",
+   "season": 2019,
+   "for": 23,
+   "against": 29,
+   "net": -6,
+   "games": 33
+  },
+  {
+   "team": "IND",
+   "season": 2019,
+   "for": 16,
+   "against": 19,
+   "net": -3,
+   "games": 24
+  },
+  {
+   "team": "SAC",
+   "season": 2019,
+   "for": 18,
+   "against": 30,
+   "net": -12,
+   "games": 34
+  },
+  {
+   "team": "WAS",
+   "season": 2020,
+   "for": 13,
+   "against": 10,
+   "net": 3,
+   "games": 15
+  },
+  {
+   "team": "BOS",
+   "season": 2020,
+   "for": 12,
+   "against": 13,
+   "net": -1,
+   "games": 24
+  },
+  {
+   "team": "LAC",
+   "season": 2020,
+   "for": 14,
+   "against": 20,
+   "net": -6,
+   "games": 22
+  },
+  {
+   "team": "CLE",
+   "season": 2021,
+   "for": 11,
+   "against": 15,
+   "net": -4,
+   "games": 20
+  },
+  {
+   "team": "ORL",
+   "season": 2021,
+   "for": 8,
+   "against": 11,
+   "net": -3,
+   "games": 19
+  },
+  {
+   "team": "DEN",
+   "season": 2021,
+   "for": 17,
+   "against": 26,
+   "net": -9,
+   "games": 26
+  },
+  {
+   "team": "OKC",
+   "season": 2022,
+   "for": 27,
+   "against": 25,
+   "net": 2,
+   "games": 28
+  },
+  {
+   "team": "OKC",
+   "season": 2023,
+   "for": 25,
+   "against": 33,
+   "net": -8,
+   "games": 29
+  },
+  {
+   "team": "BOS",
+   "season": 2024,
+   "for": 8,
+   "against": 16,
+   "net": -8,
+   "games": 25
+  },
+  {
+   "team": "LAC",
+   "season": 2024,
+   "for": 17,
+   "against": 16,
+   "net": 1,
+   "games": 23
+  },
+  {
+   "team": "WAS",
+   "season": 2024,
+   "for": 14,
+   "against": 8,
+   "net": 6,
+   "games": 21
+  },
+  {
+   "team": "PHX",
+   "season": 2025,
+   "for": 9,
+   "against": 9,
+   "net": 0,
+   "games": 25
+  },
+  {
+   "team": "MIA",
+   "season": 2025,
+   "for": 12,
+   "against": 8,
+   "net": 4,
+   "games": 31
+  },
+  {
+   "team": "LAL",
+   "season": 2025,
+   "for": 6,
+   "against": 11,
+   "net": -5,
+   "games": 22
+  },
+  {
+   "team": "NYK",
+   "season": 2025,
+   "for": 10,
+   "against": 10,
+   "net": 0,
+   "games": 24
+  },
+  {
+   "team": "MEM",
+   "season": 2026,
+   "for": 8,
+   "against": 10,
+   "net": -2,
+   "games": 23
+  },
+  {
+   "team": "UTA",
+   "season": 2026,
+   "for": 17,
+   "against": 14,
+   "net": 3,
+   "games": 23
+  },
+  {
+   "team": "DAL",
+   "season": 2026,
+   "for": 10,
+   "against": 18,
+   "net": -8,
+   "games": 29
+  },
+  {
+   "team": "CHI",
+   "season": 2026,
+   "for": 13,
+   "against": 16,
+   "net": -3,
+   "games": 33
+  },
+  {
+   "team": "ORL",
+   "season": 2027,
+   "for": 3,
+   "against": 2,
+   "net": 1,
+   "games": 6
+  },
+  {
+   "team": "CLE",
+   "season": 2027,
+   "for": 5,
+   "against": 3,
+   "net": 2,
+   "games": 6
+  },
+  {
+   "team": "DEN",
+   "season": 2027,
+   "for": 1,
+   "against": 2,
+   "net": -1,
+   "games": 5
+  }
+ ],
+ "beyond_2sd": 5,
+ "expected_beyond_2sd_by_chance": 1.4
+}

@@ -31,14 +31,22 @@ mono label head each one.
   replay-review monitor centred on it. The monitor cycles through real misses, with
   the score, a red LED shot clock and the league's words. The headline sits above it,
   and one button and one line sit below. The brand is a small network bug, not a logo.
-- Navigation: a small pill at the bottom centre (previous, current section, next).
-  Clicking the middle opens a full-screen index of every section with its ruling.
-  The left and right arrow keys also move between sections.
+- Navigation: top right. On section pages a small stepper (previous, 03 / 08,
+  next) sits beside a whistle button labelled Index. The whistle tips, shakes and
+  sends out sound waves when pressed, opens a full-screen index of every section
+  with its ruling, and turns into Close. The left and right arrow keys also move
+  between sections.
 - Claim pages: the claim and its ruling stay pinned on the left while the evidence
   scrolls on the right. Wide content (player lists) runs full width below.
 
 ## Motion
 - Focal moment: the replay monitor cutting between real plays.
-- Supporting motion: the ruling wipes in, the button fills on hover, and chart bars grow once.
+- Supporting motion (GSAP):
+  - On the homepage, the dots, court, headline and monitor drift by different amounts
+    as the mouse moves (`quickTo`, fine pointers only).
+  - The whistle blows.
+  - Index rows stagger in.
+  - The ruling wipes in and chart bars grow once.
+- Everything is wrapped in `gsap.matchMedia` / `prefers-reduced-motion` so it turns off cleanly.
 - With reduced motion on, every animation is removed and the final state shows
   immediately.

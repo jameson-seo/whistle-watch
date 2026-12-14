@@ -1,13 +1,21 @@
 // Homepage: a court in the dark, the replay-review monitor cycling through real
 // late-game misses from the league's own reports, one line of pitch, one button.
 // Pauses on hover/focus; does not auto-advance under reduced motion.
-import { useEffect, useMemo, useState } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FullCourt, Mark } from "../components/Decor";
 import { useD } from "../components/Shell";
 import { num } from "../data";
 
+gsap.registerPlugin(useGSAP);
+
 const STEP_MS = 7000;
+
+// Depth of each layer for the mouse parallax: px of travel at the screen edge.
+// Far layers move with the cursor, the monitor leans the other way and tilts slightly.
+const DEPTH = { dots: 8, floor: 26, title: -6, monitor: -12 };
 
 function clock(s: number) {
   return `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;
@@ -19,6 +27,41 @@ export function Landing() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const reduced = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
+  const arena = useRef<HTMLElement>(null);
+
+  // Mouse parallax: only for a real pointer and when motion is welcome.
+  useGSAP(
+    (_ctx, contextSafe) => {
+      const mm = gsap.matchMedia();
+      mm.add("(pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
+        const q = gsap.utils.selector(arena);
+        const mk = (sel: string, prop: string) => gsap.quickTo(q(sel), prop, { duration: 0.9, ease: "power3" });
+        const to = {
+          dots: [mk(".dots", "x"), mk(".dots", "y")],
+          floor: [mk(".floor", "x"), mk(".floor", "y")],
+          title: [mk(".arena-title", "x"), mk(".arena-title", "y")],
+          monitor: [mk(".monitor", "x"), mk(".monitor", "y")],
+        };
+        const tiltY = mk(".monitor", "rotationY"), tiltX = mk(".monitor", "rotationX");
+        gsap.set(q(".monitor"), { transformPerspective: 1200 });
+
+        const onMove = contextSafe!((e: PointerEvent) => {
+          const nx = e.clientX / window.innerWidth - 0.5; // -0.5 .. 0.5
+          const ny = e.clientY / window.innerHeight - 0.5;
+          (Object.keys(to) as (keyof typeof DEPTH)[]).forEach((k) => {
+            to[k][0](nx * 2 * DEPTH[k]);
+            to[k][1](ny * 2 * DEPTH[k] * 0.6);
+          });
+          tiltY(nx * 4);
+          tiltX(-ny * 3);
+        });
+        window.addEventListener("pointermove", onMove);
+        return () => window.removeEventListener("pointermove", onMove);
+      });
+      return () => mm.revert();
+    },
+    { scope: arena },
+  );
 
   useEffect(() => {
     if (paused || reduced || items.length < 2) return;
@@ -33,7 +76,8 @@ export function Landing() {
   const step = (k: number) => setI((v) => (v + k + items.length) % items.length);
 
   return (
-    <section className="arena">
+    <section className="arena" ref={arena}>
+      <div className="dots" aria-hidden />
       <div className="floor" aria-hidden><FullCourt className="floor-court" /></div>
 
       <div className="arena-top">

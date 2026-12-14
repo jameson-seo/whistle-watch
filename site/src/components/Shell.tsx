@@ -1,8 +1,11 @@
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { CLAIMS, NAV, ORDER, type Claim, type Ruling } from "../claims";
 import { useData, type AllData } from "../data";
 import { Chevron, Mark } from "./Decor";
+import { WhistleButton } from "./WhistleButton";
 
 const DataCtx = createContext<AllData | null>(null);
 export const useD = () => useContext(DataCtx)!;
@@ -41,7 +44,8 @@ export function Shell() {
 
 const labelOf = (path: string) => NAV.find((n) => n.path === path)?.nav ?? "Home";
 
-/** Compact pager pill: previous, where you are (opens the index), next. Arrow keys work too. */
+/** Top-right controls: previous / where you are / next, and the whistle that opens the index.
+ *  Arrow keys also move between sections. */
 function Navigator() {
   const { pathname } = useLocation();
   const go = useNavigate();
@@ -65,17 +69,15 @@ function Navigator() {
 
   return (
     <>
-      <nav className="pill" aria-label="Sections">
-        {prev !== null ? (
-          <Link to={prev} className="pill-arrow" aria-label={`Previous: ${labelOf(prev.slice(1))}`}><Chevron dir="left" /></Link>
-        ) : <span className="pill-arrow off" aria-hidden><Chevron dir="left" /></span>}
-        <button className="pill-mid" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open}>
-          <span className="pill-n">{i < 0 ? "Index" : `${String(i + 1).padStart(2, "0")} / ${String(ORDER.length).padStart(2, "0")}`}</span>
-          <span className="pill-label">{i < 0 ? "All sections" : labelOf(here)}</span>
-        </button>
-        {next !== null ? (
-          <Link to={next} className="pill-arrow" aria-label={`Next: ${labelOf(next.slice(1))}`}><Chevron dir="right" /></Link>
-        ) : <span className="pill-arrow off" aria-hidden><Chevron dir="right" /></span>}
+      <nav className="topnav" aria-label="Sections">
+        {i >= 0 && (
+          <span className="stepper">
+            {prev !== null && <Link to={prev} className="step-btn" aria-label={`Previous: ${labelOf(prev.slice(1))}`}><Chevron dir="left" /></Link>}
+            <span className="step-n">{String(i + 1).padStart(2, "0")} / {String(ORDER.length).padStart(2, "0")}</span>
+            {next !== null && <Link to={next} className="step-btn" aria-label={`Next: ${labelOf(next.slice(1))}`}><Chevron dir="right" /></Link>}
+          </span>
+        )}
+        <WhistleButton onBlow={() => setOpen((o) => !o)} expanded={open} />
       </nav>
       {open && <IndexSheet here={here} onClose={() => setOpen(false)} />}
     </>
@@ -85,9 +87,14 @@ function Navigator() {
 function IndexSheet({ here, onClose }: { here: string; onClose: () => void }) {
   const d = useD();
   const box = useRef<HTMLDivElement>(null);
+  useGSAP(() => {
+    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(".sheet-row", { y: 18, opacity: 0, duration: 0.45, stagger: 0.035, ease: "power3.out" });
+    });
+  }, { scope: box });
   useEffect(() => {
     const back = document.activeElement as HTMLElement | null;
-    box.current?.querySelector<HTMLElement>("a, button")?.focus();
+    box.current?.querySelector<HTMLElement>(".sheet-row")?.focus();
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -111,7 +118,6 @@ function IndexSheet({ here, onClose }: { here: string; onClose: () => void }) {
       <div className="sheet-inner">
         <div className="sheet-top">
           <Link to="/" className="sheet-home">Home</Link>
-          <button className="sheet-close" onClick={onClose}>Close</button>
         </div>
         <ol className="sheet-list">
           {NAV.map((n, j) => {

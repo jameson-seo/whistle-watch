@@ -27,8 +27,9 @@ hairlines and full-bleed rows, like a broadcast graphics package.
 ## Layout
 Few things per screen, lots of air. No boxes around charts; a hairline and a small
 mono label head each one.
-- Homepage: the headline, one sentence and one button, beside the replay monitor.
-  Nothing else.
+- Homepage: one full-screen jumbotron replaying real misses (huge LED scoreline,
+  the league's words as a big quote). The pitch and the button sit in a broadcast
+  lower-third with a timer bar. The brand is a small network bug, not a logo.
 - Navigation: a small pill at the bottom centre (previous, current section, next).
   Clicking the middle opens a full-screen index of every section with its ruling.
   The left and right arrow keys also move between sections.
@@ -36,7 +37,7 @@ mono label head each one.
   scrolls on the right. Wide content (player lists) runs full width below.
 
 ## Motion
-- Focal moment: the replay monitor cutting between real plays.
+- Focal moment: the jumbotron cutting between real plays.
 - Supporting motion: the ruling wipes in, the button fills on hover, and chart bars grow once.
 - With reduced motion on, every animation is removed and the final state shows
   immediately.

@@ -17,13 +17,16 @@ export function Shell() {
   return (
     <DataCtx.Provider value={data}>
       <a className="skip" href="#content">Skip to content</a>
-      <header className="masthead">
-        <Link to="/" className="wordmark" aria-label="Whistle Audit, home">
-          <Mark />
-          <span>Whistle Audit</span>
-        </Link>
-      </header>
-      <main id="content">{data ? <Outlet /> : <p className="loading">Pulling the reports…</p>}</main>
+      {pathname !== "/" && (
+        <header className="masthead">
+          <Link to="/" className="netbug" aria-label="Whistle Audit, home">
+            <Mark />
+            <span>Whistle Audit</span>
+          </Link>
+          <span className="live"><i className="rec" aria-hidden /> Under review</span>
+        </header>
+      )}
+      <main id="content" className={pathname === "/" ? "home" : undefined}>{data ? <Outlet /> : <p className="loading">Pulling the reports…</p>}</main>
       {data && pathname !== "/" && (
         <footer className="foot">
           Last Two Minute reports through {data.overview.last_game_date}, from official.nba.com and the{" "}

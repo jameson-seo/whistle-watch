@@ -1,9 +1,9 @@
-// The homepage is one big idea: the arena jumbotron replaying real late-game misses
-// from the league's own reports, with the pitch as a broadcast lower-third.
-// It pauses on hover/focus and does not auto-advance under reduced motion.
+// Homepage: a court in the dark, the replay-review monitor cycling through real
+// late-game misses from the league's own reports, one line of pitch, one button.
+// Pauses on hover/focus; does not auto-advance under reduced motion.
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Chevron, Mark } from "../components/Decor";
+import { FullCourt, Mark } from "../components/Decor";
 import { useD } from "../components/Shell";
 import { num } from "../data";
 
@@ -33,49 +33,56 @@ export function Landing() {
   const step = (k: number) => setI((v) => (v + k + items.length) % items.length);
 
   return (
-    <section
-      className={`jumbo${paused ? " paused" : ""}`}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-      aria-label="Replays of late-game misses"
-    >
-      <div className="jumbo-top">
+    <section className="arena">
+      <div className="floor" aria-hidden><FullCourt className="floor-court" /></div>
+
+      <div className="arena-top">
         <Link to="/" className="netbug" aria-label="Whistle Audit, home"><Mark /> Whistle Audit</Link>
-        <span className="live"><i className="rec" aria-hidden /> Replay review · last two minutes</span>
-        <span className="jumbo-nav">
-          <button className="jn-btn" onClick={() => step(-1)} aria-label="Previous play"><Chevron dir="left" /></button>
-          <span className="jn-count">Play {String(i + 1).padStart(2, "0")} / {items.length}</span>
-          <button className="jn-btn" onClick={() => step(1)} aria-label="Next play"><Chevron dir="right" /></button>
-        </span>
       </div>
 
-      <div className="jumbo-stage" key={i}>
-        <div className="scoreline" aria-label={`${away} ${m.away_score}, ${home} ${m.home_score}, ${m.period} ${clock(m.clock_s)} left`}>
-          <span className="sl-team">{away}</span>
-          <span className="sl-score">{m.away_score}</span>
-          <span className="sl-clock"><small>{m.period}</small>{clock(m.clock_s)}</span>
-          <span className="sl-score">{m.home_score}</span>
-          <span className="sl-team">{home}</span>
-        </div>
-        <p className="sl-call">
-          <span className={`call-badge ${m.decision}`}>{m.decision === "INC" ? "Missed call" : "Wrong call"}</span>
-          <span>{m.call_type}</span>
-          {helped && <span className="sl-helped">helped {helped}</span>}
-        </p>
-        <blockquote className="jumbo-quote" aria-live={paused ? "polite" : "off"}>“{m.comment}”</blockquote>
-        <p className="jumbo-src">The NBA's own Last Two Minute report, {m.game_date}</p>
-      </div>
+      <div className="arena-center">
+        <h1 className="arena-title">Fans yell at refs. <span>The league grades them.</span></h1>
 
-      <div className="lower-third">
-        <span className="lt-timer" key={`t${i}`} style={{ animationDuration: `${STEP_MS}ms` }} aria-hidden />
-        <h1 className="lt-top">Fans yell at refs.</h1>
-        <div className="lt-bottom">
-          <p>
-            <strong>The league grades them.</strong> {num(d.overview.graded_plays)} late-game calls, six fan beliefs on review.
-          </p>
-          <Link to="/accuracy" className="lt-cta">Start the review <span aria-hidden>→</span></Link>
+        <figure
+          className="monitor"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={() => setPaused(false)}
+        >
+          <div className="monitor-bar">
+            <span className="rec" aria-hidden />
+            <span>Replay review</span>
+            <span className="monitor-count">{String(i + 1).padStart(2, "0")}/{items.length}</span>
+          </div>
+          <div className="monitor-screen" key={i}>
+            <div className="mon-score" aria-label={`${away} ${m.away_score}, ${home} ${m.home_score}, ${m.period} ${clock(m.clock_s)} left`}>
+              <span className="mon-team">{away} <b>{m.away_score}</b></span>
+              <span className="shot-clock"><small>{m.period}</small>{clock(m.clock_s)}</span>
+              <span className="mon-team home">{home} <b>{m.home_score}</b></span>
+            </div>
+            <p className="mon-type">
+              <span className={`call-badge ${m.decision}`}>{m.decision === "INC" ? "Missed call" : "Wrong call"}</span>
+              {m.call_type}
+            </p>
+            <blockquote className="mon-text" aria-live={paused ? "polite" : "off"}>“{m.comment}”</blockquote>
+            <p className="mon-meta">
+              <span>{m.game_date}</span>
+              {helped && <span>Helped {helped}</span>}
+            </p>
+          </div>
+          <figcaption className="monitor-controls">
+            <button className="text-btn" onClick={() => step(-1)} aria-label="Previous play">← Prev</button>
+            <span className="tick-track" aria-hidden>
+              {items.map((_, j) => <i key={j} className={j === i ? "on" : ""} />)}
+            </span>
+            <button className="text-btn" onClick={() => step(1)} aria-label="Next play">Next →</button>
+          </figcaption>
+        </figure>
+
+        <div className="arena-actions">
+          <Link to="/accuracy" className="cta">Start the review <span aria-hidden>→</span></Link>
+          <p>{num(d.overview.graded_plays)} late-game calls graded by the NBA. Six fan beliefs on review.</p>
         </div>
       </div>
     </section>

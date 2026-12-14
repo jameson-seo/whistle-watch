@@ -1,0 +1,187 @@
+// Types for the JSON files analysis/findings.py writes to public/data/.
+import { useEffect, useState } from "react";
+
+export interface Rate {
+  n: number;
+  k: number;
+  rate: number;
+  lo: number;
+  hi: number;
+}
+
+export interface Overview {
+  games: number;
+  graded_plays: number;
+  errors: number;
+  error_rate: number;
+  missed_call_share: number;
+  first_season: number;
+  last_season: number;
+  last_game_date: string;
+  refs: number;
+  built: string;
+}
+
+export interface SeasonRow extends Rate {
+  season: number;
+  playoff: boolean;
+  games: number;
+  missed_calls: number;
+  bad_calls: number;
+  errors_per_game: number;
+}
+
+export interface CallTypeRow extends Rate {
+  family: string;
+  subtype: string;
+  missed_calls: number;
+  bad_calls: number;
+}
+
+export interface ClockRow extends Rate {
+  seconds_left: number;
+}
+
+export interface Model {
+  odds_ratio: number;
+  lo: number;
+  hi: number;
+  p_value: number;
+  n: number;
+}
+
+export interface HomeBias {
+  errors_with_side: number;
+  home_share: number;
+  ci: [number, number];
+  p_value: number;
+  detectable_share: number;
+  regular_season: Rate;
+  playoffs: Rate & { p_value: number; p_value_vs_regular: number };
+  by_season: (Rate & { season: number })[];
+  robustness_by_result: (Rate & { playoff: boolean; home_won: boolean })[];
+  model_missed_foul_home: Model;
+}
+
+export interface Stars {
+  definition: string;
+  committing: { rates: (Rate & { star: boolean })[]; model: Model };
+  disadvantaged: { rates: (Rate & { star: boolean })[]; model: Model };
+}
+
+export interface Ref {
+  official: string;
+  games: number;
+  chief_games: number;
+  graded: number;
+  errors: number;
+  expected: number;
+  raw_rate: number;
+  ratio: number;
+  lo: number;
+  hi: number;
+  home_raw: number | null;
+  home_share: number;
+  home_lo: number;
+  home_hi: number;
+  home_n: number;
+  seasons: [number, number];
+}
+
+export interface Referees {
+  min_games: number;
+  league_rate: number;
+  prior: { a: number; b: number; sd_of_true_ratios: number };
+  credibly_better: number;
+  credibly_worse: number;
+  league_home_share: number;
+  home_outliers: number;
+  refs: Ref[];
+}
+
+export interface TeamTotal {
+  team: string;
+  for: number;
+  against: number;
+  net: number;
+  games: number;
+  net_per_100: number;
+  z: number;
+}
+
+export interface Teams {
+  total: TeamTotal[];
+  by_season: { team: string; season: number; for: number; against: number; net: number; games: number }[];
+  beyond_2sd: number;
+  expected_beyond_2sd_by_chance: number;
+}
+
+export interface PlayerRow {
+  player: string;
+  involved: number;
+  missed: number;
+  rate: number;
+}
+
+export interface Players {
+  got_away_with: PlayerRow[];
+  didnt_get_the_call: PlayerRow[];
+}
+
+export interface NationalTv {
+  rates: (Rate & { national_tv: boolean })[];
+  model: Model;
+}
+
+export interface Miss {
+  game_date: string;
+  matchup: string;
+  home_score: number;
+  away_score: number;
+  period: string;
+  clock_s: number;
+  call_type: string;
+  decision: "IC" | "INC";
+  committing: string | null;
+  disadvantaged: string | null;
+  committing_team: string | null;
+  benefit_side: "home" | "away" | null;
+  comment: string;
+  season: number;
+}
+
+export interface AllData {
+  overview: Overview;
+  seasons: SeasonRow[];
+  call_types: CallTypeRow[];
+  clock: ClockRow[];
+  home_bias: HomeBias;
+  stars: Stars;
+  referees: Referees;
+  teams: Teams;
+  players: Players;
+  national_tv: NationalTv;
+  worst_misses: Miss[];
+}
+
+const FILES: (keyof AllData)[] = [
+  "overview", "seasons", "call_types", "clock", "home_bias", "stars",
+  "referees", "teams", "players", "national_tv", "worst_misses",
+];
+
+export function useData(): AllData | null {
+  const [data, setData] = useState<AllData | null>(null);
+  useEffect(() => {
+    const base = import.meta.env.BASE_URL;
+    Promise.all(FILES.map((f) => fetch(`${base}data/${f}.json`).then((r) => r.json()))).then((parts) =>
+      setData(Object.fromEntries(FILES.map((f, i) => [f, parts[i]])) as unknown as AllData),
+    );
+  }, []);
+  return data;
+}
+
+// ---- formatting
+export const pct = (x: number, d = 1) => `${(x * 100).toFixed(d)}%`;
+export const num = (x: number) => x.toLocaleString("en-US");
+export const seasonLabel = (s: number) => `${s - 1}–${String(s).slice(2)}`;
+export const pval = (p: number) => (p < 0.001 ? "p < 0.001" : `p = ${p.toFixed(p < 0.01 ? 3 : 2)}`);

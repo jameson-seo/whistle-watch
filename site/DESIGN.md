@@ -25,21 +25,18 @@ hairlines and full-bleed rows, like a broadcast graphics package.
 - **JetBrains Mono**: data, labels and timestamps only.
 
 ## Layout
-- No top navigation. A fixed bottom **score bug** carries the sections. On phones,
-  inactive sections collapse to numbers.
-- The landing page fits one screen on desktop: clock, headline, CTA and stats next to
-  the replay monitor, then the six challenges as a strip of tiles.
-- Claim pages use two columns on desktop. The claim, ruling and lede stay pinned on
-  the left while the charts scroll on the right. Wide content (player lists) and the
-  pager run full width below.
-- Court lines (a half court drawn to scale) are the only decoration, at 6–7% opacity.
+Few things per screen, lots of air. No boxes around charts; a hairline and a small
+mono label head each one.
+- Homepage: the headline, one sentence and one button, beside the replay monitor.
+  Nothing else.
+- Navigation: a small pill at the bottom centre (previous, current section, next).
+  Clicking the middle opens a full-screen index of every section with its ruling.
+  The left and right arrow keys also move between sections.
+- Claim pages: the claim and its ruling stay pinned on the left while the evidence
+  scrolls on the right. Wide content (player lists) runs full width below.
 
 ## Motion
-- Focal moment: the game clock runs 2:00 → 0:00.0, then buzzes red.
-- Supporting motion:
-  - The ruling wipes in like a lower-third.
-  - Rows wipe on hover.
-  - The monitor "cuts" between plays.
-  - Chart bars grow once.
+- Focal moment: the replay monitor cutting between real plays.
+- Supporting motion: the ruling wipes in, the button fills on hover, and chart bars grow once.
 - With reduced motion on, every animation is removed and the final state shows
   immediately.

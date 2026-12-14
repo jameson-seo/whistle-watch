@@ -5,7 +5,7 @@ export function Method() {
   const d = useD();
   const o = d.overview;
   return (
-    <PlainPage path="method" title="How we checked" lede={`${num(o.graded_plays)} graded plays from ${num(o.games)} reports, joined to referee crews and player stats, rebuilt every night.`}>
+    <PlainPage path="method" title="How we checked" lede={`${num(o.graded_plays)} graded plays from ${num(o.games)} reports, joined to referee crews and player stats.`}>
       <div className="method-grid">
         <section className="panel">
           <h2 className="panel-title">The data</h2>

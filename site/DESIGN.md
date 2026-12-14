@@ -20,17 +20,18 @@ No gradients, no rounded cards, no drop shadows on content. Structure comes from
 hairlines and full-bleed rows, like a broadcast graphics package.
 
 ## Type
-- **Big Shoulders Display**: condensed, uppercase, for headlines, claims, scores.
-- **Newsreader**: serif body, with italics for the league's own words.
+- **Newsreader**: headlines at medium weight in sentence case (no all-caps bold), body, and italics for the league's own words.
+- **Big Shoulders Display**: only for scoreboard numbers (game clock, scores, tile numbers).
 - **JetBrains Mono**: data, labels and timestamps only.
 
 ## Layout
 - No top navigation. A fixed bottom **score bug** carries the sections. On phones,
   inactive sections collapse to numbers.
-- The landing page goes clock, headline, stat strip, CTA, then the replay monitor,
-  then a docket of six challenges as full-width rows.
-- Each claim page goes kicker, claim, ruling lower-third, then panels, then a
-  back/up-next pager.
+- The landing page fits one screen on desktop: clock, headline, CTA and stats next to
+  the replay monitor, then the six challenges as a strip of tiles.
+- Claim pages use two columns on desktop. The claim, ruling and lede stay pinned on
+  the left while the charts scroll on the right. Wide content (player lists) and the
+  pager run full width below.
 - Court lines (a half court drawn to scale) are the only decoration, at 6–7% opacity.
 
 ## Motion

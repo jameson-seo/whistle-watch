@@ -25,7 +25,7 @@ export function Shell() {
         {data && <span className="masthead-meta">L2M reports · through {data.overview.last_game_date}</span>}
       </header>
       <main id="content">{data ? <Outlet /> : <p className="loading">Pulling the reports…</p>}</main>
-      {data && (
+      {data && pathname !== "/" && (
         <footer className="foot">
           Reports: official.nba.com and the{" "}
           <a href="https://github.com/atlhawksfanatic/L2M">atlhawksfanatic/L2M</a> archive (MIT). Player stats and some crews:
@@ -81,21 +81,22 @@ export function Stamp({ ruling, big = false }: { ruling: Ruling; big?: boolean }
 }
 
 /** Frame for every claim page: the challenge, its ruling, the body, and the pager. */
-export function ClaimPage({ claim, lede, children }: { claim: Claim; lede: ReactNode; children: ReactNode }) {
+export function ClaimPage({ claim, lede, wide, children }: { claim: Claim; lede: ReactNode; wide?: ReactNode; children: ReactNode }) {
   const d = useD();
   const n = CLAIMS.indexOf(claim) + 1;
   return (
-    <article className="page">
-      <header className="claim-head">
-        <CourtLines className="head-court" />
-        <p className="kicker">Fan challenge {n} of {CLAIMS.length}</p>
-        <h1>{claim.claim}</h1>
-        <div className="verdict">
+    <article className="page claim-page">
+      <div className="claim-main">
+        <header className="claim-head">
+          <CourtLines className="head-court" />
+          <p className="kicker">Fan challenge {n} of {CLAIMS.length}</p>
+          <h1>{claim.claim}</h1>
           <Stamp ruling={claim.ruling(d)} big />
           <p className="lede">{lede}</p>
-        </div>
-      </header>
-      {children}
+        </header>
+        <div className="claim-body">{children}</div>
+      </div>
+      {wide && <div className="claim-wide">{wide}</div>}
       <Pager here={claim.path} />
     </article>
   );

@@ -9,7 +9,7 @@ export interface BarRow {
   muted?: boolean;
 }
 
-const ROW = 32;
+const ROW = 28;
 const BAR = 16;
 
 /** Horizontal bars from a zero baseline, value at the tip. Single series. */

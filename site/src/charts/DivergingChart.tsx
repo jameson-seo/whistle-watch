@@ -8,8 +8,8 @@ export interface DivRow {
   tip: ReactNode;
 }
 
-const ROW = 22;
-const BAR = 12;
+const ROW = 18;
+const BAR = 11;
 
 /** Signed bars around zero: positive = blue arm, negative = red arm. */
 export function DivergingChart({ rows, format, posLabel, negLabel }: {

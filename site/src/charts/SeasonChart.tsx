@@ -2,7 +2,7 @@ import { useState } from "react";
 import { num, pct, seasonLabel, type SeasonRow } from "../data";
 import { Legend, scale, ticks, Tooltip, useWidth, type Tip } from "./core";
 
-const H = 300;
+const H = 260;
 const M = { top: 16, right: 96, bottom: 32, left: 44 };
 
 /** Error rate by season: regular season as a line with its 95% band, playoffs as a second line. */

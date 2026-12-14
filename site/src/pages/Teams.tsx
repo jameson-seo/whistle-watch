@@ -21,6 +21,15 @@ export function Teams() {
     <ClaimPage
       claim={CLAIMS[5]}
       lede={<>Since 2015 it nearly evens out. {top.team} has come out {top.net} mistakes ahead and {bottom.team} {Math.abs(bottom.net)} behind, a little more spread than luck alone would give.</>}
+      wide={
+        <>
+          <div className="player-cols">
+            <Players title="Got away with it most" sub="Uncalled fouls they committed" rows={d.players.got_away_with} tone="pink" />
+            <Players title="Didn't get the call most" sub="Uncalled fouls against them" rows={d.players.didnt_get_the_call} tone="teal" />
+          </div>
+          <p className="aside page-aside">Player lists are counts: players who are on the floor late in close games pile up more of both.</p>
+        </>
+      }
     >
       <div className="panel">
         <h2 className="panel-title">Mistakes that helped minus mistakes that hurt, regular season</h2>
@@ -33,11 +42,6 @@ export function Teams() {
           one bad call a game.
         </p>
       </div>
-      <div className="player-cols">
-        <Players title="Got away with it most" sub="Uncalled fouls they committed" rows={d.players.got_away_with} tone="pink" />
-        <Players title="Didn't get the call most" sub="Uncalled fouls against them" rows={d.players.didnt_get_the_call} tone="teal" />
-      </div>
-      <p className="aside page-aside">Player lists are counts: players who are on the floor late in close games pile up more of both.</p>
     </ClaimPage>
   );
 }

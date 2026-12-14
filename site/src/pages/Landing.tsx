@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FullCourt, Mark } from "../components/Decor";
+import { Play } from "../components/Play";
 import { useD } from "../components/Shell";
 import { num } from "../data";
 
@@ -78,7 +79,7 @@ export function Landing() {
   return (
     <section className="arena" ref={arena}>
       <div className="dots" aria-hidden />
-      <div className="floor" aria-hidden><FullCourt className="floor-court" /></div>
+      <div className="floor" aria-hidden><FullCourt className="floor-court"><Play /></FullCourt></div>
 
       <div className="arena-top">
         <Link to="/" className="netbug" aria-label="Whistle Audit, home"><Mark /> Whistle Audit</Link>

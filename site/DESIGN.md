@@ -1,8 +1,9 @@
 # Whistle Audit design notes
 
 ## Concept: the replay booth
-Late-night broadcast. Each page puts one fan claim "under review" and rules on it in
-replay language: **Overturned** (the data says the claim is wrong), **Call stands**
+Late-night broadcast. Each page puts one fan claim "under review". The visitor makes
+the call first ("It's true" / "It's a myth" / "Somewhere in between"). Only then does
+the page reveal its ruling in replay language: **Overturned** (the data says the claim is wrong), **Call stands**
 (it holds up), **Under review** (there's a signal, not a verdict).
 
 ## Tokens
@@ -28,13 +29,16 @@ hairlines and full-bleed rows, like a broadcast graphics package.
 Few things per screen, lots of air. No boxes around charts; a hairline and a small
 mono label head each one.
 - Homepage: a full court in perspective, faintly drawn in amber on the dark, with the
-  replay-review monitor centred on it. The monitor cycles through real misses, with
+  replay-review monitor centred on it. A whiteboard-style play runs on the far basket:
+  numbered offense, X defenders, a striped ref and an orange ball (`components/Play.tsx`). The monitor cycles through real misses, with
   the score, a red LED shot clock and the league's words. The headline sits above it,
   and one button and one line sit below. The brand is a small network bug, not a logo.
 - Navigation: top right. On section pages a small stepper (previous, 03 / 08,
-  next) sits beside a whistle button labelled Index. The whistle tips, shakes and
-  sends out sound waves when pressed, opens a full-screen index of every section
-  with its ruling, and turns into Close. The left and right arrow keys also move
+  next) sits beside a whistle button labelled Index. The whistle is line-drawn and
+  tilted so it reads differently from the solid logo. It tips, shakes and sends out
+  sound waves when pressed, and drops down a compact index. The index shows names
+  only, never rulings, and marks the challenges already called.
+- Claim pages are locked until the visitor guesses. The guess is kept in localStorage. The left and right arrow keys also move
   between sections.
 - Claim pages: the claim and its ruling stay pinned on the left while the evidence
   scrolls on the right. Wide content (player lists) runs full width below.

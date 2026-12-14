@@ -33,15 +33,18 @@ export function WhistleButton({ onBlow, expanded }: { onBlow: () => void; expand
     <button ref={root} className="whistle-btn" onClick={blow} onMouseEnter={wobble}
       aria-haspopup="dialog" aria-expanded={expanded} aria-label={expanded ? "Close the index" : "Open the index of all sections"}>
       <svg viewBox="0 0 48 40" aria-hidden className="whistle-svg">
-        <g className="w-body">
-          <circle cx="16" cy="24" r="11" fill="var(--amber)" />
-          <path d="M16 13 H36 a2.5 2.5 0 0 1 2.5 2.5 V20 a2.5 2.5 0 0 1 -2.5 2.5 H22 Z" fill="var(--amber)" />
-          <circle cx="16" cy="24" r="4" fill="var(--bg)" />
-          <circle cx="7" cy="15" r="3.2" fill="none" stroke="var(--amber)" strokeWidth="1.8" />
+        {/* line-drawn and tipped up, mid-blow, so it reads differently from the solid logo */}
+        <g transform="rotate(-32 22 22)">
+          <g className="w-body" fill="none" stroke="var(--text)" strokeWidth="2" strokeLinejoin="round">
+            <path d="M14 15 H33 a2.5 2.5 0 0 1 2.5 2.5 V20 a2.5 2.5 0 0 1 -2.5 2.5 H24" />
+            <circle cx="16" cy="25" r="9.5" />
+            <circle cx="16" cy="25" r="3" fill="var(--amber)" stroke="none" />
+            <path d="M8 18 l-3.5 -3.5" strokeLinecap="round" />
+          </g>
         </g>
-        <g fill="none" stroke="var(--text)" strokeWidth="1.8" strokeLinecap="round">
-          <path className="w-wave" d="M41 12 q3 5 0 10" opacity="0" />
-          <path className="w-wave" d="M44 9 q4.5 8 0 16" opacity="0" />
+        <g fill="none" stroke="var(--amber)" strokeWidth="1.8" strokeLinecap="round">
+          <path className="w-wave" d="M38 6 q4 3 3 8" opacity="0" />
+          <path className="w-wave" d="M41 1.5 q6 5 4.5 12" opacity="0" />
         </g>
       </svg>
       <span className="whistle-label">{expanded ? "Close" : "Index"}</span>

@@ -18,7 +18,7 @@ export function Chevron({ dir }: { dir: "left" | "right" }) {
 }
 
 /** A full NBA court drawn to scale (94 × 50 ft, 1 unit = 1 ft). Decorative only. */
-export function FullCourt({ className = "" }: { className?: string }) {
+export function FullCourt({ className = "", children }: { className?: string; children?: React.ReactNode }) {
   const half = (
     <>
       <rect x={0} y={17} width={19} height={16} />
@@ -34,7 +34,7 @@ export function FullCourt({ className = "" }: { className?: string }) {
   );
   return (
     <svg className={className} viewBox="-1 -1 96 52" aria-hidden fill="none">
-      <g stroke="currentColor" strokeWidth={0.16}>
+      <g className="court-lines" stroke="currentColor" strokeWidth={0.16}>
         <rect x={0} y={0} width={94} height={50} />
         <line x1={47} y1={0} x2={47} y2={50} />
         <circle cx={47} cy={25} r={6} />
@@ -42,6 +42,7 @@ export function FullCourt({ className = "" }: { className?: string }) {
         {half}
         <g transform="translate(94 0) scale(-1 1)">{half}</g>
       </g>
+      {children}
     </svg>
   );
 }

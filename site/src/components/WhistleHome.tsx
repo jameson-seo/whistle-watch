@@ -1,17 +1,17 @@
-// The index button: a referee's whistle that blows when pressed (it tips, shakes and
-// sends out sound waves) while the index opens. Pressing it again closes the index.
+// The home link at the top of the rail: a line-drawn referee's whistle. It wobbles on
+// hover and blows when pressed (tips, shakes, sends out sound waves) on the way home.
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 
 gsap.registerPlugin(useGSAP);
 
-export function WhistleButton({ onBlow, expanded }: { onBlow: () => void; expanded: boolean }) {
-  const root = useRef<HTMLButtonElement>(null);
+export function WhistleHome() {
+  const root = useRef<HTMLAnchorElement>(null);
   const { contextSafe } = useGSAP({ scope: root });
 
   const blow = contextSafe(() => {
-    onBlow(); // never wait on the animation to open or close
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const q = gsap.utils.selector(root);
     gsap.killTweensOf(q(".w-body, .w-wave"));
@@ -30,8 +30,7 @@ export function WhistleButton({ onBlow, expanded }: { onBlow: () => void; expand
   });
 
   return (
-    <button ref={root} className="whistle-btn" onClick={blow} onMouseEnter={wobble}
-      aria-haspopup="dialog" aria-expanded={expanded} aria-label={expanded ? "Close the index" : "Open the index of all sections"}>
+    <Link to="/" ref={root} className="whistle-home" onClick={blow} onMouseEnter={wobble} aria-label="Whistle Audit, home">
       <svg viewBox="0 0 48 40" aria-hidden className="whistle-svg">
         {/* line-drawn and tipped up, mid-blow, so it reads differently from the solid logo */}
         <g transform="rotate(-32 22 22)">
@@ -47,7 +46,6 @@ export function WhistleButton({ onBlow, expanded }: { onBlow: () => void; expand
           <path className="w-wave" d="M41 1.5 q6 5 4.5 12" opacity="0" />
         </g>
       </svg>
-      <span className="whistle-label">{expanded ? "Close" : "Index"}</span>
-    </button>
+    </Link>
   );
 }

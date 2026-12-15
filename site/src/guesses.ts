@@ -4,6 +4,8 @@ import type { Ruling } from "./claims";
 
 export type Guess = "true" | "myth" | "between";
 const KEY = "whistle-audit:guesses";
+/** Fired on window whenever a guess is saved, so the rail can mark it. */
+export const GUESS_EVENT = "whistle-audit:guess";
 
 export const GUESS_LABEL: Record<Guess, string> = {
   true: "It's true",
@@ -32,4 +34,5 @@ export function saveGuess(path: string, g: Guess) {
   } catch {
     /* private mode: the guess just won't persist */
   }
+  window.dispatchEvent(new Event(GUESS_EVENT));
 }

@@ -4,9 +4,9 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { CLAIMS, NAV, ORDER, type Claim, type Ruling } from "../claims";
 import { useData, type AllData } from "../data";
-import { ANSWER, GUESS_LABEL, loadGuesses, saveGuess, type Guess } from "../guesses";
-import { Chevron, Mark } from "./Decor";
-import { WhistleButton } from "./WhistleButton";
+import { ANSWER, GUESS_EVENT, GUESS_LABEL, loadGuesses, saveGuess, type Guess } from "../guesses";
+import { Mark } from "./Decor";
+import { WhistleHome } from "./WhistleHome";
 
 gsap.registerPlugin(useGSAP);
 
@@ -31,100 +31,66 @@ export function Shell() {
           Basketball-Reference. Not affiliated with the NBA.
         </footer>
       )}
-      {data && <Navigator />}
+      {data && <Rail />}
     </DataCtx.Provider>
   );
 }
 
 const labelOf = (path: string) => NAV.find((n) => n.path === path)?.nav ?? "Home";
 
-/** Top-right controls: previous / where you are / next, and the whistle that opens the
- *  index dropdown. Arrow keys also move between sections. */
-function Navigator() {
+/** The replay scrubber: a slim vertical track on the left edge (a strip across the
+ *  top on phones). A whistle at the top goes home; ticks 01-08 are the sections, with
+ *  a red playhead on the current one. Hovering a tick slides out its name. Names only,
+ *  never rulings, so it can't spoil a guess; a small dot marks challenges already
+ *  called. Left/right arrow keys also step between sections. */
+function Rail() {
   const { pathname } = useLocation();
   const go = useNavigate();
-  const [open, setOpen] = useState(false);
-  const wrap = useRef<HTMLElement>(null);
   const here = pathname.replace(/^\//, "");
   const i = ORDER.indexOf(here); // -1 on the homepage
   const prev = i > 0 ? `/${ORDER[i - 1]}` : i === 0 ? "/" : null;
   const next = i < ORDER.length - 1 ? `/${ORDER[i + 1]}` : null;
+  const [guessed, setGuessed] = useState(loadGuesses);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    const onGuess = () => setGuessed(loadGuesses());
+    window.addEventListener(GUESS_EVENT, onGuess);
+    return () => window.removeEventListener(GUESS_EVENT, onGuess);
+  }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && open) {
-        setOpen(false);
-        wrap.current?.querySelector<HTMLElement>(".whistle-btn")?.focus();
-        return;
-      }
       const t = e.target as HTMLElement;
-      if (open || e.altKey || e.ctrlKey || e.metaKey || t.closest("input, textarea, select, button[role=radio]")) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || t.closest("input, textarea, select, button[role=radio]")) return;
       if (e.key === "ArrowRight" && next) go(next);
       if (e.key === "ArrowLeft" && prev) go(prev);
     };
-    // close when clicking anywhere outside the controls
-    const onDown = (e: PointerEvent) => {
-      if (open && !wrap.current?.contains(e.target as Node)) setOpen(false);
-    };
     window.addEventListener("keydown", onKey);
-    window.addEventListener("pointerdown", onDown);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("pointerdown", onDown);
-    };
-  }, [open, next, prev, go]);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [next, prev, go]);
 
   return (
-    <nav className="topnav" aria-label="Sections" ref={wrap}>
-      {i >= 0 && (
-        <span className="stepper">
-          {prev !== null && <Link to={prev} className="step-btn" aria-label={`Previous: ${labelOf(prev.slice(1))}`}><Chevron dir="left" /></Link>}
-          <span className="step-n">{String(i + 1).padStart(2, "0")} / {String(ORDER.length).padStart(2, "0")}</span>
-          {next !== null && <Link to={next} className="step-btn" aria-label={`Next: ${labelOf(next.slice(1))}`}><Chevron dir="right" /></Link>}
-        </span>
-      )}
-      <WhistleButton onBlow={() => setOpen((o) => !o)} expanded={open} />
-      {open && <IndexMenu here={here} />}
-    </nav>
-  );
-}
-
-/** A compact dropdown under the whistle. Shows only names and the claim text: never
- *  the ruling, so it can't spoil a guess. A check marks challenges already guessed. */
-function IndexMenu({ here }: { here: string }) {
-  const box = useRef<HTMLDivElement>(null);
-  const guessed = loadGuesses();
-  useGSAP(() => {
-    box.current?.querySelector<HTMLElement>(".menu-row")?.focus({ preventScroll: true });
-    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.timeline()
-        .from(box.current, { opacity: 0, y: -8, scale: 0.97, transformOrigin: "100% 0%", duration: 0.28, ease: "power3.out" })
-        .from(".menu-row", { opacity: 0, x: 10, duration: 0.3, stagger: 0.03, ease: "power3.out" }, 0.05);
-    });
-  }, { scope: box });
-
-  return (
-    <div className="menu" id="index-menu" ref={box} role="menu" aria-label="All sections">
-      <Link to="/" className="menu-home" role="menuitem">Home</Link>
-      <ol className="menu-list">
+    <nav className="rail" aria-label="Sections">
+      <WhistleHome />
+      <ol className="rail-list">
         {NAV.map((n, j) => {
-          const c = CLAIMS.find((x) => x.path === n.path);
+          const on = n.path === here;
+          const isClaim = CLAIMS.some((c) => c.path === n.path);
           return (
-            <li key={n.path} role="none">
-              <Link to={`/${n.path}`} role="menuitem" className={`menu-row${n.path === here ? " on" : ""}`} aria-current={n.path === here ? "page" : undefined}>
-                <span className="menu-n">{String(j + 1).padStart(2, "0")}</span>
-                <span className="menu-text">
-                  <span className="menu-name">{n.nav}</span>
-                  {c && <span className="menu-claim">{c.claim}</span>}
+            <li key={n.path}>
+              <Link to={`/${n.path}`} className={`rail-item${on ? " on" : ""}`} aria-current={on ? "page" : undefined}>
+                <span className="rail-tick" aria-hidden />
+                <span className="rail-n">{String(j + 1).padStart(2, "0")}</span>
+                <span className="rail-label">
+                  {n.nav}
+                  {isClaim && guessed[n.path] && <span className="rail-called"> · called</span>}
                 </span>
-                {c && guessed[n.path] && <span className="menu-done">Called</span>}
+                {isClaim && guessed[n.path] && <i className="rail-dot" aria-hidden />}
               </Link>
             </li>
           );
         })}
       </ol>
-    </div>
+    </nav>
   );
 }
 

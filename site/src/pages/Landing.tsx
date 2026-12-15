@@ -126,9 +126,11 @@ export function Landing() {
 
         <div className="arena-actions">
           <Link to="/accuracy" className="cta">
-            <span className="cta-n" aria-hidden>01<small>/06</small></span>
+            {/* a camera viewfinder: the corners pull in and lock on when you aim at it */}
+            <i className="cf tl" aria-hidden /><i className="cf tr" aria-hidden />
+            <i className="cf bl" aria-hidden /><i className="cf br" aria-hidden />
+            <span className="cta-rec" aria-hidden />
             <span className="cta-text">Start the review</span>
-            <span className="cta-arrow" aria-hidden>→</span>
           </Link>
           <p>{num(d.overview.graded_plays)} late-game calls graded by the NBA. Six fan beliefs on review.</p>
         </div>

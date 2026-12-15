@@ -23,15 +23,6 @@ export function Shell() {
   return (
     <DataCtx.Provider value={data}>
       <a className="skip" href="#content">Skip to content</a>
-      {pathname !== "/" && (
-        <header className="masthead">
-          <Link to="/" className="netbug" aria-label="Whistle Audit, home">
-            <Mark />
-            <span>Whistle Audit</span>
-          </Link>
-          <span className="live"><i className="rec" aria-hidden /> Under review</span>
-        </header>
-      )}
       <main id="content" className={pathname === "/" ? "home" : undefined}>{data ? <Outlet /> : <p className="loading">Pulling the reports…</p>}</main>
       {data && pathname !== "/" && (
         <footer className="foot">
@@ -137,6 +128,18 @@ function IndexMenu({ here }: { here: string }) {
   );
 }
 
+/** The one place the name appears on inner pages: a broadcast-style slug above the
+ *  headline ("Whistle Audit / Challenge 4 of 6") that also links home. */
+function Kicker({ children }: { children: ReactNode }) {
+  return (
+    <p className="kicker">
+      <Link to="/" className="kicker-brand" aria-label="Whistle Audit, home"><Mark /><span>Whistle Audit</span></Link>
+      <span className="kicker-sep" aria-hidden>/</span>
+      <span>{children}</span>
+    </p>
+  );
+}
+
 const RULING_TEXT: Record<Ruling, string> = {
   Incorrect: "Overturned",
   Correct: "Call stands",
@@ -184,7 +187,7 @@ export function ClaimPage({ claim, lede, wide, children }: { claim: Claim; lede:
     <article className={`page claim-page${guess ? "" : " locked"}`} ref={page}>
       <div className="claim-main">
         <header className="claim-head">
-          <p className="kicker">Challenge {n} of {CLAIMS.length}</p>
+          <Kicker>Challenge {n} of {CLAIMS.length}</Kicker>
           <h1>{claim.claim}</h1>
           {!guess ? (
             <div className="guess">
@@ -214,10 +217,11 @@ export function ClaimPage({ claim, lede, wide, children }: { claim: Claim; lede:
   );
 }
 
-export function PlainPage({ title, lede, children }: { path?: string; title: string; lede: ReactNode; children: ReactNode }) {
+export function PlainPage({ path, title, lede, children }: { path?: string; title: string; lede: ReactNode; children: ReactNode }) {
   return (
     <article className="page">
       <header className="claim-head plain">
+        <Kicker>{path ? labelOf(path) : "Extra"}</Kicker>
         <h1>{title}</h1>
         <p className="lede solo">{lede}</p>
       </header>

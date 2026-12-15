@@ -1,5 +1,7 @@
 // Homepage: a court in the dark, the replay-review monitor cycling through real
 // late-game misses from the league's own reports, one line of pitch, one button.
+// The name lives in the scene, as the monitor's broadcast bug,
+// not in a top-left logo.
 // Pauses on hover/focus; does not auto-advance under reduced motion.
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -81,10 +83,6 @@ export function Landing() {
       <div className="dots" aria-hidden />
       <div className="floor" aria-hidden><FullCourt className="floor-court"><Play /></FullCourt></div>
 
-      <div className="arena-top">
-        <Link to="/" className="netbug" aria-label="Whistle Audit, home"><Mark /> Whistle Audit</Link>
-      </div>
-
       <div className="arena-center">
         <h1 className="arena-title">Fans yell at refs. <span>The league grades them.</span></h1>
 
@@ -96,6 +94,7 @@ export function Landing() {
           onBlur={() => setPaused(false)}
         >
           <div className="monitor-bar">
+            <span className="mon-bug"><Mark /> Whistle Audit</span>
             <span className="rec" aria-hidden />
             <span>Replay review</span>
             <span className="monitor-count">{String(i + 1).padStart(2, "0")}/{items.length}</span>
@@ -126,7 +125,11 @@ export function Landing() {
         </figure>
 
         <div className="arena-actions">
-          <Link to="/accuracy" className="cta">Start the review <span aria-hidden>→</span></Link>
+          <Link to="/accuracy" className="cta">
+            <span className="cta-n" aria-hidden>01<small>/06</small></span>
+            <span className="cta-text">Start the review</span>
+            <span className="cta-arrow" aria-hidden>→</span>
+          </Link>
           <p>{num(d.overview.graded_plays)} late-game calls graded by the NBA. Six fan beliefs on review.</p>
         </div>
       </div>

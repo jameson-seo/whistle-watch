@@ -29,8 +29,16 @@ hairlines and full-bleed rows, like a broadcast graphics package.
 Few things per screen, lots of air. No boxes around charts; a hairline and a small
 mono label head each one.
 - Homepage: a full court in perspective, faintly drawn in amber on the dark, with the
-  replay-review monitor centred on it. A whiteboard-style play runs on the far basket:
-  numbered offense, X defenders, a striped ref and an orange ball (`components/Play.tsx`). The monitor cycles through real misses, with
+  replay-review monitor centred on it. A whiteboard-style game runs on the floor
+  (`components/Play.tsx`): O's and X's, a striped ref and an orange ball. The team with
+  the ball runs one of four sets (pick and roll, swing to the corner, post up, drive
+  and kick) for one to three possessions. Then a defensive rebound, a make or a steal
+  sends a fast break to the other end. Spots, mirroring, makes and misses are random.
+- No top-left logo. The name appears as a broadcast bug in the monitor's top bar on
+  the homepage, and as the first part of each inner page's slug
+  ("Whistle Audit / Challenge 4 of 6"), which also links home.
+- The start button is a squared "challenge" key: an amber LED counter (01/06), the
+  label and an arrow, with a hard offset shadow. No pills. The monitor cycles through real misses, with
   the score, a red LED shot clock and the league's words. The headline sits above it,
   and one button and one line sit below. The brand is a small network bug, not a logo.
 - Navigation: top right. On section pages a small stepper (previous, 03 / 08,

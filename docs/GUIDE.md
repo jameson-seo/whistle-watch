@@ -68,6 +68,34 @@ ingest_l2m_api  ─┼─> build ─> ingest_officials ─> build ─> analysis/
 The nightly GitHub Action runs these **before** publishing, so bad data never reaches the site.
 This is the same idea as the automated tests you wrote in your co-op, applied to data.
 
+## 3b. Checking the archive we didn't build (`pipeline/parse_pdf.py`, `pipeline/audit_archive.py`)
+
+Reusing someone else's parsed archive is fine, but "I trusted it" is a weak answer in an interview.
+So we checked it against the league's originals with our own parser:
+
+```
+uv run python -m pipeline.audit_archive     # ~10 min the first time (polite downloads), seconds after
+```
+
+* **Where the PDFs come from.** The links are read from the league's own archive page, not
+  guessed, and downloaded through `http.py` (cached, 1.5 s apart). Only 2015 to early 2019-20 has
+  PDFs; after that the league publishes structured data, which the archive reads directly.
+* **The parser** reads every character's position, finds the table header, and gives each piece of
+  text to the nearest column. Plain text extraction can't do this: "Foul: Shooting Josh Smith Kevin
+  Love" has no column breaks in it.
+* **The comparison.** A fixed random sample of 301 games (60 per season), aligned play by play on
+  period + clock, comparing clock, call type, both players and the grade.
+* **The result** is in [`ARCHIVE_AUDIT.md`](ARCHIVE_AUDIT.md), with every disagreement in
+  `archive_audit_disagreements.csv`. On 5,699 plays: 96.0% agree character for character, 98.7% once
+  harmless differences of form are ignored (`Jr.`, accents, `Wes` vs `Wesley`), and **no grade was
+  flipped**. The real problems were small: a few missing grades and names, and one scrambled game.
+* **It checked us too.** The first run flagged rows our parser had dropped and a column it had lost.
+  Both are fixed and are now tests (`tests/test_parse_pdf.py`, on PDFs kept in `tests/fixtures/`).
+  When two sources disagree, either one can be wrong. Expect to be asked how you knew which.
+
+The audit isn't part of `pipeline.run` and changes nothing in the warehouse or the site. Its value
+is the sentence you can now say: *"I checked the archive against the league's original PDFs."*
+
 ## 4. The statistics (`analysis/findings.py`)
 
 ### Wilson interval: "how sure are we about a rate?"

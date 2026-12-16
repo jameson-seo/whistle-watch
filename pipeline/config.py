@@ -10,6 +10,7 @@ RAW = DATA / "raw"
 L2M_ARCHIVE_CSV = RAW / "l2m" / "L2M_stats_nba.csv"  # parsed reports 2015-2025, MIT, atlhawksfanatic/L2M
 L2M_JSON_DIR = RAW / "l2m_json"  # one cached JSON per game from official.nba.com
 BBREF_DIR = RAW / "bbref"  # cached Basketball-Reference pages
+L2M_PDF_DIR = RAW / "l2m_pdf"  # the league's original PDF reports (2015-2019), for the archive audit only
 
 WAREHOUSE = DATA / "warehouse.duckdb"
 SITE_DATA = ROOT / "site" / "public" / "data"  # JSON the front end reads
@@ -23,6 +24,7 @@ USER_AGENT = "ref-audit-research/0.1 (student analytics project)"
 # Basketball-Reference asks for a 3 second crawl delay (robots.txt).
 BBREF_DELAY_S = 3.5
 NBA_OFFICIAL_DELAY_S = 0.6
+NBA_PDF_DELAY_S = 1.5  # PDFs are bigger and only needed once, so go slower
 
 # NBA abbreviations -> Basketball-Reference abbreviations where they differ.
 NBA_TO_BBREF = {"BKN": "BRK", "CHA": "CHO", "PHX": "PHO"}

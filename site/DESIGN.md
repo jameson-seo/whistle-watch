@@ -49,6 +49,13 @@ yellow-ruled title bar, like the forecast's day boxes.
     small text, a yellow crawl of the week's real blown calls, a made-up "Channel 7
     Whistle Watch" logo. Tape effects: scanlines, a rolling tracking band, an
     occasional jump, a VHS "PLAY" counter.
+  - Each day box is clickable. Hovering lifts it slightly and a glare sweeps across
+    the glass. Clicking slides the week off to the left and that day's "Local whistle
+    forecast" in from the right, with a tape glitch as the picture changes: the day's
+    weather on the left, and every game (score, weather icon, blown count) with each
+    blown call (clock, plain-words call, player) on the right. "Back to 7-day",
+    ◄ ► for the neighbouring days, and Escape. The open day is in the URL
+    (`#/?day=2026-11-29`), so links work and the browser's Back button closes it.
   - The crawl spells call types out in plain words ("missed shooting foul",
     "kicked ball violation called wrongly").
   - Small print, bottom left, as one line of VCR on-screen text under the crawl: the

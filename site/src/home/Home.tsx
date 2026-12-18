@@ -1,10 +1,11 @@
 // Homepage: a late-90s local-news "extended forecast", played off a worn tape. The seven days
 // are the latest full week (seven days in a row with graded games), so it moves forward with
-// the nightly refresh.
-import { useMemo } from "react";
-import { useNavigate } from "react-router-dom";
-import { num, useData } from "../data";
-import { blown, dow, gameSky, graded, md, SKY_NAME, tickerLines, weekSkies, type Sky } from "./forecastData";
+// the nightly refresh. Clicking a day slides over to that day's "local forecast": every game
+// and every blown call. The open day lives in the URL (?day=2026-11-29), so Back closes it.
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { clock, num, useData, type Day } from "../data";
+import { blown, callName, dow, gameSky, graded, md, SKY_NAME, tickerLines, weekSkies, type Sky } from "./forecastData";
 import "./home.css";
 
 /** Clip-art weather: a smiling sun, puffy clouds, fat raindrops, a cartoon bolt. */
@@ -43,20 +44,55 @@ function ClipArt({ sky, small = false }: { sky: Sky; small?: boolean }) {
 export function Home() {
   const d = useData();
   const go = useNavigate();
+  const [params, setParams] = useSearchParams();
   const crawl = useMemo(() => (d ? tickerLines(d.recent_days).join("   ***   ").toUpperCase() : ""), [d]);
+  const open = params.get("day");
+  // a short tape glitch whenever the picture changes
+  const [glitch, setGlitch] = useState(0);
+  const was = useRef(open);
+  const pushed = useRef(false); // true when the open day was opened from the week on this visit
+  const shown = useRef<string | null>(null); // the day still on screen while it slides away
+  useEffect(() => {
+    if (open) shown.current = open;
+    if (was.current === open) return;
+    was.current = open;
+    setGlitch((g) => g + 1);
+    // closed: hand focus back to the day that was open
+    if (!open && shown.current) document.querySelector<HTMLElement>(`.rt-day[data-date="${shown.current}"]`)?.focus({ preventScroll: true });
+  }, [open]);
+  const close = () => {
+    if (pushed.current) { pushed.current = false; go(-1); }
+    else setParams({}, { replace: true });
+  };
+  useEffect(() => {
+    const onKey = (e: globalThis.KeyboardEvent) => { if (e.key === "Escape" && open) close(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
   if (!d) return <div className="rt" />;
   const days = d.recent_days;
   const o = d.overview;
   const last = days[days.length - 1];
   const skies = weekSkies(days);
+  const at = days.findIndex((x) => x.date === open);
+  const on = at >= 0 ? at : days.findIndex((x) => x.date === shown.current); // keeps the day drawn while it slides out
+  const show = (date: string | null) => {
+    if (date === null) return close();
+    if (at < 0) pushed.current = true;
+    setParams({ day: date }, { replace: at >= 0 });
+  };
+  const onDayKey = (e: KeyboardEvent, date: string) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(date); }
+  };
 
   return (
-    <div className="rt">
+    <div className={`rt${at >= 0 ? " on-day" : ""}`}>
       <div className="rt-screen">
         <div className="rt-backdrop" aria-hidden>
           <i /><i /><i />
         </div>
 
+        <div className="rt-view rt-week" inert={at >= 0}>
         <header className="rt-title">
           <h1><span>The extended</span> Whistle forecast</h1>
           <p>The NBA grades its refs after every close game. We read all {num(o.graded_plays)} grades. Here's how the latest full week of games went.</p>
@@ -66,7 +102,7 @@ export function Home() {
           {days.map((day, i) => {
             const sky = skies[i];
             return (
-              <article key={day.date} className={`rt-day ${sky}`}>
+              <article key={day.date} className={`rt-day ${sky}`} data-date={day.date} role="button" tabIndex={0} aria-label={`${dow(day.date, "long")} ${md(day.date)}: ${blown(day)} blown calls. Open the day`} onClick={() => show(day.date)} onKeyDown={(e) => onDayKey(e, day.date)}>
                 <p className="dn">{dow(day.date)}</p>
                 <p className="dt">{md(day.date)}</p>
                 <ClipArt sky={sky} />
@@ -86,6 +122,11 @@ export function Home() {
             );
           })}
         </section>
+        </div>
+
+        <div className="rt-view rt-detail" inert={at < 0} aria-hidden={at < 0}>
+          {on >= 0 && <DayScreen key={days[on].date} day={days[on]} sky={skies[on]} prev={days[on - 1]} next={days[on + 1]} show={show} />}
+        </div>
 
         <div className="rt-bottom">
           <button className="rt-go" onClick={() => go("/accuracy")}>Full report ►</button>
@@ -98,8 +139,66 @@ export function Home() {
         <div className="rt-bug" aria-hidden><b>7</b><span>Whistle<br />Watch</span></div>
         <p className="rt-osd" aria-hidden>PLAY ►<br /><span>SP 0:{String(new Date().getMinutes()).padStart(2, "0")}:14</span></p>
         <p className="rt-legal">DATA: NBA LAST TWO MINUTE REPORTS · CH 7 IS FICTIONAL · NOT NBA-AFFILIATED</p>
-        <div className="rt-fx" aria-hidden><i className="track" /></div>
+        <div className="rt-fx" aria-hidden><i className="track" />{glitch > 0 && <i key={glitch} className="switch" />}</div>
       </div>
     </div>
+  );
+}
+
+/** One day's "local forecast": the day's weather on the left, every game and its blown
+ *  calls on the right, like a regional-forecast table. */
+function DayScreen({ day, sky, prev, next, show }: { day: Day; sky: Sky; prev?: Day; next?: Day; show: (date: string | null) => void }) {
+  const back = useRef<HTMLButtonElement>(null);
+  useEffect(() => back.current?.focus({ preventScroll: true }), []);
+  return (
+    <>
+      <header className="rt-title">
+        <h1><span>{dow(day.date, "long")} {md(day.date)}</span> Local whistle forecast</h1>
+      </header>
+      <nav className="rd-nav" aria-label="Days">
+        <button ref={back} className="rd-btn" onClick={() => show(null)}>▲ Back to 7-day</button>
+        <button className="rd-btn" disabled={!prev} aria-label={prev ? `Previous day, ${dow(prev.date, "long")}` : "No earlier day"} onClick={() => prev && show(prev.date)}>◄ {prev ? dow(prev.date) : "Prev"}</button>
+        <button className="rd-btn" disabled={!next} aria-label={next ? `Next day, ${dow(next.date, "long")}` : "No later day"} onClick={() => next && show(next.date)}>{next ? dow(next.date) : "Next"} ►</button>
+      </nav>
+
+      <div className="rd-body">
+        <section className="rd-now">
+          <ClipArt sky={sky} />
+          <p className="hi">{blown(day)}</p>
+          <p className="lbl">blown calls</p>
+          <p className="cond">{SKY_NAME[sky]}</p>
+          <p className="lo">{day.games.length} {day.games.length === 1 ? "game" : "games"} · {graded(day)} calls graded</p>
+        </section>
+
+        <ul className="rd-games">
+          {day.games.map((g) => (
+            <li key={g.away + g.home} className="rd-game">
+              <div className="rd-head">
+                <ClipArt sky={gameSky(g.errors)} small />
+                <span className="rd-score">
+                  {g.away} <b>{g.away_score}</b> <i>@</i> {g.home} <b>{g.home_score}</b>
+                </span>
+                <span className="rd-count">{g.errors} blown</span>
+              </div>
+              {g.calls.length === 0 ? (
+                <p className="rd-none">All {g.graded} graded calls right. Clear skies.</p>
+              ) : (
+                <ol className="rd-calls">
+                  {g.calls.map((c, k) => (
+                    <li key={k}>
+                      <span className="rd-clock">{c.period} {clock(c.clock_s)}</span>
+                      <span className="rd-what">
+                        {c.decision === "INC" ? `Missed ${callName(c.call_type)}` : `${callName(c.call_type)} called wrongly`}
+                        {c.committing && <em> · {c.committing}</em>}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
   );
 }

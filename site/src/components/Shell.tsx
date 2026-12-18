@@ -5,6 +5,7 @@ import { Link, Outlet, useLocation } from "react-router-dom";
 import { CLAIMS, NAV, ORDER, type Claim, type Ruling } from "../claims";
 import { useData, type AllData } from "../data";
 import { useChannel } from "./ChannelChange";
+import { FORMATS } from "./Formats";
 import { ANSWER, GUESS_EVENT, GUESS_LABEL, loadGuesses, saveGuess, type Guess } from "../guesses";
 
 gsap.registerPlugin(useGSAP);
@@ -161,8 +162,9 @@ export function Stamp({ ruling, big = false }: { ruling: Ruling; big?: boolean }
   );
 }
 
-/** Frame for every claim page. The visitor makes the call first; only then do the
- *  ruling, the explanation and the charts appear. */
+/** Frame for every claim page. Each airs in its own segment format (Formats.tsx); the
+ *  visitor reads the briefing and makes the call first, and only then do the ruling, the
+ *  explanation and the charts take the choices' place. */
 export function ClaimPage({ claim, lede, wide, children }: { claim: Claim; lede: ReactNode; wide?: ReactNode; children: ReactNode }) {
   const d = useD();
   const page = useRef<HTMLElement>(null);
@@ -183,53 +185,28 @@ export function ClaimPage({ claim, lede, wide, children }: { claim: Claim; lede:
     page.current?.querySelector<HTMLElement>(".verdict-line")?.focus({ preventScroll: true });
     gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
       gsap.timeline()
-        .from(".claim-body > *", { opacity: 0, y: 18, duration: 0.5, stagger: 0.08, ease: "power3.out" })
+        .from(".ev > *", { opacity: 0, y: 18, duration: 0.5, stagger: 0.08, ease: "power3.out" })
         .from(".claim-wide", { opacity: 0, y: 24, duration: 0.6, ease: "power3.out" }, 0.3);
     });
   }, { scope: page, dependencies: [guess, fresh] });
 
-  return (
-    <article className={`page claim-page${guess ? "" : " locked"}`} ref={page}>
-      <div className="claim-main">
-        <header className="claim-head">
-          <Kicker>CH {pad(n)} · Challenge {n} of {CLAIMS.length}</Kicker>
-          <h1>{claim.claim}</h1>
-          <div className="brief">
-            <h2>The word on the street</h2>
-            <p>{claim.brief}</p>
-            <h2>How we checked</h2>
-            <p>{claim.checked}</p>
-          </div>
-        </header>
-        <div className="claim-body">
-          {!guess ? (
-            <section className="guess" aria-label="Make your call">
-              <h2 className="panel-title">Your call</h2>
-              <p className="guess-q">True, myth, or somewhere in between?</p>
-              <div className="guess-options" role="group" aria-label="Your call">
-                {(Object.keys(GUESS_LABEL) as Guess[]).map((g) => (
-                  <button key={g} className="guess-btn" onClick={() => choose(g)}>{GUESS_LABEL[g]}</button>
-                ))}
-              </div>
-              <div className="standby" aria-hidden>
-                <i /><i /><i /><i /><i /><i /><i />
-                <p>Please stand by<br /><span>The evidence airs after your call</span></p>
-              </div>
-            </section>
-          ) : (
-            <>
-              <div className="verdict-line" tabIndex={-1}>
-                <Stamp ruling={ruling} big />
-                <p className={`you-said ${right ? "right" : "wrong"}`}>
-                  You said <em>{GUESS_LABEL[guess].toLowerCase()}</em>. {right ? "Good call." : "Not quite."}
-                </p>
-              </div>
-              <p className="lede">{lede}</p>
-              {children}
-            </>
-          )}
-        </div>
+  const Format = FORMATS[claim.path];
+  const after = guess ? (
+    <div className="ev">
+      <div className="verdict-line" tabIndex={-1}>
+        <Stamp ruling={ruling} big />
+        <p className={`you-said ${right ? "right" : "wrong"}`}>
+          You said <em>{GUESS_LABEL[guess].toLowerCase()}</em>. {right ? "Good call." : "Not quite."}
+        </p>
       </div>
+      <p className="lede">{lede}</p>
+      {children}
+    </div>
+  ) : null;
+
+  return (
+    <article className={`page claim-page fmt-${claim.path}${guess ? "" : " locked"}`} ref={page}>
+      <Format claim={claim} kicker={<Kicker>CH {pad(n)} · Challenge {n} of {CLAIMS.length}</Kicker>} choose={choose} after={after} />
       {guess && wide && <div className="claim-wide">{wide}</div>}
     </article>
   );

@@ -67,16 +67,26 @@ yellow-ruled title bar, like the forecast's day boxes.
   itself for challenges), the current one in yellow and "✓ called" on challenges
   already guessed. Escape or a click outside closes it. Every page ends with a
   "Next on Whistle Watch" button, and the arrow keys still flip channels.
-- Claim pages, two columns:
-  - Left, always: the claim, then a short briefing: "The word on the street" (why fans
-    believe it) and "How we checked" (what data tests it). Neither gives the answer
-    away (`brief` and `checked` in `claims.ts`).
-  - Right, before the call: a "Your call" box (True, myth, or somewhere in between?)
-    over a colour-bar test card that says "Please stand by: the evidence airs after
-    your call".
-  - Right, after the call: that box is replaced by the ruling, "You said…", the
-    answer, and the charts and notes. Wide content (player lists) runs full width
-    below. Phones stack the two columns.
+  The arrow keys work on the homepage too: right goes to CH 01 from the week; with a
+  day open they flip between days.
+- Claim pages: each challenge airs as a different 90s local-TV segment
+  (`components/Formats.tsx`), so no two look alike. Every format shows the claim (h1),
+  the two briefing notes (`brief` and `checked` in `claims.ts`, neither giving the
+  answer away) and the three choices. After the call, the ruling, "You said…", the
+  answer and the charts take the choices' place; the briefing stays.
+  - CH 01 Accuracy, anchor desk: copy on the left, the claim on a monitor over the
+    anchor's shoulder, the question as a red/white lower third with the buttons.
+  - CH 02 Violations, viewer call-in poll: centred quote, three black 1-900-555 phone
+    tiles ("Calls are free. It's a website.").
+  - CH 03 Home court, arena scoreboard: black LED board, HOME ? / AWAY ?, the claim in
+    amber dot type, amber outline buttons.
+  - CH 04 Stars, "Star Watch" entertainment segment: red marquee with chasing bulbs,
+    tilted white gossip cards either side of the vote.
+  - CH 05 Referees, game show: tilted yellow sign, the host's lined cue card, three
+    doors (red, blue, green) that swing slightly on hover.
+  - CH 06 Teams, "7 On Your Side": a viewer's letter on lined paper and a manila case
+    file; the choices are red rubber stamps.
+  - Phones stack every format into one column.
 
 ## Motion
 - Focal moment: the homepage forecast and its tape effects (CSS only).

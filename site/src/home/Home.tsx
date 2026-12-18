@@ -67,7 +67,20 @@ export function Home() {
     else setParams({}, { replace: true });
   };
   useEffect(() => {
-    const onKey = (e: globalThis.KeyboardEvent) => { if (e.key === "Escape" && open) close(); };
+    // Escape closes a day; the arrows flip days when one is open, else change channel like
+    // every other page (right goes to CH 01)
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape" && open) return close();
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+      if (!open) {
+        if (e.key === "ArrowRight") channel("/accuracy");
+        return;
+      }
+      const list = d?.recent_days ?? [];
+      const i = list.findIndex((x) => x.date === open);
+      const to = list[i + (e.key === "ArrowRight" ? 1 : -1)];
+      if (i >= 0 && to) setParams({ day: to.date }, { replace: true });
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });

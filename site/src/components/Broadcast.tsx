@@ -14,8 +14,8 @@ const GlitchCtx = createContext<() => void>(() => {});
 export const useGlitch = () => useContext(GlitchCtx);
 
 export function Broadcast({ title, kicker, dek, report, className = "", children }: {
-  /** The headline: the finding, in a few words. */
-  title: ReactNode;
+  /** The headline: the finding, in a few words. Optional: some segments let the graphic speak. */
+  title?: ReactNode;
   /** Small line above the headline; defaults to the segment's name. */
   kicker?: ReactNode;
   /** One sentence beside the headline: what the graphic shows. */
@@ -40,16 +40,16 @@ export function Broadcast({ title, kicker, dek, report, className = "", children
       <div className={`bc ${className}`}>
         <div className="bc-backdrop" aria-hidden><i /><i /><i /></div>
 
-        <section className="bc-hero">
+        <section className={`bc-hero${title ? "" : " no-h1"}`}>
           <header className="bc-title">
             <p className="bc-kicker"><b>CH {pad(i + 1)}</b>{kicker ?? here?.show}</p>
-            <h1>{title}</h1>
+            {title && <h1>{title}</h1>}
             {dek && <p className="bc-dek">{dek}</p>}
           </header>
           <main className="bc-stage" id="content">{children}</main>
           {report && (
             <button className="bc-more" onClick={() => reportRef.current?.scrollIntoView({ behavior: "smooth" })}>
-              ▼ The full report
+              <span>▼</span> Scroll for the story
             </button>
           )}
         </section>
@@ -71,7 +71,8 @@ function NextUp({ at }: { at: number }) {
   return (
     <footer className="bc-next">
       <Reveal className="bc-next-card bc-glass">
-        <p className="bc-next-k">Coming up on Channel 7</p>
+        <i className="bc-next-scan" aria-hidden />
+        <p className="bc-next-k"><span className="bc-onair" aria-hidden /> Coming up on Channel 7</p>
         {next ? (
           <>
             <h2><b>CH {pad(at + 2)}</b> {next.show}</h2>
@@ -85,7 +86,7 @@ function NextUp({ at }: { at: number }) {
         )}
         <div className="bc-next-btns">
           <button className="bb" onClick={() => go(prev ? `/${prev.path}` : "/")}>◄ {prev ? prev.nav : "Forecast"}</button>
-          <button className="bb red" onClick={() => go(next ? `/${next.path}` : "/")}>Watch ►</button>
+          <button className="bb red bc-watch" onClick={() => go(next ? `/${next.path}` : "/")}>Watch ►</button>
         </div>
       </Reveal>
       <p className="bc-legal">Data: NBA Last Two Minute reports · Channel 7 is fictional · Not affiliated with the NBA</p>

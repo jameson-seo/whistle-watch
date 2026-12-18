@@ -128,6 +128,22 @@ def by_season(con):
     return rows
 
 
+def index_daily(con, window: int = 30):
+    """The Whistle Index as a daily price: for every game day, the share of graded
+    calls marked wrong over the trailing `window` game days (regular season and
+    playoffs). Also each day's own counts, shown as volume."""
+    df = con.execute(
+        """select g.game_date d, count(*) filter (where p.is_graded) n, count(*) filter (where p.is_error) k
+           from plays p join games g using (game_id)
+           group by 1 having count(*) filter (where p.is_graded) > 0 order by 1"""
+    ).df()
+    n = df.n.rolling(window, min_periods=10).sum()
+    k = df.k.rolling(window, min_periods=10).sum()
+    df["r"] = k / n
+    df = df.dropna(subset=["r"])
+    return {"window": window, "days": [{"d": r.d, "r": r.r, "n": int(r.n), "k": int(r.k)} for r in df.itertuples()]}
+
+
 def by_call_type(con):
     df = con.execute(
         """select call_family, call_subtype, count(*) filter (where is_graded) n,
@@ -499,6 +515,7 @@ def recent_days(con, days: int = 7):
 SECTIONS = {
     "overview": overview,
     "seasons": by_season,
+    "index_daily": index_daily,
     "call_types": by_call_type,
     "clock": by_clock,
     "home_bias": home_bias,

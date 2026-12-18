@@ -150,6 +150,13 @@ export interface Miss {
   season: number;
 }
 
+/** The Whistle Index as a daily price: share wrong over the trailing `window` game days,
+ *  plus that day's own graded calls (n) and blown calls (k). */
+export interface IndexDaily {
+  window: number;
+  days: { d: string; r: number; n: number; k: number }[];
+}
+
 export interface AllData {
   overview: Overview;
   seasons: SeasonRow[];
@@ -164,6 +171,7 @@ export interface AllData {
   worst_misses: Miss[];
   report_sheets: Sheet[];
   recent_days: Day[];
+  index_daily: IndexDaily;
 }
 
 /** One day of graded reports: its games and every call the league said was wrong. */
@@ -202,6 +210,7 @@ const FILES: (keyof AllData)[] = [
   "overview", "seasons", "call_types", "clock", "home_bias", "stars",
   "referees", "teams", "players", "national_tv", "worst_misses", "report_sheets",
   "recent_days",
+  "index_daily",
 ];
 
 export function useData(): AllData | null {

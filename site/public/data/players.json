@@ -37,12 +37,6 @@
    "rate": 0.07665
   },
   {
-   "player": "Marcin Gortat",
-   "involved": 254,
-   "missed": 40,
-   "rate": 0.15748
-  },
-  {
    "player": "Russell Westbrook",
    "involved": 471,
    "missed": 40,
@@ -53,6 +47,12 @@
    "involved": 690,
    "missed": 40,
    "rate": 0.05797
+  },
+  {
+   "player": "Marcin Gortat",
+   "involved": 254,
+   "missed": 40,
+   "rate": 0.15748
   },
   {
    "player": "Brook Lopez",
@@ -79,28 +79,28 @@
    "rate": 0.05431
   },
   {
-   "player": "Julius Randle",
-   "involved": 641,
-   "missed": 33,
-   "rate": 0.05148
-  },
-  {
    "player": "Giannis Antetokounmpo",
    "involved": 625,
    "missed": 33,
    "rate": 0.0528
   },
   {
-   "player": "Myles Turner",
-   "involved": 594,
-   "missed": 32,
-   "rate": 0.05387
+   "player": "Julius Randle",
+   "involved": 641,
+   "missed": 33,
+   "rate": 0.05148
   },
   {
    "player": "Nikola Vucevic",
    "involved": 668,
    "missed": 32,
    "rate": 0.0479
+  },
+  {
+   "player": "Myles Turner",
+   "involved": 594,
+   "missed": 32,
+   "rate": 0.05387
   },
   {
    "player": "Kyle Lowry",
@@ -115,16 +115,16 @@
    "rate": 0.05858
   },
   {
-   "player": "Jusuf Nurkic",
-   "involved": 428,
-   "missed": 27,
-   "rate": 0.06308
-  },
-  {
    "player": "Serge Ibaka",
    "involved": 324,
    "missed": 27,
    "rate": 0.08333
+  },
+  {
+   "player": "Mason Plumlee",
+   "involved": 331,
+   "missed": 27,
+   "rate": 0.08157
   },
   {
    "player": "Wendell Carter Jr.",
@@ -139,10 +139,10 @@
    "rate": 0.06733
   },
   {
-   "player": "Mason Plumlee",
-   "involved": 331,
+   "player": "Jusuf Nurkic",
+   "involved": 428,
    "missed": 27,
-   "rate": 0.08157
+   "rate": 0.06308
   },
   {
    "player": "Cody Zeller",
@@ -165,12 +165,6 @@
    "rate": 0.04425
   },
   {
-   "player": "Anthony Davis",
-   "involved": 622,
-   "missed": 39,
-   "rate": 0.0627
-  },
-  {
    "player": "Damian Lillard",
    "involved": 836,
    "missed": 39,
@@ -181,6 +175,12 @@
    "involved": 788,
    "missed": 39,
    "rate": 0.04949
+  },
+  {
+   "player": "Anthony Davis",
+   "involved": 622,
+   "missed": 39,
+   "rate": 0.0627
   },
   {
    "player": "DeMar DeRozan",
@@ -267,6 +267,12 @@
    "rate": 0.03924
   },
   {
+   "player": "Russell Westbrook",
+   "involved": 639,
+   "missed": 26,
+   "rate": 0.04069
+  },
+  {
    "player": "De'Aaron Fox",
    "involved": 589,
    "missed": 26,
@@ -279,18 +285,6 @@
    "rate": 0.05328
   },
   {
-   "player": "Russell Westbrook",
-   "involved": 639,
-   "missed": 26,
-   "rate": 0.04069
-  },
-  {
-   "player": "Jamal Murray",
-   "involved": 570,
-   "missed": 24,
-   "rate": 0.04211
-  },
-  {
    "player": "Tyrese Maxey",
    "involved": 336,
    "missed": 24,
@@ -301,6 +295,12 @@
    "involved": 604,
    "missed": 24,
    "rate": 0.03974
+  },
+  {
+   "player": "Jamal Murray",
+   "involved": 570,
+   "missed": 24,
+   "rate": 0.04211
   }
  ]
 }

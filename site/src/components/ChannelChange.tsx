@@ -2,14 +2,14 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { useLocation, useNavigate } from "react-router-dom";
 import { NAV } from "../claims";
 
-/** Changing pages is changing the channel: the picture squeezes to a line like an old CRT
- *  switching off, a burst of static carries the new channel number, then the new picture
- *  opens back out from the middle. Internal links ("#/…") are caught here so every way of
+/** Changing pages is a 90s local-news segment bumper: a diagonal blue band edged in yellow
+ *  and red sweeps across, the round "7" station logo flips in over an "Up next" bar naming the
+ *  channel, then the band sweeps off to the right onto the new page. Internal links ("#/…") are caught here so every way of
  *  moving (guide, next-on, Full report, arrow keys) gets the same switch; browser back and
  *  forward get the second half only. */
 
-const OUT_MS = 260;
-const IN_MS = 1100; // the channel number lingers over the new page, like a real set
+const OUT_MS = 380;
+const IN_MS = 860; // logo flip, a short hold, then the band sweeps off
 
 type Phase = "idle" | "out" | "in";
 const Ctx = createContext<(to: string) => void>(() => {});
@@ -89,14 +89,16 @@ export function ChannelChange({ children }: { children: ReactNode }) {
       {children}
       {phase !== "idle" && (
         <div className={`ch ch-${phase}`} aria-hidden>
-          <i className="ch-lid top" />
-          <i className="ch-lid bot" />
-          <i className="ch-line" />
-          <i className="ch-snow" />
-          <p className="ch-osd">
-            <b>CH {tag.n}</b>
-            <span>{tag.name}</span>
-          </p>
+          <div className="ch-band">
+            <div className="ch-card">
+              <b className="ch-logo">7</b>
+              <p className="ch-name">Whistle<br />Watch</p>
+              <p className="ch-next">
+                <span>Up next</span>
+                CH {tag.n} · {tag.name}
+              </p>
+            </div>
+          </div>
         </div>
       )}
     </Ctx.Provider>

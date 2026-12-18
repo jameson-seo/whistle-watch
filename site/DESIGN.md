@@ -80,10 +80,11 @@ yellow-ruled title bar, like the forecast's day boxes.
 
 ## Motion
 - Focal moment: the homepage forecast and its tape effects (CSS only).
-- Changing pages is changing the channel (`components/ChannelChange.tsx`): the picture
-  pinches to a bright line like a CRT switching off, static flashes with the new channel
-  number (green VCR "CH 01 / ACCURACY", top right), then the picture opens from the middle.
-  Every internal link, the guide, "Full report" and the arrow keys go through it; browser
+- Changing pages plays a 90s local-news "up next" bumper (`components/ChannelChange.tsx`):
+  a skewed blue grid band edged in yellow and red wipes in from the left, the round red
+  "7" logo flips in with a glint beside "Whistle Watch" and an "UP NEXT | CH 01 · ACCURACY"
+  bar, then the band sweeps off to the right onto the new page (~1.2s in all). Every
+  internal link, the guide, "Full report" and the arrow keys go through it; browser
   back/forward get the second half.
 - Supporting motion (GSAP):
   - The claim page reveal: the ruling box wipes in, then the evidence rises in.

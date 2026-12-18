@@ -32,10 +32,14 @@ mono label head each one.
   (`src/home/`). Full screen, outside the site frame, one button in ("Full report").
   - The seven days are the latest full week: the most recent seven days in a row that
     all have graded games (`recent_days.json`), so the days are always consecutive and
-    the board moves forward as the nightly refresh runs. Each day shows its blown-call count as the "temperature", a condition
-    (Clear calls, Partly cloudy, Showers, Whistle storms) and its games.
-  - Weather comes from blown calls: a game with 0 is sunny, 1 partly cloudy, 2 rain,
-    3+ a storm; a day goes by its average per game.
+    the board moves forward as the nightly refresh runs. Each day shows its blown-call
+    count as the "temperature", a condition (Sunny, Partly cloudy, Rain,
+    Thunderstorms) and its games.
+  - Weather is ranked within the week: the day with the fewest blown calls is Sunny,
+    the most is Thunderstorms, and the days between go Partly cloudy then Rain by where
+    they fall in that range. The small icons beside each game go by that game alone
+    (0 sunny, 1 partly cloudy, 2 rain, 3+ thunderstorm). Raindrops fall, clouds drift,
+    the bolt flashes and the storm day's box flickers with it.
   - 90s broadcast look: blue backdrop with swooshes, yellow italic title with a heavy
     black outline, raised bevelled boxes, clip-art icons (a smiling sun), Arial for
     small text, a yellow crawl of the week's real blown calls, a made-up "Channel 7
@@ -43,8 +47,8 @@ mono label head each one.
     occasional jump, a VHS "PLAY" counter.
   - The crawl spells call types out in plain words ("missed shooting foul",
     "kicked ball violation called wrongly").
-  - Small print, bottom left, in two clearly different lines: a white "Real data" tag
-    with the source, then a quieter italic line saying the station is made up.
+  - Small print, bottom left, as one line of VCR on-screen text under the crawl: the
+    data source, that Channel 7 is fictional, and not NBA-affiliated.
   - Phones: title on top, the days scroll sideways.
 - Navigation: a manila file tag on a string, top-right ("WHISTLE AUDIT · FILE /
   NO. 04 STARS"), with a punched hole and the whistle in ink. Pressing it drops a

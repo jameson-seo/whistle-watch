@@ -308,34 +308,26 @@ th.num { padding: 10px 12px; font: 700 12px var(--body); text-transform: upperca
 }
 
 /* ---------------------------------------------------------------- channel change (see ChannelChange.tsx)
-   a 90s local-news "up next" bumper: a skewed blue band edged in yellow and red wipes across left to right, the station
-   logo flips in, then the bands carry on off the right edge onto the new page. */
-.ch { position: fixed; inset: 0; z-index: 9999; pointer-events: all; overflow: hidden; }
+   a soft 90s "dip to blue" between segments: the page fades into the station's blue card
+   (7 logo, Whistle Watch, an "up next" bar), holds a beat, then fades into the new page.
+   Only opacity changes and one short wipe on the bar: nothing sweeps, flips or flashes. */
+.ch { position: fixed; inset: 0; z-index: 9999; pointer-events: all; display: grid; place-items: center;
+  background: repeating-linear-gradient(0deg, transparent 0 46px, rgba(169, 200, 255, 0.1) 46px 48px), repeating-linear-gradient(90deg, transparent 0 46px, rgba(169, 200, 255, 0.1) 46px 48px), radial-gradient(ellipse at 50% 45%, var(--sky), var(--sky-deep) 90%); }
 .ch-in { pointer-events: none; }
-.ch-band { position: absolute; top: -10vh; bottom: -10vh; left: -25vw; right: -25vw; transform: translateX(-130%) skewX(-14deg);
-  display: grid; place-items: center; box-shadow: 34px 0 0 var(--yellow), 70px 0 0 var(--red), -34px 0 0 var(--yellow), -70px 0 0 var(--red);
-  background: repeating-linear-gradient(0deg, transparent 0 46px, rgba(169, 200, 255, 0.14) 46px 48px), repeating-linear-gradient(90deg, transparent 0 46px, rgba(169, 200, 255, 0.14) 46px 48px), radial-gradient(ellipse at 50% 45%, #2f63e0, var(--sky) 40%, var(--sky-deep) 95%); }
-.ch-card { transform: skewX(14deg); display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 22px; row-gap: 22px; perspective: 600px; }
-.ch-logo { display: grid; place-items: center; width: clamp(110px, 13vw, 170px); aspect-ratio: 1; border-radius: 50%; border: 6px solid #fff; background: radial-gradient(circle at 35% 30%, #ff4a5c, var(--red) 55%, #7a0010); box-shadow: 0 10px 0 rgba(0, 0, 0, 0.35), inset 0 -8px 0 rgba(0, 0, 0, 0.2);
-  font: italic 900 clamp(76px, 9vw, 118px)/1 var(--head); color: #fff; text-shadow: 4px 4px 0 #000; position: relative; overflow: hidden; }
-.ch-logo::after { content: ""; position: absolute; inset: -20%; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.85) 50%, transparent 60%); transform: translateX(-120%); }
-.ch-name { margin: 0; font: italic 900 clamp(34px, 4.6vw, 64px)/0.92 var(--head); text-transform: uppercase; color: var(--yellow); text-shadow: var(--outline), 5px 5px 0 #000; }
-.ch-next { grid-column: 1 / -1; justify-self: stretch; margin: 0; display: flex; align-items: center; border: 3px solid #fff; box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.45);
-  padding-right: 18px; font: italic 900 clamp(18px, 2vw, 26px)/1 var(--head); text-transform: uppercase; color: var(--screen); background: #fff; }
-.ch-next span { background: var(--red); color: #fff; padding: 10px 16px; margin-right: 14px; text-shadow: 2px 2px 0 #000; }
+.ch-card { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 18px; row-gap: 18px; }
+.ch-logo { display: grid; place-items: center; width: clamp(84px, 9vw, 116px); aspect-ratio: 1; border-radius: 50%; border: 5px solid #fff; background: var(--red); box-shadow: 0 8px 0 rgba(0, 0, 0, 0.3);
+  font: italic 900 clamp(58px, 6.2vw, 80px)/1 var(--head); color: #fff; text-shadow: 3px 3px 0 #000; }
+.ch-name { margin: 0; font: italic 900 clamp(28px, 3.4vw, 46px)/0.92 var(--head); text-transform: uppercase; color: var(--yellow); text-shadow: var(--outline), 4px 4px 0 #000; }
+.ch-next { grid-column: 1 / -1; margin: 0; display: flex; align-items: center; border: 3px solid #fff; box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.4); padding-right: 16px;
+  font: italic 900 clamp(16px, 1.6vw, 21px)/1 var(--head); text-transform: uppercase; color: var(--screen); background: #fff; }
+.ch-next span { background: var(--red); color: #fff; padding: 9px 14px; margin-right: 12px; text-shadow: 2px 2px 0 #000; }
 
-/* out: the band arrives with its red/yellow edge leading; in: logo flips, holds, then it leaves trailing the stripes */
-.ch-out .ch-band { animation: ch-wipe-in 0.34s cubic-bezier(0.6, 0, 0.3, 1) both; }
+.ch-out { animation: ch-fade-in 0.24s ease-out both; }
 .ch-out .ch-card { opacity: 0; }
-.ch-in .ch-band { transform: translateX(0) skewX(-14deg); animation: ch-wipe-out 0.36s 0.5s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
-.ch-in .ch-logo { animation: ch-flip 0.34s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
-.ch-in .ch-logo::after { animation: ch-glint 0.45s 0.25s ease-out both; }
-.ch-in .ch-name { animation: ch-slide 0.28s 0.08s cubic-bezier(0.2, 1, 0.3, 1) both; }
-.ch-in .ch-next { animation: ch-rise 0.28s 0.14s cubic-bezier(0.2, 1, 0.3, 1) both; }
-@keyframes ch-wipe-in { from { transform: translateX(-130%) skewX(-14deg); } to { transform: translateX(0) skewX(-14deg); } }
-@keyframes ch-wipe-out { from { transform: translateX(0) skewX(-14deg); } to { transform: translateX(130%) skewX(-14deg); } }
-@keyframes ch-flip { from { transform: rotateY(-100deg) scale(1.5); opacity: 0; } 40% { opacity: 1; } }
-@keyframes ch-glint { to { transform: translateX(120%); } }
-@keyframes ch-slide { from { transform: translateX(60px); opacity: 0; } }
-@keyframes ch-rise { from { transform: translateY(30px); opacity: 0; } }
+.ch-in { animation: ch-fade-out 0.32s 0.5s ease-in forwards; }
+.ch-in .ch-card { animation: ch-fade-in 0.2s ease-out both; }
+.ch-in .ch-next { animation: ch-bar 0.3s 0.1s ease-out both; }
+@keyframes ch-fade-in { from { opacity: 0; } }
+@keyframes ch-fade-out { to { opacity: 0; } }
+@keyframes ch-bar { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @media (prefers-reduced-motion: reduce) { .ch { display: none; } }

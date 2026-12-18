@@ -2,14 +2,14 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { useLocation, useNavigate } from "react-router-dom";
 import { NAV } from "../claims";
 
-/** Changing pages is a 90s local-news segment bumper: a diagonal blue band edged in yellow
- *  and red sweeps across, the round "7" station logo flips in over an "Up next" bar naming the
- *  channel, then the band sweeps off to the right onto the new page. Internal links ("#/…") are caught here so every way of
- *  moving (guide, next-on, Full report, arrow keys) gets the same switch; browser back and
- *  forward get the second half only. */
+/** Changing pages is a soft 90s "dip to blue" between segments: the page fades into the
+ *  station's blue card (7 logo, Whistle Watch, "Up next" with the channel), holds a beat,
+ *  then fades into the new page. Kept to fades so it is easy on the eyes. Internal links
+ *  ("#/…") are caught here so every way of moving (guide, next-on, Full report, arrow keys)
+ *  gets the same switch; browser back and forward get the second half only. */
 
-const OUT_MS = 380;
-const IN_MS = 860; // logo flip, a short hold, then the band sweeps off
+const OUT_MS = 240;
+const IN_MS = 840; // a short hold on the card, then the fade into the page
 
 type Phase = "idle" | "out" | "in";
 const Ctx = createContext<(to: string) => void>(() => {});
@@ -89,15 +89,13 @@ export function ChannelChange({ children }: { children: ReactNode }) {
       {children}
       {phase !== "idle" && (
         <div className={`ch ch-${phase}`} aria-hidden>
-          <div className="ch-band">
-            <div className="ch-card">
-              <b className="ch-logo">7</b>
-              <p className="ch-name">Whistle<br />Watch</p>
-              <p className="ch-next">
-                <span>Up next</span>
-                CH {tag.n} · {tag.name}
-              </p>
-            </div>
+          <div className="ch-card">
+            <b className="ch-logo">7</b>
+            <p className="ch-name">Whistle<br />Watch</p>
+            <p className="ch-next">
+              <span>Up next</span>
+              CH {tag.n} · {tag.name}
+            </p>
           </div>
         </div>
       )}

@@ -80,12 +80,12 @@ yellow-ruled title bar, like the forecast's day boxes.
 
 ## Motion
 - Focal moment: the homepage forecast and its tape effects (CSS only).
-- Changing pages plays a 90s local-news "up next" bumper (`components/ChannelChange.tsx`):
-  a skewed blue grid band edged in yellow and red wipes in from the left, the round red
-  "7" logo flips in with a glint beside "Whistle Watch" and an "UP NEXT | CH 01 · ACCURACY"
-  bar, then the band sweeps off to the right onto the new page (~1.2s in all). Every
-  internal link, the guide, "Full report" and the arrow keys go through it; browser
-  back/forward get the second half.
+- Changing pages is a soft 90s "dip to blue" between segments (`components/ChannelChange.tsx`):
+  the page fades into the station's blue grid card (red "7" logo, "Whistle Watch", an
+  "UP NEXT | CH 01 · ACCURACY" bar that wipes on), holds a beat, then fades into the new
+  page (~1.1s). Fades only: a full-screen sweep with a flipping logo was tried and was hard
+  on the eyes. Every internal link, the guide, "Full report" and the arrow keys go through
+  it; browser back/forward get the second half.
 - Supporting motion (GSAP):
   - The claim page reveal: the ruling box wipes in, then the evidence rises in.
   - Chart bars grow once.

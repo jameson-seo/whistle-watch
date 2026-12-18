@@ -2,14 +2,14 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { useLocation, useNavigate } from "react-router-dom";
 import { NAV } from "../claims";
 
-/** Changing pages is a soft 90s "dip to blue" between segments: the page fades into the
- *  station's blue card (7 logo, Whistle Watch, "Up next" with the channel), holds a beat,
- *  then fades into the new page. Kept to fades so it is easy on the eyes. Internal links
- *  ("#/…") are caught here so every way of moving (guide, next-on, Full report, arrow keys)
- *  gets the same switch; browser back and forward get the second half only. */
-
-const OUT_MS = 240;
-const IN_MS = 840; // a short hold on the card, then the fade into the page
+/** Changing pages is a quick VHS flicker, kept short because it plays on every page: a few
+ *  frames of tape static and tracking lines, a hard cut, a few frames of static off the new
+ *  page, and the channel number blinking in the corner in the homepage's white VCR type.
+ *  Internal links ("#/…") are caught here so every way of moving (guide, next-on, Full
+ *  report, arrow keys) gets the same switch; browser back and forward get the second half.
+ */
+const OUT_MS = 140;
+const IN_MS = 700; // static clears in 160ms; the corner number blinks off by 700ms
 
 type Phase = "idle" | "out" | "in";
 const Ctx = createContext<(to: string) => void>(() => {});
@@ -89,14 +89,9 @@ export function ChannelChange({ children }: { children: ReactNode }) {
       {children}
       {phase !== "idle" && (
         <div className={`ch ch-${phase}`} aria-hidden>
-          <div className="ch-card">
-            <b className="ch-logo">7</b>
-            <p className="ch-name">Whistle<br />Watch</p>
-            <p className="ch-next">
-              <span>Up next</span>
-              CH {tag.n} · {tag.name}
-            </p>
-          </div>
+          <i className="ch-snow" />
+          <i className="ch-track" />
+          {tag.n !== "00" && <p className="ch-osd">CH {tag.n}</p>}{/* the homepage has its own PLAY ► there */}
         </div>
       )}
     </Ctx.Provider>

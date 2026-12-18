@@ -1,14 +1,9 @@
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
 import { Children, createContext, Fragment, isValidElement, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { CLAIMS, NAV, ORDER, type Claim, type Ruling } from "../claims";
 import { useData, type AllData } from "../data";
 import { useChannel } from "./ChannelChange";
-import { FORMATS } from "./Formats";
-import { ANSWER, GUESS_EVENT, GUESS_LABEL, loadGuesses, saveGuess, type Guess } from "../guesses";
 
-gsap.registerPlugin(useGSAP);
 
 const DataCtx = createContext<AllData | null>(null);
 export const useD = () => useContext(DataCtx)!;
@@ -55,15 +50,9 @@ function Nav() {
   const prev = i > 0 ? `/${ORDER[i - 1]}` : "/";
   const next = i < ORDER.length - 1 ? `/${ORDER[i + 1]}` : null;
   const [open, setOpen] = useState(false);
-  const [guessed, setGuessed] = useState(loadGuesses);
   const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => setOpen(false), [pathname]);
-  useEffect(() => {
-    const onGuess = () => setGuessed(loadGuesses());
-    window.addEventListener(GUESS_EVENT, onGuess);
-    return () => window.removeEventListener(GUESS_EVENT, onGuess);
-  }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && open) {
@@ -86,13 +75,13 @@ function Nav() {
         <b aria-hidden>7</b>
         <span>{open ? "Close" : "Guide"}</span>
       </button>
-      {open && <Guide here={here} guessed={guessed} close={() => setOpen(false)} />}
+      {open && <Guide here={here} close={() => setOpen(false)} />}
     </>
   );
 }
 
 /** The TV guide: every channel with its title and what's on. */
-function Guide({ here, guessed, close }: { here: string; guessed: Record<string, Guess>; close: () => void }) {
+function Guide({ here, close }: { here: string; close: () => void }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     (box.current?.querySelector<HTMLElement>(".gd-row.on") ?? box.current?.querySelector<HTMLElement>(".gd-row"))?.focus({ preventScroll: true });
@@ -116,7 +105,7 @@ function Guide({ here, guessed, close }: { here: string; guessed: Record<string,
             <li key={r.n}>
               <Link to={`/${r.path}`} className={`gd-row${r.path === here ? " on" : ""}`} aria-current={r.path === here ? "page" : undefined} onClick={close}>
                 <span className="gd-n">CH {r.n}</span>
-                <span className="gd-name">{r.name}{guessed[r.path] && <i className="gd-called"> ✓ called</i>}</span>
+                <span className="gd-name">{r.name}</span>
                 <span className="gd-what">{r.what}</span>
               </Link>
             </li>
@@ -165,59 +154,27 @@ export function Stamp({ ruling, big = false }: { ruling: Ruling; big?: boolean }
 }
 
 /** Frame for every claim page: one fixed screen, like the homepage, so nothing scrolls on
- *  a desktop. Before the call it airs in the claim's own segment format (Formats.tsx):
- *  the claim, a short briefing and the three choices. After the call the screen switches
- *  to the ruling and answer on the left and the evidence on a monitor on the right, one
- *  graphic at a time. */
+ *  a desktop. The claim, the ruling, the short answer and how we checked sit on the left;
+ *  the evidence plays on a monitor on the right, one graphic at a time. */
 export function ClaimPage({ claim, lede, wide, children }: { claim: Claim; lede: ReactNode; wide?: ReactNode; children: ReactNode }) {
   const d = useD();
-  const page = useRef<HTMLElement>(null);
-  const [guess, setGuess] = useState<Guess | null>(() => loadGuesses()[claim.path] ?? null);
-  const [fresh, setFresh] = useState(false); // true right after guessing, to animate the reveal
-  const ruling = claim.ruling(d);
-  const right = guess === ANSWER[ruling];
   const n = CLAIMS.indexOf(claim) + 1;
-  const Format = FORMATS[claim.path];
-
-  const choose = (g: Guess) => {
-    saveGuess(claim.path, g);
-    setFresh(true);
-    setGuess(g);
-  };
-
-  useGSAP(() => {
-    if (!guess || !fresh) return;
-    page.current?.querySelector<HTMLElement>(".verdict-line")?.focus({ preventScroll: true });
-    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.timeline()
-        .from(".cp-say > *", { opacity: 0, y: 18, duration: 0.5, stagger: 0.08, ease: "power3.out" })
-        .from(".cp-monitor", { opacity: 0, y: 24, duration: 0.6, ease: "power3.out" }, 0.25);
-    });
-  }, { scope: page, dependencies: [guess, fresh] });
-
   return (
-    <article className={`cp fmt-${claim.path}${guess ? " called" : ""}`} ref={page}>
+    <article className={`cp fmt-${claim.path}`}>
       <div className="cp-top">
         <Kicker>CH {pad(n)} · Challenge {n} of {CLAIMS.length}</Kicker>
       </div>
       <div className="cp-body">
-        {!guess ? (
-          <Format claim={claim} choose={choose} />
-        ) : (
-          <div className="cp-after">
-            <div className="cp-say">
-              <h1 className="cp-claim">{claim.claim}</h1>
-              <div className="verdict-line" tabIndex={-1}>
-                <Stamp ruling={ruling} big />
-                <p className={`you-said ${right ? "right" : "wrong"}`}>
-                  You said <em>{GUESS_LABEL[guess].toLowerCase()}</em>. {right ? "Good call." : "Not quite."}
-                </p>
-              </div>
-              <p className="lede">{lede}</p>
-            </div>
-            <Monitor>{children}{wide}</Monitor>
+        <div className="cp-after">
+          <div className="cp-say">
+            <h1 className="cp-claim">{claim.claim}</h1>
+            <Stamp ruling={claim.ruling(d)} big />
+            <p className="lede">{lede}</p>
+            <h2 className="cp-tag">How we checked</h2>
+            <p className="cp-checked">{claim.checked}</p>
           </div>
-        )}
+          <Monitor>{children}{wide}</Monitor>
+        </div>
       </div>
       <div className="cp-bottom">
         <NextUp />

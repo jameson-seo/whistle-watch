@@ -3,9 +3,8 @@
 ## Concept: Channel 7 Whistle Watch
 A late-90s local-news broadcast on a worn tape. The homepage is the weather segment
 (the extended whistle forecast); every inner page is another segment of the same
-show. Each claim page puts one fan claim "under review". The visitor makes the call
-first ("It's true" / "It's a myth" / "Somewhere in between"). Only then does the page
-reveal its ruling as a news bulletin box: **Overturned** (red, the data says the claim
+show. Each claim page puts one fan claim "under review" and shows its ruling as a news
+bulletin box: **Overturned** (red, the data says the claim
 is wrong), **Call stands** (green), **Under review** (blue, a signal, not a verdict).
 "Channel 7" is a made-up station: no real network's name, logo or look.
 
@@ -64,29 +63,20 @@ yellow-ruled title bar, like the forecast's day boxes.
 - Navigation stays hidden: one "7 Guide" button, bottom right, styled like the station
   bug. It opens a full-screen TV guide (it switches on like an old CRT) listing every
   channel: CH 00 the forecast, CH 01-08 the chapters, each with what's on (the claim
-  itself for challenges), the current one in yellow and "✓ called" on challenges
-  already guessed. Escape or a click outside closes it. Every page ends with a
+  itself for challenges) and the current one in yellow. Escape or a click outside closes it. Every page ends with a
   "Next on Whistle Watch" button, and the arrow keys still flip channels.
   The arrow keys work on the homepage too: right goes to CH 01 from the week; with a
   day open they flip between days.
 - Claim pages are one fixed screen each, like the homepage: nothing scrolls on a desktop
-  (checked at 1440x900 and 1280x720). Kicker on top, the segment in the middle, "Next on
+  (checked at 1440x900 and 1280x720). Kicker on top, the answer and evidence in the middle, "Next on
   Whistle Watch" and the VCR small print along the bottom (no footer on these screens).
   Sizes lean on vh so the screen fits.
-  - Before the call, each challenge airs as a different local-news segment
-    (`components/Formats.tsx`), built only from the homepage's parts: bevelled navy
-    panels, the blue "glass" of the forecast days, yellow outlined headlines, red tags,
-    VCR type and the grey buttons. No other colours.
-    - CH 01 anchor desk: copy beside a monitor with the claim, question as a lower third.
-    - CH 02 viewer poll: the quote, two briefing panels, three 1-900-555 phone buttons.
-    - CH 03 scoreboard: HOME ? / AWAY ? glass boxes either side of the claim.
-    - CH 04 Star Watch: a marquee ringed in chasing yellow bulbs, vote between two cards.
-    - CH 05 game show: the sign, the host's card, three glass doors.
-    - CH 06 7 On Your Side: a viewer's letter and a case file with yellow stamps.
-  - After the call the screen switches to the ruling, "You said…" and the answer on the
-    left, and the evidence on a monitor on the right, one graphic at a time with ◄ ►
-    ("Graphic 1 of 3"). Small print (".aside") rides with the graphic before it. Long
-    charts (all refs, all 30 teams, call types) size their rows from the window height.
+  - Left: the claim, the ruling box, the short answer, and "How we checked".
+  - Right: the evidence on a monitor, one graphic at a time with ◄ ► ("Graphic 1 of
+    3"). Small print (".aside") rides with the graphic before it. Long charts (all refs,
+    all 30 teams, call types) size their rows from the window height.
+  - There's no guessing for now: an earlier version had visitors call each claim first,
+    in six different segment layouts, but none of them looked right, so it was taken out.
   - Phones and short windows (under 900px wide or 560px tall) turn the screen into a
     normal scrolling page with everything stacked.
 
@@ -99,10 +89,8 @@ yellow-ruled title bar, like the forecast's day boxes.
   news bumper wipe (hard on the eyes), a blue "up next" card (slow, looked modern). Every
   internal link, the guide, "Full report" and the arrow keys go through it; browser
   back/forward get the second half.
-- Supporting motion (GSAP):
-  - The claim page reveal: the ruling box wipes in, then the evidence rises in.
-  - Chart bars grow once.
-- Everything is wrapped in `gsap.matchMedia` / `prefers-reduced-motion` so it turns off cleanly.
+- Supporting motion (CSS): the ruling box wipes in; chart bars grow once.
+- Everything respects `prefers-reduced-motion` so it turns off cleanly.
 - With reduced motion on, every animation is removed and the final state shows
   immediately.
 

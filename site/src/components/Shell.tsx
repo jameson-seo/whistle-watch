@@ -13,7 +13,7 @@ export function Shell() {
   const data = useData();
   return (
     <DataCtx.Provider value={data}>
-      {data ? <Outlet /> : <div className="rt"><p className="bc-loading">Tuning in…</p></div>}
+      {data ? <Outlet /> : <div className="bc"><p className="bc-loading">Tuning in…</p></div>}
       {data && <Nav />}
     </DataCtx.Provider>
   );

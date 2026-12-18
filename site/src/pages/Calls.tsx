@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from "react";
-import { Broadcast, useGlitch, useRoll } from "../components/Broadcast";
+import { Bars, Broadcast, Checked, Stats, Story, useGlitch, useRoll } from "../components/Broadcast";
 import { useD } from "../components/Shell";
-import { num, pct, type CallTypeRow } from "../data";
+import { num, pct, type AllData, type CallTypeRow } from "../data";
 
 /** "Shooting foul", "Traveling", "Lane violation": what a call type is called out loud. */
 export const callName = (r: { family: string; subtype: string }) =>
@@ -38,13 +38,9 @@ export function Calls() {
 
   return (
     <Broadcast
+      report={<Report d={d} />}
       title="Most blown calls are no-calls"
       dek={`${pct(missedShare, 0)} of the late-game mistakes were fouls and violations the refs let slide.`}
-      crawl={[
-        `${pct(missedShare, 0)} of blown calls were missed whistles`,
-        ...[...pool].sort((a, b) => b.rate - a.rate).slice(0, 6).map((r) => `${callName(r)}: blown ${pct(r.rate, 0)} of the time`),
-        `Shooting fouls: ${num(pool.find((r) => r.subtype === "Shooting")?.k ?? 0)} blown calls, the most of any call`,
-      ]}
     >
       <div className="lu">
         <section className="lu-room bc-panel" aria-label="The lineup">
@@ -102,5 +98,64 @@ function RapSheet({ r, n }: { r: CallTypeRow; n: number }) {
       </div>
       <p className="lu-key"><i className="y" />Let slide {num(r.missed_calls)}<i className="r" />Called wrong {num(r.bad_calls)}</p>
     </aside>
+  );
+}
+
+function Report({ d }: { d: AllData }) {
+  const all = d.call_types;
+  const total = all.reduce((a, r) => a + r.k, 0);
+  const fams = Object.values(all.reduce<Record<string, { family: string; n: number; k: number }>>((acc, r) => {
+    const f = (acc[r.family] ??= { family: r.family, n: 0, k: 0 });
+    f.n += r.n; f.k += r.k;
+    return acc;
+  }, {})).map((f) => ({ ...f, rate: f.k / f.n })).sort((a, b) => b.rate - a.rate);
+  const pool = all.filter((r) => r.n >= 150);
+  const worst = [...pool].sort((a, b) => b.rate - a.rate)[0];
+  const most = [...all].sort((a, b) => b.k - a.k)[0];
+  const foul = fams.find((f) => f.family === "Foul");
+  const turnover = fams.find((f) => f.family === "Turnover");
+  const replay = fams.find((f) => f.family === "Instant Replay");
+  const clock = [...d.clock].sort((a, b) => b.seconds_left - a.seconds_left);
+  const last = clock.find((c) => c.seconds_left === 0)!;
+  const rest = clock.filter((c) => c.seconds_left > 0);
+  const restRate = rest.reduce((a, c) => a + c.k, 0) / rest.reduce((a, c) => a + c.n, 0);
+  const famName: Record<string, string> = { Foul: "Fouls", Turnover: "Turnovers", Violation: "Violations", Stoppage: "Stoppages", "Instant Replay": "Replay reviews" };
+  const t = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  return (
+    <>
+      <Stats items={[
+        { value: d.overview.missed_call_share * 100, format: (v) => `${Math.round(v)}%`, label: "of blown calls are no-calls", note: "A foul or violation that happened and nobody whistled." },
+        { value: worst.rate * 100, format: (v) => `${Math.round(v)}%`, label: `${callName(worst)}s blown`, note: `The most-missed call: wrong in ${num(worst.k)} of ${num(worst.n)} graded.` },
+        { value: (most.k / total) * 100, format: (v) => `${Math.round(v)}%`, label: `of all blown calls are ${callName(most).toLowerCase()}s`, note: `Rarely wrong (${pct(most.rate, 0)}), but called so often they add up to ${num(most.k)}.` },
+        { value: last.rate * 100, format: (v) => `${v.toFixed(1)}%`, label: "wrong in the final 15 seconds", note: `Against ${pct(restRate)} earlier in the last two minutes.` },
+      ]} />
+
+      <Story kicker="By kind of call" title="Fouls are graded best. Turnovers worst."
+        figure={<Bars title="Share graded wrong" unit="by kind of call" format={(v) => pct(v)}
+          rows={fams.map((f) => ({ label: famName[f.family] ?? f.family, value: f.rate, hot: f === fams[0], note: `${num(f.k)} of ${num(f.n)}` }))} />}>
+        <p>Fouls make up most of what refs call late in games, and they get them right: only <b>{pct(foul?.rate ?? 0)}</b> are graded wrong.</p>
+        <p>Turnover calls like travels and three-second violations are a different story: <b>{pct(turnover?.rate ?? 0)}</b> are blown, nearly all of them by not blowing the whistle at all. Those are the calls players get away with.</p>
+        <p>Calls checked on replay are almost never wrong ({pct(replay?.rate ?? 0)}).</p>
+      </Story>
+
+      <Story flip kicker="By time left" title="Refs are sharpest in the final seconds"
+        figure={<Bars title="Share graded wrong" unit="by time left in the game" format={(v) => pct(v)} max={Math.max(...clock.map((c) => c.rate)) * 1.1}
+          rows={clock.map((c) => ({ label: `${t(c.seconds_left + 15)}–${t(c.seconds_left)}`, value: c.rate, hot: c.seconds_left === 0, note: `${num(c.n)} calls` }))} />}>
+        <p>Split the last two minutes into 15-second slices and the error rate stays around 7% until the very end. In the final 15 seconds it drops to <b>{pct(last.rate)}</b>.</p>
+        <p>That's when replay reviews kick in and every whistle is under the most scrutiny, so it fits that refs are at their most careful there.</p>
+      </Story>
+
+      <Checked
+        how={<>
+          <p>Every graded call is tagged with the call type the report names: {all.length} types in all. A <b>no-call</b> (missed call) is an incorrect non-call; a <b>wrong call</b> is an incorrect call.</p>
+          <p>The lineup uses the {pool.length} call types with at least 150 graded calls, so one odd game can't put a rare call at the top. Each rate has a 95% range (Wilson interval).</p>
+        </>}
+        limits={[
+          "Reports only list plays the league thinks are notable. A missed call shows up only if someone flagged it.",
+          `Rare call types have wide ranges: ${callName(worst).toLowerCase()}s are ${pct(worst.rate, 0)} give or take about ${Math.round(196 * Math.sqrt((worst.rate * (1 - worst.rate)) / worst.n))} points.`,
+          "Time slices use the fourth quarter only; overtime is left out.",
+        ]}
+      />
+    </>
   );
 }

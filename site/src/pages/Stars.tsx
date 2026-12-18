@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { Broadcast, useGlitch, useRoll } from "../components/Broadcast";
+import { Bars, Broadcast, Checked, Stats, Story, useGlitch, useRoll } from "../components/Broadcast";
 import { useD } from "../components/Shell";
-import { num, pct, type Model, type Rate } from "../data";
+import { num, pct, type AllData, type Model, type Rate } from "../data";
 
 type Side = "disadvantaged" | "committing";
 type Phase = "floor" | "review" | "after";
 
 const SIDES: { id: Side; label: string; worse: string }[] = [
-  { id: "disadvantaged", label: "Star gets fouled", worse: "of fouls on them blown" },
-  { id: "committing", label: "Star commits it", worse: "of their fouls blown" },
+  { id: "disadvantaged", label: "Star gets fouled", worse: "of fouls on them missed" },
+  { id: "committing", label: "Star commits it", worse: "of their fouls missed" },
 ];
 
 /** CH 04, Replay center: the raw numbers are the call on the floor (stars look favoured).
@@ -52,15 +52,9 @@ export function Stars() {
 
   return (
     <Broadcast
+      report={<Report d={d} />}
       title="Stars don't get the whistle"
       dek="Raw numbers say stars get the benefit. Compare the same calls in the same seasons and the gap is gone."
-      crawl={[
-        "Stars: the top 25 scorers each season",
-        `Fouled star, raw: ${pct(d.stars.disadvantaged.rates.find((r) => r.star)!.rate)} blown vs ${pct(d.stars.disadvantaged.rates.find((r) => !r.star)!.rate)} for everyone else`,
-        `Like-for-like odds: ${d.stars.disadvantaged.model.odds_ratio.toFixed(2)}x when fouled, ${d.stars.committing.model.odds_ratio.toFixed(2)}x when fouling`,
-        ...d.players.got_away_with.slice(0, 3).map((p) => `Most fouls let slide: ${p.player} ${p.missed}`),
-      ]}
-      osd={phase === "review" ? <>◄◄ REVIEW<br /><span>SLO-MO</span></> : phase === "after" ? <>REPLAY ►<br /><span>LIKE-FOR-LIKE</span></> : undefined}
     >
       <div className={`rp ${phase}`}>
         <section className="rp-monitor bc-panel" aria-live="polite">
@@ -87,7 +81,7 @@ export function Stars() {
         <aside className="rp-call bc-glass">
           <p className="rp-label">{after ? "After review" : "Call on the floor"}</p>
           <p className="big-num">{gapRoll > 0 ? "+" : gapRoll < 0 ? "−" : ""}{Math.abs(gapRoll).toFixed(0)}<small>%</small></p>
-          <p className="rp-cap">{gap <= 0 ? "fewer" : "more"} {side === "disadvantaged" ? "fouls on stars blown" : "star fouls let slide"} than everyone else's</p>
+          <p className="rp-cap">{gap <= 0 ? "fewer" : "more"} {side === "disadvantaged" ? "fouls on stars missed" : "star fouls missed"} than everyone else's</p>
           <p className={`rp-verdict${after ? " out" : ""}`} key={phase + side}>
             {phase === "review" ? "Under review…" : after ? "No star treatment" : favoured ? "Stars favoured" : "Stars not favoured"}
           </p>
@@ -110,5 +104,60 @@ function Row({ label, value, max, hot }: { label: string; value: number; max: nu
         <b style={{ left: `${(value / max) * 100}%` }}>{pct(value)}</b>
       </div>
     </div>
+  );
+}
+
+function Report({ d }: { d: AllData }) {
+  const ratio = (side: "disadvantaged" | "committing") => {
+    const r = d.stars[side].rates;
+    return r.find((x) => x.star)!.rate / r.find((x) => !x.star)!.rate;
+  };
+  const tv = d.national_tv;
+  const tvOn = tv.rates.find((r) => r.national_tv)!;
+  const tvOff = tv.rates.find((r) => !r.national_tv)!;
+  const got = d.players.got_away_with.slice(0, 6);
+  const didnt = d.players.didnt_get_the_call.slice(0, 6);
+  return (
+    <>
+      <Stats items={[
+        { value: (1 - ratio("disadvantaged")) * 100, format: (v) => `${Math.round(v)}%`, label: "fewer missed fouls on stars, raw", note: "What fans see: stars seem to get the call." },
+        { value: d.stars.disadvantaged.model.odds_ratio, format: (v) => `${v.toFixed(2)}x`, label: "Like-for-like odds", note: "Same foul type, same season: no difference (1.00x would be none)." },
+        { value: 25, format: (v) => `${Math.round(v)}`, label: "Stars each season", note: "The top 25 scorers per game, playing at least half the season." },
+        { value: tv.model.odds_ratio, format: (v) => `${v.toFixed(2)}x`, label: "Odds of a mistake on national TV", note: `${pct(tvOn.rate)} on national TV vs ${pct(tvOff.rate)} otherwise: no spotlight effect either.` },
+      ]} />
+
+      <Story kicker="Why the gap goes away" title="Stars get fouled differently, not treated differently"
+        figure={<Bars title="Stars vs everyone else" unit="1.00x = no difference" format={(v) => `${v.toFixed(2)}x`} max={1.25}
+          rows={[
+            { label: "Star fouled · raw", value: ratio("disadvantaged"), tone: "a" },
+            { label: "Star fouled · like-for-like", value: d.stars.disadvantaged.model.odds_ratio, tone: "b", note: `range ${d.stars.disadvantaged.model.lo.toFixed(2)}–${d.stars.disadvantaged.model.hi.toFixed(2)}` },
+            { label: "Star fouls · raw", value: ratio("committing"), tone: "a" },
+            { label: "Star fouls · like-for-like", value: d.stars.committing.model.odds_ratio, tone: "b", note: `range ${d.stars.committing.model.lo.toFixed(2)}–${d.stars.committing.model.hi.toFixed(2)}` },
+          ]} />}>
+        <p>Raw numbers make it look like stars get the whistle: a foul on a star is missed <b>{Math.round((1 - ratio("disadvantaged")) * 100)}%</b> less often than a foul on anyone else.</p>
+        <p>But stars are involved in a different mix of fouls, and the league got better over time. Compare a star and a non-star on the <b>same kind of foul in the same season</b> and the difference is gone, whichever side of the foul the star is on.</p>
+      </Story>
+
+      <Story flip kicker="The players" title="Whose fouls go uncalled most"
+        figure={<>
+          <Bars title="Missed fouls they committed" unit="since 2015" format={(v) => String(v)} rows={got.map((p, i) => ({ label: p.player, value: p.missed, hot: i === 0, note: `of ${num(p.involved)}` }))} />
+          <Bars title="Missed fouls on them" unit="since 2015" format={(v) => String(v)} rows={didnt.map((p, i) => ({ label: p.player, value: p.missed, hot: i === 0, tone: "b", note: `of ${num(p.involved)}` }))} />
+        </>}>
+        <p><b>{got[0].player}</b> has had the most fouls go uncalled: {got[0].missed} of {num(got[0].involved)} graded. On the other end, <b>{didnt[0].player}</b> has had the most fouls on him missed ({didnt[0].missed}).</p>
+        <p>These are counts, so they favour players who are in a lot of close-game action. As a rate, {got[0].player}'s fouls go uncalled {pct(got[0].rate)} of the time.</p>
+      </Story>
+
+      <Checked
+        how={<>
+          <p>We looked at every graded foul where the players were matched to their season scoring. A <b>missed foul</b> is an incorrect non-call.</p>
+          <p>The like-for-like numbers come from one logistic regression: missed or not, explained by whether a star committed it, whether a star was fouled, the home side, the foul type and the season. Foul types with fewer than 200 graded calls are left out.</p>
+        </>}
+        limits={[
+          "Stars are defined by scoring only; a defensive star counts as a regular player.",
+          "Players are matched by name; a few with unusual spellings are dropped.",
+          "Only fouls are tested here, not violations.",
+        ]}
+      />
+    </>
   );
 }

@@ -19,8 +19,8 @@ the evidence, and you play with it to see why.
 | Glass box (the forecast's day boxes) | `#3f7bf0` → `#1a45b8` → `#102f8c`, same bevel |
 | Two sides (home/away, helped/hurt, up/down) | yellow `#ffe100` / sky `#2aa3dd`, always with a label or sign |
 
-Every page sits inside the homepage's TV picture: scanlines, the rolling tracking band,
-the vignette and the small jitter.
+Inner pages share the homepage's backdrop and fine scanlines, but not its tape furniture
+(crawl, tracking band, VCR display).
 
 ## Type
 - **Archivo**, black italic, uppercase: headlines in yellow with a heavy black
@@ -64,32 +64,34 @@ yellow-ruled title bar, like the forecast's day boxes.
 - Navigation stays hidden: one "7 Guide" button, bottom right, styled like the station
   bug. It opens a full-screen TV guide (it switches on like an old CRT) listing every
   channel: CH 00 the forecast, CH 01-08 the segments, each with what's on, and the
-  current one in yellow. Escape or a click outside closes it. Every page has an "Up
-  next" button, and the arrow keys still flip channels.
+  current one in yellow. Escape or a click outside closes it. Every page ends with a
+  "Coming up" card, and the arrow keys still flip channels.
   The arrow keys work on the homepage too: right goes to CH 01 from the week; with a
   day open they flip between days.
-- Inner channels (`components/Broadcast.tsx`, `broadcast.css`) reuse the homepage frame
-  exactly: swooshing backdrop, yellow outlined headline with the segment name above it,
-  the crawl with a red segment tag, the grey "Up next" button where "Full report" is, the
-  VCR display top right (each segment sets its own: LIVE, REVIEW, FINAL...), the small
-  print, and a tape glitch whenever the picture changes. Only the middle differs:
+- Inner channels (`components/Broadcast.tsx`, `broadcast.css`) are the same station as the
+  homepage (blue sky with swooshes, yellow outlined headlines, glass boxes, grey buttons,
+  VT323) but not a copy of it: no crawl, no bottom bar, no VCR display. Each page scrolls:
+  - **The segment** (first screen): CH number and segment name, a headline that states the
+    finding, one sentence, and the interactive graphic. "▼ The full report" at the bottom.
+  - **The report**: four stat tiles that roll up, one or two stories (a headline, a few
+    short paragraphs with real numbers, and a second graphic beside them), then "How we
+    checked" next to "Keep in mind" (method and caveats). Blocks slide in as they scroll
+    into view; bars grow, dots travel.
+  - **Coming up**: a card for the next segment with ◄ previous / Watch ► and the small print.
 
-  | CH | Segment | The graphic | What you do |
+  | CH | Segment | The graphic you play with | The report's second graphic |
   |---|---|---|---|
-  | 01 | Market watch | "Whistle Index" stock chart and quote board | It trades season by season on load; drag or arrow across to pick a season |
-  | 02 | Crime watch | Call types in a police lineup against a height wall | Rank by most likely to get away / most blown; pick a suspect for its rap sheet |
-  | 03 | Decision desk | Election results board, HOME vs AWAY, seasons as precincts | Switch race: regular season / playoffs; the board recounts and calls it |
-  | 04 | Replay center | Stars vs everyone else, raw ("call on the floor") | Go to the replay: it rewinds and the like-for-like gap closes |
-  | 05 | Tonight's draw | Lottery drum of referees, every ref on one line | Draw a ref (or pick one); their card rolls out and their dot lights up |
-  | 06 | Sports desk | Luck standings, all 30 teams; ★ beyond luck | Pick a team for its arena scoreboard and season record |
-  | 07 | Caught on tape | The latest blown calls played as a VHS tape, league wording as captions | ◄◄ ❚❚ ►►, filter missed / wrong calls, jump from the tape index |
-  | 08 | Teletext | Station text pages P801-805: sources, grades, pipeline, models, limits | Flips on its own; press 1-5 or a coloured key |
+  | 01 | Market watch | "Whistle Index" stock chart; trades season by season, drag to pick | Blown calls per game by season; regular vs playoffs |
+  | 02 | Crime watch | Call types in a police lineup; rank two ways, pick a suspect | Error rate by kind of call; by time left in the 4th |
+  | 03 | Decision desk | Election board HOME vs AWAY; switch regular season / playoffs | Home share split by who won; odds a home foul goes uncalled |
+  | 04 | Replay center | Stars vs everyone, raw; "go to the replay" closes the gap | Raw vs like-for-like for both sides; players with most missed fouls |
+  | 05 | Tonight's draw | Lottery drum of refs; draw or pick, card rolls out | Every ref raw vs adjusted: a funnel collapsing to average |
+  | 06 | Sports desk | Luck standings of 30 teams; pick one for its scoreboard | All teams by distance from luck, luck band shaded |
+  | 07 | Caught on tape | VHS tape of the latest late blown calls, captions typed out | What the clips were; who they helped |
+  | 08 | Teletext | Station text pages P801-805, auto-flipping, keys 1-5 | Six questions answered (table); the pipeline, step by step |
 
-  Rules every segment follows: the headline says the finding; at most one sentence
-  under it; the key number rolls in; there's something to press; no two share a layout;
-  only homepage colours and parts. Each fits one desktop screen (checked at 1440x810 and
-  1280x720; charts measure their box and size themselves). On phones (under 760px) the
-  page stacks and scrolls, and the crawl sits at the end.
+  Every number in the copy comes from the data at render time, so the nightly refresh keeps
+  the words true. Phones (under 760px) stack everything.
 
 ## Motion
 - Focal moment: the homepage forecast and its tape effects (CSS only).

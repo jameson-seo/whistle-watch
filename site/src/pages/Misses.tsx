@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { Broadcast, useGlitch } from "../components/Broadcast";
+import { Bars, Broadcast, Checked, Stats, Story, useGlitch } from "../components/Broadcast";
 import { useD } from "../components/Shell";
-import { type Miss } from "../data";
+import { type AllData, type Miss } from "../data";
 
 const clock = (s: number) => (s >= 60 ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : `0:${s.toFixed(1).padStart(4, "0")}`);
 const md = (iso: string) => { const [y, m, d] = iso.split("-"); return `${+m}/${+d}/${y.slice(2)}`; };
@@ -41,14 +41,9 @@ export function Misses() {
 
   return (
     <Broadcast
+      report={<Report d={d} missed={missed} />}
       title="Blown in the final 30 seconds"
       dek="The latest mistakes in games decided by three points or fewer, in the league's own words."
-      crawl={[
-        `${d.worst_misses.length} clips on this tape`,
-        `${missed} missed calls · ${d.worst_misses.length - missed} wrong calls`,
-        ...d.worst_misses.slice(0, 4).map((x) => `${x.matchup} ${md(x.game_date)}: ${x.call_type.replace(":", "")} with ${clock(x.clock_s)} left`),
-      ]}
-      osd={<>{playing ? "PLAY ►" : "PAUSE ❚❚"}<br /><span>{m ? md(m.game_date) : ""}</span></>}
     >
       <div className="tp">
         <section className="tp-screen bc-panel" aria-live="polite" aria-label="Now playing">
@@ -126,5 +121,48 @@ function Clip({ m }: { m: Miss }) {
         <span aria-hidden>{m.comment.slice(0, n)}{n < m.comment.length && <i>▌</i>}</span>
       </p>
     </div>
+  );
+}
+
+function Report({ d, missed }: { d: AllData; missed: number }) {
+  const all = d.worst_misses;
+  const n = all.length;
+  const dates = all.map((m) => m.game_date).sort();
+  const tight = all.filter((m) => m.clock_s <= 10).length;
+  const home = all.filter((m) => m.benefit_side === "home").length;
+  const away = all.filter((m) => m.benefit_side === "away").length;
+  const ot = all.filter((m) => m.period !== "Q4").length;
+  const kinds = Object.entries(all.reduce<Record<string, number>>((a, m) => { a[m.call_type] = (a[m.call_type] ?? 0) + 1; return a; }, {}))
+    .sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const name = (t: string) => { const [f, s] = t.split(": "); return s ? (f === "Foul" ? `${s} foul` : s) : t; };
+  return (
+    <>
+      <Stats items={[
+        { value: n, format: (v) => `${Math.round(v)}`, label: "Clips on this tape", note: `Blown calls from ${md(dates[0])} to ${md(dates[n - 1])}.` },
+        { value: (missed / n) * 100, format: (v) => `${Math.round(v)}%`, label: "were no-calls", note: `${missed} missed calls, ${n - missed} wrong whistles.` },
+        { value: tight, format: (v) => `${Math.round(v)}`, label: "with 10 seconds or less left", note: "When there's no time to make up for it." },
+        { value: ot, format: (v) => `${Math.round(v)}`, label: "in overtime", note: "The rest came in the fourth quarter." },
+      ]} />
+
+      <Story kicker="At the buzzer" title="What gets blown at the buzzer"
+        figure={<>
+          <Bars title="What the 60 clips were" unit="by call" format={(v) => String(v)} rows={kinds.map(([k, v], i) => ({ label: name(k), value: v, hot: i === 0 }))} />
+          <Bars title="Who they helped" format={(v) => String(v)} max={Math.max(home, away) * 1.1}
+            rows={[{ label: "Home team", value: home, tone: "a" }, { label: "Away team", value: away, tone: "b" }]} />
+        </>}>
+        <p>These are the most painful mistakes in the data: blown calls in the <b>last 30 seconds</b> of games decided by <b>three points or fewer</b>. Each one could have changed the result.</p>
+        <p>Most are whistles that never came: a foul nobody called, a travel nobody saw. In the clips, {home} helped the home team and {away} the away team; that lean is about what chance gives with only {home + away} calls (CH 03 tests it properly on thousands).</p>
+        <p>The captions are the league's own explanation from each report, word for word.</p>
+      </Story>
+
+      <Checked
+        how={<p>From every report we take the blown calls (incorrect calls and incorrect non-calls) with 30 seconds or less on the clock in the fourth quarter or overtime, in games that ended within three points. The tape plays the latest {n}, newest first, and updates each night.</p>}
+        limits={[
+          "\"Decided by three or fewer\" uses the final score, not the score when the call happened.",
+          "A blown call late doesn't mean it changed who won; the other team still had chances.",
+          "Wording is the league's; player names are as the report gives them.",
+        ]}
+      />
+    </>
   );
 }

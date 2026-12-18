@@ -4,7 +4,7 @@
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { num, useData } from "../data";
-import { blown, daySky, dow, gameSky, graded, md, SKY_NAME, tickerLines, type Sky } from "./forecastData";
+import { blown, dow, gameSky, graded, md, SKY_NAME, tickerLines, weekSkies, type Sky } from "./forecastData";
 import "./home.css";
 
 /** Clip-art weather: a smiling sun, puffy clouds, fat raindrops, a cartoon bolt. */
@@ -27,12 +27,15 @@ function ClipArt({ sky, small = false }: { sky: Sky; small?: boolean }) {
       )}
       {sky !== "clear" && (
         <path
+          className="cloud"
           d="M16 54 q-12 0 -12 -11 q0 -11 13 -11 q2 -14 17 -14 q12 0 16 10 q4 -3 9 -3 q12 0 12 13 q9 1 9 9 q0 7 -9 7 Z"
           fill={sky === "storm" ? "#8d96a8" : "#fff"} stroke="#000" strokeWidth="2.2"
         />
       )}
-      {sky === "rain" && [22, 38, 54].map((x) => <path key={x} d={`M${x} 58 q-4 6 0 9 q4 -3 0 -9`} fill="#2aa7ff" stroke="#000" strokeWidth="1.4" />)}
-      {sky === "storm" && <path d="M42 44 l-12 16 h9 l-6 10 l17 -18 h-9 l7 -8 Z" fill="#ffe100" stroke="#000" strokeWidth="2" />}
+      {(sky === "rain" || sky === "storm") && (sky === "rain" ? [22, 38, 54] : [20, 58]).map((x, i) => (
+        <path key={x} className="drop" style={{ animationDelay: `${i * -0.33}s` }} d={`M${x} 58 q-4 6 0 9 q4 -3 0 -9`} fill="#2aa7ff" stroke="#000" strokeWidth="1.4" />
+      ))}
+      {sky === "storm" && <path className="bolt" d="M42 44 l-12 16 h9 l-6 10 l17 -18 h-9 l7 -8 Z" fill="#ffe100" stroke="#000" strokeWidth="2" />}
     </svg>
   );
 }
@@ -45,6 +48,7 @@ export function Home() {
   const days = d.recent_days;
   const o = d.overview;
   const last = days[days.length - 1];
+  const skies = weekSkies(days);
 
   return (
     <div className="rt">
@@ -59,10 +63,10 @@ export function Home() {
         </header>
 
         <section className="rt-days" aria-label="Last seven days with graded games">
-          {days.map((day) => {
-            const sky = daySky(day);
+          {days.map((day, i) => {
+            const sky = skies[i];
             return (
-              <article key={day.date} className="rt-day">
+              <article key={day.date} className={`rt-day ${sky}`}>
                 <p className="dn">{dow(day.date)}</p>
                 <p className="dt">{md(day.date)}</p>
                 <ClipArt sky={sky} />
@@ -93,11 +97,8 @@ export function Home() {
 
         <div className="rt-bug" aria-hidden><b>7</b><span>Whistle<br />Watch</span></div>
         <p className="rt-osd" aria-hidden>PLAY ►<br /><span>SP 0:{String(new Date().getMinutes()).padStart(2, "0")}:14</span></p>
+        <p className="rt-legal">DATA: NBA LAST TWO MINUTE REPORTS · CH 7 IS FICTIONAL · NOT NBA-AFFILIATED</p>
         <div className="rt-fx" aria-hidden><i className="track" /></div>
-      </div>
-      <div className="rt-legal">
-        <p className="real"><b>Real data</b>Every game and call is from the NBA's official Last Two Minute reports.</p>
-        <p className="fake">"Channel 7 Whistle Watch" is a made-up station, just the look of this page. Not affiliated with the NBA.</p>
       </div>
     </div>
   );

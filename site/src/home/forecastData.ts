@@ -3,13 +3,21 @@ import type { Day } from "../data";
 import { clock } from "../data";
 
 export type Sky = "clear" | "partly" | "rain" | "storm";
-export const SKY_NAME: Record<Sky, string> = { clear: "Clear calls", partly: "Partly cloudy", rain: "Showers", storm: "Whistle storms" };
+export const SKY_NAME: Record<Sky, string> = { clear: "Sunny", partly: "Partly cloudy", rain: "Rain", storm: "Thunderstorms" };
 export const gameSky = (e: number): Sky => (e === 0 ? "clear" : e === 1 ? "partly" : e === 2 ? "rain" : "storm");
 export const blown = (day: Day) => day.games.reduce((a, g) => a + g.errors, 0);
 export const graded = (day: Day) => day.games.reduce((a, g) => a + g.graded, 0);
-export const daySky = (day: Day): Sky => {
-  const e = blown(day), avg = e / day.games.length;
-  return e === 0 ? "clear" : avg < 1.2 ? "partly" : avg < 1.8 ? "rain" : "storm";
+/** Each day's weather is ranked against the rest of the week: the day with the fewest blown
+ *  calls is sunny, the day with the most is a thunderstorm, and the days between go partly
+ *  cloudy then rain by where they fall in that range. */
+export const weekSkies = (days: Day[]): Sky[] => {
+  const b = days.map(blown);
+  const lo = Math.min(...b), hi = Math.max(...b);
+  if (hi === lo) return b.map(() => "partly");
+  return b.map((x) => {
+    const t = (x - lo) / (hi - lo);
+    return t === 0 ? "clear" : t === 1 ? "storm" : t < 0.5 ? "partly" : "rain";
+  });
 };
 export const short = (c: string) => c.replace(/^(Foul|Turnover|Violation|Instant Replay|Stoppage): /, "");
 

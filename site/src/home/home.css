@@ -71,13 +71,20 @@ body:has(.rt) { padding: 0; background: #0a1e6e; }
   background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 20, 0.55) 100%); }
 .rt-fx .track { position: absolute; left: 0; right: 0; height: 36px; background-image: var(--grain); opacity: 0.35; mix-blend-mode: screen; animation: rt-track 6s linear infinite; }
 @keyframes rt-track { from { top: -40px; } to { top: 100%; } }
-/* the small print sits off the broadcast: the real-data line is plain and solid, the station is
-   called out as made up in a quieter second line */
-.rt-legal { position: absolute; z-index: 11; left: 5vw; bottom: 0; height: 5vh; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
-.rt-legal p { margin: 0; font: 11px/1.2 Arial, sans-serif; white-space: nowrap; }
-.rt-legal .real { color: #fff; }
-.rt-legal .real b { margin-right: 7px; padding: 1px 5px; background: #fff; color: #001a66; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 10px; }
-.rt-legal .fake { color: rgba(255, 255, 255, 0.55); font-style: italic; }
+/* small print as VCR on-screen text, in the band under the crawl */
+.rt-legal { position: absolute; z-index: 4; left: 5vw; bottom: 0; height: 5vh; display: flex; align-items: center; margin: 0; font: 400 17px/1 "VT323", monospace; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.8); text-shadow: 2px 2px 0 #000; white-space: nowrap; }
+
+/* the weather moves: drops fall, clouds drift, the bolt flashes and the storm card flickers */
+.rt-art .drop { animation: rt-drop 1s linear infinite; }
+@keyframes rt-drop { 0% { transform: translateY(-6px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(8px); opacity: 0; } }
+.rt-art .cloud { animation: rt-drift 4s ease-in-out infinite alternate; }
+@keyframes rt-drift { to { transform: translateX(3px); } }
+.rt-art .bolt { animation: rt-bolt 3.2s steps(1) infinite; }
+@keyframes rt-bolt { 0%, 62%, 70%, 76%, 100% { opacity: 0; } 64%, 72% { opacity: 1; } }
+.rt-day.storm { animation: rt-flash 3.2s steps(1) infinite; }
+@keyframes rt-flash { 0%, 63%, 66%, 72%, 74%, 100% { filter: none; } 64%, 73% { filter: brightness(1.5); } }
+.rt-art.small .drop, .rt-art.small .cloud, .rt-art.small .bolt { animation: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .rt-art *, .rt-day.storm { animation: none !important; opacity: 1 !important; } }
 
 @media (max-height: 760px) and (min-width: 761px) { .rt-day ul { display: none; } .rt-title p { display: none; } }
 @media (max-width: 1100px) and (min-width: 761px) { .rt-title p { display: none; } .rt-day li { font-size: 10px; } }

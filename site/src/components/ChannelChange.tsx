@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { NAV } from "../claims";
+import { CHANNELS as NAV } from "../channels";
 
 /** Changing pages is a quick VHS flicker, kept short because it plays on every page: a few
  *  frames of tape static and tracking lines, a hard cut, a few frames of static off the new

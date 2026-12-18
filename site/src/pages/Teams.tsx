@@ -1,65 +1,97 @@
-import { DivergingChart } from "../charts/DivergingChart";
-import { CLAIMS } from "../claims";
-import { ClaimPage, useD } from "../components/Shell";
-import { num, pct, type PlayerRow } from "../data";
+import { useState, type CSSProperties } from "react";
+import { Broadcast, useGlitch, useRoll } from "../components/Broadcast";
+import { useD } from "../components/Shell";
+import { seasonLabel, type TeamTotal } from "../data";
 
+const WORDS = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
+const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : "0");
+
+/** CH 06, Sports desk: the luck standings. All 30 teams ranked by blown calls that helped
+ *  them minus ones that hurt them. Most sit inside what luck alone would do; the flagged
+ *  ones don't. Pick a team for its scoreboard and its season-by-season record. */
 export function Teams() {
   const d = useD();
-  const T = d.teams;
-  const rows = T.total.map((t) => ({
-    key: t.team, label: t.team, value: t.net,
-    tip: (
-      <>
-        <strong>{t.team}</strong>
-        <div>{t.net > 0 ? "+" : ""}{t.net} net ({t.for} mistakes helped, {t.against} hurt)</div>
-        <div className="tip-sub">{num(t.games)} audited games, {t.z > 0 ? "+" : ""}{t.z.toFixed(1)} standard deviations from a coin flip</div>
-      </>
-    ),
-  }));
-  const top = T.total[0], bottom = T.total[T.total.length - 1];
+  const t = d.teams;
+  const glitch = useGlitch();
+  const rows = [...t.total].sort((a, b) => b.net - a.net);
+  const [team, setTeam] = useState(rows[0].team);
+  const sel = rows.find((r) => r.team === team)!;
+  const maxNet = Math.max(...rows.map((r) => Math.abs(r.net)));
+  const out = rows.filter((r) => Math.abs(r.z) > 2);
+  const half = Math.ceil(rows.length / 2);
+  const pick = (x: string) => { if (x !== team) { setTeam(x); glitch(); } };
+
+  const col = (list: TeamTotal[], start: number) => (
+    <ol className="sd-col" start={start + 1}>
+      {list.map((r, i) => {
+        const flag = Math.abs(r.z) > 2;
+        return (
+          <li key={r.team} style={{ "--i": start + i } as CSSProperties}>
+            <button className={`sd-row${r.team === team ? " on" : ""}${flag ? " flag" : ""}`} aria-pressed={r.team === team} onClick={() => pick(r.team)}
+              aria-label={`${start + i + 1}. ${r.team}: net ${signed(r.net)}${flag ? ", beyond luck" : ""}`}>
+              <span className="sd-rk">{start + i + 1}</span>
+              <span className="sd-tm">{r.team}</span>
+              <span className="sd-bar"><i className={r.net >= 0 ? "up" : "dn"} style={{ width: `${(Math.abs(r.net) / maxNet) * 50}%` }} /></span>
+              <span className="sd-net">{signed(r.net)}</span>
+              <span className="sd-flag" aria-hidden>{flag ? "★" : ""}</span>
+            </button>
+          </li>
+        );
+      })}
+    </ol>
+  );
+
   return (
-    <ClaimPage
-      claim={CLAIMS[5]}
-      lede={<>Since 2015 it nearly evens out. {top.team} has come out {top.net} mistakes ahead and {bottom.team} {Math.abs(bottom.net)} behind, a little more spread than luck alone would give.</>}
-      wide={
-        <>
-          <div className="player-cols">
-            <Players title="Got away with it most" sub="Uncalled fouls they committed" rows={d.players.got_away_with} tone="pink" />
-            <Players title="Didn't get the call most" sub="Uncalled fouls against them" rows={d.players.didnt_get_the_call} tone="teal" />
-          </div>
-          <p className="aside page-aside">Player lists are counts: players who are on the floor late in close games pile up more of both.</p>
-        </>
-      }
+    <Broadcast
+      title={`Most teams' luck evens out. ${WORDS[out.length] ?? out.length} ${out.length === 1 ? "doesn't" : "don't"}.`}
+      dek={`Blown calls that helped minus ones that hurt, since 2015. Luck alone would push about ${Math.round(t.expected_beyond_2sd_by_chance)} team past the line; ${t.beyond_2sd} are.`}
+      crawl={[
+        ...out.map((r) => `${r.team} ${signed(r.net)} ★ beyond luck`),
+        `Luck alone would flag about ${t.expected_beyond_2sd_by_chance.toFixed(1)} teams`,
+        ...rows.slice(0, 3).map((r) => `${r.team}: ${r.for} helped, ${r.against} hurt`),
+      ]}
+      osd={<>FINAL ►<br /><span>STANDINGS</span></>}
     >
-      <div className="panel">
-        <h2 className="panel-title">Mistakes that helped minus mistakes that hurt, regular season</h2>
-        <DivergingChart row={Math.max(13, Math.min(18, Math.floor((window.innerHeight * 0.55) / rows.length)))} rows={rows} format={(v) => (v > 0 ? `+${v}` : `${v}`)} posLabel="helped" negLabel="hurt" />
+      <div className="sd">
+        <section className="sd-board bc-panel" aria-label="Luck standings">
+          <p className="bc-strip"><b>Luck standings</b><span>net blown calls · ★ beyond what luck explains</span></p>
+          <div className="sd-cols">
+            {col(rows.slice(0, half), 0)}
+            {col(rows.slice(half), half)}
+          </div>
+        </section>
+        <Scoreboard key={sel.team} r={sel} rank={rows.indexOf(sel) + 1} seasons={t.by_season.filter((s) => s.team === sel.team).sort((a, b) => a.season - b.season)} />
       </div>
-      <div className="notes">
-        <p>
-          If every mistake were a coin flip, about {T.expected_beyond_2sd_by_chance} of 30 teams would land more than two standard
-          deviations from zero by luck. {T.beyond_2sd} do. So some teams may really have had a slight edge, but no team is anywhere near
-          one bad call a game.
-        </p>
-      </div>
-    </ClaimPage>
+    </Broadcast>
   );
 }
 
-function Players({ title, sub, rows, tone }: { title: string; sub: string; rows: PlayerRow[]; tone: string }) {
+function Scoreboard({ r, rank, seasons }: { r: TeamTotal; rank: number; seasons: { season: number; net: number }[] }) {
+  const helped = useRoll(r.for, 900);
+  const hurt = useRoll(r.against, 900);
+  const flag = Math.abs(r.z) > 2;
+  const max = Math.max(4, ...seasons.map((s) => Math.abs(s.net)));
   return (
-    <div className={`panel player-panel tone-${tone}`}>
-      <h2 className="panel-title">{title}</h2>
-      <p className="panel-sub">{sub}</p>
-      <ol className="player-list">
-        {rows.slice(0, 8).map((r) => (
-          <li key={r.player}>
-            <span className="pl-name">{r.player}</span>
-            <span className="pl-n">{r.missed}</span>
-            <span className="pl-rate">{pct(r.rate)}</span>
-          </li>
+    <aside className="sd-score bc-glass" aria-live="polite">
+      <header className="sd-top">
+        <h2>{r.team}</h2>
+        <p className="vcr">#{rank} of 30</p>
+      </header>
+      <div className="sd-led">
+        <div><p>Helped</p><b>{Math.round(helped)}</b></div>
+        <div><p>Hurt</p><b>{Math.round(hurt)}</b></div>
+      </div>
+      <p className={`sd-verdict${flag ? " flag" : ""}`}>
+        Net {signed(r.net)} · {flag ? (r.net > 0 ? "★ Luckier than chance" : "★ Unluckier than chance") : "Within luck"}
+      </p>
+      <div className="sd-spark" aria-label="Net by season">
+        {seasons.map((s, i) => (
+          <span key={s.season} title={`${seasonLabel(s.season)}: ${signed(s.net)}`} style={{ "--i": i } as CSSProperties}>
+            <i className={s.net >= 0 ? "up" : "dn"} style={{ height: `${(Math.abs(s.net) / max) * 50}%` }} />
+            <em>'{String(s.season).slice(2)}</em>
+          </span>
         ))}
-      </ol>
-    </div>
+      </div>
+    </aside>
   );
 }

@@ -3,9 +3,9 @@
 ## Concept: Channel 7 Whistle Watch
 A late-90s local-news broadcast on a worn tape. The homepage is the weather segment
 (the extended whistle forecast); every inner page is another segment of the same
-show. Each claim page puts one fan claim "under review" and shows its ruling as a news
-bulletin box: **Overturned** (red, the data says the claim
-is wrong), **Call stands** (green), **Under review** (blue, a signal, not a verdict).
+show, and each one is a different kind of 90s news segment (market report, crime watch,
+election night...). The headline is the finding in plain words; the segment's graphic is
+the evidence, and you play with it to see why.
 "Channel 7" is a made-up station: no real network's name, logo or look.
 
 ## Tokens
@@ -15,11 +15,12 @@ is wrong), **Call stands** (green), **Under review** (blue, a signal, not a verd
 | Monitor (charts, tables, boxes) | `#12297a` → `#0a1d5e`, bevel `#a9c8ff` / `#06195a`, hard black drop shadow |
 | Text / secondary | `#ffffff` / `#c7d8ff`, with a black drop shadow |
 | Title yellow (headlines, active channel, crawl) | `#ffe100` |
-| Station red (logo, kicker, overturned) | `#d0001c` |
-| Chart series 1 / 2 | `#c98a00` / `#2aa3dd` on `#0a1d5e` (dataviz validator, dark, all pass) |
-| Diverging helped / hurt | `#2aa3dd` / `#e5582f` on `#0a1d5e` (all pass) |
+| Station red (logo, crawl tag, alerts) | `#d0001c` |
+| Glass box (the forecast's day boxes) | `#3f7bf0` → `#1a45b8` → `#102f8c`, same bevel |
+| Two sides (home/away, helped/hurt, up/down) | yellow `#ffe100` / sky `#2aa3dd`, always with a label or sign |
 
-Scanlines and a vignette sit over every page (`.tube`), like the homepage tape.
+Every page sits inside the homepage's TV picture: scanlines, the rolling tracking band,
+the vignette and the small jitter.
 
 ## Type
 - **Archivo**, black italic, uppercase: headlines in yellow with a heavy black
@@ -62,23 +63,33 @@ yellow-ruled title bar, like the forecast's day boxes.
   - Phones: title on top, the days scroll sideways.
 - Navigation stays hidden: one "7 Guide" button, bottom right, styled like the station
   bug. It opens a full-screen TV guide (it switches on like an old CRT) listing every
-  channel: CH 00 the forecast, CH 01-08 the chapters, each with what's on (the claim
-  itself for challenges) and the current one in yellow. Escape or a click outside closes it. Every page ends with a
-  "Next on Whistle Watch" button, and the arrow keys still flip channels.
+  channel: CH 00 the forecast, CH 01-08 the segments, each with what's on, and the
+  current one in yellow. Escape or a click outside closes it. Every page has an "Up
+  next" button, and the arrow keys still flip channels.
   The arrow keys work on the homepage too: right goes to CH 01 from the week; with a
   day open they flip between days.
-- Claim pages are one fixed screen each, like the homepage: nothing scrolls on a desktop
-  (checked at 1440x900 and 1280x720). Kicker on top, the answer and evidence in the middle, "Next on
-  Whistle Watch" and the VCR small print along the bottom (no footer on these screens).
-  Sizes lean on vh so the screen fits.
-  - Left: the claim, the ruling box, the short answer, and "How we checked".
-  - Right: the evidence on a monitor, one graphic at a time with ◄ ► ("Graphic 1 of
-    3"). Small print (".aside") rides with the graphic before it. Long charts (all refs,
-    all 30 teams, call types) size their rows from the window height.
-  - There's no guessing for now: an earlier version had visitors call each claim first,
-    in six different segment layouts, but none of them looked right, so it was taken out.
-  - Phones and short windows (under 900px wide or 560px tall) turn the screen into a
-    normal scrolling page with everything stacked.
+- Inner channels (`components/Broadcast.tsx`, `broadcast.css`) reuse the homepage frame
+  exactly: swooshing backdrop, yellow outlined headline with the segment name above it,
+  the crawl with a red segment tag, the grey "Up next" button where "Full report" is, the
+  VCR display top right (each segment sets its own: LIVE, REVIEW, FINAL...), the small
+  print, and a tape glitch whenever the picture changes. Only the middle differs:
+
+  | CH | Segment | The graphic | What you do |
+  |---|---|---|---|
+  | 01 | Market watch | "Whistle Index" stock chart and quote board | It trades season by season on load; drag or arrow across to pick a season |
+  | 02 | Crime watch | Call types in a police lineup against a height wall | Rank by most likely to get away / most blown; pick a suspect for its rap sheet |
+  | 03 | Decision desk | Election results board, HOME vs AWAY, seasons as precincts | Switch race: regular season / playoffs; the board recounts and calls it |
+  | 04 | Replay center | Stars vs everyone else, raw ("call on the floor") | Go to the replay: it rewinds and the like-for-like gap closes |
+  | 05 | Tonight's draw | Lottery drum of referees, every ref on one line | Draw a ref (or pick one); their card rolls out and their dot lights up |
+  | 06 | Sports desk | Luck standings, all 30 teams; ★ beyond luck | Pick a team for its arena scoreboard and season record |
+  | 07 | Caught on tape | The latest blown calls played as a VHS tape, league wording as captions | ◄◄ ❚❚ ►►, filter missed / wrong calls, jump from the tape index |
+  | 08 | Teletext | Station text pages P801-805: sources, grades, pipeline, models, limits | Flips on its own; press 1-5 or a coloured key |
+
+  Rules every segment follows: the headline says the finding; at most one sentence
+  under it; the key number rolls in; there's something to press; no two share a layout;
+  only homepage colours and parts. Each fits one desktop screen (checked at 1440x810 and
+  1280x720; charts measure their box and size themselves). On phones (under 760px) the
+  page stacks and scrolls, and the crawl sits at the end.
 
 ## Motion
 - Focal moment: the homepage forecast and its tape effects (CSS only).
@@ -89,7 +100,9 @@ yellow-ruled title bar, like the forecast's day boxes.
   news bumper wipe (hard on the eyes), a blue "up next" card (slow, looked modern). Every
   internal link, the guide, "Full report" and the arrow keys go through it; browser
   back/forward get the second half.
-- Supporting motion (CSS): the ruling box wipes in; chart bars grow once.
+- Supporting motion: each segment's graphic builds in once (bars rise, the line trades, the
+  drum spins), key numbers roll (`useRoll`), and changing what's on screen flashes the
+  tape glitch (`useGlitch`).
 - Everything respects `prefers-reduced-motion` so it turns off cleanly.
 - With reduced motion on, every animation is removed and the final state shows
   immediately.

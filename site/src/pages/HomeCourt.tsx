@@ -1,57 +1,91 @@
-import { IntervalChart } from "../charts/IntervalChart";
-import { CLAIMS } from "../claims";
-import { ClaimPage, useD } from "../components/Shell";
-import { num, pct, pval } from "../data";
+import { useState } from "react";
+import { Broadcast, useGlitch, useRoll } from "../components/Broadcast";
+import { useD } from "../components/Shell";
+import { num, pct, seasonLabel } from "../data";
 
+type Race = "regular" | "playoffs";
+
+/** CH 03, Decision desk: election night. Every blown call that helped one side is a vote
+ *  for HOME or AWAY. Switch races between the regular season and the playoffs and the
+ *  results board recounts. */
 export function HomeCourt() {
   const d = useD();
   const h = d.home_bias;
-  const rob = h.robustness_by_result;
-  const cell = (po: boolean, won: boolean) => rob.find((r) => r.playoff === po && r.home_won === won)!;
-  const liftLost = cell(true, false).rate - cell(false, false).rate;
-  const liftWon = cell(true, true).rate - cell(false, true).rate;
+  const glitch = useGlitch();
+  const [race, setRace] = useState<Race>("regular");
+  const r = race === "regular" ? h.regular_season : h.playoffs;
+  const home = useRoll(r.rate * 100, 1100);
+  const homeVotes = useRoll(r.k, 1100);
+  const awayVotes = useRoll(r.n - r.k, 1100);
+  const clear = r.lo > 0.5 || r.hi < 0.5; // the 95% range doesn't include an even split
+  const call = clear ? (r.rate > 0.5 ? "Home" : "Away") : null;
 
-  const rows = [
-    { key: "rs", label: "Regular season", r: h.regular_season, hl: false },
-    { key: "po", label: "Playoffs", r: h.playoffs, hl: true },
-    ...rob.map((r) => ({
-      key: `${r.playoff}${r.home_won}`,
-      label: `${r.playoff ? "Playoffs" : "Regular"}, home ${r.home_won ? "won" : "lost"}`,
-      r,
-      hl: r.playoff,
-    })),
-  ].map(({ key, label, r, hl }) => ({
-    key, label, value: r.rate, lo: r.lo, hi: r.hi, highlight: hl,
-    tip: (
-      <>
-        <strong>{label}</strong>
-        <div>{pct(r.rate)} of mistakes helped the home team</div>
-        <div className="tip-sub">{num(r.k)} of {num(r.n)} errors, 95% interval {pct(r.lo)}–{pct(r.hi)}</div>
-      </>
-    ),
-  }));
+  const pickRace = (x: Race) => {
+    if (x === race) return;
+    setRace(x);
+    glitch();
+  };
 
   return (
-    <ClaimPage
-      claim={CLAIMS[2]}
-      lede={<>Not in the regular season: {pct(h.regular_season.rate)} of mistakes help the home team, a coin flip. In the playoffs it's {pct(h.playoffs.rate)}, and that gap is hard to explain by chance ({pval(h.playoffs.p_value_vs_regular)}).</>}
+    <Broadcast
+      title="Home court only shows up in the playoffs"
+      dek="Every blown call that helped one team counts as a vote. Who got the votes?"
+      crawl={[
+        `Regular season: home ${pct(h.regular_season.rate)} · away ${pct(1 - h.regular_season.rate)} · too close to call`,
+        `Playoffs: home ${pct(h.playoffs.rate)} · away ${pct(1 - h.playoffs.rate)}`,
+        `${num(h.errors_with_side)} blown calls counted`,
+        ...h.by_season.map((s) => `${seasonLabel(s.season)}: home ${pct(s.rate, 0)}`),
+      ]}
+      osd={<>● LIVE<br /><span>RESULTS</span></>}
     >
-      <div className="panel">
-        <h2 className="panel-title">Share of mistakes that helped the home team</h2>
-        <IntervalChart rows={rows} reference={0.5} referenceLabel="50%: no edge" format={(v) => pct(v, 0)} domain={[0.35, 0.75]} labelWidth={170} />
+      <div className="dd">
+        <div className="dd-races" role="radiogroup" aria-label="Race">
+          {(["regular", "playoffs"] as const).map((x) => (
+            <button key={x} className="bb" role="radio" aria-checked={race === x} onClick={() => pickRace(x)}>
+              {x === "regular" ? "Regular season" : "Playoffs"}
+            </button>
+          ))}
+          <p className="dd-count vcr">{num(r.n)} calls counted · 100% reporting</p>
+        </div>
+
+        <section className="dd-board" aria-live="polite" aria-label={`${race}: home ${pct(r.rate)}, away ${pct(1 - r.rate)}`}>
+          <div className={`dd-side home bc-glass${call === "Home" ? " won" : ""}`}>
+            <p className="dd-name">Home</p>
+            <p className="big-num">{home.toFixed(1)}<small>%</small></p>
+            <p className="dd-votes">{num(Math.round(homeVotes))} calls</p>
+            {call === "Home" && <p className="dd-check" key={race}>✓ Projected</p>}
+          </div>
+
+          <div className="dd-mid">
+            <p className={`dd-call${call ? " in" : ""}`} key={race}>{call ? `Edge: ${call.toLowerCase()} team` : "Too close to call"}</p>
+            <div className="dd-bar">
+              <span className="home" style={{ width: `${home}%` }} />
+              <span className="away" />
+              <i className="dd-half"><b>50%</b></i>
+            </div>
+            <p className="dd-range vcr">Likely range {pct(r.lo)} – {pct(r.hi)} for home</p>
+          </div>
+
+          <div className={`dd-side away bc-glass${call === "Away" ? " won" : ""}`}>
+            <p className="dd-name">Away</p>
+            <p className="big-num">{(100 - home).toFixed(1)}<small>%</small></p>
+            <p className="dd-votes">{num(Math.round(awayVotes))} calls</p>
+            {call === "Away" && <p className="dd-check" key={race}>✓ Projected</p>}
+          </div>
+        </section>
+
+        <section className="dd-map bc-panel" aria-label="Home share of blown calls, season by season">
+          <p className="bc-strip"><b>By season</b><span>home share, all games</span></p>
+          <ol>
+            {h.by_season.map((s, i) => (
+              <li key={s.season} style={{ animationDelay: `${0.4 + i * 0.06}s` }} className={s.rate > 0.5 ? "h" : "a"} title={`${seasonLabel(s.season)}: home ${pct(s.rate)}`}>
+                <b>{pct(s.rate, 0)}</b>
+                <span>'{String(s.season).slice(2)}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
       </div>
-      <div className="notes">
-        <p>
-          Playoff home teams are usually the better seed, so the bottom four rows compare like with like: games the home team won, and
-          games it lost. In both, playoff home teams get a bigger share than regular-season home teams in the same spot (+{(liftLost * 100).toFixed(0)} points
-          when they lost, +{(liftWon * 100).toFixed(0)} when they won), though for teams that won the gap is within the noise.
-        </p>
-        <p className="aside">
-          Mistakes tend to favour the team that ends up losing (they're one reason it stayed close), which is why each group is
-          compared with its own regular-season group rather than with 50%. With {num(h.playoffs.n)} playoff errors and several tests on this
-          site, this is a lead worth watching, not a verdict.
-        </p>
-      </div>
-    </ClaimPage>
+    </Broadcast>
   );
 }

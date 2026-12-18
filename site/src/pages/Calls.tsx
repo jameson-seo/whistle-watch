@@ -1,44 +1,106 @@
-import { BarChart } from "../charts/BarChart";
-import { Legend } from "../charts/core";
-import { CLAIMS } from "../claims";
-import { ClaimPage, useD } from "../components/Shell";
-import { num, pct } from "../data";
+import { useState, type CSSProperties } from "react";
+import { Broadcast, useGlitch, useRoll } from "../components/Broadcast";
+import { useD } from "../components/Shell";
+import { num, pct, type CallTypeRow } from "../data";
 
+/** "Shooting foul", "Traveling", "Lane violation": what a call type is called out loud. */
+export const callName = (r: { family: string; subtype: string }) =>
+  r.family === "Foul" ? `${r.subtype} foul` : r.family === "Violation" ? `${r.subtype} violation` : r.subtype;
+
+type Mode = "rate" | "count";
+const MODES: { id: Mode; label: string; wall: string }[] = [
+  { id: "rate", label: "Most likely to get away", wall: "% of the time it was blown" },
+  { id: "count", label: "Most blown calls", wall: "blown calls since 2015" },
+];
+
+/** CH 02, Crime watch: call types in a police lineup, standing against the height wall.
+ *  Switch between the calls most likely to get away and the ones that got away most often;
+ *  pick a suspect to read its rap sheet. */
 export function Calls() {
   const d = useD();
-  const trav = d.call_types.find((c) => c.subtype === "Traveling");
-  const fouls = d.call_types.filter((c) => c.family === "Foul");
-  const foulRate = fouls.reduce((a, c) => a + c.k, 0) / fouls.reduce((a, c) => a + c.n, 0);
-  const rows = d.call_types.slice(0, 14).map((r) => ({
-    key: `${r.family}${r.subtype}`,
-    label: r.subtype ?? r.family,
-    value: r.rate,
-    muted: r.family !== "Foul",
-    tip: (
-      <>
-        <strong>{r.family}: {r.subtype}</strong>
-        <div>{pct(r.rate)} graded wrong ({pct(r.lo)}–{pct(r.hi)})</div>
-        <div className="tip-sub">{num(r.missed_calls)} missed, {num(r.bad_calls)} wrongly called, {num(r.n)} graded</div>
-      </>
-    ),
-  }));
+  const glitch = useGlitch();
+  const [mode, setMode] = useState<Mode>("rate");
+  const [pick, setPick] = useState(0);
+  const pool = d.call_types.filter((r) => r.n >= 150);
+  const lineup = [...pool].sort((a, b) => (mode === "rate" ? b.rate - a.rate : b.k - a.k)).slice(0, 6);
+  const val = (r: CallTypeRow) => (mode === "rate" ? r.rate : r.k);
+  const top = mode === "rate" ? 0.6 : Math.ceil(val(lineup[0]) / 400) * 400;
+  const lines = Array.from({ length: 7 }, (_, i) => (top / 6) * i);
+  const sel = lineup[Math.min(pick, lineup.length - 1)];
+  const missedShare = d.overview.missed_call_share;
+
+  const change = (m: Mode) => {
+    if (m === mode) return;
+    setMode(m);
+    setPick(0);
+    glitch();
+  };
+
   return (
-    <ClaimPage
-      claim={CLAIMS[1]}
-      lede={<>Fouls, mostly. Fouls are graded wrong {pct(foulRate)} of the time. Violations aren't: {trav ? pct(trav.rate, 0) : "a large share"} of reviewed travels went uncalled.</>}
+    <Broadcast
+      title="Most blown calls are no-calls"
+      dek={`${pct(missedShare, 0)} of the late-game mistakes were fouls and violations the refs let slide.`}
+      crawl={[
+        `${pct(missedShare, 0)} of blown calls were missed whistles`,
+        ...[...pool].sort((a, b) => b.rate - a.rate).slice(0, 6).map((r) => `${callName(r)}: blown ${pct(r.rate, 0)} of the time`),
+        `Shooting fouls: ${num(pool.find((r) => r.subtype === "Shooting")?.k ?? 0)} blown calls, the most of any call`,
+      ]}
     >
-      <div className="panel">
-        <h2 className="panel-title">Share graded wrong, the 14 most-missed call types</h2>
-        <Legend items={[{ label: "Fouls", color: "var(--c1)" }, { label: "Violations and turnovers", color: "var(--c2)" }]} />
-        <BarChart row={Math.max(22, Math.min(28, Math.floor((window.innerHeight * 0.5) / rows.length)))} rows={rows} format={(v) => pct(v, 0)} max={Math.ceil(Math.max(...rows.map((r) => r.value)) * 10) / 10} />
+      <div className="lu">
+        <section className="lu-room bc-panel" aria-label="The lineup">
+          <header className="bc-strip lu-head">
+            <b>Most wanted</b>
+            <div className="lu-modes" role="radiogroup" aria-label="Rank the lineup by">
+              {MODES.map((m) => (
+                <button key={m.id} className="bb" role="radio" aria-checked={mode === m.id} onClick={() => change(m.id)}>{m.label}</button>
+              ))}
+            </div>
+          </header>
+          <div className="lu-wall">
+            {lines.map((v, i) => (
+              <p key={i} className="lu-line" style={{ bottom: `${(i / 6) * 100}%` }}>
+                <span>{mode === "rate" ? `${Math.round(v * 100)}%` : num(Math.round(v))}</span>
+              </p>
+            ))}
+            <p className="lu-unit">{MODES.find((m) => m.id === mode)!.wall}</p>
+            <ol className="lu-row" key={mode}>
+              {lineup.map((r, i) => (
+                <li key={r.family + r.subtype} style={{ "--i": i } as CSSProperties}>
+                  <button className={`lu-suspect${i === pick ? " on" : ""}`} aria-pressed={i === pick} onClick={() => setPick(i)}
+                    aria-label={`Number ${i + 1}: ${callName(r)}, ${mode === "rate" ? pct(r.rate, 0) + " blown" : num(r.k) + " blown calls"}`}>
+                    <span className="lu-val">{mode === "rate" ? pct(r.rate, 0) : num(r.k)}</span>
+                    <span className="lu-body" style={{ height: `${(val(r) / top) * 100}%` }} />
+                    <span className="lu-card"><b>{i + 1}</b>{callName(r)}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+        <RapSheet r={sel} n={lineup.indexOf(sel) + 1} key={sel.family + sel.subtype + mode} />
       </div>
-      <div className="notes">
-        <p>
-          Lane violations, defensive three-seconds, travels and five-second inbounds are graded as missed far more often than any foul.
-          These aren't hard to see on video. Late in close games, refs mostly let them go, and the league's own reviewers mark that as an error.
-        </p>
-        <p className="aside">Nearly all of these errors are missed calls, not wrong whistles. Call types with at least 150 graded plays.</p>
+    </Broadcast>
+  );
+}
+
+function RapSheet({ r, n }: { r: CallTypeRow; n: number }) {
+  const per100 = useRoll(r.rate * 100, 700);
+  const missed = r.missed_calls / Math.max(1, r.k);
+  return (
+    <aside className="lu-sheet bc-glass" aria-live="polite">
+      <p className="lu-no">Suspect #{n} · {r.family}</p>
+      <h2>{callName(r)}</h2>
+      <p className="big-num">{Math.round(per100)}<small> in 100</small></p>
+      <p className="lu-cap">times it was graded, the refs got it wrong</p>
+      <dl className="lu-facts">
+        <div><dt>Times graded</dt><dd>{num(r.n)}</dd></div>
+        <div><dt>Blown</dt><dd>{num(r.k)}</dd></div>
+      </dl>
+      <div className="lu-split" aria-label={`${pct(missed, 0)} let slide, ${pct(1 - missed, 0)} called when it wasn't there`}>
+        <span style={{ flexGrow: r.missed_calls }} />
+        <span style={{ flexGrow: r.bad_calls }} />
       </div>
-    </ClaimPage>
+      <p className="lu-key"><i className="y" />Let slide {num(r.missed_calls)}<i className="r" />Called wrong {num(r.bad_calls)}</p>
+    </aside>
   );
 }

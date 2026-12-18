@@ -1,47 +1,26 @@
-import { Children, createContext, Fragment, isValidElement, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { CLAIMS, NAV, ORDER, type Claim, type Ruling } from "../claims";
+import { CHANNELS, ORDER, pad } from "../channels";
 import { useData, type AllData } from "../data";
 import { useChannel } from "./ChannelChange";
-
 
 const DataCtx = createContext<AllData | null>(null);
 export const useD = () => useContext(DataCtx)!;
 
+/** Every inner page is a full-screen Broadcast segment; the shell only supplies the data
+ *  and the channel guide. */
 export function Shell() {
   const data = useData();
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  // a challenge is one fixed screen with its own "next on" bar, like the homepage
-  const screen = CLAIMS.some((c) => `/${c.path}` === pathname);
-
   return (
     <DataCtx.Provider value={data}>
-      <a className="skip" href="#content">Skip to content</a>
-      <main id="content">{data ? <><Outlet />{!screen && <NextUp />}</> : <p className="loading">Pulling the reports…</p>}</main>
-      <div className="tube" aria-hidden />
-      {data && !screen && (
-        <footer className="foot">
-          Last Two Minute reports through {data.overview.last_game_date}, from official.nba.com and the{" "}
-          <a href="https://github.com/atlhawksfanatic/L2M">atlhawksfanatic/L2M</a> archive (MIT). Player stats and some crews:
-          Basketball-Reference. Not affiliated with the NBA.
-        </footer>
-      )}
+      {data ? <Outlet /> : <div className="rt"><p className="bc-loading">Tuning in…</p></div>}
       {data && <Nav />}
     </DataCtx.Provider>
   );
 }
 
-const labelOf = (path: string) => NAV.find((n) => n.path === path)?.nav ?? "Home";
-
-const pad = (n: number) => String(n).padStart(2, "0");
-
-/** Navigation stays out of the way: one "Guide" button, bottom right, styled like the
- *  station bug. It opens a full-screen TV guide listing every channel (chapter) with
- *  what's on; pick one to jump there. Escape or a click outside closes it. The arrow keys
- *  still flip channels, and each page ends with a "next on" link. */
+/** One "Guide" button where the station bug sits. It opens a full-screen TV guide; the
+ *  arrow keys flip channels. */
 function Nav() {
   const { pathname } = useLocation();
   const go = useChannel();
@@ -61,7 +40,7 @@ function Nav() {
         return;
       }
       const t = e.target as HTMLElement;
-      if (open || e.altKey || e.ctrlKey || e.metaKey || t.closest?.("input, textarea, select, button[role=radio], [role=tab]")) return;
+      if (open || e.altKey || e.ctrlKey || e.metaKey || t.closest?.("input, textarea, select, [role=slider], [role=tab]")) return;
       if (e.key === "ArrowRight" && next) go(next);
       if (e.key === "ArrowLeft") go(prev);
     };
@@ -80,7 +59,7 @@ function Nav() {
   );
 }
 
-/** The TV guide: every channel with its title and what's on. */
+/** The TV guide: every channel with its segment and what's on. */
 function Guide({ here, close }: { here: string; close: () => void }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -88,10 +67,7 @@ function Guide({ here, close }: { here: string; close: () => void }) {
   }, []);
   const rows = [
     { path: "", n: "00", name: "Extended forecast", what: "This week's blown calls, day by day." },
-    ...NAV.map((n, j) => {
-      const c = CLAIMS.find((x) => x.path === n.path);
-      return { path: n.path, n: pad(j + 1), name: n.nav, what: c ? `"${c.claim}"` : n.path === "misses" ? "The latest late-game mistakes, in the league's own words." : "Where the data comes from and how it was tested." };
-    }),
+    ...CHANNELS.map((c, j) => ({ path: c.path, n: pad(j + 1), name: c.show, what: c.what })),
   ];
   return (
     <div className="gd-backdrop" onPointerDown={(e) => e.target === e.currentTarget && close()}>
@@ -114,115 +90,5 @@ function Guide({ here, close }: { here: string; close: () => void }) {
         <p className="gd-foot">◄ ► on your keyboard flips channels · Esc closes</p>
       </div>
     </div>
-  );
-}
-
-/** "Next on Whistle Watch": the way forward at the end of every page. */
-function NextUp() {
-  const { pathname } = useLocation();
-  const i = ORDER.indexOf(pathname.replace(/^\//, ""));
-  if (i < 0) return null;
-  const n = i + 1 < ORDER.length ? { path: `/${ORDER[i + 1]}`, label: `CH ${pad(i + 2)} ${labelOf(ORDER[i + 1])}` } : { path: "/", label: "CH 00 Extended forecast" };
-  return (
-    <div className="next-up">
-      <span>Next on Whistle Watch</span>
-      <Link to={n.path} className="btn next-btn">{n.label} ►</Link>
-    </div>
-  );
-}
-
-/** Small mono slug above each headline ("Challenge 4 of 6"). */
-function Kicker({ children }: { children: ReactNode }) {
-  return (
-    <p className="kicker">{children}</p>
-  );
-}
-
-const RULING_TEXT: Record<Ruling, string> = {
-  Incorrect: "Overturned",
-  Correct: "Call stands",
-  "Under review": "Under review",
-};
-
-export function Stamp({ ruling, big = false }: { ruling: Ruling; big?: boolean }) {
-  const cls = ruling === "Incorrect" ? "no" : ruling === "Correct" ? "yes" : "maybe";
-  return (
-    <span className={`ruling ${cls}${big ? " big" : ""}`}>
-      <span className="ruling-text">{RULING_TEXT[ruling]}</span>
-    </span>
-  );
-}
-
-/** Frame for every claim page: one fixed screen, like the homepage, so nothing scrolls on
- *  a desktop. The claim, the ruling, the short answer and how we checked sit on the left;
- *  the evidence plays on a monitor on the right, one graphic at a time. */
-export function ClaimPage({ claim, lede, wide, children }: { claim: Claim; lede: ReactNode; wide?: ReactNode; children: ReactNode }) {
-  const d = useD();
-  const n = CLAIMS.indexOf(claim) + 1;
-  return (
-    <article className={`cp fmt-${claim.path}`}>
-      <div className="cp-top">
-        <Kicker>CH {pad(n)} · Challenge {n} of {CLAIMS.length}</Kicker>
-      </div>
-      <div className="cp-body">
-        <div className="cp-after">
-          <div className="cp-say">
-            <h1 className="cp-claim">{claim.claim}</h1>
-            <Stamp ruling={claim.ruling(d)} big />
-            <p className="lede">{lede}</p>
-            <h2 className="cp-tag">How we checked</h2>
-            <p className="cp-checked">{claim.checked}</p>
-          </div>
-          <Monitor>{children}{wide}</Monitor>
-        </div>
-      </div>
-      <div className="cp-bottom">
-        <NextUp />
-        <p className="cp-legal">Data: NBA Last Two Minute reports · Ch 7 is fictional · Not NBA-affiliated</p>
-      </div>
-    </article>
-  );
-}
-
-/** The evidence, one graphic at a time, flipped with ◄ ►. A trailing small-print line
- *  (".aside") rides along with the graphic before it. */
-function Monitor({ children }: { children: ReactNode }) {
-  const flat: ReactNode[] = [];
-  Children.toArray(children).forEach((c) => {
-    if (isValidElement<{ children?: ReactNode }>(c) && c.type === Fragment) flat.push(...Children.toArray(c.props.children));
-    else flat.push(c);
-  });
-  const slides: ReactNode[][] = [];
-  flat.forEach((c) => {
-    const cls = isValidElement<{ className?: string }>(c) ? c.props.className ?? "" : "";
-    if (/\baside\b/.test(cls) && slides.length) slides[slides.length - 1].push(c);
-    else slides.push([c]);
-  });
-  const [at, setAt] = useState(0);
-  const i = Math.min(at, slides.length - 1);
-  return (
-    <section className="cp-monitor" aria-label="The evidence">
-      <div className="cp-slide" key={i}>{slides[i]}</div>
-      {slides.length > 1 && (
-        <div className="cp-flip">
-          <button className="btn" onClick={() => setAt(i - 1)} disabled={i === 0} aria-label="Previous graphic">◄</button>
-          <span>Graphic {i + 1} of {slides.length}</span>
-          <button className="btn" onClick={() => setAt(i + 1)} disabled={i === slides.length - 1} aria-label="Next graphic">►</button>
-        </div>
-      )}
-    </section>
-  );
-}
-
-export function PlainPage({ path, title, lede, children }: { path?: string; title: string; lede: ReactNode; children: ReactNode }) {
-  return (
-    <article className="page">
-      <header className="claim-head plain">
-        <Kicker>{path ? `CH ${pad(ORDER.indexOf(path) + 1)} · ${labelOf(path)}` : "Extra"}</Kicker>
-        <h1>{title}</h1>
-        <p className="lede solo">{lede}</p>
-      </header>
-      {children}
-    </article>
   );
 }

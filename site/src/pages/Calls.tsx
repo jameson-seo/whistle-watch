@@ -30,7 +30,7 @@ export function Calls() {
       <div className="panel">
         <h2 className="panel-title">Share graded wrong, the 14 most-missed call types</h2>
         <Legend items={[{ label: "Fouls", color: "var(--c1)" }, { label: "Violations and turnovers", color: "var(--c2)" }]} />
-        <BarChart rows={rows} format={(v) => pct(v, 0)} max={Math.ceil(Math.max(...rows.map((r) => r.value)) * 10) / 10} />
+        <BarChart row={Math.max(22, Math.min(28, Math.floor((window.innerHeight * 0.5) / rows.length)))} rows={rows} format={(v) => pct(v, 0)} max={Math.ceil(Math.max(...rows.map((r) => r.value)) * 10) / 10} />
       </div>
       <div className="notes">
         <p>

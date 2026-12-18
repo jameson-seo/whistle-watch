@@ -1,6 +1,6 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { Children, createContext, Fragment, isValidElement, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { CLAIMS, NAV, ORDER, type Claim, type Ruling } from "../claims";
 import { useData, type AllData } from "../data";
@@ -19,13 +19,15 @@ export function Shell() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+  // a challenge is one fixed screen with its own "next on" bar, like the homepage
+  const screen = CLAIMS.some((c) => `/${c.path}` === pathname);
 
   return (
     <DataCtx.Provider value={data}>
       <a className="skip" href="#content">Skip to content</a>
-      <main id="content">{data ? <><Outlet /><NextUp /></> : <p className="loading">Pulling the reports…</p>}</main>
+      <main id="content">{data ? <><Outlet />{!screen && <NextUp />}</> : <p className="loading">Pulling the reports…</p>}</main>
       <div className="tube" aria-hidden />
-      {data && (
+      {data && !screen && (
         <footer className="foot">
           Last Two Minute reports through {data.overview.last_game_date}, from official.nba.com and the{" "}
           <a href="https://github.com/atlhawksfanatic/L2M">atlhawksfanatic/L2M</a> archive (MIT). Player stats and some crews:
@@ -162,9 +164,11 @@ export function Stamp({ ruling, big = false }: { ruling: Ruling; big?: boolean }
   );
 }
 
-/** Frame for every claim page. Each airs in its own segment format (Formats.tsx); the
- *  visitor reads the briefing and makes the call first, and only then do the ruling, the
- *  explanation and the charts take the choices' place. */
+/** Frame for every claim page: one fixed screen, like the homepage, so nothing scrolls on
+ *  a desktop. Before the call it airs in the claim's own segment format (Formats.tsx):
+ *  the claim, a short briefing and the three choices. After the call the screen switches
+ *  to the ruling and answer on the left and the evidence on a monitor on the right, one
+ *  graphic at a time. */
 export function ClaimPage({ claim, lede, wide, children }: { claim: Claim; lede: ReactNode; wide?: ReactNode; children: ReactNode }) {
   const d = useD();
   const page = useRef<HTMLElement>(null);
@@ -173,6 +177,7 @@ export function ClaimPage({ claim, lede, wide, children }: { claim: Claim; lede:
   const ruling = claim.ruling(d);
   const right = guess === ANSWER[ruling];
   const n = CLAIMS.indexOf(claim) + 1;
+  const Format = FORMATS[claim.path];
 
   const choose = (g: Guess) => {
     saveGuess(claim.path, g);
@@ -185,30 +190,70 @@ export function ClaimPage({ claim, lede, wide, children }: { claim: Claim; lede:
     page.current?.querySelector<HTMLElement>(".verdict-line")?.focus({ preventScroll: true });
     gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
       gsap.timeline()
-        .from(".ev > *", { opacity: 0, y: 18, duration: 0.5, stagger: 0.08, ease: "power3.out" })
-        .from(".claim-wide", { opacity: 0, y: 24, duration: 0.6, ease: "power3.out" }, 0.3);
+        .from(".cp-say > *", { opacity: 0, y: 18, duration: 0.5, stagger: 0.08, ease: "power3.out" })
+        .from(".cp-monitor", { opacity: 0, y: 24, duration: 0.6, ease: "power3.out" }, 0.25);
     });
   }, { scope: page, dependencies: [guess, fresh] });
 
-  const Format = FORMATS[claim.path];
-  const after = guess ? (
-    <div className="ev">
-      <div className="verdict-line" tabIndex={-1}>
-        <Stamp ruling={ruling} big />
-        <p className={`you-said ${right ? "right" : "wrong"}`}>
-          You said <em>{GUESS_LABEL[guess].toLowerCase()}</em>. {right ? "Good call." : "Not quite."}
-        </p>
-      </div>
-      <p className="lede">{lede}</p>
-      {children}
-    </div>
-  ) : null;
-
   return (
-    <article className={`page claim-page fmt-${claim.path}${guess ? "" : " locked"}`} ref={page}>
-      <Format claim={claim} kicker={<Kicker>CH {pad(n)} · Challenge {n} of {CLAIMS.length}</Kicker>} choose={choose} after={after} />
-      {guess && wide && <div className="claim-wide">{wide}</div>}
+    <article className={`cp fmt-${claim.path}${guess ? " called" : ""}`} ref={page}>
+      <div className="cp-top">
+        <Kicker>CH {pad(n)} · Challenge {n} of {CLAIMS.length}</Kicker>
+      </div>
+      <div className="cp-body">
+        {!guess ? (
+          <Format claim={claim} choose={choose} />
+        ) : (
+          <div className="cp-after">
+            <div className="cp-say">
+              <h1 className="cp-claim">{claim.claim}</h1>
+              <div className="verdict-line" tabIndex={-1}>
+                <Stamp ruling={ruling} big />
+                <p className={`you-said ${right ? "right" : "wrong"}`}>
+                  You said <em>{GUESS_LABEL[guess].toLowerCase()}</em>. {right ? "Good call." : "Not quite."}
+                </p>
+              </div>
+              <p className="lede">{lede}</p>
+            </div>
+            <Monitor>{children}{wide}</Monitor>
+          </div>
+        )}
+      </div>
+      <div className="cp-bottom">
+        <NextUp />
+        <p className="cp-legal">Data: NBA Last Two Minute reports · Ch 7 is fictional · Not NBA-affiliated</p>
+      </div>
     </article>
+  );
+}
+
+/** The evidence, one graphic at a time, flipped with ◄ ►. A trailing small-print line
+ *  (".aside") rides along with the graphic before it. */
+function Monitor({ children }: { children: ReactNode }) {
+  const flat: ReactNode[] = [];
+  Children.toArray(children).forEach((c) => {
+    if (isValidElement<{ children?: ReactNode }>(c) && c.type === Fragment) flat.push(...Children.toArray(c.props.children));
+    else flat.push(c);
+  });
+  const slides: ReactNode[][] = [];
+  flat.forEach((c) => {
+    const cls = isValidElement<{ className?: string }>(c) ? c.props.className ?? "" : "";
+    if (/\baside\b/.test(cls) && slides.length) slides[slides.length - 1].push(c);
+    else slides.push([c]);
+  });
+  const [at, setAt] = useState(0);
+  const i = Math.min(at, slides.length - 1);
+  return (
+    <section className="cp-monitor" aria-label="The evidence">
+      <div className="cp-slide" key={i}>{slides[i]}</div>
+      {slides.length > 1 && (
+        <div className="cp-flip">
+          <button className="btn" onClick={() => setAt(i - 1)} disabled={i === 0} aria-label="Previous graphic">◄</button>
+          <span>Graphic {i + 1} of {slides.length}</span>
+          <button className="btn" onClick={() => setAt(i + 1)} disabled={i === slides.length - 1} aria-label="Next graphic">►</button>
+        </div>
+      )}
+    </section>
   );
 }
 

@@ -33,7 +33,7 @@ export function Teams() {
     >
       <div className="panel">
         <h2 className="panel-title">Mistakes that helped minus mistakes that hurt, regular season</h2>
-        <DivergingChart rows={rows} format={(v) => (v > 0 ? `+${v}` : `${v}`)} posLabel="helped" negLabel="hurt" />
+        <DivergingChart row={Math.max(13, Math.min(18, Math.floor((window.innerHeight * 0.55) / rows.length)))} rows={rows} format={(v) => (v > 0 ? `+${v}` : `${v}`)} posLabel="helped" negLabel="hurt" />
       </div>
       <div className="notes">
         <p>

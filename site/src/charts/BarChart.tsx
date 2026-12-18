@@ -9,16 +9,19 @@ export interface BarRow {
   muted?: boolean;
 }
 
-const ROW = 28;
+const ROW_DEFAULT = 28;
 const BAR = 16;
 
 /** Horizontal bars from a zero baseline, value at the tip. Single series. */
-export function BarChart({ rows, format, labelWidth = 170, max }: {
+export function BarChart({ rows, format, labelWidth = 170, max, row = ROW_DEFAULT }: {
+  /** Row height in px; pages shrink it so the chart fits the evidence monitor. */
+  row?: number;
   rows: BarRow[];
   format: (v: number) => string;
   labelWidth?: number;
   max?: number;
 }) {
+  const ROW = row;
   const [ref, width] = useWidth<HTMLDivElement>();
   const [tip, setTip] = useState<Tip | null>(null);
   const lw = width < 480 ? Math.min(labelWidth, 120) : labelWidth;

@@ -36,6 +36,8 @@ export function Refs() {
     </th>
   );
 
+  // every ref is a thin row; size them so the whole chart fits the evidence monitor
+  const rowH = Math.max(3, Math.min(8, Math.floor((window.innerHeight * 0.42) / Math.max(plotRows.length, 1))));
   return (
     <ClaimPage
       claim={CLAIMS[4]}
@@ -50,7 +52,7 @@ export function Refs() {
           </label>
           <span className="key"><i className="key-raw" /> raw score <i className="key-shrunk" /> after shrinkage, with 90% interval</span>
         </div>
-        <IntervalChart rows={plotRows} reference={1} referenceLabel="1.00×: as expected" format={(v) => `${v.toFixed(2)}×`} domain={[0.7, 1.35]} rowHeight={8} showLabels={false} />
+        <IntervalChart rows={plotRows} reference={1} referenceLabel="1.00×: as expected" format={(v) => `${v.toFixed(2)}×`} domain={[0.7, 1.35]} rowHeight={rowH} showLabels={false} />
       </div>
       <div className="notes">
         <p>

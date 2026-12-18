@@ -8,16 +8,19 @@ export interface DivRow {
   tip: ReactNode;
 }
 
-const ROW = 18;
+const ROW_DEFAULT = 18;
 const BAR = 11;
 
 /** Signed bars around zero: positive = blue arm, negative = red arm. */
-export function DivergingChart({ rows, format, posLabel, negLabel }: {
+export function DivergingChart({ rows, format, posLabel, negLabel, row = ROW_DEFAULT }: {
+  /** Row height in px; pages shrink it so the chart fits the evidence monitor. */
+  row?: number;
   rows: DivRow[];
   format: (v: number) => string;
   posLabel: string;
   negLabel: string;
 }) {
+  const ROW = row;
   const [ref, width] = useWidth<HTMLDivElement>();
   const [tip, setTip] = useState<Tip | null>(null);
   const top = 24;

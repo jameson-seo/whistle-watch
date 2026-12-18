@@ -69,24 +69,26 @@ yellow-ruled title bar, like the forecast's day boxes.
   "Next on Whistle Watch" button, and the arrow keys still flip channels.
   The arrow keys work on the homepage too: right goes to CH 01 from the week; with a
   day open they flip between days.
-- Claim pages: each challenge airs as a different 90s local-TV segment
-  (`components/Formats.tsx`), so no two look alike. Every format shows the claim (h1),
-  the two briefing notes (`brief` and `checked` in `claims.ts`, neither giving the
-  answer away) and the three choices. After the call, the ruling, "You said…", the
-  answer and the charts take the choices' place; the briefing stays.
-  - CH 01 Accuracy, anchor desk: copy on the left, the claim on a monitor over the
-    anchor's shoulder, the question as a red/white lower third with the buttons.
-  - CH 02 Violations, viewer call-in poll: centred quote, three black 1-900-555 phone
-    tiles ("Calls are free. It's a website.").
-  - CH 03 Home court, arena scoreboard: black LED board, HOME ? / AWAY ?, the claim in
-    amber dot type, amber outline buttons.
-  - CH 04 Stars, "Star Watch" entertainment segment: red marquee with chasing bulbs,
-    tilted white gossip cards either side of the vote.
-  - CH 05 Referees, game show: tilted yellow sign, the host's lined cue card, three
-    doors (red, blue, green) that swing slightly on hover.
-  - CH 06 Teams, "7 On Your Side": a viewer's letter on lined paper and a manila case
-    file; the choices are red rubber stamps.
-  - Phones stack every format into one column.
+- Claim pages are one fixed screen each, like the homepage: nothing scrolls on a desktop
+  (checked at 1440x900 and 1280x720). Kicker on top, the segment in the middle, "Next on
+  Whistle Watch" and the VCR small print along the bottom (no footer on these screens).
+  Sizes lean on vh so the screen fits.
+  - Before the call, each challenge airs as a different local-news segment
+    (`components/Formats.tsx`), built only from the homepage's parts: bevelled navy
+    panels, the blue "glass" of the forecast days, yellow outlined headlines, red tags,
+    VCR type and the grey buttons. No other colours.
+    - CH 01 anchor desk: copy beside a monitor with the claim, question as a lower third.
+    - CH 02 viewer poll: the quote, two briefing panels, three 1-900-555 phone buttons.
+    - CH 03 scoreboard: HOME ? / AWAY ? glass boxes either side of the claim.
+    - CH 04 Star Watch: a marquee ringed in chasing yellow bulbs, vote between two cards.
+    - CH 05 game show: the sign, the host's card, three glass doors.
+    - CH 06 7 On Your Side: a viewer's letter and a case file with yellow stamps.
+  - After the call the screen switches to the ruling, "You said…" and the answer on the
+    left, and the evidence on a monitor on the right, one graphic at a time with ◄ ►
+    ("Graphic 1 of 3"). Small print (".aside") rides with the graphic before it. Long
+    charts (all refs, all 30 teams, call types) size their rows from the window height.
+  - Phones and short windows (under 900px wide or 560px tall) turn the screen into a
+    normal scrolling page with everything stacked.
 
 ## Motion
 - Focal moment: the homepage forecast and its tape effects (CSS only).

@@ -61,13 +61,22 @@ yellow-ruled title bar, like the forecast's day boxes.
   - Small print, bottom left, as one line of VCR on-screen text under the crawl: the
     data source, that Channel 7 is fictional, and not NBA-affiliated.
   - Phones: title on top, the days scroll sideways.
-- Navigation: a channel guide along the bottom of every inner page, styled like the
-  homepage crawl. The red "7 Whistle Watch" logo goes back to the forecast; each
-  chapter is a channel ("CH 01 Accuracy"), the current one in yellow, a green tick on
-  challenges already called. ◄ ► and the arrow keys flip channels. It scrolls
-  sideways on phones.
-- Claim pages: the claim and its ruling stay pinned on the left while the evidence
-  scrolls on the right. Wide content (player lists) runs full width below.
+- Navigation stays hidden: one "7 Guide" button, bottom right, styled like the station
+  bug. It opens a full-screen TV guide (it switches on like an old CRT) listing every
+  channel: CH 00 the forecast, CH 01-08 the chapters, each with what's on (the claim
+  itself for challenges), the current one in yellow and "✓ called" on challenges
+  already guessed. Escape or a click outside closes it. Every page ends with a
+  "Next on Whistle Watch" button, and the arrow keys still flip channels.
+- Claim pages, two columns:
+  - Left, always: the claim, then a short briefing: "The word on the street" (why fans
+    believe it) and "How we checked" (what data tests it). Neither gives the answer
+    away (`brief` and `checked` in `claims.ts`).
+  - Right, before the call: a "Your call" box (True, myth, or somewhere in between?)
+    over a colour-bar test card that says "Please stand by: the evidence airs after
+    your call".
+  - Right, after the call: that box is replaced by the ruling, "You said…", the
+    answer, and the charts and notes. Wide content (player lists) runs full width
+    below. Phones stack the two columns.
 
 ## Motion
 - Focal moment: the homepage forecast and its tape effects (CSS only).

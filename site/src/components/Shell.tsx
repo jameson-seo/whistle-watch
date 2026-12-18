@@ -21,7 +21,7 @@ export function Shell() {
   return (
     <DataCtx.Provider value={data}>
       <a className="skip" href="#content">Skip to content</a>
-      <main id="content">{data ? <Outlet /> : <p className="loading">Pulling the reports…</p>}</main>
+      <main id="content">{data ? <><Outlet /><NextUp /></> : <p className="loading">Pulling the reports…</p>}</main>
       <div className="tube" aria-hidden />
       {data && (
         <footer className="foot">
@@ -39,8 +39,10 @@ const labelOf = (path: string) => NAV.find((n) => n.path === path)?.nav ?? "Home
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** The channel guide: a bar along the bottom, styled like the homepage crawl. The station
- *  logo goes home; each chapter is a "channel". Arrow keys flip channels. */
+/** Navigation stays out of the way: one "Guide" button, bottom right, styled like the
+ *  station bug. It opens a full-screen TV guide listing every channel (chapter) with
+ *  what's on; pick one to jump there. Escape or a click outside closes it. The arrow keys
+ *  still flip channels, and each page ends with a "next on" link. */
 function Nav() {
   const { pathname } = useLocation();
   const go = useNavigate();
@@ -48,47 +50,91 @@ function Nav() {
   const i = ORDER.indexOf(here);
   const prev = i > 0 ? `/${ORDER[i - 1]}` : "/";
   const next = i < ORDER.length - 1 ? `/${ORDER[i + 1]}` : null;
+  const [open, setOpen] = useState(false);
   const [guessed, setGuessed] = useState(loadGuesses);
-  const bar = useRef<HTMLElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
 
+  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     const onGuess = () => setGuessed(loadGuesses());
     window.addEventListener(GUESS_EVENT, onGuess);
     return () => window.removeEventListener(GUESS_EVENT, onGuess);
   }, []);
   useEffect(() => {
-    bar.current?.querySelector(".ch.on")?.scrollIntoView({ block: "nearest", inline: "center" });
-  }, [pathname]);
-  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && open) {
+        setOpen(false);
+        button.current?.focus();
+        return;
+      }
       const t = e.target as HTMLElement;
-      if (e.altKey || e.ctrlKey || e.metaKey || t.closest("input, textarea, select, button[role=radio], [role=tab]")) return;
+      if (open || e.altKey || e.ctrlKey || e.metaKey || t.closest("input, textarea, select, button[role=radio], [role=tab]")) return;
       if (e.key === "ArrowRight" && next) go(next);
       if (e.key === "ArrowLeft") go(prev);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [next, prev, go]);
+  }, [open, next, prev, go]);
 
   return (
-    <nav className="guide" aria-label="Chapters" ref={bar}>
-      <Link to="/" className="guide-home" aria-label="Back to the forecast"><b>7</b><span>Whistle<br />Watch</span></Link>
-      <Link to={prev} className="guide-step" aria-label={prev === "/" ? "Back to the forecast" : `Previous: ${labelOf(prev.slice(1))}`}>◄</Link>
-      <ol className="guide-list">
-        {NAV.map((n, j) => {
-          const isClaim = CLAIMS.some((c) => c.path === n.path);
-          return (
-            <li key={n.path}>
-              <Link to={`/${n.path}`} className={`ch${j === i ? " on" : ""}`} aria-current={j === i ? "page" : undefined}>
-                <span className="ch-n">CH {pad(j + 1)}</span> {n.nav}
-                {isClaim && guessed[n.path] && <span className="ch-called" aria-label="you made the call">✓</span>}
+    <>
+      <button ref={button} className="guide-btn" aria-expanded={open} aria-controls="guide" onClick={() => setOpen((o) => !o)}>
+        <b aria-hidden>7</b>
+        <span>{open ? "Close" : "Guide"}</span>
+      </button>
+      {open && <Guide here={here} guessed={guessed} close={() => setOpen(false)} />}
+    </>
+  );
+}
+
+/** The TV guide: every channel with its title and what's on. */
+function Guide({ here, guessed, close }: { here: string; guessed: Record<string, Guess>; close: () => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    (box.current?.querySelector<HTMLElement>(".gd-row.on") ?? box.current?.querySelector<HTMLElement>(".gd-row"))?.focus({ preventScroll: true });
+  }, []);
+  const rows = [
+    { path: "", n: "00", name: "Extended forecast", what: "This week's blown calls, day by day." },
+    ...NAV.map((n, j) => {
+      const c = CLAIMS.find((x) => x.path === n.path);
+      return { path: n.path, n: pad(j + 1), name: n.nav, what: c ? `"${c.claim}"` : n.path === "misses" ? "The latest late-game mistakes, in the league's own words." : "Where the data comes from and how it was tested." };
+    }),
+  ];
+  return (
+    <div className="gd-backdrop" onPointerDown={(e) => e.target === e.currentTarget && close()}>
+      <div className="gd" id="guide" role="dialog" aria-modal="true" aria-label="Channel guide" ref={box}>
+        <header className="gd-head">
+          <p><b>7</b> Whistle Watch</p>
+          <h2>Channel guide</h2>
+        </header>
+        <ol className="gd-list">
+          {rows.map((r) => (
+            <li key={r.n}>
+              <Link to={`/${r.path}`} className={`gd-row${r.path === here ? " on" : ""}`} aria-current={r.path === here ? "page" : undefined} onClick={close}>
+                <span className="gd-n">CH {r.n}</span>
+                <span className="gd-name">{r.name}{guessed[r.path] && <i className="gd-called"> ✓ called</i>}</span>
+                <span className="gd-what">{r.what}</span>
               </Link>
             </li>
-          );
-        })}
-      </ol>
-      {next ? <Link to={next} className="guide-step" aria-label={`Next: ${labelOf(next.slice(1))}`}>►</Link> : <span className="guide-step off" aria-hidden>►</span>}
-    </nav>
+          ))}
+        </ol>
+        <p className="gd-foot">◄ ► on your keyboard flips channels · Esc closes</p>
+      </div>
+    </div>
+  );
+}
+
+/** "Next on Whistle Watch": the way forward at the end of every page. */
+function NextUp() {
+  const { pathname } = useLocation();
+  const i = ORDER.indexOf(pathname.replace(/^\//, ""));
+  if (i < 0) return null;
+  const n = i + 1 < ORDER.length ? { path: `/${ORDER[i + 1]}`, label: `CH ${pad(i + 2)} ${labelOf(ORDER[i + 1])}` } : { path: "/", label: "CH 00 Extended forecast" };
+  return (
+    <div className="next-up">
+      <span>Next on Whistle Watch</span>
+      <Link to={n.path} className="btn next-btn">{n.label} ►</Link>
+    </div>
   );
 }
 
@@ -136,9 +182,8 @@ export function ClaimPage({ claim, lede, wide, children }: { claim: Claim; lede:
     page.current?.querySelector<HTMLElement>(".verdict-line")?.focus({ preventScroll: true });
     gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
       gsap.timeline()
-        .from(".verdict-line", { opacity: 0, y: 10, duration: 0.4, ease: "power3.out" })
-        .from(".claim-head .lede", { opacity: 0, y: 10, duration: 0.4, ease: "power3.out" }, 0.25)
-        .from(".claim-body > *, .claim-wide", { opacity: 0, y: 24, duration: 0.6, stagger: 0.08, ease: "power3.out" }, 0.35);
+        .from(".claim-body > *", { opacity: 0, y: 18, duration: 0.5, stagger: 0.08, ease: "power3.out" })
+        .from(".claim-wide", { opacity: 0, y: 24, duration: 0.6, ease: "power3.out" }, 0.3);
     });
   }, { scope: page, dependencies: [guess, fresh] });
 
@@ -148,15 +193,28 @@ export function ClaimPage({ claim, lede, wide, children }: { claim: Claim; lede:
         <header className="claim-head">
           <Kicker>CH {pad(n)} · Challenge {n} of {CLAIMS.length}</Kicker>
           <h1>{claim.claim}</h1>
+          <div className="brief">
+            <h2>The word on the street</h2>
+            <p>{claim.brief}</p>
+            <h2>How we checked</h2>
+            <p>{claim.checked}</p>
+          </div>
+        </header>
+        <div className="claim-body">
           {!guess ? (
-            <div className="guess">
-              <p className="guess-q">Make the call before you see the evidence.</p>
+            <section className="guess" aria-label="Make your call">
+              <h2 className="panel-title">Your call</h2>
+              <p className="guess-q">True, myth, or somewhere in between?</p>
               <div className="guess-options" role="group" aria-label="Your call">
                 {(Object.keys(GUESS_LABEL) as Guess[]).map((g) => (
                   <button key={g} className="guess-btn" onClick={() => choose(g)}>{GUESS_LABEL[g]}</button>
                 ))}
               </div>
-            </div>
+              <div className="standby" aria-hidden>
+                <i /><i /><i /><i /><i /><i /><i />
+                <p>Please stand by<br /><span>The evidence airs after your call</span></p>
+              </div>
+            </section>
           ) : (
             <>
               <div className="verdict-line" tabIndex={-1}>
@@ -166,10 +224,10 @@ export function ClaimPage({ claim, lede, wide, children }: { claim: Claim; lede:
                 </p>
               </div>
               <p className="lede">{lede}</p>
+              {children}
             </>
           )}
-        </header>
-        {guess && <div className="claim-body">{children}</div>}
+        </div>
       </div>
       {guess && wide && <div className="claim-wide">{wide}</div>}
     </article>

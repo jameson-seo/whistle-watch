@@ -5,7 +5,6 @@ import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { CLAIMS, NAV, ORDER, type Claim, type Ruling } from "../claims";
 import { useData, type AllData } from "../data";
 import { ANSWER, GUESS_EVENT, GUESS_LABEL, loadGuesses, saveGuess, type Guess } from "../guesses";
-import { WhistleHome } from "./WhistleHome";
 
 gsap.registerPlugin(useGSAP);
 
@@ -23,6 +22,7 @@ export function Shell() {
     <DataCtx.Provider value={data}>
       <a className="skip" href="#content">Skip to content</a>
       <main id="content">{data ? <Outlet /> : <p className="loading">Pulling the reports…</p>}</main>
+      <div className="tube" aria-hidden />
       {data && (
         <footer className="foot">
           Last Two Minute reports through {data.overview.last_game_date}, from official.nba.com and the{" "}
@@ -39,111 +39,56 @@ const labelOf = (path: string) => NAV.find((n) => n.path === path)?.nav ?? "Home
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Navigation that takes almost no room. A manila file tag hangs top-right
- *  ("WHISTLE AUDIT · FILE / NO. 04 STARS"); pressing it drops an index card of chapters. Inner pages
- *  also get a tiny pip scrubber at the bottom. Names only, never rulings. Arrow keys
- *  step between chapters; Escape closes the drawer. */
+/** The channel guide: a bar along the bottom, styled like the homepage crawl. The station
+ *  logo goes home; each chapter is a "channel". Arrow keys flip channels. */
 function Nav() {
   const { pathname } = useLocation();
   const go = useNavigate();
   const here = pathname.replace(/^\//, "");
-  const i = ORDER.indexOf(here); // -1 on the homepage
-  const prev = i > 0 ? `/${ORDER[i - 1]}` : i === 0 ? "/" : null;
+  const i = ORDER.indexOf(here);
+  const prev = i > 0 ? `/${ORDER[i - 1]}` : "/";
   const next = i < ORDER.length - 1 ? `/${ORDER[i + 1]}` : null;
-  const [open, setOpen] = useState(false);
   const [guessed, setGuessed] = useState(loadGuesses);
-  const wrap = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLElement>(null);
 
-  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     const onGuess = () => setGuessed(loadGuesses());
     window.addEventListener(GUESS_EVENT, onGuess);
     return () => window.removeEventListener(GUESS_EVENT, onGuess);
   }, []);
   useEffect(() => {
+    bar.current?.querySelector(".ch.on")?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [pathname]);
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && open) {
-        setOpen(false);
-        wrap.current?.querySelector<HTMLElement>(".bug-toggle")?.focus();
-        return;
-      }
       const t = e.target as HTMLElement;
-      if (open || e.altKey || e.ctrlKey || e.metaKey || t.closest("input, textarea, select, button[role=radio], [role=tab]")) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || t.closest("input, textarea, select, button[role=radio], [role=tab]")) return;
       if (e.key === "ArrowRight" && next) go(next);
-      if (e.key === "ArrowLeft" && prev) go(prev);
-    };
-    const onDown = (e: PointerEvent) => {
-      if (open && !wrap.current?.contains(e.target as Node)) setOpen(false);
+      if (e.key === "ArrowLeft") go(prev);
     };
     window.addEventListener("keydown", onKey);
-    window.addEventListener("pointerdown", onDown);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("pointerdown", onDown);
-    };
-  }, [open, next, prev, go]);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [next, prev, go]);
 
   return (
-    <>
-      <div className="bug" ref={wrap}>
-        <div className="bug-face">
-          <WhistleHome />
-          <button className="bug-toggle" aria-expanded={open} aria-controls="chapters" onClick={() => setOpen((o) => !o)}>
-            <span className="bug-text">
-              <span className="bug-name">Whistle Audit · File</span>
-              <span className="bug-here">{i >= 0 ? <><b>No. {pad(i + 1)}</b> {NAV[i].nav}</> : <><b>No. 00</b> The report</>}</span>
-            </span>
-            <span className={`bug-caret${open ? " up" : ""}`} aria-hidden>▾</span>
-          </button>
-        </div>
-        {open && <Drawer here={here} guessed={guessed} />}
-      </div>
-      {i >= 0 && (
-        <nav className="scrub" aria-label="Chapters">
-          {prev !== null && <Link to={prev} className="scrub-step" aria-label={prev === "/" ? "Home" : `Previous: ${labelOf(prev.slice(1))}`}>‹</Link>}
-          <span className="scrub-pips">
-            {NAV.map((n, j) => (
-              <Link key={n.path} to={`/${n.path}`} className={`scrub-pip${j === i ? " on" : ""}${j < i ? " past" : ""}`} aria-label={`${pad(j + 1)} ${n.nav}`} aria-current={j === i ? "page" : undefined} />
-            ))}
-          </span>
-          {next !== null && <Link to={next} className="scrub-step" aria-label={`Next: ${labelOf(next.slice(1))}`}>›</Link>}
-        </nav>
-      )}
-    </>
-  );
-}
-
-/** The chapter list that drops out of the file tag: a typed index card. */
-function Drawer({ here, guessed }: { here: string; guessed: Record<string, Guess> }) {
-  const box = useRef<HTMLDivElement>(null);
-  useGSAP(() => {
-    box.current?.querySelector<HTMLElement>(".drawer-row")?.focus({ preventScroll: true });
-    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.timeline()
-        .from(box.current, { clipPath: "inset(0 0 100% 0)", duration: 0.32, ease: "power3.out" })
-        .from(".drawer-row", { opacity: 0, x: 12, duration: 0.28, stagger: 0.03, ease: "power3.out" }, 0.08);
-    });
-  }, { scope: box });
-
-  return (
-    <div className="drawer" id="chapters" ref={box}>
-      <p className="drawer-head">Contents</p>
-      <ol className="drawer-list">
+    <nav className="guide" aria-label="Chapters" ref={bar}>
+      <Link to="/" className="guide-home" aria-label="Back to the forecast"><b>7</b><span>Whistle<br />Watch</span></Link>
+      <Link to={prev} className="guide-step" aria-label={prev === "/" ? "Back to the forecast" : `Previous: ${labelOf(prev.slice(1))}`}>◄</Link>
+      <ol className="guide-list">
         {NAV.map((n, j) => {
           const isClaim = CLAIMS.some((c) => c.path === n.path);
           return (
             <li key={n.path}>
-              <Link to={`/${n.path}`} className={`drawer-row${n.path === here ? " on" : ""}`} aria-current={n.path === here ? "page" : undefined}>
-                <span className="drawer-n">{pad(j + 1)}</span>
-                <span className="drawer-name">{n.nav}</span>
-                {isClaim && guessed[n.path] && <span className="drawer-called">✓ called</span>}
+              <Link to={`/${n.path}`} className={`ch${j === i ? " on" : ""}`} aria-current={j === i ? "page" : undefined}>
+                <span className="ch-n">CH {pad(j + 1)}</span> {n.nav}
+                {isClaim && guessed[n.path] && <span className="ch-called" aria-label="you made the call">✓</span>}
               </Link>
             </li>
           );
         })}
       </ol>
-      <Link to="/" className="drawer-home">00 · Back to the report</Link>
-    </div>
+      {next ? <Link to={next} className="guide-step" aria-label={`Next: ${labelOf(next.slice(1))}`}>►</Link> : <span className="guide-step off" aria-hidden>►</span>}
+    </nav>
   );
 }
 
@@ -201,7 +146,7 @@ export function ClaimPage({ claim, lede, wide, children }: { claim: Claim; lede:
     <article className={`page claim-page${guess ? "" : " locked"}`} ref={page}>
       <div className="claim-main">
         <header className="claim-head">
-          <Kicker>Challenge {n} of {CLAIMS.length}</Kicker>
+          <Kicker>CH {pad(n)} · Challenge {n} of {CLAIMS.length}</Kicker>
           <h1>{claim.claim}</h1>
           {!guess ? (
             <div className="guess">
@@ -235,7 +180,7 @@ export function PlainPage({ path, title, lede, children }: { path?: string; titl
   return (
     <article className="page">
       <header className="claim-head plain">
-        <Kicker>{path ? labelOf(path) : "Extra"}</Kicker>
+        <Kicker>{path ? `CH ${pad(ORDER.indexOf(path) + 1)} · ${labelOf(path)}` : "Extra"}</Kicker>
         <h1>{title}</h1>
         <p className="lede solo">{lede}</p>
       </header>

@@ -1,33 +1,37 @@
 # Whistle Audit design notes
 
-## Concept: the replay booth
-Late-night broadcast. Each page puts one fan claim "under review". The visitor makes
-the call first ("It's true" / "It's a myth" / "Somewhere in between"). Only then does
-the page reveal its ruling in replay language: **Overturned** (the data says the claim is wrong), **Call stands**
-(it holds up), **Under review** (there's a signal, not a verdict).
+## Concept: Channel 7 Whistle Watch
+A late-90s local-news broadcast on a worn tape. The homepage is the weather segment
+(the extended whistle forecast); every inner page is another segment of the same
+show. Each claim page puts one fan claim "under review". The visitor makes the call
+first ("It's true" / "It's a myth" / "Somewhere in between"). Only then does the page
+reveal its ruling as a news bulletin box: **Overturned** (red, the data says the claim
+is wrong), **Call stands** (green), **Under review** (blue, a signal, not a verdict).
+"Channel 7" is a made-up station: no real network's name, logo or look.
 
 ## Tokens
 | Role | Value |
 |---|---|
-| Arena dark (page) | `#0f100e` |
-| Panel | `#161714`, raised rows `#1f201c`, hairlines `#34352f` |
-| Bone text / secondary | `#ece6d8` / `#a39d90` |
-| LED amber (clock, active, links) | `#f2a81d` |
-| Shot-clock red (overturned, buzzer only) | `#ff4a36` |
-| Chart series 1 / 2 | `#d08f1f` / `#3d9cc4` (dataviz validator, dark, all pass) |
-| Diverging helped / hurt | `#4a95e8` / `#e8503f` (all pass) |
+| Backdrop | blue gradient `#1c4fd8` → `#0d2b9a` → `#071660`, faint 48px grid |
+| Monitor (charts, tables, boxes) | `#12297a` → `#0a1d5e`, bevel `#a9c8ff` / `#06195a`, hard black drop shadow |
+| Text / secondary | `#ffffff` / `#c7d8ff`, with a black drop shadow |
+| Title yellow (headlines, active channel, crawl) | `#ffe100` |
+| Station red (logo, kicker, overturned) | `#d0001c` |
+| Chart series 1 / 2 | `#c98a00` / `#2aa3dd` on `#0a1d5e` (dataviz validator, dark, all pass) |
+| Diverging helped / hurt | `#2aa3dd` / `#e5582f` on `#0a1d5e` (all pass) |
 
-No gradients, no rounded cards, no drop shadows on content. Structure comes from
-hairlines and full-bleed rows, like a broadcast graphics package.
+Scanlines and a vignette sit over every page (`.tube`), like the homepage tape.
 
 ## Type
-- **Newsreader**: headlines at medium weight in sentence case (no all-caps bold), body, and italics for the league's own words.
-- **Big Shoulders Display**: only for scoreboard numbers (game clock, scores, tile numbers).
-- **JetBrains Mono**: data, labels and timestamps only.
+- **Archivo**, black italic, uppercase: headlines in yellow with a heavy black
+  outline and drop shadow; box titles; the station logo.
+- **Arial**: body text and labels, bold for ledes, like 90s broadcast graphics.
+- **VT323**: VCR on-screen text: channel numbers, chart axes and values, clocks, the
+  small print.
 
 ## Layout
-Few things per screen, lots of air. No boxes around charts; a hairline and a small
-mono label head each one.
+Every chart, table and note sits in a raised bevelled "monitor" box with a
+yellow-ruled title bar, like the forecast's day boxes.
 - Homepage: a late-90s local-news "extended forecast", played off a worn tape
   (`src/home/`). Full screen, outside the site frame, one button in ("Full report").
   - The seven days are the latest full week: the most recent seven days in a row that
@@ -50,20 +54,19 @@ mono label head each one.
   - Small print, bottom left, as one line of VCR on-screen text under the crawl: the
     data source, that Channel 7 is fictional, and not NBA-affiliated.
   - Phones: title on top, the days scroll sideways.
-- Navigation: a manila file tag on a string, top-right ("WHISTLE AUDIT · FILE /
-  NO. 04 STARS"), with a punched hole and the whistle in ink. Pressing it drops a
-  typed index card (blue rules, red margin line, "Contents" in marker; chapters 01-08,
-  a red handwritten "called" on challenges already guessed). Inner pages also get a
-  tiny pip scrubber at the bottom centre. The arrow keys step between chapters.
+- Navigation: a channel guide along the bottom of every inner page, styled like the
+  homepage crawl. The red "7 Whistle Watch" logo goes back to the forecast; each
+  chapter is a channel ("CH 01 Accuracy"), the current one in yellow, a green tick on
+  challenges already called. ◄ ► and the arrow keys flip channels. It scrolls
+  sideways on phones.
 - Claim pages: the claim and its ruling stay pinned on the left while the evidence
   scrolls on the right. Wide content (player lists) runs full width below.
 
 ## Motion
 - Focal moment: the homepage forecast and its tape effects (CSS only).
 - Supporting motion (GSAP):
-  - The whistle blows.
-  - Index rows stagger in.
-  - The ruling wipes in and chart bars grow once.
+  - The claim page reveal: the ruling box wipes in, then the evidence rises in.
+  - Chart bars grow once.
 - Everything is wrapped in `gsap.matchMedia` / `prefers-reduced-motion` so it turns off cleanly.
 - With reduced motion on, every animation is removed and the final state shows
   immediately.

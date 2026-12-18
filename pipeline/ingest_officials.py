@@ -10,13 +10,18 @@ from .ingest_bbref import box_score_officials, per_game
 FIRST_SEASON = 2015
 
 
-def main():
+def per_game_pages():
+    """Season per-game pages (player stats, for the star list). The build reads them, so
+    this runs before the first build; on a fresh machine nothing is cached yet."""
     # The season in progress changes daily: drop its cached page so the star list stays current.
     (BBREF_DIR / "per_game" / f"{API_SEASONS[-1]}.html").unlink(missing_ok=True)
     for s in range(FIRST_SEASON, API_SEASONS[-1] + 1):
         per_game(s)
     print("per-game pages cached", flush=True)
 
+
+def main():
+    """Box scores for the referee crew of every report game that has none yet."""
     con = duckdb.connect(str(WAREHOUSE), read_only=True)
     todo = con.execute(
         """select game_id, game_date, home from games
@@ -35,4 +40,5 @@ def main():
 
 
 if __name__ == "__main__":
+    per_game_pages()
     main()

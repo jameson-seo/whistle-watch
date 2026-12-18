@@ -5,7 +5,6 @@ import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { CLAIMS, NAV, ORDER, type Claim, type Ruling } from "../claims";
 import { useData, type AllData } from "../data";
 import { ANSWER, GUESS_EVENT, GUESS_LABEL, loadGuesses, saveGuess, type Guess } from "../guesses";
-import { Mark } from "./Decor";
 import { WhistleHome } from "./WhistleHome";
 
 gsap.registerPlugin(useGSAP);
@@ -23,35 +22,39 @@ export function Shell() {
   return (
     <DataCtx.Provider value={data}>
       <a className="skip" href="#content">Skip to content</a>
-      <main id="content" className={pathname === "/" ? "home" : undefined}>{data ? <Outlet /> : <p className="loading">Pulling the reports…</p>}</main>
-      {data && pathname !== "/" && (
+      <main id="content">{data ? <Outlet /> : <p className="loading">Pulling the reports…</p>}</main>
+      {data && (
         <footer className="foot">
           Last Two Minute reports through {data.overview.last_game_date}, from official.nba.com and the{" "}
           <a href="https://github.com/atlhawksfanatic/L2M">atlhawksfanatic/L2M</a> archive (MIT). Player stats and some crews:
           Basketball-Reference. Not affiliated with the NBA.
         </footer>
       )}
-      {data && <Rail />}
+      {data && <Nav />}
     </DataCtx.Provider>
   );
 }
 
 const labelOf = (path: string) => NAV.find((n) => n.path === path)?.nav ?? "Home";
 
-/** The replay scrubber: a slim vertical track on the left edge (a strip across the
- *  top on phones). A whistle at the top goes home; ticks 01-08 are the sections, with
- *  a red playhead on the current one. Hovering a tick slides out its name. Names only,
- *  never rulings, so it can't spoil a guess; a small dot marks challenges already
- *  called. Left/right arrow keys also step between sections. */
-function Rail() {
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** Navigation that takes almost no room. A manila file tag hangs top-right
+ *  ("WHISTLE AUDIT · FILE / NO. 04 STARS"); pressing it drops an index card of chapters. Inner pages
+ *  also get a tiny pip scrubber at the bottom. Names only, never rulings. Arrow keys
+ *  step between chapters; Escape closes the drawer. */
+function Nav() {
   const { pathname } = useLocation();
   const go = useNavigate();
   const here = pathname.replace(/^\//, "");
   const i = ORDER.indexOf(here); // -1 on the homepage
   const prev = i > 0 ? `/${ORDER[i - 1]}` : i === 0 ? "/" : null;
   const next = i < ORDER.length - 1 ? `/${ORDER[i + 1]}` : null;
+  const [open, setOpen] = useState(false);
   const [guessed, setGuessed] = useState(loadGuesses);
+  const wrap = useRef<HTMLDivElement>(null);
 
+  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     const onGuess = () => setGuessed(loadGuesses());
     window.addEventListener(GUESS_EVENT, onGuess);
@@ -59,50 +62,95 @@ function Rail() {
   }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && open) {
+        setOpen(false);
+        wrap.current?.querySelector<HTMLElement>(".bug-toggle")?.focus();
+        return;
+      }
       const t = e.target as HTMLElement;
-      if (e.altKey || e.ctrlKey || e.metaKey || t.closest("input, textarea, select, button[role=radio]")) return;
+      if (open || e.altKey || e.ctrlKey || e.metaKey || t.closest("input, textarea, select, button[role=radio], [role=tab]")) return;
       if (e.key === "ArrowRight" && next) go(next);
       if (e.key === "ArrowLeft" && prev) go(prev);
     };
+    const onDown = (e: PointerEvent) => {
+      if (open && !wrap.current?.contains(e.target as Node)) setOpen(false);
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [next, prev, go]);
+    window.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
+    };
+  }, [open, next, prev, go]);
 
   return (
-    <nav className="rail" aria-label="Sections">
-      <WhistleHome />
-      <ol className="rail-list">
+    <>
+      <div className="bug" ref={wrap}>
+        <div className="bug-face">
+          <WhistleHome />
+          <button className="bug-toggle" aria-expanded={open} aria-controls="chapters" onClick={() => setOpen((o) => !o)}>
+            <span className="bug-text">
+              <span className="bug-name">Whistle Audit · File</span>
+              <span className="bug-here">{i >= 0 ? <><b>No. {pad(i + 1)}</b> {NAV[i].nav}</> : <><b>No. 00</b> The report</>}</span>
+            </span>
+            <span className={`bug-caret${open ? " up" : ""}`} aria-hidden>▾</span>
+          </button>
+        </div>
+        {open && <Drawer here={here} guessed={guessed} />}
+      </div>
+      {i >= 0 && (
+        <nav className="scrub" aria-label="Chapters">
+          {prev !== null && <Link to={prev} className="scrub-step" aria-label={prev === "/" ? "Home" : `Previous: ${labelOf(prev.slice(1))}`}>‹</Link>}
+          <span className="scrub-pips">
+            {NAV.map((n, j) => (
+              <Link key={n.path} to={`/${n.path}`} className={`scrub-pip${j === i ? " on" : ""}${j < i ? " past" : ""}`} aria-label={`${pad(j + 1)} ${n.nav}`} aria-current={j === i ? "page" : undefined} />
+            ))}
+          </span>
+          {next !== null && <Link to={next} className="scrub-step" aria-label={`Next: ${labelOf(next.slice(1))}`}>›</Link>}
+        </nav>
+      )}
+    </>
+  );
+}
+
+/** The chapter list that drops out of the file tag: a typed index card. */
+function Drawer({ here, guessed }: { here: string; guessed: Record<string, Guess> }) {
+  const box = useRef<HTMLDivElement>(null);
+  useGSAP(() => {
+    box.current?.querySelector<HTMLElement>(".drawer-row")?.focus({ preventScroll: true });
+    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.timeline()
+        .from(box.current, { clipPath: "inset(0 0 100% 0)", duration: 0.32, ease: "power3.out" })
+        .from(".drawer-row", { opacity: 0, x: 12, duration: 0.28, stagger: 0.03, ease: "power3.out" }, 0.08);
+    });
+  }, { scope: box });
+
+  return (
+    <div className="drawer" id="chapters" ref={box}>
+      <p className="drawer-head">Contents</p>
+      <ol className="drawer-list">
         {NAV.map((n, j) => {
-          const on = n.path === here;
           const isClaim = CLAIMS.some((c) => c.path === n.path);
           return (
             <li key={n.path}>
-              <Link to={`/${n.path}`} className={`rail-item${on ? " on" : ""}`} aria-current={on ? "page" : undefined}>
-                <span className="rail-tick" aria-hidden />
-                <span className="rail-n">{String(j + 1).padStart(2, "0")}</span>
-                <span className="rail-label">
-                  {n.nav}
-                  {isClaim && guessed[n.path] && <span className="rail-called"> · called</span>}
-                </span>
-                {isClaim && guessed[n.path] && <i className="rail-dot" aria-hidden />}
+              <Link to={`/${n.path}`} className={`drawer-row${n.path === here ? " on" : ""}`} aria-current={n.path === here ? "page" : undefined}>
+                <span className="drawer-n">{pad(j + 1)}</span>
+                <span className="drawer-name">{n.nav}</span>
+                {isClaim && guessed[n.path] && <span className="drawer-called">✓ called</span>}
               </Link>
             </li>
           );
         })}
       </ol>
-    </nav>
+      <Link to="/" className="drawer-home">00 · Back to the report</Link>
+    </div>
   );
 }
 
-/** The one place the name appears on inner pages: a broadcast-style slug above the
- *  headline ("Whistle Audit / Challenge 4 of 6") that also links home. */
+/** Small mono slug above each headline ("Challenge 4 of 6"). */
 function Kicker({ children }: { children: ReactNode }) {
   return (
-    <p className="kicker">
-      <Link to="/" className="kicker-brand" aria-label="Whistle Audit, home"><Mark /><span>Whistle Audit</span></Link>
-      <span className="kicker-sep" aria-hidden>/</span>
-      <span>{children}</span>
-    </p>
+    <p className="kicker">{children}</p>
   );
 }
 

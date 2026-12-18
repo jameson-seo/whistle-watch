@@ -1,0 +1,1028 @@
+[
+ {
+  "game_date": "2026-10-24",
+  "away": "BKN",
+  "home": "CLE",
+  "away_score": 121,
+  "home_score": 125,
+  "rows": [
+   {
+    "period": "Q4",
+    "clock_s": 94.5,
+    "call_type": "Foul: Shooting",
+    "committing": "Evan Mobley",
+    "disadvantaged": "Julius Randle",
+    "decision": "CNC",
+    "comment": "Mobley (CLE) maintains his position and the contact is marginal as he contests Randle's (BKN) layup attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 63.4,
+    "call_type": "Foul: Shooting",
+    "committing": "Evan Mobley",
+    "disadvantaged": "Julius Randle",
+    "decision": "CC",
+    "comment": "Mobley (CLE) initiates contact with Randle's (BKN) arm, which affects his shot attempt near the rim."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 63.0,
+    "call_type": "Foul: Offensive",
+    "committing": "James Harden",
+    "disadvantaged": "Egor Demin",
+    "decision": "CNC",
+    "comment": "Harden (CLE) establishes a position in Demin's (BKN) path and does not deliver contact."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 52.0,
+    "call_type": "Foul: Personal",
+    "committing": "Julius Randle",
+    "disadvantaged": "Evan Mobley",
+    "decision": "INC",
+    "comment": "Randle (BKN) swipes down and makes illegal contact with Mobley's (CLE) face at the start of the drive.\n"
+   },
+   {
+    "period": "Q4",
+    "clock_s": 43.3,
+    "call_type": "Stoppage: Out-of-Bounds",
+    "committing": "Donovan Mitchell",
+    "disadvantaged": "Egor Demin",
+    "decision": "CC",
+    "comment": "Mitchell (CLE) is the last player to touch the ball before the ball goes out of bounds.  \n"
+   },
+   {
+    "period": "Q4",
+    "clock_s": 32.0,
+    "call_type": "Foul: Personal",
+    "committing": "Noah Clowney",
+    "disadvantaged": "James Harden",
+    "decision": "INC",
+    "comment": "Clowney (BKN) reaches across Harden's (CLE) arms and makes illegal contact."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 26.5,
+    "call_type": "Foul: Offensive",
+    "committing": "Peyton Watson",
+    "disadvantaged": "Noah Clowney",
+    "decision": "CC",
+    "comment": "Watson (CLE) is not established in Clowney's (BKN) path and delivers contact on the screen."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 26.4,
+    "call_type": "Foul: Personal",
+    "committing": "James Harden",
+    "disadvantaged": "Julius Randle",
+    "decision": "INC",
+    "comment": "Harden (CLE) wraps his arm around Randle's (BKN) side during the throw-in."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 26.4,
+    "call_type": "Turnover: Inbound Turnover",
+    "committing": "Noah Clowney",
+    "disadvantaged": "Cavaliers",
+    "decision": "CC",
+    "comment": "Clowney (BKN) releases the throw-in, which goes out-of-bounds and is not touched by a player in the game, and therefore an inbound turnover is whistled instead of an out-of-bounds violation. BKN was unable to challenge the call on the floor because it was an inbound turnover and not a called out-of-bounds."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 25.7,
+    "call_type": "Foul: Personal",
+    "committing": "Egor Demin",
+    "disadvantaged": "James Harden",
+    "decision": "CC",
+    "comment": "Demin (BKN) commits a take foul on Harden (CLE)."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 19.8,
+    "call_type": "Foul: Personal",
+    "committing": "Michael Porter Jr.",
+    "disadvantaged": "James Harden",
+    "decision": "CC",
+    "comment": "Porter Jr. (BKN) commits a take foul on Harden (CLE)."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 7.4,
+    "call_type": "Foul: Personal",
+    "committing": "Noah Clowney",
+    "disadvantaged": "James Harden",
+    "decision": "CNC",
+    "comment": "Clowney (BKN) brings his arms forward as he defends Harden (CLE) and the contact is marginal."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 5.2,
+    "call_type": "Foul: Personal",
+    "committing": "Michael Porter Jr.",
+    "disadvantaged": "Sam Merrill",
+    "decision": "CC",
+    "comment": "Porter Jr. (BKN) commits a take foul on Merrill (CLE)."
+   }
+  ]
+ },
+ {
+  "game_date": "2026-02-01",
+  "away": "SAC",
+  "home": "WAS",
+  "away_score": 112,
+  "home_score": 116,
+  "rows": [
+   {
+    "period": "Q4",
+    "clock_s": 107.5,
+    "call_type": "Foul: Shooting",
+    "committing": "Skal Labissiere",
+    "disadvantaged": "Zach LaVine",
+    "decision": "CNC",
+    "comment": "Labissiere (WAS) legally contests LaVine's (SAC) jump shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 104.3,
+    "call_type": "Foul: Loose Ball",
+    "committing": "Maxime Raynaud",
+    "disadvantaged": "Will Riley",
+    "decision": "CNC",
+    "comment": "Raynaud (SAC) and Riley (WAS) briefly engage and disengage during rebounding."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 100.0,
+    "call_type": "Foul: Offensive",
+    "committing": "Maxime Raynaud",
+    "disadvantaged": "Will Riley",
+    "decision": "CNC",
+    "comment": "Raynaud (SAC) briefly  grasps, and immediately releases, Riley's (WAS) jersey off-ball."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 97.4,
+    "call_type": "Foul: Personal",
+    "committing": "Will Riley",
+    "disadvantaged": "Maxime Raynaud",
+    "decision": "CC",
+    "comment": "Riley (WAS) initiates lower body contact with Raynaud (SAC) as he falls to the floor, and the contact affects his SQBR."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 83.1,
+    "call_type": "Foul: Personal",
+    "committing": "Zach LaVine",
+    "disadvantaged": "Skal Labissiere",
+    "decision": "CNC",
+    "comment": "LaVine (SAC) immediately removes his hands from Labissiere's (WAS) body as they separate following the pick."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 81.0,
+    "call_type": "Foul: Offensive",
+    "committing": "Skal Labissiere",
+    "disadvantaged": "Zach LaVine",
+    "decision": "CNC",
+    "comment": "Labissiere (WAS) briefly grasps, and quickly releases, LaVine's (SAC) arm as he elevates to receive the pass."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 58.0,
+    "call_type": "Foul: Shooting",
+    "committing": "Will Riley",
+    "disadvantaged": "Zach LaVine",
+    "decision": "CNC",
+    "comment": "Riley (WAS) legally contests LaVine's (SAC) jump shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 38.5,
+    "call_type": "Foul: Shooting",
+    "committing": "Isaiah Stevens",
+    "disadvantaged": "Sharife Cooper",
+    "decision": "INC",
+    "comment": "Stevens (SAC) initiates contact with Cooper's (WAS) arm as he defends the shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 34.5,
+    "call_type": "Foul: Personal",
+    "committing": "Sharife Cooper",
+    "disadvantaged": "DeMar DeRozan",
+    "decision": "CNC",
+    "comment": "Cooper (WAS) and DeRozan (SAC) come together at the same spot and incidental foot to foot contact occurs at the start of the drive."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 22.8,
+    "call_type": "Foul: Personal",
+    "committing": "Maxime Raynaud",
+    "disadvantaged": "Sharife Cooper",
+    "decision": "CC",
+    "comment": "Raynaud (SAC) initiates contact with Cooper (WAS) that affects his SQBR."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 14.0,
+    "call_type": "Foul: Shooting",
+    "committing": "Isaiah Stevens",
+    "disadvantaged": "Sharife Cooper",
+    "decision": "INC",
+    "comment": "Stevens (SAC) initiates contact with Cooper's (WAS) right arm, and the contact causes him to lose control of the ball.  "
+   },
+   {
+    "period": "Q4",
+    "clock_s": 13.6,
+    "call_type": "Foul: Loose Ball",
+    "committing": "Sharife Cooper",
+    "disadvantaged": "Zach LaVine",
+    "decision": "CNC",
+    "comment": "Cooper (WAS) falls to the floor as LaVine (SAC) secures possession, and the lower body contact is marginal"
+   },
+   {
+    "period": "Q4",
+    "clock_s": 8.3,
+    "call_type": "Foul: Shooting",
+    "committing": "Will Riley",
+    "disadvantaged": "Zach LaVine",
+    "decision": "CNC",
+    "comment": "Riley (WAS) directly contests LaVine's (SAC) jump shot attempt, making legal, incidental contact to LaVine's hand after the release."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 3.6,
+    "call_type": "Foul: Personal",
+    "committing": "Nique Clifford",
+    "disadvantaged": "Sharife Cooper",
+    "decision": "CC",
+    "comment": "Clifford (SAC) commits a take foul on Cooper (WAS)."
+   }
+  ]
+ },
+ {
+  "game_date": "2025-12-31",
+  "away": "ORL",
+  "home": "IND",
+  "away_score": 112,
+  "home_score": 110,
+  "rows": [
+   {
+    "period": "Q4",
+    "clock_s": 117.1,
+    "call_type": "Stoppage: Out-of-Bounds",
+    "committing": "Micah Potter",
+    "disadvantaged": "Desmond Bane",
+    "decision": "CC",
+    "comment": "Potter (IND) is the last player to make contact with the ball before it goes out of bounds."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 115.5,
+    "call_type": "Foul: Offensive",
+    "committing": "Anthony Black",
+    "disadvantaged": "Aaron Nesmith",
+    "decision": "CNC",
+    "comment": "Black (ORL) is in Nesmith's (IND) path when contact occurs, and he absorbs the contact during the screen."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 104.5,
+    "call_type": "Foul: Shooting",
+    "committing": "Bennedict Mathurin",
+    "disadvantaged": "Paolo Banchero",
+    "decision": "CNC",
+    "comment": "Mathurin (IND) firms up in a legal guarding position in front of Banchero (ORL) and absorbs the contact during his shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 75.3,
+    "call_type": "Foul: Shooting",
+    "committing": "Pascal Siakam",
+    "disadvantaged": "Desmond Bane",
+    "decision": "CNC",
+    "comment": "Siakam (IND) is moving alongside Bane's (ORL) path as he defends the driving shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 67.0,
+    "call_type": "Foul: Personal",
+    "committing": "Anthony Black",
+    "disadvantaged": "Andrew Nembhard",
+    "decision": "CNC",
+    "comment": "Black (ORL) brings his left arm forward and the contact with Nembhard (IND) near midcourt is marginal."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 64.7,
+    "call_type": "Foul: Offensive",
+    "committing": "Aaron Nesmith",
+    "disadvantaged": "Anthony Black",
+    "decision": "CNC",
+    "comment": "Nesmith (IND) establishes himself in Black's (ORL) path prior to the contact."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 63.3,
+    "call_type": "Foul: Personal",
+    "committing": "Desmond Bane",
+    "disadvantaged": "Andrew Nembhard",
+    "decision": "CC",
+    "comment": "Bane (ORL) moves laterally into Nembhard's (IND) path and initiates body contact that affects his SQBR. Nembhard stops and attempts the shot attempt outside of the LDB and since the illegal contact occurs prior to his upward shooting motion, a non-shooting foul is correctly assessed."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 60.0,
+    "call_type": "Foul: Personal",
+    "committing": "Jalen Suggs",
+    "disadvantaged": "Micah Potter",
+    "decision": "CNC",
+    "comment": "Suggs (ORL) and Potter (IND) come together at the same spot and the contact is marginal."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 32.6,
+    "call_type": "Turnover: Palming",
+    "committing": "Aaron Nesmith",
+    "disadvantaged": "Magic",
+    "decision": "INC",
+    "comment": "Nesmith (IND) puts his hand under the ball and brings it to a pause before resuming his dribble again."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 29.1,
+    "call_type": "Foul: Shooting",
+    "committing": "Jalen Suggs",
+    "disadvantaged": "Bennedict Mathurin",
+    "decision": "CC",
+    "comment": "Suggs (ORL) initiates body contact with Mathurin (IND) that affects his shot attempt near the rim."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 7.5,
+    "call_type": "Foul: Shooting",
+    "committing": "Aaron Nesmith",
+    "disadvantaged": "Paolo Banchero",
+    "decision": "CC",
+    "comment": "Nesmith (IND) initiates contact with Banchero's (ORL) arm during his driving shot attempt that is more than marginal."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 7.5,
+    "call_type": "Foul: Loose Ball",
+    "committing": "Micah Potter",
+    "disadvantaged": "Wendell Carter Jr.",
+    "decision": "INC",
+    "comment": "Potter (IND) holds down Carter Jr.'s (ORL) arm and prevents him from pursuing the rebound."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 3.5,
+    "call_type": "Foul: Shooting",
+    "committing": "Desmond Bane",
+    "disadvantaged": "Aaron Nesmith",
+    "decision": "CNC",
+    "comment": "Bane (ORL) legally contests Nesmith's (IND) jump shot attempt."
+   }
+  ]
+ },
+ {
+  "game_date": "2025-12-21",
+  "away": "HOU",
+  "home": "SAC",
+  "away_score": 124,
+  "home_score": 125,
+  "rows": [
+   {
+    "period": "Q4",
+    "clock_s": 117.0,
+    "call_type": "Turnover: 8 Second Violation",
+    "committing": "Kevin Durant",
+    "disadvantaged": "Kings",
+    "decision": "INC",
+    "comment": "Durant (HOU) does not advance the ball into the frontcourt within eight seconds."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 116.1,
+    "call_type": "Foul: Offensive",
+    "committing": "Alperen Sengun",
+    "disadvantaged": "Keegan Murray",
+    "decision": "CNC",
+    "comment": "Sengun (HOU) establishes himself in Murray's (SAC) path prior to the contact."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 104.8,
+    "call_type": "Foul: Shooting",
+    "committing": "Dennis Schroder",
+    "disadvantaged": "Jabari Smith Jr.",
+    "decision": "CNC",
+    "comment": "Schroder (SAC) legally contests Smith Jr.'s (HOU) jump shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 92.9,
+    "call_type": "Foul: Shooting",
+    "committing": "Keegan Murray",
+    "disadvantaged": "Amen Thompson",
+    "decision": "INC",
+    "comment": "Murray (SAC) initiates contact with Thompson's (HOU) arm that affects his shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 80.0,
+    "call_type": "Foul: Personal",
+    "committing": "Russell Westbrook",
+    "disadvantaged": "Kevin Durant",
+    "decision": "CNC",
+    "comment": "Westbrook (SAC) and Durant (HOU) briefly engage and disengage off-ball."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 77.0,
+    "call_type": "Foul: Offensive",
+    "committing": "Kevin Durant",
+    "disadvantaged": "Maxime Raynaud",
+    "decision": "CNC",
+    "comment": "Durant (HOU) establishes himself in Raynaud's (SAC) path and releases away from the contact."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 70.0,
+    "call_type": "Foul: Personal",
+    "committing": "Russell Westbrook",
+    "disadvantaged": "Amen Thompson",
+    "decision": "CNC",
+    "comment": "Westbrook (SAC) grazes Thompson's (HOU) arm as he is passing the ball."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 62.3,
+    "call_type": "Foul: Loose Ball",
+    "committing": "Alperen Sengun",
+    "disadvantaged": "Dennis Schroder",
+    "decision": "CNC",
+    "comment": "Sengun (HOU) does not extend his arms into Schroder's (SAC) upper body as they pursue the rebound."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 51.4,
+    "call_type": "Foul: Personal",
+    "committing": "Keegan Murray",
+    "disadvantaged": "Kevin Durant",
+    "decision": "CNC",
+    "comment": "Murray (SAC) is moving alongside Durant's (HOU) path as he defends the drive."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 48.6,
+    "call_type": "Foul: Shooting",
+    "committing": "Maxime Raynaud",
+    "disadvantaged": "Kevin Durant",
+    "decision": "CNC",
+    "comment": "Raynaud (SAC) dislodges the ball from Durant (HOU)."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 28.4,
+    "call_type": "Turnover: Traveling",
+    "committing": "Kevin Durant",
+    "disadvantaged": "Kings",
+    "decision": "INC",
+    "comment": "Durant (HOU) moves his pivot foot heel to toe to create distance."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 21.6,
+    "call_type": "Foul: Shooting",
+    "committing": "Russell Westbrook",
+    "disadvantaged": "Alperen Sengun",
+    "decision": "CNC",
+    "comment": "Westbrook (SAC) avoids making contact with Sengun (HOU) as he contests the jump shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 2.7,
+    "call_type": "Foul: Shooting",
+    "committing": "Keegan Murray",
+    "disadvantaged": "Kevin Durant",
+    "decision": "CNC",
+    "comment": "Murray (SAC) legally contests Durant's (HOU) jump shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 0.5,
+    "call_type": "Foul: Loose Ball",
+    "committing": "Dennis Schroder",
+    "disadvantaged": "Amen Thompson",
+    "decision": "CNC",
+    "comment": "As Schroder (SAC) and Thompson (HOU) come together to pursue the rebound, Schroder loses his balance on his own.  The ensuing contact with Thompson is marginal, and Westbrook (SAC) deflects the ball away from Thompson."
+   }
+  ]
+ },
+ {
+  "game_date": "2025-11-23",
+  "away": "LAL",
+  "home": "UTA",
+  "away_score": 108,
+  "home_score": 106,
+  "rows": [
+   {
+    "period": "Q4",
+    "clock_s": 109.1,
+    "call_type": "Foul: Personal",
+    "committing": "Ace Bailey",
+    "disadvantaged": "Luka Doncic",
+    "decision": "CNC",
+    "comment": "Bailey (UTA) deflects the ball away from Doncic (LAL)."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 83.0,
+    "call_type": "Turnover: Stepped out of Bounds",
+    "committing": "Maxi Kleber",
+    "disadvantaged": "Jazz",
+    "decision": "CNC",
+    "comment": "Kleber (LAL) does not step out of bounds while he is in possession of the ball."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 76.2,
+    "call_type": "Foul: Offensive",
+    "committing": "Jusuf Nurkic",
+    "disadvantaged": "Luka Doncic",
+    "decision": "CNC",
+    "comment": "Nurkic (UTA) and Doncic (LAL) come together at the same spot off-ball."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 70.7,
+    "call_type": "Foul: Shooting",
+    "committing": "Luka Doncic",
+    "disadvantaged": "Ace Bailey",
+    "decision": "CNC",
+    "comment": "Doncic (LAL) moves alongside Bailey's (UTA) path as he defends the shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 68.8,
+    "call_type": "Stoppage: Out-of-Bounds",
+    "committing": "Maxi Kleber",
+    "disadvantaged": "Jusuf Nurkic",
+    "decision": "CC",
+    "comment": "Kleber (LAL) is the last player to touch the ball before the ball goes out of bounds.  Possession is correctly awarded to the Jazz."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 30.2,
+    "call_type": "Foul: Offensive",
+    "committing": "Austin Reaves",
+    "disadvantaged": "Svi Mykhailiuk",
+    "decision": "CNC",
+    "comment": "Reaves (LAL) and Mykhailiuk (UTA) briefly engage and disengage as the defenders switch."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 25.5,
+    "call_type": "Foul: Personal",
+    "committing": "Jusuf Nurkic",
+    "disadvantaged": "Luka Doncic",
+    "decision": "CNC",
+    "comment": "Nurkic (UTA) dislodges the ball from Doncic (LAL)."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 13.4,
+    "call_type": "Foul: Offensive",
+    "committing": "Lauri Markkanen",
+    "disadvantaged": "LeBron James",
+    "decision": "CNC",
+    "comment": "Markkanen (UTA) is bracing for the contact from James (LAL) as he releases away at the end of the drive."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 10.5,
+    "call_type": "Foul: Loose Ball",
+    "committing": "Maxi Kleber",
+    "disadvantaged": "Jusuf Nurkic",
+    "decision": "INC",
+    "comment": "Kleber (LAL) clamps and holds Nurkic's (UTA) left arm, which affects his ability to pursue the rebound."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 9.4,
+    "call_type": "Stoppage: Out-of-Bounds",
+    "committing": "Austin Reaves",
+    "disadvantaged": "Lakers",
+    "decision": "CNC",
+    "comment": "The ball remains in bounds after Reaves (LAL) makes contact with the ball."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 5.8,
+    "call_type": "Foul: Personal",
+    "committing": "Svi Mykhailiuk",
+    "disadvantaged": "Luka Doncic",
+    "decision": "CC",
+    "comment": "Mykhailiuk (UTA) commits a take foul on Doncic (LAL).  "
+   },
+   {
+    "period": "Q4",
+    "clock_s": 5.8,
+    "call_type": "Foul: Away from Play",
+    "committing": "Marcus Smart",
+    "disadvantaged": "Keyonte George",
+    "decision": "INC",
+    "comment": "Smart (LAL) clamps and holds George's (UTA) right arm and affects his FOM during the inbound."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 3.0,
+    "call_type": "Foul: Shooting",
+    "committing": "Maxi Kleber",
+    "disadvantaged": "Keyonte George",
+    "decision": "CNC",
+    "comment": "Kleber (LAL) legally contests George's (UTA) jump shot attempt."
+   }
+  ]
+ },
+ {
+  "game_date": "2025-11-22",
+  "away": "WAS",
+  "home": "CHI",
+  "away_score": 120,
+  "home_score": 121,
+  "rows": [
+   {
+    "period": "Q4",
+    "clock_s": 116.4,
+    "call_type": "Foul: Shooting",
+    "committing": "CJ McCollum",
+    "disadvantaged": "Josh Giddey",
+    "decision": "CNC",
+    "comment": "McCollum (WAS) maintains a legal guarding position alongside of Giddey (CHI).\\"
+   },
+   {
+    "period": "Q4",
+    "clock_s": 109.0,
+    "call_type": "Foul: Shooting",
+    "committing": "Matas Buzelis",
+    "disadvantaged": "Bilal Coulibaly",
+    "decision": "CNC",
+    "comment": "Buzelis (CHI) is aligning himself alongside Coulibaly's (WAS) path as he defends the driving shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 109.0,
+    "call_type": "Violation: Defensive Goaltending",
+    "committing": "Matas Buzelis",
+    "disadvantaged": "Bilal Coulibaly",
+    "decision": "CNC",
+    "comment": "Buzelis (CHI) cleanly blocks the shot attempt prior to when the ball reaches its apex or touches the backboard."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 66.5,
+    "call_type": "Foul: Shooting",
+    "committing": "Nikola Vucevic",
+    "disadvantaged": "Alex Sarr",
+    "decision": "CNC",
+    "comment": "Vucevic (CHI) maintains verticality and absorbs the ensuing contact as he defends Sarr's (WAS) shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 64.9,
+    "call_type": "Foul: Loose Ball",
+    "committing": "Josh Giddey",
+    "disadvantaged": "Alex Sarr",
+    "decision": "CNC",
+    "comment": "Giddey (CHI) and Sarr (WAS) pursue the rebound and Giddey cleanly deflects the loose ball away."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 44.9,
+    "call_type": "Foul: Offensive",
+    "committing": "Kyshawn George",
+    "disadvantaged": "Tre Jones",
+    "decision": "CNC",
+    "comment": "George (WAS) and Jones (CHI) make incidental foot contact on the perimeter."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 38.1,
+    "call_type": "Foul: Shooting",
+    "committing": "Matas Buzelis",
+    "disadvantaged": "Bilal Coulibaly",
+    "decision": "CNC",
+    "comment": "Buzelis (CHI) jumps to contest Coulibaly's (WAS) dunk attempt and any contact that occurs is marginal."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 34.2,
+    "call_type": "Foul: Personal",
+    "committing": "Justin Champagnie",
+    "disadvantaged": "Tre Jones",
+    "decision": "CC",
+    "comment": "Champagnie (WAS) extends his arms into Jones (CHI) as he moves to set the pick."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 34.2,
+    "call_type": "Violation: Double Lane",
+    "committing": "Nikola Vucevic",
+    "disadvantaged": "Alex Sarr",
+    "decision": "INC",
+    "comment": "Vucevic (CHI) and Sarr (WAS) both step into the lane prior to the release of Jones' (CHI) free throw attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 32.2,
+    "call_type": "Foul: Offensive",
+    "committing": "Kyshawn George",
+    "disadvantaged": "Matas Buzelis",
+    "decision": "CNC",
+    "comment": "George (WAS) releases away from Buzelis (CHI) as he steps back."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 4.7,
+    "call_type": "Foul: Personal",
+    "committing": "Tre Jones",
+    "disadvantaged": "Kyshawn George",
+    "decision": "INC",
+    "comment": "Jones (CHI) steps forward into George's (WAS) lower body, initiating illegal contact that causes him to lose his balance."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 1.3,
+    "call_type": "Turnover: Out of Bounds \u2013 Bad Pass Turn",
+    "committing": "Kyshawn George",
+    "disadvantaged": "Bulls",
+    "decision": "CC",
+    "comment": "George (WAS) is the last player to touch the ball before it goes out of bounds."
+   }
+  ]
+ },
+ {
+  "game_date": "2025-10-25",
+  "away": "CHA",
+  "home": "PHI",
+  "away_score": 121,
+  "home_score": 125,
+  "rows": [
+   {
+    "period": "Q4",
+    "clock_s": 112.0,
+    "call_type": "Foul: Offensive",
+    "committing": "Kelly Oubre Jr.",
+    "disadvantaged": "Tre Mann",
+    "decision": "CNC",
+    "comment": "Oubre Jr. (PHI) establishes himself in Mann's (CHA) path and is firming up when contact occurs."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 106.0,
+    "call_type": "Foul: Personal",
+    "committing": "Tre Mann",
+    "disadvantaged": "Tyrese Maxey",
+    "decision": "CNC",
+    "comment": "Mann (CHA) aligns his path to move alongside Maxey's (PHI) path to the basket, and the contact during the drive is marginal."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 105.0,
+    "call_type": "Foul: Shooting",
+    "committing": "Tre Mann",
+    "disadvantaged": "Tyrese Maxey",
+    "decision": "INC",
+    "comment": "Mann (CHA) steps forward into Maxey's (PHI) path and initiates contact with his leg/foot that affects his driving shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 93.4,
+    "call_type": "Foul: Personal",
+    "committing": "Andre Drummond",
+    "disadvantaged": "LaMelo Ball",
+    "decision": "INC",
+    "comment": "Drummond (PHI) turns into Ball's (CHA) path and delivers body contact that affects Ball's SQBR at the end of the drive."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 90.2,
+    "call_type": "Stoppage: Out-of-Bounds",
+    "committing": "Kelly Oubre Jr.",
+    "disadvantaged": "LaMelo Ball",
+    "decision": "CC",
+    "comment": "Oubre Jr. (PHI) is the last player to touch the ball before the ball goes out of bounds.  Possession is correctly awarded to the Hornets."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 81.3,
+    "call_type": "Foul: Personal",
+    "committing": "Quentin Grimes",
+    "disadvantaged": "LaMelo Ball",
+    "decision": "CC",
+    "comment": "Grimes (PHI) extends his forearm into Ball's (CHA) front during his drive and the contact affects his SQBR."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 81.0,
+    "call_type": "Foul: Loose Ball",
+    "committing": "Kelly Oubre Jr.",
+    "disadvantaged": "Miles Bridges",
+    "decision": "CNC",
+    "comment": "Oubre Jr. (PHI) briefly grasps Bridges' (CHA) jersey as they pursue the rebound, and the contact is marginal."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 69.4,
+    "call_type": "Foul: Offensive",
+    "committing": "Andre Drummond",
+    "disadvantaged": "Tre Mann",
+    "decision": "CNC",
+    "comment": "Drummond (PHI) is already in Mann's (CHA) path and is firming up when contact occurs."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 64.0,
+    "call_type": "Foul: Personal",
+    "committing": "Tre Mann",
+    "disadvantaged": "Tyrese Maxey",
+    "decision": "CNC",
+    "comment": "Mann (CHA) is moving alongside Maxey's (PHI) path and absorbs the marginal contact that occurs during the drive."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 50.8,
+    "call_type": "Foul: Offensive",
+    "committing": "Tre Mann",
+    "disadvantaged": "Tyrese Maxey",
+    "decision": "CNC",
+    "comment": "Mann (CHA) establishes himself in Maxey's (PHI) path and does not deliver contact."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 13.8,
+    "call_type": "Foul: Offensive",
+    "committing": "Ryan Kalkbrenner",
+    "disadvantaged": "Kelly Oubre Jr.",
+    "decision": "CNC",
+    "comment": "Kalkbrenner (CHA) is already in Oubre Jr.'s (PHI) path when contact occurs, and he absorbs the contact during the screen."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 9.5,
+    "call_type": "Foul: Personal",
+    "committing": "Kon Knueppel",
+    "disadvantaged": "Andre Drummond",
+    "decision": "CC",
+    "comment": "Knueppel (CHA) commits a take foul on Drummond (PHI)."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 4.3,
+    "call_type": "Foul: Shooting",
+    "committing": "Quentin Grimes",
+    "disadvantaged": "Miles Bridges",
+    "decision": "INC",
+    "comment": "Grimes (PHI) contests the jump shot attempt by Bridges (CHA) and the contact to his non-shooting hand is more than marginal."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 1.1,
+    "call_type": "Foul: Personal",
+    "committing": "Collin Sexton",
+    "disadvantaged": "Tyrese Maxey",
+    "decision": "CC",
+    "comment": "Sexton (CHA) commits a take foul on Maxey (PHI)."
+   }
+  ]
+ },
+ {
+  "game_date": "2025-10-24",
+  "away": "DET",
+  "home": "HOU",
+  "away_score": 115,
+  "home_score": 111,
+  "rows": [
+   {
+    "period": "Q4",
+    "clock_s": 103.2,
+    "call_type": "Foul: Shooting",
+    "committing": "Duncan Robinson",
+    "disadvantaged": "Jabari Smith Jr.",
+    "decision": "INC",
+    "comment": "Robinson (DET) reaches in and initiates contact to Smith Jr.'s (HOU) right arm, causing him to lose control of the ball after he gathers for the shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 92.1,
+    "call_type": "Foul: Shooting",
+    "committing": "Paul Reed",
+    "disadvantaged": "Alperen Sengun",
+    "decision": "CC",
+    "comment": "Although Reed (DET) is making some contact with the ball, he is simultaneously reaching across Sengun's (HOU) right shoulder, initiating more than marginal contact that affects his driving shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 76.4,
+    "call_type": "Stoppage: Out-of-Bounds",
+    "committing": "Kevin Durant",
+    "disadvantaged": "Paul Reed",
+    "decision": "CC",
+    "comment": "Durant (HOU) is the last player to touch the ball before the ball goes out of bounds."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 76.4,
+    "call_type": "Foul: Away from Play",
+    "committing": "Cade Cunningham",
+    "disadvantaged": "Alperen Sengun",
+    "decision": "CNC",
+    "comment": "Sengun (HOU) and Cunningham (DET) briefly come together in Cunningham's path as he moves off-ball, and the contact is marginal."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 53.5,
+    "call_type": "Stoppage: Out-of-Bounds",
+    "committing": "Duncan Robinson",
+    "disadvantaged": "Alperen Sengun",
+    "decision": "CC",
+    "comment": "Replay review of the jump ball called on the out of bounds play between DET and HOU pursuant to a coach's challenge was deemed successful. Sengun (HOU) is the last player to touch the ball before it goes out of bounds."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 32.9,
+    "call_type": "Foul: Loose Ball",
+    "committing": "Jabari Smith Jr.",
+    "disadvantaged": "Paul Reed",
+    "decision": "CNC",
+    "comment": "Smith Jr. (HOU) and Reed (DET) briefly engage and disengage as they pursue the rebound, and the contact is marginal."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 20.4,
+    "call_type": "Foul: Personal",
+    "committing": "Paul Reed",
+    "disadvantaged": "Alperen Sengun",
+    "decision": "CNC",
+    "comment": "Reed (DET) makes clean contact with the ball as he briefly dislodges it away from Sengun (HOU)."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 17.7,
+    "call_type": "Foul: Shooting",
+    "committing": "Tobias Harris",
+    "disadvantaged": "Alperen Sengun",
+    "decision": "CNC",
+    "comment": "Harris (DET) and Reed (DET) are absorbing the marginal contact that occurs with Sengun (HOU) prior to Reed cleanly blocking the shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 12.9,
+    "call_type": "Foul: Personal",
+    "committing": "Kevin Durant",
+    "disadvantaged": "Cade Cunningham",
+    "decision": "CC",
+    "comment": "Durant (HOU) commits a take foul on Cunningham (DET)."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 11.3,
+    "call_type": "Foul: Personal",
+    "committing": "Jabari Smith Jr.",
+    "disadvantaged": "Cade Cunningham",
+    "decision": "CNC",
+    "comment": "Smith Jr. (HOU) and Durant (HOU) makes clean contact with the ball and cleanly dislodges it away from Cunningham (DET). Any contact between Smith Jr. and Cunningham's left arm is incidental."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 11.2,
+    "call_type": "Stoppage: Out-of-Bounds",
+    "committing": "Kevin Durant",
+    "disadvantaged": "Cade Cunningham",
+    "decision": "CC",
+    "comment": "Durant (HOU) dislodges the ball from Cunningham (DET). Possession correctly remains with DET."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 9.0,
+    "call_type": "Foul: Personal",
+    "committing": "Amen Thompson",
+    "disadvantaged": "Cade Cunningham",
+    "decision": "CNC",
+    "comment": "Thompson (HOU) attempts to commit a take foul on Cunningham (DET) but the contact to his side is deemed marginal."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 6.0,
+    "call_type": "Foul: Personal Take",
+    "committing": "Amen Thompson",
+    "disadvantaged": "Cade Cunningham",
+    "decision": "IC",
+    "comment": "Thompson (HOU) is attempting to commit a take foul on Cunningham (DET) but fails to make contact with Cunningham. "
+   }
+  ]
+ }
+]

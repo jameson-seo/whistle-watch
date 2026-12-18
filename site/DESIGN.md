@@ -28,37 +28,42 @@ hairlines and full-bleed rows, like a broadcast graphics package.
 ## Layout
 Few things per screen, lots of air. No boxes around charts; a hairline and a small
 mono label head each one.
-- Homepage: a full court in perspective, faintly drawn in amber on the dark, with the
-  replay-review monitor centred on it. A whiteboard-style game runs on the floor
-  (`components/Play.tsx`): O's and X's, a striped ref and an orange ball. The team with
-  the ball runs one of four sets (pick and roll, swing to the corner, post up, drive
-  and kick) for two to four possessions, at jogging pace (players move in feet per second, so a full-court break takes several seconds). The layer is dimmed to about half opacity: a backdrop, not the show. Then a defensive rebound, a make or a steal
-  sends a fast break to the other end. Spots, mirroring, makes and misses are random.
-- No top-left logo. The name appears as a broadcast bug in the monitor's top bar on
-  the homepage, and as the first part of each inner page's slug
-  ("Whistle Audit / Challenge 4 of 6"), which also links home.
-- The start button is a camera viewfinder: four amber corner brackets around the
-  label. On hover they pull in and lock on with a small overshoot, a REC dot turns red
-  and blinks, and the label turns amber. No pills, no boxes. The monitor cycles through real misses, with
-  the score, a red LED shot clock and the league's words. The headline sits above it,
-  and one button and one line sit below. The brand is a small network bug, not a logo.
-- Navigation: a replay scrubber on the left edge. A whistle at the top links home
-  (it blows when pressed). Below it, ticks 01-08 for the sections, with a red playhead
-  on the current one. Hovering a tick slides its name out. It shows names only, never
-  rulings, and a small green dot marks challenges already called. On phones it
-  becomes a strip across the top. The left and right arrow keys still step between
-  sections.
+- Homepage: a late-90s local-news "extended forecast", played off a worn tape
+  (`src/home/`). Full screen, outside the site frame, one button in ("Full report").
+  - The seven days are the seven most recent days with graded games
+    (`recent_days.json`), so the board moves forward every time the nightly refresh
+    runs. Each day shows its blown-call count as the "temperature", a condition
+    (Clear calls, Partly cloudy, Showers, Whistle storms) and its games.
+  - Weather comes from blown calls: a game with 0 is sunny, 1 partly cloudy, 2 rain,
+    3+ a storm; a day goes by its average per game.
+  - 90s broadcast look: blue backdrop with swooshes, yellow italic title with a heavy
+    black outline, raised bevelled boxes, clip-art icons (a smiling sun), Arial for
+    small text, a yellow crawl of the week's real blown calls, a made-up "Channel 7
+    Whistle Watch" logo. Tape effects: scanlines, a rolling tracking band, an
+    occasional jump, a VHS "PLAY" counter.
+  - Phones: title on top, the days scroll sideways.
+- Navigation: a manila file tag on a string, top-right ("WHISTLE AUDIT · FILE /
+  NO. 04 STARS"), with a punched hole and the whistle in ink. Pressing it drops a
+  typed index card (blue rules, red margin line, "Contents" in marker; chapters 01-08,
+  a red handwritten "called" on challenges already guessed). Inner pages also get a
+  tiny pip scrubber at the bottom centre. The arrow keys step between chapters.
 - Claim pages: the claim and its ruling stay pinned on the left while the evidence
   scrolls on the right. Wide content (player lists) runs full width below.
 
 ## Motion
-- Focal moment: the replay monitor cutting between real plays.
+- Focal moment: the homepage forecast and its tape effects (CSS only).
 - Supporting motion (GSAP):
-  - On the homepage, the dots, court, headline and monitor drift by different amounts
-    as the mouse moves (`quickTo`, fine pointers only).
   - The whistle blows.
   - Index rows stagger in.
   - The ruling wipes in and chart bars grow once.
 - Everything is wrapped in `gsap.matchMedia` / `prefers-reduced-motion` so it turns off cleanly.
 - With reduced motion on, every animation is removed and the final state shows
   immediately.
+
+## Coming up (not built yet)
+- **About / how we did it, for non-fans.** The method page covers this for now. It should become a plain-language explainer:
+  what a Last Two Minute report is, what "incorrect non-call" means, and how the
+  data was gathered and checked, without assuming the reader follows basketball.
+- **Stats explorer.** Once a visitor has been through the six myths there is little
+  reason to stay. A self-serve bank of metrics fixes that: look up a referee, team,
+  player, season or call type, and browse standout numbers from the warehouse.

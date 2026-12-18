@@ -162,11 +162,46 @@ export interface AllData {
   players: Players;
   national_tv: NationalTv;
   worst_misses: Miss[];
+  report_sheets: Sheet[];
+  recent_days: Day[];
 }
+
+/** One day of graded reports: its games and every call the league said was wrong. */
+export type Day = {
+  date: string;
+  games: {
+    away: string;
+    home: string;
+    away_score: number;
+    home_score: number;
+    graded: number;
+    errors: number;
+    calls: { period: string; clock_s: number; call_type: string; decision: "IC" | "INC"; committing: string | null }[];
+  }[];
+};
+
+/** One game's Last Two Minute report: every graded fourth-quarter call, in order. */
+export type Sheet = {
+  game_date: string;
+  away: string;
+  home: string;
+  away_score: number;
+  home_score: number;
+  rows: {
+    period: string;
+    clock_s: number;
+    call_type: string;
+    committing: string | null;
+    disadvantaged: string | null;
+    decision: "CC" | "CNC" | "IC" | "INC";
+    comment: string | null;
+  }[];
+};
 
 const FILES: (keyof AllData)[] = [
   "overview", "seasons", "call_types", "clock", "home_bias", "stars",
-  "referees", "teams", "players", "national_tv", "worst_misses",
+  "referees", "teams", "players", "national_tv", "worst_misses", "report_sheets",
+  "recent_days",
 ];
 
 export function useData(): AllData | null {
@@ -183,5 +218,10 @@ export function useData(): AllData | null {
 // ---- formatting
 export const pct = (x: number, d = 1) => `${(x * 100).toFixed(d)}%`;
 export const num = (x: number) => x.toLocaleString("en-US");
+/** Game clock, e.g. 0:07.7 */
+export const clock = (s: number) => {
+  const m = Math.floor(s / 60);
+  return `${m}:${(s - m * 60).toFixed(1).padStart(4, "0")}`;
+};
 export const seasonLabel = (s: number) => `${s - 1}–${String(s).slice(2)}`;
 export const pval = (p: number) => (p < 0.001 ? "p < 0.001" : `p = ${p.toFixed(p < 0.01 ? 3 : 2)}`);

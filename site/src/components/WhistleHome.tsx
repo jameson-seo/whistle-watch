@@ -1,4 +1,4 @@
-// The home link at the top of the rail: a line-drawn referee's whistle. It wobbles on
+// The home link at the left of the scorebug: a line-drawn referee's whistle. It wobbles on
 // hover and blows when pressed (tips, shakes, sends out sound waves) on the way home.
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";

@@ -426,6 +426,62 @@ def worst_misses(con):
     return json.loads(df.to_json(orient="records"))
 
 
+def report_sheets(con):
+    """Whole report pages for the homepage: recent close games with at least two
+    errors, each with every graded call from its last two minutes, in order."""
+    games = con.execute(
+        """select g.game_id, any_value(p.game_date) game_date, g.away, g.home,
+                  g.away_score, g.home_score, count(*) n, sum(p.is_error::int) errs
+           from plays p join games g using (game_id)
+           where p.is_graded and p.period = 'Q4' and abs(g.home_score - g.away_score) <= 4
+           group by all having count(*) between 11 and 14 and sum(p.is_error::int) between 2 and 3
+           order by game_date desc limit 8"""
+    ).df()
+    out = []
+    for g in games.itertuples():
+        rows = con.execute(
+            """select period, clock_s, call_type, committing, disadvantaged, decision, comment
+               from plays where game_id = ? and is_graded and period = 'Q4'
+               order by clock_s desc""",
+            [g.game_id],
+        ).df()
+        out.append({
+            "game_date": str(g.game_date)[:10], "away": g.away, "home": g.home,
+            "away_score": int(g.away_score), "home_score": int(g.home_score),
+            "rows": json.loads(rows.to_json(orient="records")),
+        })
+    return out
+
+
+def recent_days(con, days: int = 7):
+    """The most recent days that have graded reports, each with its games and their errors.
+    Moves forward every time the pipeline runs. Feeds the homepage forecast."""
+    dates = [r[0] for r in con.execute(
+        """select distinct game_date from games g
+           where exists (select 1 from plays p where p.game_id = g.game_id and p.is_graded)
+           order by 1 desc limit ?""", [days]).fetchall()][::-1]
+    out = []
+    for dte in dates:
+        games = con.execute(
+            """select g.game_id, g.away, g.home, g.away_score, g.home_score,
+                      count(*) filter (where p.is_graded) graded,
+                      count(*) filter (where p.is_error) errors
+               from games g join plays p using (game_id)
+               where g.game_date = ? group by all order by errors desc, g.home""", [dte]).df()
+        rows = []
+        for gm in games.itertuples():
+            errs = con.execute(
+                """select period, clock_s, call_type, decision, committing from plays
+                   where game_id = ? and is_error order by period desc, clock_s desc""", [gm.game_id]).df()
+            rows.append({
+                "away": gm.away, "home": gm.home, "away_score": int(gm.away_score), "home_score": int(gm.home_score),
+                "graded": int(gm.graded), "errors": int(gm.errors),
+                "calls": json.loads(errs.to_json(orient="records")),
+            })
+        out.append({"date": dte, "games": rows})
+    return out
+
+
 # ---------------------------------------------------------------- main
 
 
@@ -441,6 +497,8 @@ SECTIONS = {
     "players": players,
     "national_tv": national_tv,
     "worst_misses": worst_misses,
+    "report_sheets": report_sheets,
+    "recent_days": recent_days,
 }
 
 

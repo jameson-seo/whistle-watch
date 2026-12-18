@@ -1,5 +1,94 @@
 [
  {
+  "date": "2026-11-27",
+  "games": [
+   {
+    "away": "MIA",
+    "home": "NYK",
+    "away_score": 108,
+    "home_score": 105,
+    "graded": 15,
+    "errors": 2,
+    "calls": [
+     {
+      "period": "Q4",
+      "clock_s": 17.5,
+      "call_type": "Turnover: 3 Second Violation",
+      "decision": "INC",
+      "committing": "Giannis Antetokounmpo"
+     },
+     {
+      "period": "Q4",
+      "clock_s": 16.3,
+      "call_type": "Turnover: Traveling",
+      "decision": "INC",
+      "committing": "Giannis Antetokounmpo"
+     }
+    ]
+   },
+   {
+    "away": "NOP",
+    "home": "LAC",
+    "away_score": 105,
+    "home_score": 104,
+    "graded": 11,
+    "errors": 1,
+    "calls": [
+     {
+      "period": "Q4",
+      "clock_s": 22.3,
+      "call_type": "Foul: Offensive",
+      "decision": "INC",
+      "committing": "Zion Williamson"
+     }
+    ]
+   },
+   {
+    "away": "DAL",
+    "home": "PHX",
+    "away_score": 113,
+    "home_score": 109,
+    "graded": 22,
+    "errors": 1,
+    "calls": [
+     {
+      "period": "Q4",
+      "clock_s": 57.5,
+      "call_type": "Foul: Shooting",
+      "decision": "INC",
+      "committing": "Devin Booker"
+     }
+    ]
+   },
+   {
+    "away": "LAL",
+    "home": "SAS",
+    "away_score": 96,
+    "home_score": 99,
+    "graded": 16,
+    "errors": 1,
+    "calls": [
+     {
+      "period": "Q4",
+      "clock_s": 65.0,
+      "call_type": "Foul: Defense 3 Second",
+      "decision": "INC",
+      "committing": "Luka Doncic"
+     }
+    ]
+   },
+   {
+    "away": "ATL",
+    "home": "BOS",
+    "away_score": 87,
+    "home_score": 86,
+    "graded": 19,
+    "errors": 0,
+    "calls": []
+   }
+  ]
+ },
+ {
   "date": "2026-11-28",
   "games": [
    {
@@ -307,28 +396,6 @@
       "call_type": "Stoppage: Out-of-Bounds",
       "decision": "IC",
       "committing": "Bam Adebayo"
-     }
-    ]
-   }
-  ]
- },
- {
-  "date": "2026-12-12",
-  "games": [
-   {
-    "away": "CHA",
-    "home": "WAS",
-    "away_score": 96,
-    "home_score": 90,
-    "graded": 15,
-    "errors": 1,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 29.2,
-      "call_type": "Violation: Kicked Ball",
-      "decision": "INC",
-      "committing": "Coby White"
      }
     ]
    }

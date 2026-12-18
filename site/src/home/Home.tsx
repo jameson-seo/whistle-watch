@@ -1,5 +1,6 @@
 // Homepage: a late-90s local-news "extended forecast", played off a worn tape. The seven days
-// are the seven most recent days with graded games, so it moves forward with the nightly refresh.
+// are the latest full week (seven days in a row with graded games), so it moves forward with
+// the nightly refresh.
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { num, useData } from "../data";
@@ -54,7 +55,7 @@ export function Home() {
 
         <header className="rt-title">
           <h1><span>The extended</span> Whistle forecast</h1>
-          <p>The NBA grades its refs after every close game. We read all {num(o.graded_plays)} grades. Here's how the last 7 game days went.</p>
+          <p>The NBA grades its refs after every close game. We read all {num(o.graded_plays)} grades. Here's how the latest full week of games went.</p>
         </header>
 
         <section className="rt-days" aria-label="Last seven days with graded games">
@@ -94,7 +95,10 @@ export function Home() {
         <p className="rt-osd" aria-hidden>PLAY ►<br /><span>SP 0:{String(new Date().getMinutes()).padStart(2, "0")}:14</span></p>
         <div className="rt-fx" aria-hidden><i className="track" /></div>
       </div>
-      <p className="rt-legal">Channel 7 Whistle Watch is made up · data: the league's Last Two Minute reports · not affiliated with the NBA</p>
+      <div className="rt-legal">
+        <p className="real"><b>Real data</b>Every game and call is from the NBA's official Last Two Minute reports.</p>
+        <p className="fake">"Channel 7 Whistle Watch" is a made-up station, just the look of this page. Not affiliated with the NBA.</p>
+      </div>
     </div>
   );
 }

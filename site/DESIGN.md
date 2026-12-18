@@ -30,9 +30,9 @@ Few things per screen, lots of air. No boxes around charts; a hairline and a sma
 mono label head each one.
 - Homepage: a late-90s local-news "extended forecast", played off a worn tape
   (`src/home/`). Full screen, outside the site frame, one button in ("Full report").
-  - The seven days are the seven most recent days with graded games
-    (`recent_days.json`), so the board moves forward every time the nightly refresh
-    runs. Each day shows its blown-call count as the "temperature", a condition
+  - The seven days are the latest full week: the most recent seven days in a row that
+    all have graded games (`recent_days.json`), so the days are always consecutive and
+    the board moves forward as the nightly refresh runs. Each day shows its blown-call count as the "temperature", a condition
     (Clear calls, Partly cloudy, Showers, Whistle storms) and its games.
   - Weather comes from blown calls: a game with 0 is sunny, 1 partly cloudy, 2 rain,
     3+ a storm; a day goes by its average per game.
@@ -41,6 +41,10 @@ mono label head each one.
     small text, a yellow crawl of the week's real blown calls, a made-up "Channel 7
     Whistle Watch" logo. Tape effects: scanlines, a rolling tracking band, an
     occasional jump, a VHS "PLAY" counter.
+  - The crawl spells call types out in plain words ("missed shooting foul",
+    "kicked ball violation called wrongly").
+  - Small print, bottom left, in two clearly different lines: a white "Real data" tag
+    with the source, then a quieter italic line saying the station is made up.
   - Phones: title on top, the days scroll sideways.
 - Navigation: a manila file tag on a string, top-right ("WHISTLE AUDIT · FILE /
   NO. 04 STARS"), with a punched hole and the whistle in ink. Pressing it drops a

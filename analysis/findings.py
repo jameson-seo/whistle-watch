@@ -453,13 +453,24 @@ def report_sheets(con):
     return out
 
 
+def latest_run(dates: list[str], days: int) -> list[str]:
+    """The most recent `days` calendar days in a row that all appear in `dates` (ISO strings).
+    Falls back to the last `days` dates if there is no such run yet (early in a season)."""
+    have = sorted(set(dates))
+    for i in range(len(have) - days, -1, -1):
+        run = have[i:i + days]
+        if (date.fromisoformat(run[-1]) - date.fromisoformat(run[0])).days == days - 1:
+            return run
+    return have[-days:]
+
+
 def recent_days(con, days: int = 7):
-    """The most recent days that have graded reports, each with its games and their errors.
-    Moves forward every time the pipeline runs. Feeds the homepage forecast."""
-    dates = [r[0] for r in con.execute(
+    """The latest full week: the most recent 7 days in a row that all have graded reports,
+    each with its games and their errors. Moves forward as the pipeline runs. Feeds the
+    homepage forecast."""
+    dates = latest_run([r[0] for r in con.execute(
         """select distinct game_date from games g
-           where exists (select 1 from plays p where p.game_id = g.game_id and p.is_graded)
-           order by 1 desc limit ?""", [days]).fetchall()][::-1]
+           where exists (select 1 from plays p where p.game_id = g.game_id and p.is_graded)""").fetchall()], days)
     out = []
     for dte in dates:
         games = con.execute(

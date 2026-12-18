@@ -12,6 +12,21 @@ export const daySky = (day: Day): Sky => {
   return e === 0 ? "clear" : avg < 1.2 ? "partly" : avg < 1.8 ? "rain" : "storm";
 };
 export const short = (c: string) => c.replace(/^(Foul|Turnover|Violation|Instant Replay|Stoppage): /, "");
+
+/** The league's call type in plain words: "Foul: Shooting" -> "shooting foul",
+ *  "Violation: Kicked Ball" -> "kicked ball violation", "Turnover: Traveling" -> "traveling". */
+export const callName = (c: string | null) => {
+  if (!c) return "call";
+  const m = c.match(/^(Foul|Turnover|Violation|Stoppage|Instant Replay): (.+)$/);
+  if (!m) return c.toLowerCase();
+  const [, kind, rest] = m;
+  const x = rest.replace(/(\d+) Second/, "$1-second").replace(/Out-of-Bounds/, "out of bounds").replace(/Away from Play/, "away-from-play").toLowerCase();
+  if (kind === "Foul") return /3-second/.test(x) ? "defensive 3 seconds" : /foul/.test(x) ? x : `${x} foul`;
+  if (kind === "Violation") return /violation|goaltending|delay/.test(x) ? x : `${x} violation`;
+  if (kind === "Turnover") return /^\d+-second (inbound)?$/.test(x) ? `${x} violation`.replace("  ", " ") : x;
+  if (kind === "Instant Replay") return `replay ${x}`;
+  return x;
+};
 export const when = (date: string) => new Date(date + "T12:00:00");
 export const dow = (date: string, style: "short" | "long" = "short") => when(date).toLocaleDateString("en-US", { weekday: style });
 export const md = (date: string) => when(date).toLocaleDateString("en-US", { month: "numeric", day: "numeric" });
@@ -20,6 +35,6 @@ export const md = (date: string) => when(date).toLocaleDateString("en-US", { mon
 export const tickerLines = (days: Day[]) =>
   days.flatMap((day) =>
     day.games.flatMap((g) =>
-      g.calls.map((c) => `${md(day.date)} ${g.away} @ ${g.home}: ${c.period} ${clock(c.clock_s)}, ${short(c.call_type).toLowerCase()}, ${c.decision === "INC" ? "missed" : "wrongly called"}`),
+      g.calls.map((c) => `${md(day.date)} ${g.away} @ ${g.home}: ${c.period} ${clock(c.clock_s)}, ${c.decision === "INC" ? `missed ${callName(c.call_type)}` : `${callName(c.call_type)} called wrongly`}`),
     ),
   );

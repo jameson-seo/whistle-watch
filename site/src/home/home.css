@@ -60,11 +60,11 @@ body:has(.rt) { padding: 0; background: #0a1e6e; }
 .rt-day:focus-visible { outline: 3px solid #ffe100; outline-offset: 3px; }
 .rt-day:active { transform: translate(2px, 2px); box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55); }
 
-/* the week and the single day are two layers; opening a day slides the week off left and
-   the day in from the right, with a tape glitch as the picture changes */
+/* the week and the single day are two layers; opening a day slides the week up and away and
+   the day up from below (the week sits above it, hence the ▲ back button), with a tape glitch as the picture changes */
 .rt-view { position: absolute; inset: 0; z-index: 2; transition: transform 0.7s cubic-bezier(0.75, 0, 0.2, 1), opacity 0.7s; }
-.rt-detail { transform: translateX(100%); }
-.rt.on-day .rt-week { transform: translateX(-100%); opacity: 0.4; }
+.rt-detail { transform: translateY(100%); }
+.rt.on-day .rt-week { transform: translateY(-100%); opacity: 0.4; }
 .rt.on-day .rt-detail { transform: none; }
 .rt-fx .switch { position: absolute; left: 0; right: 0; top: 0; height: 100%; background: var(--grain), linear-gradient(transparent 40%, rgba(255, 255, 255, 0.35) 48%, rgba(255, 255, 255, 0.1) 55%, transparent 62%); mix-blend-mode: screen; animation: rt-switch 0.55s steps(6) forwards; }
 @keyframes rt-switch { 0% { opacity: 1; transform: translateY(-30%); } 100% { opacity: 0; transform: translateY(40%); } }

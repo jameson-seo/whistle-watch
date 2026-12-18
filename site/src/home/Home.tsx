@@ -4,6 +4,7 @@
 // and every blown call. The open day lives in the URL (?day=2026-11-29), so Back closes it.
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { useChannel } from "../components/ChannelChange";
 import { clock, num, useData, type Day } from "../data";
 import { blown, callName, dow, gameSky, graded, md, SKY_NAME, tickerLines, weekSkies, type Sky } from "./forecastData";
 import "./home.css";
@@ -44,6 +45,7 @@ function ClipArt({ sky, small = false }: { sky: Sky; small?: boolean }) {
 export function Home() {
   const d = useData();
   const go = useNavigate();
+  const channel = useChannel();
   const [params, setParams] = useSearchParams();
   const crawl = useMemo(() => (d ? tickerLines(d.recent_days).join("   ***   ").toUpperCase() : ""), [d]);
   const open = params.get("day");
@@ -102,7 +104,7 @@ export function Home() {
           {days.map((day, i) => {
             const sky = skies[i];
             return (
-              <article key={day.date} className={`rt-day ${sky}`} data-date={day.date} role="button" tabIndex={0} aria-label={`${dow(day.date, "long")} ${md(day.date)}: ${blown(day)} blown calls. Open the day`} onClick={() => show(day.date)} onKeyDown={(e) => onDayKey(e, day.date)}>
+              <article key={day.date} className={`rt-day ${sky}`} data-date={day.date} role="button" tabIndex={0} aria-label={`${dow(day.date, "long")} ${md(day.date)}: ${blown(day)} blown call${blown(day) === 1 ? "" : "s"}. Open the day`} onClick={() => show(day.date)} onKeyDown={(e) => onDayKey(e, day.date)}>
                 <p className="dn">{dow(day.date)}</p>
                 <p className="dt">{md(day.date)}</p>
                 <ClipArt sky={sky} />
@@ -129,7 +131,7 @@ export function Home() {
         </div>
 
         <div className="rt-bottom">
-          <button className="rt-go" onClick={() => go("/accuracy")}>Full report ►</button>
+          <button className="rt-go" onClick={() => channel("/accuracy")}>Full report ►</button>
           <div className="rt-crawl">
             <span className="tag">Whistle watch</span>
             <div className="mask"><div className="roll" style={{ animationDuration: `${Math.max(40, crawl.length / 9)}s` }}>{crawl}   ***   {num(o.errors)} BLOWN CALLS SINCE {o.first_season}   ***   LATEST REPORTS {md(last.date)}</div></div>

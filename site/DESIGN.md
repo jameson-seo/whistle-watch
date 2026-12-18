@@ -50,8 +50,8 @@ yellow-ruled title bar, like the forecast's day boxes.
     Whistle Watch" logo. Tape effects: scanlines, a rolling tracking band, an
     occasional jump, a VHS "PLAY" counter.
   - Each day box is clickable. Hovering lifts it slightly and a glare sweeps across
-    the glass. Clicking slides the week off to the left and that day's "Local whistle
-    forecast" in from the right, with a tape glitch as the picture changes: the day's
+    the glass. Clicking slides the week up and away and that day's "Local whistle
+    forecast" up from below (so "▲ Back to 7-day" points the way the week went), with a tape glitch as the picture changes: the day's
     weather on the left, and every game (score, weather icon, blown count) with each
     blown call (clock, plain-words call, player) on the right. "Back to 7-day",
     ◄ ► for the neighbouring days, and Escape. The open day is in the URL
@@ -80,6 +80,11 @@ yellow-ruled title bar, like the forecast's day boxes.
 
 ## Motion
 - Focal moment: the homepage forecast and its tape effects (CSS only).
+- Changing pages is changing the channel (`components/ChannelChange.tsx`): the picture
+  pinches to a bright line like a CRT switching off, static flashes with the new channel
+  number (green VCR "CH 01 / ACCURACY", top right), then the picture opens from the middle.
+  Every internal link, the guide, "Full report" and the arrow keys go through it; browser
+  back/forward get the second half.
 - Supporting motion (GSAP):
   - The claim page reveal: the ruling box wipes in, then the evidence rises in.
   - Chart bars grow once.

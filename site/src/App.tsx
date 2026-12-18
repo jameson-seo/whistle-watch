@@ -9,11 +9,13 @@ import { Refs } from "./pages/Refs";
 import { Stars } from "./pages/Stars";
 import { Teams } from "./pages/Teams";
 import { Home } from "./home/Home";
+import { ChannelChange } from "./components/ChannelChange";
 
 // HashRouter so deep links work on GitHub Pages without server rewrites.
 export default function App() {
   return (
     <HashRouter>
+      <ChannelChange>
       <Routes>
         <Route index element={<Home />} />
         <Route element={<Shell />}>
@@ -28,6 +30,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
+      </ChannelChange>
     </HashRouter>
   );
 }

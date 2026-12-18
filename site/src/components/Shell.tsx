@@ -1,9 +1,10 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router-dom";
 import { CLAIMS, NAV, ORDER, type Claim, type Ruling } from "../claims";
 import { useData, type AllData } from "../data";
+import { useChannel } from "./ChannelChange";
 import { ANSWER, GUESS_EVENT, GUESS_LABEL, loadGuesses, saveGuess, type Guess } from "../guesses";
 
 gsap.registerPlugin(useGSAP);
@@ -45,7 +46,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
  *  still flip channels, and each page ends with a "next on" link. */
 function Nav() {
   const { pathname } = useLocation();
-  const go = useNavigate();
+  const go = useChannel();
   const here = pathname.replace(/^\//, "");
   const i = ORDER.indexOf(here);
   const prev = i > 0 ? `/${ORDER[i - 1]}` : "/";
@@ -68,7 +69,7 @@ function Nav() {
         return;
       }
       const t = e.target as HTMLElement;
-      if (open || e.altKey || e.ctrlKey || e.metaKey || t.closest("input, textarea, select, button[role=radio], [role=tab]")) return;
+      if (open || e.altKey || e.ctrlKey || e.metaKey || t.closest?.("input, textarea, select, button[role=radio], [role=tab]")) return;
       if (e.key === "ArrowRight" && next) go(next);
       if (e.key === "ArrowLeft") go(prev);
     };

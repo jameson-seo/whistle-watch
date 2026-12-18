@@ -151,7 +151,7 @@ def by_call_type(con):
                   count(*) filter (where decision='INC') inc,
                   count(*) filter (where decision='IC') ic
            from plays where call_family is not null and is_graded
-           group by all having count(*) >= 150 order by k*1.0/n desc"""
+           group by all having count(*) >= 150 order by k*1.0/n desc, call_family, call_subtype"""
     ).df()
     out = []
     for r in df.itertuples():
@@ -363,7 +363,7 @@ def teams(con):
              select season, away, (benefit_side='away')::int, (benefit_side='home')::int, game_id
              from plays where is_error and benefit_side is not null and not playoff)
            select team, season, sum(fav) for_, sum(ag) against, count(distinct game_id) games
-           from e group by all"""
+           from e group by all order by season, team"""
     ).df()
     g = (
         con.execute(
@@ -375,6 +375,7 @@ def teams(con):
         .df()
     )
     df = df.drop(columns="games").merge(g, on=["team", "season"], how="right").fillna(0)
+    df = df.sort_values(["season", "team"]).reset_index(drop=True)
     df["net"] = df.for_ - df.against
     seasons = [
         {"team": r.team, "season": int(r.season), "for": int(r.for_), "against": int(r.against),
@@ -387,7 +388,7 @@ def teams(con):
          "games": int(r.report_games), "net_per_100": 100 * r.net / r.report_games,
          # if every error were a coin flip, net would be ~N(0, sqrt(errors))
          "z": r.net / math.sqrt(r.for_ + r.against)}
-        for r in tot.sort_values("net", ascending=False).itertuples()
+        for r in tot.sort_values(["net", "team"], ascending=[False, True]).itertuples()
     ]
     beyond2 = sum(abs(t["z"]) > 2 for t in total)
     return {"total": total, "by_season": seasons, "beyond_2sd": beyond2,
@@ -403,7 +404,7 @@ def players(con):
     for role, col in (("got_away_with", "committing"), ("didnt_get_the_call", "disadvantaged")):
         df = con.execute(q.format(col=col)).df()
         df["rate"] = df.missed / df.involved
-        df = df.sort_values("missed", ascending=False).head(25)
+        df = df.sort_values(["missed", "involved", "player"], ascending=[False, True, True]).head(25)
         out[role] = [
             {"player": r.player, "involved": int(r.involved), "missed": int(r.missed), "rate": r.rate}
             for r in df.itertuples()
@@ -414,7 +415,7 @@ def players(con):
 def national_tv(con):
     df = con.execute(
         """select national_tv, count(*) filter (where is_graded) n, count(*) filter (where is_error) k
-           from plays where national_tv is not null group by 1"""
+           from plays where national_tv is not null group by 1 order by 1"""
     ).df()
     rows = [rate_row(r.k, r.n, national_tv=bool(r.national_tv)) for r in df.itertuples()]
     m = con.execute(
@@ -436,7 +437,7 @@ def worst_misses(con):
            from plays p join games g using (game_id)
            where p.is_error and p.clock_s <= 30 and abs(g.home_score - g.away_score) <= 3
                  and p.comment is not null
-           order by p.game_date desc limit 60"""
+           order by p.game_date desc, g.game_id, p.period desc, p.clock_s, p.play_id limit 60"""
     ).df()
     df["game_date"] = df.game_date.astype(str)
     return json.loads(df.to_json(orient="records"))

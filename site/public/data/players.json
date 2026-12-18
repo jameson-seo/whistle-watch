@@ -37,6 +37,12 @@
    "rate": 0.07665
   },
   {
+   "player": "Marcin Gortat",
+   "involved": 254,
+   "missed": 40,
+   "rate": 0.15748
+  },
+  {
    "player": "Russell Westbrook",
    "involved": 471,
    "missed": 40,
@@ -49,28 +55,22 @@
    "rate": 0.05797
   },
   {
-   "player": "Marcin Gortat",
-   "involved": 254,
-   "missed": 40,
-   "rate": 0.15748
-  },
-  {
    "player": "Brook Lopez",
    "involved": 506,
    "missed": 37,
    "rate": 0.07312
   },
   {
-   "player": "Domantas Sabonis",
-   "involved": 616,
-   "missed": 35,
-   "rate": 0.05682
-  },
-  {
    "player": "Andre Drummond",
    "involved": 338,
    "missed": 35,
    "rate": 0.10355
+  },
+  {
+   "player": "Domantas Sabonis",
+   "involved": 616,
+   "missed": 35,
+   "rate": 0.05682
   },
   {
    "player": "Steven Adams",
@@ -91,16 +91,16 @@
    "rate": 0.05148
   },
   {
-   "player": "Nikola Vucevic",
-   "involved": 668,
-   "missed": 32,
-   "rate": 0.0479
-  },
-  {
    "player": "Myles Turner",
    "involved": 594,
    "missed": 32,
    "rate": 0.05387
+  },
+  {
+   "player": "Nikola Vucevic",
+   "involved": 668,
+   "missed": 32,
+   "rate": 0.0479
   },
   {
    "player": "Kyle Lowry",
@@ -127,12 +127,6 @@
    "rate": 0.08157
   },
   {
-   "player": "Wendell Carter Jr.",
-   "involved": 442,
-   "missed": 27,
-   "rate": 0.06109
-  },
-  {
    "player": "Chris Paul",
    "involved": 401,
    "missed": 27,
@@ -143,6 +137,12 @@
    "involved": 428,
    "missed": 27,
    "rate": 0.06308
+  },
+  {
+   "player": "Wendell Carter Jr.",
+   "involved": 442,
+   "missed": 27,
+   "rate": 0.06109
   },
   {
    "player": "Cody Zeller",
@@ -165,10 +165,10 @@
    "rate": 0.04425
   },
   {
-   "player": "Damian Lillard",
-   "involved": 836,
+   "player": "Anthony Davis",
+   "involved": 622,
    "missed": 39,
-   "rate": 0.04665
+   "rate": 0.0627
   },
   {
    "player": "LeBron James",
@@ -177,10 +177,10 @@
    "rate": 0.04949
   },
   {
-   "player": "Anthony Davis",
-   "involved": 622,
+   "player": "Damian Lillard",
+   "involved": 836,
    "missed": 39,
-   "rate": 0.0627
+   "rate": 0.04665
   },
   {
    "player": "DeMar DeRozan",
@@ -225,28 +225,28 @@
    "rate": 0.05164
   },
   {
-   "player": "Jrue Holiday",
-   "involved": 591,
-   "missed": 29,
-   "rate": 0.04907
-  },
-  {
    "player": "Jarrett Allen",
    "involved": 308,
    "missed": 29,
    "rate": 0.09416
   },
   {
-   "player": "Julius Randle",
-   "involved": 672,
-   "missed": 28,
-   "rate": 0.04167
+   "player": "Jrue Holiday",
+   "involved": 591,
+   "missed": 29,
+   "rate": 0.04907
   },
   {
    "player": "Andrew Wiggins",
    "involved": 497,
    "missed": 28,
    "rate": 0.05634
+  },
+  {
+   "player": "Julius Randle",
+   "involved": 672,
+   "missed": 28,
+   "rate": 0.04167
   },
   {
    "player": "Kevin Durant",
@@ -267,10 +267,10 @@
    "rate": 0.03924
   },
   {
-   "player": "Russell Westbrook",
-   "involved": 639,
+   "player": "Spencer Dinwiddie",
+   "involved": 488,
    "missed": 26,
-   "rate": 0.04069
+   "rate": 0.05328
   },
   {
    "player": "De'Aaron Fox",
@@ -279,10 +279,10 @@
    "rate": 0.04414
   },
   {
-   "player": "Spencer Dinwiddie",
-   "involved": 488,
+   "player": "Russell Westbrook",
+   "involved": 639,
    "missed": 26,
-   "rate": 0.05328
+   "rate": 0.04069
   },
   {
    "player": "Tyrese Maxey",
@@ -291,16 +291,16 @@
    "rate": 0.07143
   },
   {
-   "player": "Bradley Beal",
-   "involved": 604,
-   "missed": 24,
-   "rate": 0.03974
-  },
-  {
    "player": "Jamal Murray",
    "involved": 570,
    "missed": 24,
    "rate": 0.04211
+  },
+  {
+   "player": "Bradley Beal",
+   "involved": 604,
+   "missed": 24,
+   "rate": 0.03974
   }
  ]
 }

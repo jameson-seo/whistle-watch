@@ -725,3 +725,22 @@ body:has(.bc-hero.no-h1) .guide-btn { bottom: 10px; }
 .mk-ranges button[aria-selected="true"] { text-shadow: none; }
 .mk-sym span { font-style: normal !important; }
 .mk-plot text { text-shadow: none; }
+
+/* ---------------------------------------------------------------- CH 02 v3: squad-car lights, a searchlight, the mugshot flash */
+.lu-room { position: relative; }
+.lu-siren { display: flex; height: 8px; flex: none; }
+.lu-siren i { flex: 1; background: #d0001c; animation: lu-siren 0.9s steps(1) infinite; }
+.lu-siren i + i { background: #2aa3dd; animation-delay: 0.45s; }
+@keyframes lu-siren { 0% { opacity: 1; box-shadow: 0 0 18px 4px currentColor; } 20% { opacity: 0.25; } 30% { opacity: 1; } 45%, 100% { opacity: 0.15; box-shadow: none; } }
+.lu-siren i:first-child { color: #d0001c; } .lu-siren i + i { color: #2aa3dd; }
+.lu-search { position: absolute; inset: 40px 0 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(ellipse 14% 70% at 50% 45%, rgba(255, 250, 210, 0.13), transparent 70%);
+  animation: lu-search 9s ease-in-out infinite alternate; }
+@keyframes lu-search { from { transform: translateX(-38%); } to { transform: translateX(38%); } }
+.lu-wall { z-index: 1; }
+.lu-flash { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #fff; animation: lu-flash 0.35s ease-out forwards; }
+@keyframes lu-flash { 0% { opacity: 0.75; } 100% { opacity: 0; } }
+.lu-suspect.on .lu-body { animation: lu-rise 0.7s cubic-bezier(0.2, 0.9, 0.2, 1.15) both, lu-step 0.35s ease-out; }
+@keyframes lu-step { 40% { transform: translateY(-6px); } }
+.lu-page .lu-no { animation: bc-flicker 3.4s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .lu-siren i, .lu-search, .lu-flash, .lu-page .lu-no { animation: none; } .lu-flash { display: none; } }

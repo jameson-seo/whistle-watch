@@ -314,14 +314,14 @@
  {
   "season": 2027,
   "playoff": false,
-  "games": 101,
-  "n": 2250,
-  "k": 125,
-  "rate": 0.05556,
-  "lo": 0.04683,
-  "hi": 0.0658,
-  "missed_calls": 110,
-  "bad_calls": 15,
-  "errors_per_game": 1.23762
+  "games": 112,
+  "n": 2464,
+  "k": 137,
+  "rate": 0.0556,
+  "lo": 0.04723,
+  "hi": 0.06536,
+  "missed_calls": 119,
+  "bad_calls": 18,
+  "errors_per_game": 1.22321
  }
 ]

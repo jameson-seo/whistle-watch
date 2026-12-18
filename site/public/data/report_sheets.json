@@ -1,5 +1,140 @@
 [
  {
+  "game_date": "2026-12-14",
+  "away": "BKN",
+  "home": "DET",
+  "away_score": 108,
+  "home_score": 106,
+  "rows": [
+   {
+    "period": "Q4",
+    "clock_s": 117.6,
+    "call_type": "Foul: Shooting",
+    "committing": "Tolu Smith",
+    "disadvantaged": "Noah Clowney",
+    "decision": "CNC",
+    "comment": "Smith (DET) contests Clowney's (BKN) dunk attempt with verticality, and there is marginal arm contact as Clowney finishes at the rim."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 95.0,
+    "call_type": "Foul: Personal",
+    "committing": "Isaiah Joe",
+    "disadvantaged": "Egor Demin",
+    "decision": "CNC",
+    "comment": "Joe (DET) steps into Demin's (BKN) path, and marginal contact occurs as the two meet while Demin is dribbling on the perimeter.  "
+   },
+   {
+    "period": "Q4",
+    "clock_s": 93.6,
+    "call_type": "Foul: Offensive",
+    "committing": "Day'Ron Sharpe",
+    "disadvantaged": "Ausar Thompson",
+    "decision": "CNC",
+    "comment": "Sharpe (BKN) establishes himself in Thompson's (DET) path prior to the contact."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 89.7,
+    "call_type": "Foul: Shooting",
+    "committing": "Ausar Thompson",
+    "disadvantaged": "Egor Demin",
+    "decision": "CC",
+    "comment": "Thompson (DET) makes contact with Demin's (BKN) arm, which affects his jump shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 77.4,
+    "call_type": "Foul: Personal",
+    "committing": "Julius Randle",
+    "disadvantaged": "Ausar Thompson",
+    "decision": "CC",
+    "comment": "Randle (BKN) pulls Thompson's (DET) jersey away from his body during the drive, and the contact affects Thompson's SQBR.\n"
+   },
+   {
+    "period": "Q4",
+    "clock_s": 74.2,
+    "call_type": "Foul: Offensive",
+    "committing": "John Collins",
+    "disadvantaged": "Egor Demin",
+    "decision": "CNC",
+    "comment": "Collins (DET) is already in Demin's (BKN) path when contact occurs, and he absorbs the contact during the screen.\n"
+   },
+   {
+    "period": "Q4",
+    "clock_s": 64.0,
+    "call_type": "Foul: Loose Ball",
+    "committing": "John Collins",
+    "disadvantaged": "Julius Randle",
+    "decision": "CNC",
+    "comment": "Collins (DET) and Randle (BKN) engage and disengage as they pursue the rebound."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 33.9,
+    "call_type": "Foul: Personal",
+    "committing": "John Collins",
+    "disadvantaged": "Egor Demin",
+    "decision": "INC",
+    "comment": "Collins (DET) initiates contact with Demin's (BKN) arm, which affects his ability to make the pass."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 10.9,
+    "call_type": "Foul: Personal",
+    "committing": "Isaiah Joe",
+    "disadvantaged": "Egor Demin",
+    "decision": "CNC",
+    "comment": "Joe (DET) moves alongside Demin's (BKN) path as he defends the drive."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 5.6,
+    "call_type": "Foul: Shooting",
+    "committing": "Isaiah Joe",
+    "disadvantaged": "Egor Demin",
+    "decision": "CNC",
+    "comment": "Joe (DET) legally contests Demin's (BKN) jump shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 4.2,
+    "call_type": "Foul: Away from Play",
+    "committing": "Day'Ron Sharpe",
+    "disadvantaged": "Isaiah Joe",
+    "decision": "IC",
+    "comment": "While defending the inbound, Sharpe (BKN) places an outstretched hand on Joe (DET) who feels the contact and hooks the defender's arm illegally, this sequence causes Joe to lose his balance. Any lower leg contact from Sharpe is considered incidental. "
+   },
+   {
+    "period": "Q4",
+    "clock_s": 3.4,
+    "call_type": "Foul: Shooting",
+    "committing": "Egor Demin",
+    "disadvantaged": "Daniss Jenkins",
+    "decision": "CNC",
+    "comment": "Demin (BKN) legally contests Jenkins' (DET) jump shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 1.8,
+    "call_type": "Foul: Offensive",
+    "committing": "Julius Randle",
+    "disadvantaged": "John Collins",
+    "decision": "CNC",
+    "comment": "Randle (BKN) engages with Collins (DET) off-ball and marginal contact occurs as Randle (BKN) releases away to retrieve the post entry pass."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 0.9,
+    "call_type": "Foul: Shooting",
+    "committing": "John Collins",
+    "disadvantaged": "Julius Randle",
+    "decision": "CNC",
+    "comment": "Collins (DET) legally contests Randle's (BKN) jump shot attempt."
+   }
+  ]
+ },
+ {
   "game_date": "2026-10-24",
   "away": "BKN",
   "home": "CLE",
@@ -896,132 +1031,6 @@
     "disadvantaged": "Tyrese Maxey",
     "decision": "CC",
     "comment": "Sexton (CHA) commits a take foul on Maxey (PHI)."
-   }
-  ]
- },
- {
-  "game_date": "2025-10-24",
-  "away": "DET",
-  "home": "HOU",
-  "away_score": 115,
-  "home_score": 111,
-  "rows": [
-   {
-    "period": "Q4",
-    "clock_s": 103.2,
-    "call_type": "Foul: Shooting",
-    "committing": "Duncan Robinson",
-    "disadvantaged": "Jabari Smith Jr.",
-    "decision": "INC",
-    "comment": "Robinson (DET) reaches in and initiates contact to Smith Jr.'s (HOU) right arm, causing him to lose control of the ball after he gathers for the shot attempt."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 92.1,
-    "call_type": "Foul: Shooting",
-    "committing": "Paul Reed",
-    "disadvantaged": "Alperen Sengun",
-    "decision": "CC",
-    "comment": "Although Reed (DET) is making some contact with the ball, he is simultaneously reaching across Sengun's (HOU) right shoulder, initiating more than marginal contact that affects his driving shot attempt."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 76.4,
-    "call_type": "Stoppage: Out-of-Bounds",
-    "committing": "Kevin Durant",
-    "disadvantaged": "Paul Reed",
-    "decision": "CC",
-    "comment": "Durant (HOU) is the last player to touch the ball before the ball goes out of bounds."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 76.4,
-    "call_type": "Foul: Away from Play",
-    "committing": "Cade Cunningham",
-    "disadvantaged": "Alperen Sengun",
-    "decision": "CNC",
-    "comment": "Sengun (HOU) and Cunningham (DET) briefly come together in Cunningham's path as he moves off-ball, and the contact is marginal."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 53.5,
-    "call_type": "Stoppage: Out-of-Bounds",
-    "committing": "Duncan Robinson",
-    "disadvantaged": "Alperen Sengun",
-    "decision": "CC",
-    "comment": "Replay review of the jump ball called on the out of bounds play between DET and HOU pursuant to a coach's challenge was deemed successful. Sengun (HOU) is the last player to touch the ball before it goes out of bounds."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 32.9,
-    "call_type": "Foul: Loose Ball",
-    "committing": "Jabari Smith Jr.",
-    "disadvantaged": "Paul Reed",
-    "decision": "CNC",
-    "comment": "Smith Jr. (HOU) and Reed (DET) briefly engage and disengage as they pursue the rebound, and the contact is marginal."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 20.4,
-    "call_type": "Foul: Personal",
-    "committing": "Paul Reed",
-    "disadvantaged": "Alperen Sengun",
-    "decision": "CNC",
-    "comment": "Reed (DET) makes clean contact with the ball as he briefly dislodges it away from Sengun (HOU)."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 17.7,
-    "call_type": "Foul: Shooting",
-    "committing": "Tobias Harris",
-    "disadvantaged": "Alperen Sengun",
-    "decision": "CNC",
-    "comment": "Harris (DET) and Reed (DET) are absorbing the marginal contact that occurs with Sengun (HOU) prior to Reed cleanly blocking the shot attempt."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 12.9,
-    "call_type": "Foul: Personal",
-    "committing": "Kevin Durant",
-    "disadvantaged": "Cade Cunningham",
-    "decision": "CC",
-    "comment": "Durant (HOU) commits a take foul on Cunningham (DET)."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 11.3,
-    "call_type": "Foul: Personal",
-    "committing": "Jabari Smith Jr.",
-    "disadvantaged": "Cade Cunningham",
-    "decision": "CNC",
-    "comment": "Smith Jr. (HOU) and Durant (HOU) makes clean contact with the ball and cleanly dislodges it away from Cunningham (DET). Any contact between Smith Jr. and Cunningham's left arm is incidental."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 11.2,
-    "call_type": "Stoppage: Out-of-Bounds",
-    "committing": "Kevin Durant",
-    "disadvantaged": "Cade Cunningham",
-    "decision": "CC",
-    "comment": "Durant (HOU) dislodges the ball from Cunningham (DET). Possession correctly remains with DET."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 9.0,
-    "call_type": "Foul: Personal",
-    "committing": "Amen Thompson",
-    "disadvantaged": "Cade Cunningham",
-    "decision": "CNC",
-    "comment": "Thompson (HOU) attempts to commit a take foul on Cunningham (DET) but the contact to his side is deemed marginal."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 6.0,
-    "call_type": "Foul: Personal Take",
-    "committing": "Amen Thompson",
-    "disadvantaged": "Cade Cunningham",
-    "decision": "IC",
-    "comment": "Thompson (HOU) is attempting to commit a take foul on Cunningham (DET) but fails to make contact with Cunningham. "
    }
   ]
  }

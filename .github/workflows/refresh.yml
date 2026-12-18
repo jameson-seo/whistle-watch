@@ -1,4 +1,5 @@
-# Nightly: pull new referee reports, rebuild, test, and publish the site.
+# Nightly: pull new referee reports, rebuild, test, and save the refreshed numbers to main.
+# The site reads site/public/data/*.json, so a commit here is what updates it.
 name: refresh
 
 on:
@@ -7,23 +8,22 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: refresh
   cancel-in-progress: false
 
 jobs:
-  build:
+  refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
 
       - uses: astral-sh/setup-uv@v5
 
-      # Every download is cached on disk, so a nightly run only fetches new games.
+      # Every download is cached on disk, so after the first run a night only fetches new games.
       - name: Restore raw-data cache
         uses: actions/cache@v4
         with:
@@ -34,6 +34,7 @@ jobs:
       - name: Run pipeline
         run: uv run python -m pipeline.run
 
+      # If a check fails the job stops here and the site keeps the last good numbers.
       - name: Data-quality tests
         run: uv run pytest -q
 
@@ -43,24 +44,20 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
 
-      - name: Build site
+      - name: Check the site still builds
         working-directory: site
-        env:
-          BASE_PATH: /${{ github.event.repository.name }}/
         run: |
           npm ci
           npm run build
 
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site/dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Save the new numbers
+        run: |
+          git config user.name "whistle-audit-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/public/data
+          if git diff --cached --quiet; then
+            echo "No new reports."
+          else
+            git commit -m "Data: refresh through $(jq -r .last_game_date site/public/data/overview.json)"
+            git push
+          fi

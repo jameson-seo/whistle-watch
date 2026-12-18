@@ -111,46 +111,59 @@ function Chart({ days, range, hover, setHover }: {
   const hi = Math.max(...days.map((x) => x.r));
   const pad = (hi - lo) * 0.12 || 0.005;
   const y0 = Math.max(0, lo - pad), y1 = hi + pad;
-  const x = (i: number) => L + (n === 1 ? 0 : (i / (n - 1)) * (W - L - R));
+  // a real calendar axis: each year (or month) gets the same width, and the off-season
+  // shows as the gap it is, like a long-range chart on a real quote page
+  const ts = days.map((p) => toTime(p.d));
+  const t0 = ts[0], t1 = Math.max(ts[n - 1], t0 + 86400000);
+  const xt = (t: number) => L + ((t - t0) / (t1 - t0)) * (W - L - R);
+  const x = (i: number) => xt(ts[i]);
   const y = (v: number) => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
 
   const line = days.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.r).toFixed(1)}`).join("");
   const area = `${line}L${x(n - 1).toFixed(1)},${H - B}L${x(0)},${H - B}Z`;
-  const step = [0.005, 0.01, 0.02, 0.05].find((s) => (y1 - y0) / s <= 6) ?? 0.05;
+  const step = [0.001, 0.0025, 0.005, 0.01, 0.02, 0.05].find((s) => (y1 - y0) / s <= 5) ?? 0.05;
   const ticks: number[] = [];
   for (let v = Math.ceil(y0 / step) * step; v <= y1 + 1e-9; v += step) ticks.push(v);
 
-  // x labels: dates for a month, months up to a year, years beyond
+  // x labels: a tick at the start of each year / month / week, on the calendar
   const short = range === "1M";
   const mid = range === "6M" || range === "1Y";
-  const labels: { i: number; t: string }[] = [];
-  let prevKey = "";
-  let prevX = -999;
-  days.forEach((p, i) => {
-    const [yy, mm, dd] = p.d.split("-");
-    const k = short ? p.d : mid ? yy + mm : yy;
-    if (k === prevKey) return;
-    prevKey = k;
-    if (x(i) - prevX < (short ? 50 : 42) || x(i) > W - R - 14) return;
-    prevX = x(i);
-    labels.push({ i, t: short ? `${+mm}/${+dd}` : mid ? MONTHS[+mm - 1] : `'${yy.slice(2)}` });
-  });
-
-  // volume: graded calls, bucketed so each bar is a few pixels wide
-  const per = W ? Math.max(1, Math.ceil(n / ((W - L - R) / 6))) : 1;
-  const vols: { i: number; v: number }[] = [];
-  for (let s = 0; s < n; s += per) {
-    const chunk = days.slice(s, s + per);
-    vols.push({ i: s + (chunk.length - 1) / 2, v: chunk.reduce((a, b) => a + b.n, 0) });
+  const labels: { x: number; t: string }[] = [];
+  {
+    const s0 = new Date(t0);
+    let c = short ? new Date(s0.getFullYear(), s0.getMonth(), s0.getDate() - s0.getDay() + 7)
+      : mid ? new Date(s0.getFullYear(), s0.getMonth() + 1, 1)
+      : new Date(s0.getFullYear() + 1, 0, 1);
+    let prevX = -999;
+    const gap = short ? 50 : mid ? 40 : 34;
+    while (c.getTime() <= t1) {
+      const px = xt(c.getTime());
+      if (px - prevX >= gap && px <= W - R - 12) {
+        labels.push({ x: px, t: short ? `${c.getMonth() + 1}/${c.getDate()}` : mid ? MONTHS[c.getMonth()] : `'${String(c.getFullYear()).slice(2)}` });
+        prevX = px;
+      }
+      c = short ? new Date(c.getFullYear(), c.getMonth(), c.getDate() + 7)
+        : mid ? new Date(c.getFullYear(), c.getMonth() + 1, 1)
+        : new Date(c.getFullYear() + 1, 0, 1);
+    }
   }
+
+  // volume: graded calls per slice of the calendar a few pixels wide; the off-season is empty
+  const colW = 6;
+  const cols = new Map<number, number>();
+  if (W) days.forEach((p, i) => { const c = Math.floor((x(i) - L) / colW); cols.set(c, (cols.get(c) ?? 0) + p.n); });
+  const vols = [...cols].map(([c, v]) => ({ x: L + c * colW + colW / 2, v }));
   const vmax = Math.max(1, ...vols.map((v) => v.v));
-  const bw = Math.max(2, ((W - L - R) / Math.max(1, n)) * per - 2);
+  const bw = colW - 2;
   const vBase = H - XL - 4;
 
   const at = (e: PointerEvent<SVGSVGElement>) => {
     const rc = e.currentTarget.getBoundingClientRect();
-    const i = Math.round(((e.clientX - rc.left - L) / (W - L - R)) * (n - 1));
-    setHover(Math.max(0, Math.min(n - 1, i)));
+    const t = t0 + ((e.clientX - rc.left - L) / (W - L - R)) * (t1 - t0);
+    // nearest game day to the pointer
+    let lo = 0, hi = n - 1;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ts[m] < t) lo = m; else hi = m; }
+    setHover(Math.abs(ts[lo] - t) <= Math.abs(ts[hi] - t) ? lo : hi);
   };
   const key = (e: KeyboardEvent) => {
     const cur = hover ?? n - 1;
@@ -185,15 +198,15 @@ function Chart({ days, range, hover, setHover }: {
           {ticks.map((t) => (
             <g key={t} className="mk-grid">
               <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} />
-              <text x={W - R + 10} y={y(t) + 6}>{(t * 100).toFixed(step < 0.01 ? 1 : 0)}%</text>
+              <text x={W - R + 10} y={y(t) + 6}>{(t * 100).toFixed(step < 0.005 ? 2 : step < 0.01 ? 1 : 0)}%</text>
             </g>
           ))}
           <line className="mk-base" x1={L} x2={W - R} y1={vBase} y2={vBase} />
-          {labels.map((l) => <text key={l.i} className="mk-x" x={x(l.i)} y={H - 6} textAnchor="middle">{l.t}</text>)}
+          {labels.map((l) => <text key={l.t + l.x} className="mk-x" x={l.x} y={H - 6} textAnchor="middle">{l.t}</text>)}
 
           {vols.map((v, k) => {
             const hgt = (v.v / vmax) * VOL;
-            return <rect key={k} className="mk-vol" x={x(v.i) - bw / 2} width={bw} y={vBase - hgt} height={hgt}
+            return <rect key={k} className="mk-vol" x={v.x - bw / 2} width={bw} y={vBase - hgt} height={hgt}
               style={{ animationDelay: `${0.2 + (k / vols.length) * 0.9}s` }} />;
           })}
           <text className="mk-vol-l" x={L + 6} y={vBase - VOL - 6}>VOL</text>

@@ -13,13 +13,15 @@ import { useChannel } from "./ChannelChange";
 const GlitchCtx = createContext<() => void>(() => {});
 export const useGlitch = () => useContext(GlitchCtx);
 
-export function Broadcast({ title, kicker, dek, report, className = "", children }: {
+export function Broadcast({ title, kicker, dek, report, head = true, className = "", children }: {
   /** The headline: the finding, in a few words. Optional: some segments let the graphic speak. */
   title?: ReactNode;
   /** Small line above the headline; defaults to the segment's name. */
   kicker?: ReactNode;
   /** One sentence beside the headline: what the graphic shows. */
   dek?: ReactNode;
+  /** false: the segment draws its own title, so pages don't all open the same way. */
+  head?: boolean;
   /** The written report below the segment. */
   report?: ReactNode;
   className?: string;
@@ -40,12 +42,14 @@ export function Broadcast({ title, kicker, dek, report, className = "", children
       <div className={`bc ${className}`}>
         <div className="bc-backdrop" aria-hidden><i /><i /><i /></div>
 
-        <section className={`bc-hero${title ? "" : " no-h1"}`}>
-          <header className="bc-title">
-            <p className="bc-kicker"><b>CH {pad(i + 1)}</b>{kicker ?? here?.show}</p>
-            {title && <h1>{title}</h1>}
-            {dek && <p className="bc-dek">{dek}</p>}
-          </header>
+        <section className={`bc-hero${title ? "" : " no-h1"}${head ? "" : " no-head"}`}>
+          {head && (
+            <header className="bc-title">
+              <p className="bc-kicker"><b>CH {pad(i + 1)}</b>{kicker ?? here?.show}</p>
+              {title && <h1>{title}</h1>}
+              {dek && <p className="bc-dek">{dek}</p>}
+            </header>
+          )}
           <main className="bc-stage" id="content">{children}</main>
           {report && (
             <button className="bc-more" onClick={() => reportRef.current?.scrollIntoView({ behavior: "smooth" })}>

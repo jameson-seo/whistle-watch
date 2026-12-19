@@ -1,5 +1,5 @@
-import { useMemo, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { Bars, Broadcast, Story, useGlitch, useRoll, useSize } from "../components/Broadcast";
+import { useEffect, useMemo, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { Broadcast, Story, useGlitch, useInView, useRoll, useSize } from "../components/Broadcast";
 import { useD } from "../components/Shell";
 import { num, pct, seasonLabel, type AllData, type SeasonRow } from "../data";
 
@@ -258,11 +258,77 @@ function Report({ d }: { d: AllData }) {
   const third = done[Math.min(3, done.length - 1)];
   return (
     <Story kicker="The trend" title="Fewer than one blown call a game"
-      figure={<Bars title="Blown calls per close game" unit="regular season" format={(v) => v.toFixed(2)}
-        rows={done.map((r) => ({ label: seasonLabel(r.season), value: r.errors_per_game, hot: r === last }))} />}>
+      figure={<Columns rows={done} />}>
       <p>After every close game the league publishes a Last Two Minute report: each notable call in the final two minutes, graded right or wrong by its own officiating office.</p>
       <p>In {seasonLabel(first.season)} refs got <b>{pct(first.rate)}</b> of those calls wrong. Most of the improvement came fast: by {seasonLabel(third.season)} it was {pct(third.rate)}. It then sat between about 6% and 8% for years before dropping again, to an all-time low of <b>{pct(low.rate)}</b> in {seasonLabel(low.season)}.</p>
       <p>Counted per game, a close game went from {first.errors_per_game.toFixed(1)} blown calls to {last.errors_per_game.toFixed(1)}.</p>
     </Story>
+  );
+}
+
+/** Blown calls per close game, one column per season, like a market's yearly chart.
+ *  A price tag rides the trend line from the first season to the last and starts over;
+ *  hovering a column stops it there. */
+function Columns({ rows }: { rows: SeasonRow[] }) {
+  const [box, { w: W, h: Hh }] = useSize<HTMLDivElement>();
+  const [ref, seen] = useInView<HTMLDivElement>();
+  const [at, setAt] = useState(-1);
+  const [held, setHeld] = useState<number | null>(null);
+  const n = rows.length;
+  useEffect(() => {
+    if (!seen || held !== null) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setAt(n - 1); return; }
+    const id = window.setInterval(() => setAt((i) => (i + 1) % (n + 3)), 850);
+    return () => clearInterval(id);
+  }, [seen, held, n]);
+  const cur = held ?? Math.min(at, n - 1);
+  const H = Hh || 330, T = 54, B = 34, L = 8, R = 46;
+  const max = Math.ceil(Math.max(...rows.map((r) => r.errors_per_game)) * 2) / 2;
+  const cw = W ? (W - L - R) / n : 0;
+  const cx = (i: number) => L + cw * (i + 0.5);
+  const y = (v: number) => T + (1 - v / max) * (H - T - B);
+  const line = rows.map((r, i) => `${i ? "L" : "M"}${cx(i).toFixed(1)},${y(r.errors_per_game).toFixed(1)}`).join("");
+  const ticks = Array.from({ length: Math.round(max / 0.5) + 1 }, (_, i) => i * 0.5);
+  const first = rows[0].errors_per_game;
+  const c = cur >= 0 ? rows[cur] : null;
+  const chg = c ? (c.errors_per_game / first - 1) * 100 : 0;
+  return (
+    <div ref={ref} className={`mk-cols${seen ? " in" : ""}`}>
+      <p className="mk-cols-head"><b>BPG</b><span>Blown calls per close game · regular season</span></p>
+      <div ref={box} className="mk-cols-plot" onMouseLeave={() => setHeld(null)}>
+        {W > 0 && (
+          <svg width={W} height={H}>
+            {ticks.map((t) => (
+              <g key={t} className="mk-grid">
+                <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} />
+                <text x={W - R + 8} y={y(t) + 6}>{t.toFixed(1)}</text>
+              </g>
+            ))}
+            {rows.map((r, i) => {
+              const top = y(r.errors_per_game);
+              return (
+                <g key={r.season} className={`mk-col${i === cur ? " on" : ""}${i === n - 1 ? " last" : ""}`} onMouseEnter={() => setHeld(i)}>
+                  <rect className="hit" x={cx(i) - cw / 2} width={cw} y={T - 40} height={H - T - B + 40} />
+                  <rect className="bar" x={cx(i) - cw * 0.32} width={cw * 0.64} y={top} height={H - B - top} style={{ transitionDelay: `${i * 60}ms` }} />
+                  <text className="mk-col-x" x={cx(i)} y={H - 10} textAnchor="middle">'{String(r.season).slice(2)}</text>
+                </g>
+              );
+            })}
+            <path className="mk-cols-line" d={line} pathLength={1} />
+            {c && (
+              <g className="mk-cols-tag" style={{ transform: `translate(${cx(cur)}px, ${y(c.errors_per_game)}px)` }}>
+                <circle r={7} />
+                <g transform={`translate(${cur > n - 3 ? -118 : 12}, -46)`}>
+                  <rect width={106} height={38} />
+                  <text x={8} y={16} className="s">{seasonLabel(c.season)}</text>
+                  <text x={8} y={33} className="v">{c.errors_per_game.toFixed(2)} <tspan className={chg <= 0 ? "dn" : "up"}>{cur ? `${chg <= 0 ? "▼" : "▲"}${Math.abs(chg).toFixed(0)}%` : "open"}</tspan></text>
+                </g>
+              </g>
+            )}
+          </svg>
+        )}
+      </div>
+      <p className="mk-cols-foot">▼ = change since {seasonLabel(rows[0].season)} · hover a season to hold it</p>
+    </div>
   );
 }

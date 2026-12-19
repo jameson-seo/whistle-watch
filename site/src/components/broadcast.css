@@ -874,3 +874,31 @@ tr.worst .cw-track span { background: #ffe100; }
 @keyframes cw-lamp2 { 0%, 100% { top: 50px; } 50% { top: calc(100% - 90px); } }
 .cw-unit { top: -22px !important; }
 @media (max-width: 760px) { .cw-tc { top: 34px; } .cw-wall { margin-top: 86px; } .cw-unit { top: -20px !important; } }
+
+/* CH 01 below the screen: yearly columns with a price tag riding the trend */
+.mk-cols { padding: 0 0 6px; }
+.mk-cols p { margin: 0; }
+.mk-cols-head { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: #001a66; border-bottom: 3px solid #ffe100; }
+.mk-cols-head b { padding: 3px 7px 2px; background: #ffe100; color: #001a66; font: italic 900 18px/1 "Archivo Variable", Arial, sans-serif; }
+.mk-cols-head span { font: 400 18px/1 "VT323", monospace; color: #c7d8ff; text-transform: uppercase; }
+.mk-cols-plot { position: relative; height: 330px; margin: 6px 4px 0; }
+.mk-cols-plot svg { display: block; overflow: visible; }
+.mk-cols-plot text { text-shadow: none; }
+.mk-col .hit { fill: transparent; cursor: pointer; }
+.mk-col .bar { fill: #2f63d8; stroke: #06195a; stroke-width: 2; transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1), fill 0.2s; }
+.mk-cols.in .mk-col .bar { transform: none; }
+.mk-col.last .bar { fill: #4f7fe0; }
+.mk-col.on .bar { fill: #ffe100; stroke: #6a5a00; }
+.mk-col-x { font: 400 18px/1 "VT323", monospace; fill: #c7d8ff; }
+.mk-col.on .mk-col-x { fill: #ffe100; }
+.mk-cols-line { fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0.85; }
+.mk-cols.in .mk-cols-line { animation: mk-draw 1.4s 0.5s cubic-bezier(0.45, 0, 0.2, 1) forwards; }
+.mk-cols-tag { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+.mk-cols-tag circle { fill: #d0001c; stroke: #fff; stroke-width: 3; }
+.mk-cols-tag rect { fill: #001a66; stroke: #ffe100; stroke-width: 2; filter: drop-shadow(3px 3px 0 #000); }
+.mk-cols-tag .s { font: 400 16px/1 "VT323", monospace; fill: #c7d8ff; }
+.mk-cols-tag .v { font: 400 21px/1 "VT323", monospace; fill: #fff; }
+.mk-cols-tag .dn { fill: #ffe100; } .mk-cols-tag .up { fill: #ff6b7d; }
+.mk-cols-foot { padding: 4px 12px 0; font: 400 16px/1 "VT323", monospace; color: #8fb0f0; text-transform: uppercase; }
+@media (max-width: 760px) { .mk-cols-plot { height: 260px; } .mk-col-x { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .mk-col .bar, .mk-cols-tag { transition: none; transform: none; } .mk-cols-line { stroke-dashoffset: 0; animation: none !important; } }

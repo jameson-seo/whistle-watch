@@ -48,6 +48,7 @@ export function Calls() {
               <button key={m.id} role="radio" aria-checked={mode === m.id} onClick={() => change(m.id)}>{m.label}</button>
             ))}
           </div>
+          <Timecode />
           <div className="cw-wall">
             {lines.map((v, i) => (
               <p key={i} className="cw-line" style={{ bottom: `${(v / top) * 100}%` }}>
@@ -62,8 +63,7 @@ export function Calls() {
                     aria-label={`Number ${i + 1}: ${callName(r)}, ${mode === "rate" ? pct(r.rate, 0) + " blown" : num(r.k) + " blown calls"}`}>
                     <span className="cw-fig" style={{ height: `${Math.max(8, (val(r) / top) * 100)}%` }}>
                       <span className="cw-val">{mode === "rate" ? pct(r.rate, 0) : num(r.k)}</span>
-                      <i className="cw-headd" />
-                      <i className="cw-body" />
+                      <span className="cw-sprite"><i className="cw-headd" /><i className="cw-body" /></span>
                     </span>
                     <span className="cw-card"><b>{i + 1}</b>{callName(r)}</span>
                   </button>
@@ -77,6 +77,29 @@ export function Calls() {
           totalK={d.call_types.reduce((a, x) => a + x.k, 0)} key={sel.family + sel.subtype + mode} />
       </div>
     </Broadcast>
+  );
+}
+
+/** The surveillance tape's counter in the corner of the room: hours:minutes:seconds:frames. */
+function Timecode() {
+  const [t, setT] = useState(() => 14 * 60 + 22);
+  const [f, setF] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t0 = performance.now();
+    const id = window.setInterval(() => {
+      const el = (performance.now() - t0) / 1000;
+      setT(14 * 60 + 22 + Math.floor(el));
+      setF(Math.floor((el % 1) * 30));
+    }, 50);
+    return () => clearInterval(id);
+  }, []);
+  const p = (n: number) => String(n).padStart(2, "0");
+  return (
+    <p className="cw-tc" aria-hidden>
+      <span>CAM 2 ▶ PLAY</span>
+      <b>00:{p(Math.floor(t / 60) % 60)}:{p(t % 60)}:{p(f)}</b>
+    </p>
   );
 }
 
@@ -151,7 +174,7 @@ function Blotter({ d }: { d: AllData }) {
   return (
     <section ref={ref} className={`cw-blotter${seen ? " in" : ""}`}>
       <header className="cw-bl-head">
-        <p className="cw-bl-case">Police blotter · Case 02-{year} · {num(d.overview.graded_plays)} calls on file</p>
+        <p className="cw-bl-case">{seen ? <Typed text={`Police blotter · Case 02-${year} · ${num(d.overview.graded_plays)} calls on file`} speed={22} /> : "\u00a0"}</p>
         <h2>Fouls are graded best. <em>Turnovers get away.</em></h2>
         <p className="cw-bl-dek">
           <b>{pct(d.overview.missed_call_share, 0)}</b> of all blown calls are no-calls: something happened and nobody whistled it.
@@ -161,6 +184,8 @@ function Blotter({ d }: { d: AllData }) {
         </p>
       </header>
 
+      <div className="cw-table-wrap">
+      <i className="cw-lamp" aria-hidden />
       <table className="cw-table">
         <thead>
           <tr><th>Kind of call</th><th>Graded</th><th>Blown</th><th className="cw-th-bar">Share blown</th><th>No whistle</th></tr>
@@ -177,6 +202,7 @@ function Blotter({ d }: { d: AllData }) {
           ))}
         </tbody>
       </table>
+      </div>
       <p className="cw-bl-foot">Source: the league's Last Two Minute reports, every graded call since 2015. "No whistle" is the share of blown calls that were missed calls rather than wrong calls.</p>
     </section>
   );

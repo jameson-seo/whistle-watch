@@ -1404,51 +1404,44 @@ tr.worst .cw-track span { background: #ffe100; }
 }
 .bx-glove .crease { fill: none; stroke: #000; stroke-width: 2.5; stroke-linecap: round; opacity: 0.55; }
 
-/* ===== CH 04 v7: two highways ===== */
-.tr { height: 100%; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 1.2vh; }
-.tr-map { position: relative; min-height: 0; display: grid; place-items: center; background: #1a45b8; border: 5px solid #000; box-shadow: 8px 8px 0 #000; overflow: hidden; }
-.tr-svg { width: 100%; height: 100%; max-height: 100%; display: block; }
-.tr-svg .land { fill: #1a45b8; }
-.tr-svg .blk { fill: #2a5ad0; stroke: #12297a; stroke-width: 4; }
-.tr-svg .river { fill: none; stroke: #7fd0f5; stroke-width: 26; }
-.tr-svg .road rect, .tr-svg .box { fill: #2b2f3a; stroke: #000; stroke-width: 5; }
-.tr-svg .box { stroke: none; }
-.tr-svg .mid { stroke: #ffe100; stroke-width: 4; stroke-dasharray: 22 16; }
-.tr-svg .car { stroke: #000; stroke-width: 3; rx: 3; }
-.tr-svg .car.star { fill: #ff3048; } .tr-svg .car.rest { fill: #7fd0f5; }
-.tr-svg .car.east { animation: tr-e 9s linear infinite; } .tr-svg .car.west { animation: tr-w 10s linear infinite; }
-.tr-svg .car.north { animation: tr-n 7s linear infinite; } .tr-svg .car.south { animation: tr-s 7.8s linear infinite; }
-@keyframes tr-e { to { transform: translateX(980px); } }
-@keyframes tr-w { to { transform: translateX(-980px); } }
-@keyframes tr-n { to { transform: translateY(-510px); } }
-@keyframes tr-s { to { transform: translateY(510px); } }
-.tr-svg .sign rect { fill: #fff; stroke: #000; stroke-width: 3; }
-.tr-svg .sign .sh, .tr-svg .call .sh { fill: #000; stroke: none; }
-.tr-svg .sign text { font: italic 900 19px "Arial Black", Arial, sans-serif; fill: #001a66; text-anchor: middle; text-transform: uppercase; }
-.tr-svg .call .bg { fill: #001a66; stroke: #fff; stroke-width: 3; }
-.tr-svg .call .hd { stroke: #000; stroke-width: 3; }
-.tr-svg .call.star .hd { fill: #d0001c; } .tr-svg .call.rest .hd { fill: #2aa3dd; }
-.tr-svg .call .dir { font: italic 900 16px "Arial Black", Arial, sans-serif; fill: #fff; text-transform: uppercase; }
-.tr-svg .call.rest .dir { fill: #001a66; }
-.tr-svg .call .who { font: italic 900 18px "Arial Black", Arial, sans-serif; fill: #fff; text-transform: uppercase; }
-.tr-svg .call.star .who { fill: #ff8a98; } .tr-svg .call.rest .who { fill: #7fd0f5; }
-.tr-svg .call .num { font: 900 48px "Arial Black", Arial, sans-serif; fill: #ffe100; text-anchor: end; paint-order: stroke; stroke: #000; stroke-width: 4; }
-.tr-svg .call .unit { font: bold 13px Arial, sans-serif; fill: #c7d8ff; text-transform: uppercase; }
-.tr-svg .call .same { font: bold 11px Arial, sans-serif; fill: #c7d8ff; text-anchor: end; text-transform: uppercase; display: none; }
-.tr-verdict { margin: 0; font: bold 17px/1.35 Arial, sans-serif; color: #fff; text-shadow: 2px 2px 0 #000; max-width: 80ch; }
-.tr-verdict b { color: #ffe100; } .tr-verdict em { font-style: normal; color: #ffe100; text-transform: uppercase; }
-.tr-foot { margin: 0; font: bold 13px/1 Arial, sans-serif; color: #c7d8ff; text-transform: uppercase; }
-.tr-chopper { position: absolute; top: 4%; left: 42%; width: 100px; animation: tr-bob 4s ease-in-out infinite; pointer-events: none; }
-.tr-chopper svg { display: block; width: 100%; height: auto; filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.5)); }
-.tr-chopper .body { fill: #d0001c; stroke: #000; stroke-width: 2.5; }
-.tr-chopper .glass { fill: #7fd0f5; stroke: #000; stroke-width: 2; }
-.tr-chopper .tail { fill: #fff; stroke: #000; stroke-width: 2; }
-.tr-chopper .mast, .tr-chopper .rotor, .tr-chopper .tailrotor { fill: #111; }
-.tr-chopper .rotor { transform-origin: 54px 6px; animation: tr-rotor 0.5s linear infinite; }
-.tr-chopper .tailrotor { transform-origin: 110px 24px; animation: tr-rotor 0.35s linear infinite; }
-.tr-chopper .skid { fill: none; stroke: #000; stroke-width: 3; stroke-linecap: round; }
-.tr-chopper text { font: italic 900 18px/1 Arial, sans-serif; fill: #ffe100; stroke: #000; stroke-width: 0.6; }
-@keyframes tr-rotor { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.2); } }
-@keyframes tr-bob { 0%, 100% { transform: translate(0, 0) rotate(-2deg); } 50% { transform: translate(-14px, 6px) rotate(2deg); } }
-@media (max-width: 760px) { .tr-map { min-height: 200px; } .tr-chopper { width: 60px; } .tr-verdict { font-size: 15px; } }
-@media (prefers-reduced-motion: reduce) { .tr-svg .car, .tr-chopper, .tr-chopper .rotor, .tr-chopper .tailrotor { animation: none; } }
+/* ===== CH 04 v8: traffic watch card ===== */
+.tw { height: 100%; min-height: 0; display: grid; align-items: center; }
+.tw-card { width: min(1040px, 100%); margin: 0 auto; background: #0a1d5e; border: 3px solid #a9c8ff; border-right-color: #06195a; border-bottom-color: #06195a; box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.55); }
+.tw-head { display: flex; align-items: baseline; gap: 14px; padding: 9px 16px; background: #1a45b8; border-bottom: 3px solid #ffe100; }
+.tw-head b { font: italic 900 24px/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; color: #fff; text-shadow: 2px 2px 0 #000; }
+.tw-head span { font: 400 22px/1 "VT323", monospace; color: #c7d8ff; text-transform: uppercase; }
+.tw-head em { margin-left: auto; font: 400 20px/1 "VT323", monospace; font-style: normal; color: #ffe100; text-transform: uppercase; }
+.tw-map { display: block; width: 100%; height: auto; max-height: calc(100vh - 330px); min-height: 220px; }
+.tw-map .bed { fill: #06195a; }
+.tw-map .edge { stroke: #a9c8ff; stroke-width: 3; }
+.tw-map .mid { stroke: #ffe100; stroke-width: 3; stroke-dasharray: 18 14; }
+.tw-map .car { stroke: #000; stroke-width: 1.5; }
+.tw-map .car.star { fill: #d0001c; } .tw-map .car.rest { fill: #7fd0f5; }
+.tw-map .car.east { animation: tw-e 10s linear infinite; } .tw-map .car.west { animation: tw-w 11s linear infinite; }
+.tw-map .car.north { animation: tw-n 5s linear infinite; } .tw-map .car.south { animation: tw-s 5.4s linear infinite; }
+@keyframes tw-e { to { transform: translateX(1080px); } }
+@keyframes tw-w { to { transform: translateX(-1080px); } }
+@keyframes tw-n { to { transform: translateY(-410px); } }
+@keyframes tw-s { to { transform: translateY(410px); } }
+.tw-map .tag rect { fill: #0a1d5e; stroke: #a9c8ff; stroke-width: 2; }
+.tw-map .tag text { font: 400 22px "VT323", monospace; fill: #ffe100; text-anchor: middle; text-transform: uppercase; }
+.tw-map .box .sh { fill: rgba(0, 0, 0, 0.5); }
+.tw-map .box .bg { fill: #12297a; stroke: #a9c8ff; stroke-width: 2; }
+.tw-map .box.star .hd { fill: #d0001c; } .tw-map .box.rest .hd { fill: #1a45b8; }
+.tw-map .box .dir { font: 400 20px "VT323", monospace; fill: #fff; text-transform: uppercase; }
+.tw-map .box .who { font: italic 900 20px "Archivo Variable", Arial, sans-serif; fill: #fff; text-transform: uppercase; }
+.tw-map .box.star .who { fill: #ff8a98; } .tw-map .box.rest .who { fill: #7fd0f5; }
+.tw-map .box .unit { font: 400 17px "VT323", monospace; fill: #c7d8ff; text-transform: uppercase; }
+.tw-map .box .num { font: italic 900 46px "Archivo Variable", Arial, sans-serif; fill: #fff; text-anchor: end; }
+.tw-foot { display: flex; align-items: baseline; gap: 18px; padding: 12px 18px; background: #06195a; border-top: 3px solid #a9c8ff; }
+.tw-foot b { flex: none; font: italic 900 24px/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; color: #ffe100; text-shadow: 2px 2px 0 #000; }
+.tw-foot span { margin-left: auto; text-align: right; font: 400 19px/1.1 "VT323", monospace; color: #c7d8ff; text-transform: uppercase; }
+@media (max-width: 760px) {
+  .tw-head { flex-wrap: wrap; } .tw-head em { margin-left: 0; }
+  .tw-foot { flex-direction: column; gap: 6px; } .tw-foot span { margin-left: 0; text-align: left; }
+  .tw-map { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .tw-map .car { animation: none; } }
+.tw-map .box .who { font: italic 900 18px "Archivo Variable", Arial, sans-serif; text-anchor: end; fill: #fff !important; }
+.tw-map .box .num { text-anchor: start; font-size: 50px; }
+.tw-map .box .unit { text-anchor: end; }

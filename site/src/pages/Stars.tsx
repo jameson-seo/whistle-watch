@@ -3,36 +3,38 @@ import { Broadcast, Reveal, useRoll } from "../components/Broadcast";
 import { useD } from "../components/Shell";
 import { num, pct, seasonLabel, type AllData } from "../data";
 
-/** CH 04, Chopper 7 traffic: two highways crossing. The east-west road is "star gets
- *  fouled", the north-south road is "star commits it". On each road one direction is
- *  stars, the other is everyone else, and each posts its missed calls per 100 fouls. */
+/** CH 04, Traffic watch: two highways crossing, drawn the way a 90s station showed a
+ *  traffic map. East-west is "star gets fouled", north-south is "star commits it". On
+ *  each road stars drive one way and everyone else the other, and each direction posts
+ *  its missed calls per 100 fouls. */
 export function Stars() {
   const d = useD();
   const get = (side: "disadvantaged" | "committing") => {
     const x = d.stars[side];
-    const star = x.rates.find((r) => r.star)!.rate * 100;
-    const rest = x.rates.find((r) => !r.star)!.rate * 100;
-    return { star, rest };
+    return { star: x.rates.find((r) => r.star)!.rate * 100, rest: x.rates.find((r) => !r.star)!.rate * 100 };
   };
   const f = get("disadvantaged"), c = get("committing");
   const n = d.stars.disadvantaged.rates.reduce((t, r) => t + r.n, 0);
 
   return (
     <Broadcast
-      className="tr-page"
-      dek={<>Do stars get the whistle? Two highways, two directions each. The number is <b>missed calls per 100 fouls</b>. Lower is better.</>}
+      className="tw-page"
+      dek={<>Do stars get the whistle? Chopper 7 is over two highways. Each number is <b>missed calls per 100 fouls</b>. Lower is better.</>}
       report={<Rankings d={d} />}
     >
-      <div className="tr">
-        <div className="tr-map">
+      <div className="tw">
+        <section className="tw-card">
+          <header className="tw-head">
+            <b>Traffic watch</b>
+            <span>Live from Chopper 7</span>
+            <em>{num(n)} fouls · last 2 min</em>
+          </header>
           <Junction f={f} c={c} />
-          <Chopper />
-        </div>
-        <p className="tr-verdict">
-          <b>Chopper 7 says:</b> stars look clearer getting fouled ({f.star.toFixed(1)} vs {f.rest.toFixed(1)}), but only because they get fouled on different plays.
-          Same foul, same season, both directions read the same. <em>No fast lane for stars.</em>
-        </p>
-        <p className="tr-foot">Last 2 minutes of close games · {num(n)} fouls graded</p>
+          <footer className="tw-foot">
+            <b>No fast lane for stars</b>
+            <span>Stars only look clearer getting fouled: they get fouled on different plays. Same foul, same season, no gap.</span>
+          </footer>
+        </section>
       </div>
     </Broadcast>
   );
@@ -40,85 +42,60 @@ export function Stars() {
 
 type Road = { star: number; rest: number };
 
-/** The map: two crossing highways drawn as one SVG so it always fits the screen. */
 function Junction({ f, c }: { f: Road; c: Road }) {
   return (
-    <svg className="tr-svg" viewBox="0 0 900 430" role="img" aria-label={`Star gets fouled: stars ${f.star.toFixed(1)}, everyone else ${f.rest.toFixed(1)} missed per 100. Star commits it: stars ${c.star.toFixed(1)}, everyone else ${c.rest.toFixed(1)}.`}>
-      <rect className="land" x="0" y="0" width="900" height="430" />
-      <rect className="blk" x="380" y="300" width="160" height="100" />
-      <path className="river" d="M560 430 C 600 360, 700 380, 760 320 S 860 270, 900 280" />
-
-      {/* north-south: star commits it */}
+    <svg className="tw-map" viewBox="0 0 1000 330" role="img" aria-label={`Star gets fouled: stars ${f.star.toFixed(1)}, everyone else ${f.rest.toFixed(1)} missed per 100. Star commits it: stars ${c.star.toFixed(1)}, everyone else ${c.rest.toFixed(1)}.`}>
       <g className="road">
-        <rect x="236" y="0" width="96" height="430" />
-        <line className="mid" x1="284" y1="0" x2="284" y2="430" />
+        <rect className="bed" x="-10" y="135" width="1020" height="64" />
+        <line className="edge" x1="0" y1="135" x2="1000" y2="135" />
+        <line className="edge" x1="0" y1="199" x2="1000" y2="199" />
+        <line className="mid" x1="0" y1="167" x2="1000" y2="167" />
       </g>
-      {/* east-west: star gets fouled */}
       <g className="road">
-        <rect x="0" y="176" width="900" height="96" />
-        <line className="mid" x1="0" y1="224" x2="900" y2="224" />
-      </g>
-      <rect className="box" x="236" y="176" width="96" height="96" />
-
-      <g className="cars">
-        {[0, 1, 2].map((i) => <rect key={`e${i}`} className="car star east" style={{ animationDelay: `${-i * 3}s` }} x="-40" y="190" width="34" height="18" />)}
-        {[0, 1, 2].map((i) => <rect key={`w${i}`} className="car rest west" style={{ animationDelay: `${-i * 3.4}s` }} x="900" y="240" width="34" height="18" />)}
-        {[0, 1].map((i) => <rect key={`n${i}`} className="car star north" style={{ animationDelay: `${-i * 3.5}s` }} x="296" y="430" width="18" height="34" />)}
-        {[0, 1].map((i) => <rect key={`s${i}`} className="car rest south" style={{ animationDelay: `${-i * 3.9}s` }} x="254" y="-40" width="18" height="34" />)}
+        <rect className="bed" x="296" y="-10" width="64" height="350" />
+        <line className="edge" x1="296" y1="0" x2="296" y2="135" /><line className="edge" x1="296" y1="199" x2="296" y2="330" />
+        <line className="edge" x1="360" y1="0" x2="360" y2="135" /><line className="edge" x1="360" y1="199" x2="360" y2="330" />
+        <line className="mid" x1="328" y1="0" x2="328" y2="135" /><line className="mid" x1="328" y1="199" x2="328" y2="330" />
       </g>
 
-      <Sign x={600} y={6} w={236} text="Star gets fouled" />
-      <Sign x={14} y={6} w={216} text="Star commits it" />
+      {[0, 1, 2, 3].map((i) => <rect key={`e${i}`} className="car star east" style={{ animationDelay: `${-i * 2.6}s` }} x="-40" y="145" width="28" height="13" />)}
+      {[0, 1, 2, 3].map((i) => <rect key={`w${i}`} className="car rest west" style={{ animationDelay: `${-i * 2.9}s` }} x="1000" y="176" width="28" height="13" />)}
+      {[0, 1].map((i) => <rect key={`n${i}`} className="car star north" style={{ animationDelay: `${-i * 2.4}s` }} x="338" y="330" width="13" height="28" />)}
+      {[0, 1].map((i) => <rect key={`s${i}`} className="car rest south" style={{ animationDelay: `${-i * 2.7}s` }} x="305" y="-40" width="13" height="28" />)}
 
-      <Callout x={600} y={50} tone="star" dir="Eastbound ▶" who="Stars" v={f.star} />
-      <Callout x={600} y={290} tone="rest" dir="◀ Westbound" who="Everyone else" v={f.rest} />
-      <Callout x={14} y={50} tone="star" dir="▲ Northbound" who="Stars" v={c.star} />
-      <Callout x={14} y={290} tone="rest" dir="▼ Southbound" who="Everyone else" v={c.rest} />
+      <Tag x={470} y={151} w={230} text="◄ Star gets fouled ►" />
+      <Tag x={372} y={16} w={210} text="▲ Star commits it ▼" />
+
+      <Box x={700} y={22} tone="star" dir="East ►" who="Stars" v={f.star} />
+      <Box x={700} y={214} tone="rest" dir="◄ West" who="Everyone else" v={f.rest} />
+      <Box x={14} y={22} tone="star" dir="▲ North" who="Stars" v={c.star} />
+      <Box x={14} y={214} tone="rest" dir="▼ South" who="Everyone else" v={c.rest} />
     </svg>
   );
 }
 
-function Sign({ x, y, w, text }: { x: number; y: number; w: number; text: string }) {
+function Tag({ x, y, w, text }: { x: number; y: number; w: number; text: string }) {
   return (
-    <g className="sign" transform={`translate(${x} ${y})`}>
-      <rect x="4" y="4" width={w} height="34" className="sh" />
-      <rect width={w} height="34" />
-      <text x={w / 2} y="24">{text}</text>
+    <g className="tag" transform={`translate(${x} ${y})`}>
+      <rect width={w} height="32" />
+      <text x={w / 2} y="23">{text}</text>
     </g>
   );
 }
 
-function Callout({ x, y, tone, dir, who, v }: { x: number; y: number; tone: string; dir: string; who: string; v: number }) {
+function Box({ x, y, tone, dir, who, v }: { x: number; y: number; tone: string; dir: string; who: string; v: number }) {
   const r = useRoll(v, 1100);
   return (
-    <g className={`call ${tone}`} transform={`translate(${x} ${y})`}>
-      <rect x="6" y="6" width="200" height="116" className="sh" />
-      <rect width="200" height="116" className="bg" />
-      <rect width="200" height="30" className="hd" />
+    <g className={`box ${tone}`} transform={`translate(${x} ${y})`}>
+      <rect className="sh" x="6" y="6" width="270" height="96" />
+      <rect className="bg" width="270" height="96" />
+      <rect className="hd" width="270" height="28" />
       <text className="dir" x="10" y="21">{dir}</text>
-      <text className="who" x="10" y="56">{who}</text>
-      <text className="num" x="190" y="96">{r.toFixed(1)}</text>
-      <text className="unit" x="10" y="94">missed</text>
-      <text className="unit" x="10" y="110">per 100</text>
+      <text className="who" x="260" y="21">{who}</text>
+      <text className="num" x="12" y="82">{r.toFixed(1)}</text>
+      <text className="unit" x="258" y="64">missed</text>
+      <text className="unit" x="258" y="82">per 100 fouls</text>
     </g>
-  );
-}
-
-/** The news helicopter, bobbing over the junction. */
-function Chopper() {
-  return (
-    <div className="tr-chopper" aria-hidden>
-      <svg viewBox="0 0 120 60">
-        <rect className="rotor" x="8" y="4" width="92" height="4" />
-        <rect className="mast" x="52" y="7" width="4" height="9" />
-        <path className="tail" d="M70 26 L 112 22 L 112 28 L 72 34 Z" />
-        <rect className="tailrotor" x="108" y="14" width="4" height="20" />
-        <path className="body" d="M26 20 C 30 14, 64 13, 74 22 C 80 28, 76 40, 62 42 L 34 42 C 20 42, 18 28, 26 20 Z" />
-        <path className="glass" d="M28 22 C 32 18, 44 17, 48 20 L 48 32 L 26 32 C 24 28, 25 25, 28 22 Z" />
-        <text x="54" y="35">7</text>
-        <path className="skid" d="M26 50 L 72 50 M34 42 L 32 50 M62 42 L 64 50" />
-      </svg>
-    </div>
   );
 }
 

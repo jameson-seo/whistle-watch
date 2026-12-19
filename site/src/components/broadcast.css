@@ -1265,3 +1265,9 @@ tr.worst .cw-track span { background: #ffe100; }
 .vt-q-row { margin-top: 30px; }
 .vt-ballots { height: 40px; }
 @keyframes vt-ballot { 0% { transform: translateY(-30px) rotate(-18deg); opacity: 0; } 20% { opacity: 1; } 80% { transform: translateY(6px) rotate(8deg); opacity: 1; } 100% { transform: translateY(24px) rotate(0); opacity: 0; } }
+/* LEADING sits at the right end of the share bar, clear of the name */
+.vt-row-name { position: relative; max-width: 360px; }
+.vt-row-bar { max-width: none; }
+.vt-lead { position: absolute; right: 0; top: 0; margin: 0; }
+@media (max-width: 760px) { .vt-lead { position: static; display: table; margin-top: 6px; } }
+.vt-lead { text-transform: uppercase; top: 50%; margin-top: -24px; } @media (max-width: 760px) { .vt-lead { margin-top: 6px; } }

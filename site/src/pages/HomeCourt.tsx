@@ -79,7 +79,8 @@ function Row({ who, share, votes, pos, won, k }: { who: "Home" | "Away"; share: 
     <li className={`vt-row ${who.toLowerCase()}${won ? " won" : ""}`} style={{ "--pos": pos } as CSSProperties}>
       <span className="vt-pin" aria-hidden><Pin who={who} /></span>
       <div className="vt-row-name">
-        <p>{who} team{pos === 0 && <span className="vt-lead">◄ Leading</span>}</p>
+        <p>{who} team</p>
+        {pos === 0 && <span className="vt-lead">◄ Leading</span>}
         <span className="vt-row-bar"><i style={{ width: `${share}%` }} /></span>
       </div>
       <p className="vt-row-votes">{num(Math.round(votes))}<small>calls</small></p>
@@ -141,7 +142,7 @@ function ExitPoll({ d }: { d: AllData }) {
       <div ref={ref} className={`vt-q${seen ? " in" : ""}`} style={{ "--h": `${all.rate * 100}%` } as CSSProperties}>
         <p className="vt-q-ask"><span>Q.</span> Who did the blown call help?</p>
         <div className="vt-q-row">
-          <p className="vt-q-side lose"><b>{pct(all.rate, 0)}<Telestrator /></b>The team that lost</p>
+          <p className="vt-q-side lose"><b>{pct(all.rate, 0)}</b>The team that lost</p>
           <div className="vt-q-drop">
             <Ballots on={seen} share={all.rate} />
             <div className="vt-q-bar"><i className="lose" /><i className="win" /><em /></div>
@@ -180,15 +181,6 @@ function Balloons() {
         </span>
       ))}
     </div>
-  );
-}
-
-/** A sportscaster's telestrator loop, drawn around the number over and over. */
-function Telestrator() {
-  return (
-    <svg className="vt-tele" viewBox="0 0 200 100" aria-hidden preserveAspectRatio="none">
-      <path d="M150 18 C 120 4, 40 6, 18 34 C 2 58, 40 92, 104 90 C 170 88, 196 62, 186 38 C 178 20, 150 10, 122 12" pathLength={1} />
-    </svg>
   );
 }
 

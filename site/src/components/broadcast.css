@@ -1271,3 +1271,10 @@ tr.worst .cw-track span { background: #ffe100; }
 .vt-lead { position: absolute; right: 0; top: 0; margin: 0; }
 @media (max-width: 760px) { .vt-lead { position: static; display: table; margin-top: 6px; } }
 .vt-lead { text-transform: uppercase; top: 50%; margin-top: -24px; } @media (max-width: 760px) { .vt-lead { margin-top: 6px; } }
+
+/* The homepage's tape twitch, on every channel: the whole picture hops a pixel or two,
+   twice every 7 seconds. Same timing as rt-jit. Applied to each layer (not the page root)
+   so fixed elements like the Guide button stay put. */
+.bc-backdrop, .bc-hero, .bc-report, .bc-next { animation: rt-jit 7s steps(1) infinite; }
+@keyframes rt-jit { 0%, 100% { transform: none; } 41% { transform: translate(1px, -1px); } 42% { transform: translate(-2px, 1px); } 43% { transform: none; } 88% { transform: translateX(2px); } 89% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .bc-backdrop, .bc-hero, .bc-report, .bc-next { animation: none; } }

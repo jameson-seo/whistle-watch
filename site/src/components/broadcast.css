@@ -1505,3 +1505,21 @@ button.pp-name:hover, button.pp-name:focus-visible { color: #ffe100; text-decora
 .lo-most.lo-why { margin: 4px 0 0 !important; font: 400 20px/1.2 "VT323", monospace; color: #fff; text-shadow: none; }
 .lo-cap { max-width: 11em; margin-left: auto !important; margin-right: auto !important; line-height: 1.15 !important; }
 .lo-right { grid-template-columns: minmax(0, 1fr); } .lo-card { min-width: 0; }
+
+/* CH 04 motion: air-mixed drum, rocking ball, ripple on the drawn ref */
+.lo-balls i { animation: lo-air 3.2s ease-in-out infinite; }
+.lo-balls i:nth-child(3n) { animation-duration: 2.6s; animation-direction: reverse; }
+.lo-balls i:nth-child(3n + 1) { animation-duration: 3.8s; }
+@keyframes lo-air { 0%, 100% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(7px, -12px) rotate(14deg); } 50% { transform: translate(-4px, -20px) rotate(-8deg); } 75% { transform: translate(-8px, -6px) rotate(6deg); } }
+.lo-ball { position: relative; overflow: hidden; animation: lo-roll 0.7s cubic-bezier(0.2, 1.2, 0.4, 1) both, lo-rock 3.6s ease-in-out 0.8s infinite; }
+.lo-ball::after { content: ""; position: absolute; top: -20%; bottom: -20%; width: 30%; left: -50%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.75), transparent); transform: skewX(-15deg); animation: lo-glint 4.5s ease-in-out 1.2s infinite; }
+@keyframes lo-rock { 0%, 100% { transform: rotate(-7deg) translateY(0); } 50% { transform: rotate(7deg) translateY(-4px); } }
+@keyframes lo-glint { 0%, 60% { left: -50%; } 85%, 100% { left: 130%; } }
+.lo-vs { gap: 22px; }
+.lo-vs p { white-space: nowrap; }
+.lo-vs p.worse b { color: #ff8a98; } .lo-vs p.better b { color: #7fd0f5; }
+.lo-vs p.avg b { color: #fff; }
+.lo-vs p.avg { padding-left: 18px; border-left: 2px solid rgba(169, 200, 255, 0.35); }
+.lo-ring { fill: none; stroke: #ffe100; stroke-width: 2.5; transform-box: fill-box; transform-origin: center; animation: lo-ripple 2s ease-out infinite; }
+@keyframes lo-ripple { from { transform: scale(1); opacity: 0.9; } to { transform: scale(3.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lo-ball::after, .lo-ring { animation: none; display: none; } }

@@ -81,7 +81,8 @@ function RefCard({ r, n }: { r: Ref; n: number }) {
         <p className="vcr">{num(r.games)} games · {seasonLabel(r.seasons[0])} to {seasonLabel(r.seasons[1])}</p>
       </div>
       <div className="lo-vs">
-        <p><b>{num(Math.round(blown))}</b> blown calls</p>
+        <p className={r.errors > r.expected ? "worse" : "better"}><b>{num(Math.round(blown))}</b> blown</p>
+        <p className="avg"><b>{num(Math.round(r.expected))}</b> avg ref</p>
       </div>
       <div className="lo-score">
         <p className="big-num">{Math.abs(ratio) < 0.5 ? "±0" : `${ratio > 0 ? "+" : "−"}${Math.abs(ratio).toFixed(0)}`}<small>%</small></p>
@@ -142,6 +143,9 @@ function Swarm({ refs, sel }: { refs: Ref[]; sel: Ref | null }) {
                 <text className="lo-tx" x={x(sel.hi) + 8} y={22}>{sel.official.split(" ").slice(-1)[0]}'s likely range</text>
               </g>
             )}
+            {dots.filter((p) => p.r.official === sel?.official).map((p) => (
+              <circle key={`ring${p.r.official}`} className="lo-ring" cx={p.cx} cy={p.cy} r={9} />
+            ))}
             {dots.map((p, i) => (
               <circle key={p.r.official} className={`lo-dot${sel?.official === p.r.official ? " on" : ""}`} cx={p.cx} cy={p.cy} r={sel?.official === p.r.official ? 9 : 6}
                 style={{ animationDelay: `${0.2 + i * 0.012}s` }} />

@@ -61,7 +61,7 @@ export function Broadcast({ title, kicker, dek, report, head = true, className =
         {report && <div className="bc-report" ref={reportRef}>{report}</div>}
         <NextUp at={i} />
 
-        <div className="bc-fx" aria-hidden>{glitch > 0 && <i key={glitch} className="switch" />}</div>
+        <div className="bc-fx" aria-hidden><i className="track" />{glitch > 0 && <i key={glitch} className="switch" />}</div>
       </div>
     </GlitchCtx.Provider>
   );

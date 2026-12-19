@@ -106,7 +106,7 @@ function Bug({ r, rank, seasons, season }: {
         {seasons.map((s, i) => (
           <span key={s.season} className={s.season === season ? "on" : undefined} title={`${seasonLabel(s.season)}: ${signed(s.net)}`} style={{ "--i": i } as CSSProperties}>
             <i className={s.net >= 0 ? "up" : "dn"} style={{ height: `${(Math.abs(s.net) / max) * 50}%` }} />
-            <em>{s.season === season && <b className="ds-star" aria-hidden>★</b>}'{String(s.season).slice(2)}</em>
+            <em>'{String(s.season).slice(2)}</em>
           </span>
         ))}
       </div>

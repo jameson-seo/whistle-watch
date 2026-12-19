@@ -1712,3 +1712,4 @@ button.pp-name:hover, button.pp-name:focus-visible { color: #ffe100; text-decora
 @media (max-height: 820px) and (min-width: 761px) { .ds-bug > * { padding-bottom: 8px; } }
 @media (max-height: 700px) and (min-width: 761px) { .ds-bug > * { padding-bottom: 6px; } .ds-spark { padding: 22px 14px 22px !important; } }
 .ds-star { position: static; display: inline-block; margin-right: 1px; font-size: 12px; }
+.ds-spark span.on em { left: -4px; right: -4px; padding: 1px 0; background: #ffe100; color: #001a66; text-shadow: none; }

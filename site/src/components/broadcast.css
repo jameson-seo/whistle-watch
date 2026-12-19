@@ -1655,3 +1655,24 @@ button.pp-name:hover, button.pp-name:focus-visible { color: #ffe100; text-decora
 @media (prefers-reduced-motion: reduce) { .ds-bug, .ds-timer, .ds-arrow, .ds-tm b, .ds-onair i { animation: none !important; } }
 .ds-spark { position: relative; padding-top: 26px !important; }
 .ds-spark::after { content: "Net by season"; position: absolute; top: 7px; left: 16px; font: bold 12px/1 Arial, sans-serif; text-transform: uppercase; color: #c7d8ff; }
+
+/* CH 05: season stepper in the standings strip, more life in the score bug */
+.ds-strip { align-items: center; }
+.ds-strip > span { flex: 1; min-width: 0; white-space: nowrap; }
+.ds-season { margin-left: auto; display: flex; align-items: stretch; border: 2px solid #06195a; box-shadow: 0 0 0 1px #a9c8ff; font-style: normal; }
+.ds-season button { all: unset; cursor: pointer; padding: 3px 8px 2px; font: 400 16px/1 "VT323", monospace; color: #ffe100; background: #0a1d5e; }
+.ds-season button:hover, .ds-season button:focus-visible { background: #12297a; color: #fff; }
+.ds-season output { min-width: 7.5em; padding: 4px 8px 2px; text-align: center; font: 400 19px/1 "VT323", monospace; text-transform: uppercase; color: #001a66; background: #ffe100; text-shadow: none; animation: sd-in 0.3s steps(3) both; }
+.ds-spark span.on::after { content: ""; position: absolute; inset: -4px 0 -20px; border: 2px solid #fff; animation: mk-breathe 2s ease-in-out infinite; pointer-events: none; }
+.ds-glint { position: absolute; top: 0; bottom: 16px; left: -30%; width: 18%; padding: 0 !important; border: 0 !important; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent); transform: skewX(-18deg); pointer-events: none; animation: ds-glint 5s ease-in-out 1s infinite; }
+@keyframes ds-glint { 0%, 55% { left: -30%; } 100% { left: 120%; } }
+.ds-led b { animation: ds-hum 3s ease-in-out infinite; }
+.ds-led + .ds-led b { animation-delay: -1.5s; }
+@keyframes ds-hum { 50% { text-shadow: 0 0 14px rgba(255, 225, 0, 0.8); } }
+.ds-verdict .big-num { animation: ds-bob 2.6s ease-in-out infinite; }
+@keyframes ds-bob { 50% { transform: translateY(-3px); } }
+.ds-row.on { position: relative; overflow: hidden; }
+.ds-row.on::after { content: ""; position: absolute; top: 0; bottom: 0; width: 30%; left: -30%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent); animation: ds-shine 2.2s ease-in-out infinite; }
+@keyframes ds-shine { to { left: 120%; } }
+@media (max-width: 760px) { .ds-strip { flex-wrap: wrap; } .ds-season { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .ds-glint, .ds-row.on::after, .ds-led b, .ds-verdict .big-num, .ds-spark span.on::after { animation: none !important; } }

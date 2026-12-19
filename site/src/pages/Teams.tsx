@@ -14,20 +14,39 @@ export function Teams() {
   const d = useD();
   const t = d.teams;
   const glitch = useGlitch();
-  const rows = [...t.total].sort((a, b) => b.net - a.net);
+  // season filter: 0 = all seasons. A season's rows use the same helped / hurt / net,
+  // with the same coin-flip score (net over the square root of all blown calls).
+  const seasonList = [...new Set(t.by_season.map((r) => r.season))].sort((a, b) => a - b);
+  const [season, setSeason] = useState(0);
+  const rows: TeamTotal[] = (season === 0 ? t.total : t.by_season.filter((r) => r.season === season).map((r) => ({
+    ...r, net_per_100: 0, z: r.for + r.against ? r.net / Math.sqrt(r.for + r.against) : 0,
+  }))).slice().sort((a, b) => b.net - a.net);
+  const step = (dir: number) => {
+    const i = season === 0 ? seasonList.length : seasonList.indexOf(season);
+    const n = (i + dir + seasonList.length + 1) % (seasonList.length + 1);
+    setSeason(n === seasonList.length ? 0 : seasonList[n]);
+    glitch();
+  };
   const east = rows.filter((r) => EAST.has(r.team));
   const west = rows.filter((r) => !EAST.has(r.team));
   const maxNet = Math.max(...rows.map((r) => Math.abs(r.net)));
   const [team, setTeam] = useState(rows[0].team);
   const [touring, setTouring] = useState(true);
-  const sel = rows.find((r) => r.team === team)!;
+  // after a pick, the desk goes back on tour by itself once you leave it alone
+  useEffect(() => {
+    if (touring) return;
+    const id = setTimeout(() => setTouring(true), 15000);
+    return () => clearTimeout(id);
+  }, [touring, team]);
+  const sel = rows.find((r) => r.team === team) ?? rows[0];
 
   // the desk tours the league: next team in league order every few seconds
   useEffect(() => {
     if (!touring) return;
     const id = setTimeout(() => setTeam(rows[(rows.findIndex((r) => r.team === team) + 1) % rows.length].team), CYCLE_MS);
     return () => clearTimeout(id);
-  }, [team, touring, rows]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [team, touring, season]);
 
   const pick = (x: string) => { setTouring(false); if (x !== team) { setTeam(x); glitch(); } };
 
@@ -60,11 +79,18 @@ export function Teams() {
       dek={<>Tonight on the sports desk: the <b>luck standings</b>. Blown calls that went a team's way minus ones that went against it, since 2015. Luck alone would push about {Math.round(t.expected_beyond_2sd_by_chance)} team past the line; <b>{t.beyond_2sd} are ★</b>.</>}
     >
       <div className="ds">
-        <Bug key={sel.team} r={sel} rank={rows.indexOf(sel) + 1} touring={touring}
+        <Bug key={`${sel.team}${season}`} r={sel} season={season} rank={rows.indexOf(sel) + 1} touring={touring}
           onTour={() => { setTouring(true); glitch(); }}
           seasons={t.by_season.filter((s) => s.team === sel.team).sort((a, b) => a.season - b.season)} />
         <div className="ds-board bc-panel">
-          <p className="bc-strip"><b>Luck standings</b><span>helped minus hurt · ★ beyond what luck explains · pick a team</span></p>
+          <div className="bc-strip ds-strip">
+            <b>Luck standings</b><span>helped minus hurt · ★ beyond luck</span>
+            <div className="ds-season" role="group" aria-label="Season">
+              <button onClick={() => step(-1)} aria-label="Earlier season">◄</button>
+              <output key={season}>{season === 0 ? "All seasons" : seasonLabel(season)}</output>
+              <button onClick={() => step(1)} aria-label="Later season">►</button>
+            </div>
+          </div>
           <div className="ds-confs">
             {conf("Eastern Conference", east)}
             {conf("Western Conference", west)}
@@ -76,8 +102,8 @@ export function Teams() {
 }
 
 /** The score bug: one wide strip across the top, like the scores bar on a 90s sportscast. */
-function Bug({ r, rank, seasons, touring, onTour }: {
-  r: TeamTotal; rank: number; seasons: { season: number; net: number }[]; touring: boolean; onTour: () => void;
+function Bug({ r, rank, seasons, touring, onTour, season }: {
+  r: TeamTotal; rank: number; season: number; seasons: { season: number; net: number }[]; touring: boolean; onTour: () => void;
 }) {
   const helped = useRoll(r.for, 700);
   const hurt = useRoll(r.against, 700);
@@ -86,7 +112,7 @@ function Bug({ r, rank, seasons, touring, onTour }: {
   return (
     <section className="ds-bug" aria-live="polite" aria-label={`${r.team} luck`}>
       <div className="ds-plate">
-        <p className="vcr">#{rank} of 30</p>
+        <p className="vcr">#{rank} of 30 · {season === 0 ? "since '15" : seasonLabel(season)}</p>
         <h2>{r.team}</h2>
       </div>
       <div className="ds-led"><p>Helped</p><b>{Math.round(helped)}</b></div>
@@ -97,12 +123,13 @@ function Bug({ r, rank, seasons, touring, onTour }: {
       </div>
       <div className="ds-spark" aria-label="Net by season">
         {seasons.map((s, i) => (
-          <span key={s.season} title={`${seasonLabel(s.season)}: ${signed(s.net)}`} style={{ "--i": i } as CSSProperties}>
+          <span key={s.season} className={s.season === season ? "on" : undefined} title={`${seasonLabel(s.season)}: ${signed(s.net)}`} style={{ "--i": i } as CSSProperties}>
             <i className={s.net >= 0 ? "up" : "dn"} style={{ height: `${(Math.abs(s.net) / max) * 50}%` }} />
             <em>'{String(s.season).slice(2)}</em>
           </span>
         ))}
       </div>
+      <i className="ds-glint" aria-hidden />
       <div className="ds-tour">
         {touring
           ? <><span className="ds-onair"><i />Around the league</span><span className="ds-timer" style={{ animationDuration: `${CYCLE_MS}ms` }} /></>

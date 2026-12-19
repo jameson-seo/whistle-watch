@@ -43,10 +43,11 @@ export function Stars() {
           <MapBack />
           <Chopper />
           <div className="tr-roads">
-            <div className="tr-heads" aria-hidden>
-              <p>Lane<small>kind of foul</small></p>
-              <p>Traffic<small>share of each group's fouls: <i className="dot star" /> stars <i className="dot rest" /> everyone else</small></p>
-              <p>Missed per 100<small><i className="dot star" /> star · <i className="dot rest" /> rest</small></p>
+            <div className="tr-key">
+              <b>Key</b>
+              <span><i className="tr-car star" /> Stars</span>
+              <span><i className="tr-car rest" /> Everyone else</span>
+              <span className="tr-key-n"><em className="star">3.4</em><em className="rest">3.5</em> = missed calls per 100 fouls</span>
             </div>
             {lanes.map((l, i) => (
               <LaneRow key={l.lane} l={l} i={i} nStar={nStar} nRest={nRest} />
@@ -93,13 +94,12 @@ function LaneRow({ l, i, nStar, nRest }: { l: Lane; i: number; nStar: number; nR
   const f = (r: number | null) => (r == null ? "–" : (r * 100).toFixed(1));
   return (
     <div className={`tr-lane-row ${cond.toLowerCase()}`} style={{ "--i": i, "--sp": `${sp}s` } as CSSProperties}>
-      <p className="tr-lane-name">{info.name}<small>{info.ex}</small></p>
+      <p className="tr-lane-name"><i className="tr-shield">{i + 1}</i><span>{info.name}<small>{info.ex}</small></span></p>
       <div className="tr-lane" aria-label={`${share(l.n_star, nStar)}% of star fouls, ${share(l.n_rest, nRest)}% of everyone else's`}>
         {mixed.map((c, j) => <i key={j} className={`tr-car ${c}`} style={{ "--j": j, "--n": mixed.length } as CSSProperties} />)}
-        <span className="tr-share"><b>{share(l.n_star, nStar)}%</b> <em>{share(l.n_rest, nRest)}%</em></span>
         <span className={`tr-cond ${cond.toLowerCase()}`}>{cond}</span>
       </div>
-      <p className="tr-lane-rate"><span className="star">{f(l.rate_star)}</span><span className="rest">{f(l.rate_rest)}</span></p>
+      <p className="tr-lane-rate"><span className="star">★ {f(l.rate_star)}</span><span className="rest">{f(l.rate_rest)}</span></p>
     </div>
   );
 }
@@ -110,14 +110,14 @@ const share = (n: number, of: number) => Math.round((n / of) * 100);
 function MapBack() {
   return (
     <svg className="tr-back" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden>
-      <g className="grid">
-        {Array.from({ length: 17 }, (_, i) => <line key={`v${i}`} x1={i * 50} y1="0" x2={i * 50 - 60} y2="400" />)}
-        {Array.from({ length: 9 }, (_, i) => <line key={`h${i}`} x1="0" y1={i * 50} x2="800" y2={i * 50 + 20} />)}
-      </g>
-      <path className="river" d="M-20 330 C 120 280, 220 380, 360 330 S 600 260, 820 300" />
-      <rect className="blk" x="560" y="40" width="70" height="40" />
-      <rect className="blk" x="120" y="60" width="50" height="30" />
-      <circle className="park" cx="690" cy="350" r="34" />
+      <rect className="land" x="20" y="20" width="210" height="120" />
+      <rect className="land" x="260" y="10" width="160" height="90" />
+      <rect className="land b" x="450" y="30" width="200" height="110" />
+      <rect className="land" x="40" y="170" width="150" height="140" />
+      <rect className="land b" x="560" y="170" width="220" height="90" />
+      <circle className="park" cx="700" cy="70" r="40" />
+      <path className="river" d="M-20 350 C 120 300, 220 400, 360 345 S 600 280, 820 320" />
+      <text x="70" y="390">Channel 7 traffic map</text>
     </svg>
   );
 }

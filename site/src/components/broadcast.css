@@ -1127,3 +1127,57 @@ tr.worst .cw-track span { background: #ffe100; }
 .vt-exit-key i:first-child { margin-left: 0; }
 .vt-exit-key b { margin-left: 16px; padding: 2px 6px 1px; background: #d0001c; color: #fff; font-weight: 400; border: 1px solid #fff; }
 .vt-polls { margin-top: 3vh; }
+
+/* ===== CH 03 v5: election results card ===== */
+.vt { grid-template-rows: auto minmax(0, 1fr); }
+.vt-card { align-self: center; width: min(1040px, 100%); margin: 0 auto; background: #0a1d5e; border: 3px solid #a9c8ff; border-right-color: #06195a; border-bottom-color: #06195a; box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.55); }
+.vt-card-head { display: flex; align-items: center; gap: 14px; padding: 9px 16px; background: #d0001c; border-bottom: 3px solid #ffe100; }
+.vt-card-head b { font: italic 900 24px/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; color: #fff; text-shadow: 2px 2px 0 #000; }
+.vt-card-race { font: 400 22px/1 "VT323", monospace; color: #fff; text-transform: uppercase; }
+.vt-card-rep { margin-left: auto; font: 400 20px/1 "VT323", monospace; color: #ffe100; text-transform: uppercase; }
+.vt-star { display: inline-block; font-size: 26px; line-height: 1; color: #ffe100; text-shadow: 2px 2px 0 #000; animation: vt-star 4s steps(12) infinite; }
+@keyframes vt-star { from { transform: rotateY(0); } to { transform: rotateY(360deg); } }
+.vt-rows { --rh: clamp(104px, 15vh, 140px); position: relative; list-style: none; margin: 0; padding: 0; height: calc(var(--rh) * 2 + 3px); }
+.vt-row { position: absolute; left: 0; right: 0; height: var(--rh); top: calc(var(--pos) * (var(--rh) + 3px)); transition: top 0.8s cubic-bezier(0.5, 0, 0.2, 1); display: grid; grid-template-columns: calc(var(--rh) - 18px) minmax(0, 1fr) auto auto 70px; align-items: center; gap: 22px; padding: 0 20px 0 14px; background: #12297a; }
+.vt-row + .vt-row { }
+.vt-row:first-child { border-bottom: 3px solid #06195a; }
+.vt-row .vt-pin { width: 100%; margin: 0; }
+.vt-row p { margin: 0; }
+.vt-row-name p { font: italic 900 clamp(26px, 2.8vw, 44px)/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; text-shadow: 3px 3px 0 #000; }
+.vt-row.home .vt-row-name p { color: #ffe100; }
+.vt-row.away .vt-row-name p { color: #7fd0f5; }
+.vt-row-bar { display: block; margin-top: 12px; height: 10px; background: #06195a; border: 2px solid #000; max-width: 360px; }
+.vt-row-bar i { display: block; height: 100%; }
+.vt-row.home .vt-row-bar i { background: #ffe100; } .vt-row.away .vt-row-bar i { background: #2aa3dd; }
+.vt-row-votes { text-align: right; font: 400 34px/1 "VT323", monospace; color: #fff; }
+.vt-row-votes small { display: block; font-size: 17px; color: #8fb0f0; text-transform: uppercase; }
+.vt-row-pct { min-width: 3.6em; text-align: right; font: 900 clamp(48px, 5vw, 80px)/1 "Archivo Variable", Arial, sans-serif; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 4px 4px 0 #000; }
+.vt-row-pct small { font-size: 0.45em; }
+.vt-row-check { width: 56px; height: 56px; display: grid; place-items: center; border: 3px solid #a9c8ff; background: #06195a; }
+.vt-row-check b { font: 900 44px/1 Arial, sans-serif; color: #ffe100; text-shadow: 2px 2px 0 #000; animation: vt-stamp2 0.45s steps(3) both; }
+@keyframes vt-stamp2 { from { transform: scale(2.4); opacity: 0; } }
+.vt-row.won { background: #163390; }
+.vt-card-foot { display: flex; align-items: baseline; gap: 18px; padding: 12px 18px; background: #06195a; border-top: 3px solid #a9c8ff; }
+.vt-card-foot b { font: italic 900 24px/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; color: #fff; text-shadow: 2px 2px 0 #000; animation: vt-callin 0.5s steps(4) both; }
+.vt-card-foot.called b { color: #ffe100; }
+.vt-card-foot span { margin-left: auto; font: 400 20px/1 "VT323", monospace; color: #c7d8ff; text-transform: uppercase; }
+@media (max-width: 760px) {
+  .vt-card-head { flex-wrap: wrap; gap: 6px 10px; }
+  .vt-card-rep { margin-left: 0; width: 100%; }
+  .vt-rows { --rh: 96px; }
+  .vt-row { grid-template-columns: 58px minmax(0, 1fr) auto 40px; gap: 10px; padding: 0 10px; }
+  .vt-row-votes { display: none; }
+  .vt-row-name p { font-size: 20px; }
+  .vt-row-pct { font-size: 34px; min-width: 0; }
+  .vt-row-check { width: 36px; height: 36px; } .vt-row-check b { font-size: 28px; }
+  .vt-card-foot { flex-wrap: wrap; } .vt-card-foot span { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .vt-star { animation: none; } .vt-row { transition: none; } }
+.vt-row.home .vt-pin .rim { fill: #d0001c; } .vt-row.away .vt-pin .rim { fill: #001a66; }
+.vt-row .vt-pin .star { fill: #fff; }
+.vt-row.home .vt-pin .face { fill: #ffe100; } .vt-row.away .vt-pin .face { fill: #2aa3dd; }
+.vt-row.home .vt-pin .vote { fill: #d0001c; } .vt-row.away .vt-pin .vote { fill: #001a66; }
+.vt-row.home .vt-pin .name, .vt-row.home .vt-pin .team { fill: #001a66; }
+.vt-row.away .vt-pin .name, .vt-row.away .vt-pin .team { fill: #fff; }
+.vt-row .vt-pin { animation-duration: 6s; }
+.vt-row.away .vt-pin { animation-delay: -3s; }

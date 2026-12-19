@@ -51,31 +51,40 @@ export function HomeCourt() {
           </div>
         </div>
 
-        <section className="vt-board" aria-live="polite" aria-label={`${what}: home ${pct(r.rate)}, away ${pct(1 - r.rate)}`}>
-          <Side who="Home" share={home} votes={homeVotes} won={call === "Home"} k={String(pick)} />
-          <div className="vt-dial">
-            <Gauge rate={r.rate} lo={r.lo} hi={r.hi} k={String(pick)} />
-            <p className={`vt-call${call ? " in" : ""}`} key={String(pick)}>
-              <span>Projection</span>
-              {call ? `Edge: ${call.toLowerCase()} team` : "Too close to call"}
-            </p>
-            <p className="vt-range">{num(r.n)} calls counted · {what} · margin of error ±{((r.hi - r.lo) * 50).toFixed(1)} pts</p>
-          </div>
-          <Side who="Away" share={100 - home} votes={awayVotes} won={call === "Away"} k={String(pick)} />
+        <section className="vt-card" aria-live="polite" aria-label={`${what}: home ${pct(r.rate)}, away ${pct(1 - r.rate)}`}>
+          <header className="vt-card-head">
+            <span className="vt-star" aria-hidden>★</span>
+            <b>Race call</b>
+            <span className="vt-card-race">{what}</span>
+            <span className="vt-card-rep">{num(r.n)} calls · 100% reporting</span>
+          </header>
+          <ol className="vt-rows">
+            <Row who="Home" share={home} votes={homeVotes} pos={r.rate >= 0.5 ? 0 : 1} won={call === "Home"} k={String(pick)} />
+            <Row who="Away" share={100 - home} votes={awayVotes} pos={r.rate >= 0.5 ? 1 : 0} won={call === "Away"} k={String(pick)} />
+          </ol>
+          <footer className={`vt-card-foot${call ? " called" : ""}`} key={String(pick)}>
+            <b>{call ? `Projected: ${call.toLowerCase()} team` : "Too close to call"}</b>
+            <span>Margin of error ±{((r.hi - r.lo) * 50).toFixed(1)} pts</span>
+          </footer>
         </section>
       </div>
     </Broadcast>
   );
 }
 
-function Side({ who, share, votes, won, k }: { who: "Home" | "Away"; share: number; votes: number; won: boolean; k: string }) {
+/** One candidate row on the results card. The leader sits on top; rows swap when it changes. */
+function Row({ who, share, votes, pos, won, k }: { who: "Home" | "Away"; share: number; votes: number; pos: number; won: boolean; k: string }) {
   return (
-    <div className={`vt-side ${who.toLowerCase()}${won ? " won" : ""}`}>
+    <li className={`vt-row ${who.toLowerCase()}${won ? " won" : ""}`} style={{ "--pos": pos } as CSSProperties}>
       <span className="vt-pin" aria-hidden><Pin who={who} /></span>
-      <p className="vt-pct">{share.toFixed(1)}<small>%</small></p>
-      <p className="vt-votes">{num(Math.round(votes))} calls</p>
-      {won && <p className="vt-check" key={k}>✓ Projected</p>}
-    </div>
+      <div className="vt-row-name">
+        <p>{who} team</p>
+        <span className="vt-row-bar"><i style={{ width: `${share}%` }} /></span>
+      </div>
+      <p className="vt-row-votes">{num(Math.round(votes))}<small>calls</small></p>
+      <p className="vt-row-pct">{share.toFixed(1)}<small>%</small></p>
+      <span className="vt-row-check" aria-label={won ? "Projected winner" : undefined}>{won && <b key={k}>✓</b>}</span>
+    </li>
   );
 }
 
@@ -102,68 +111,6 @@ function Pin({ who }: { who: "Home" | "Away" }) {
       <text x="60" y="88" className="team" textAnchor="middle">TEAM</text>
       <circle cx="60" cy="60" r="57" fill={`url(#${id})`} />
       <circle cx="60" cy="60" r="57" className="edge" />
-    </svg>
-  );
-}
-
-/** -120° (far left) is 60% home, +120° is 60% away. */
-const ang = (share: number) => Math.max(-120, Math.min(120, ((0.5 - share) / 0.1) * 120));
-const C = 200;
-const pt = (a: number, r: number) => [C + r * Math.sin((a * Math.PI) / 180), C - r * Math.cos((a * Math.PI) / 180)] as const;
-const arc = (a1: number, a2: number, r: number) => {
-  const [x1, y1] = pt(a1, r), [x2, y2] = pt(a2, r);
-  return `M${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 ${a2 - a1 > 180 ? 1 : 0} 1 ${x2.toFixed(1)},${y2.toFixed(1)}`;
-};
-
-/** An analog studio gauge: chrome bezel, cream face, printed scale, glass glare. */
-function Gauge({ rate, lo, hi, k }: { rate: number; lo: number; hi: number; k: string }) {
-  const ticks = Array.from({ length: 21 }, (_, i) => 0.4 + i * 0.01);
-  return (
-    <svg className="vt-gauge" viewBox="0 0 400 400" role="img" aria-label={`Needle at ${pct(rate)} home`}>
-      <defs>
-        <radialGradient id="vt-face" cx="50%" cy="42%" r="62%">
-          <stop offset="0" stopColor="#163390" />
-          <stop offset="0.75" stopColor="#0a1d5e" />
-          <stop offset="1" stopColor="#040f3a" />
-        </radialGradient>
-        <pattern id="vt-scan" width="4" height="4" patternUnits="userSpaceOnUse">
-          <rect width="4" height="2" fill="#000" opacity="0.22" />
-        </pattern>
-        <filter id="vt-grain" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" />
-          <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.09 0" />
-          <feComposite in2="SourceGraphic" operator="in" />
-        </filter>
-      </defs>
-      <circle cx={C} cy={C} r={196} className="vt-g-shadow" />
-      <circle cx={C} cy={C} r={190} className="vt-g-rim-out" />
-      <circle cx={C} cy={C} r={182} className="vt-g-rim" />
-      <circle cx={C} cy={C} r={172} fill="url(#vt-face)" />
-      <path className="vt-g-band home" d={arc(-120, 0, 156)} />
-      <path className="vt-g-band away" d={arc(0, 120, 156)} />
-      <path className="vt-g-range" d={arc(ang(hi), ang(lo), 132)} key={k} />
-      {ticks.map((t, i) => {
-        const major = i % 5 === 0;
-        const [x1, y1] = pt(ang(t), major ? 136 : 143), [x2, y2] = pt(ang(t), 164);
-        return <line key={i} className={`vt-g-tick${major ? " major" : ""}`} x1={x1} y1={y1} x2={x2} y2={y2} />;
-      })}
-      {[0.4, 0.45, 0.5, 0.55, 0.6].map((t) => {
-        const [x, y] = pt(ang(t), 110);
-        return <text key={t} className="vt-g-num" x={x} y={y + 9} textAnchor="middle">{t === 0.5 ? "50" : Math.round(Math.max(t, 1 - t) * 100)}</text>;
-      })}
-      <text className="vt-g-side home" x={C - 92} y={C + 98} textAnchor="middle">◄ HOME</text>
-      <text className="vt-g-side away" x={C + 92} y={C + 98} textAnchor="middle">AWAY ►</text>
-      <text className="vt-g-unit" x={C} y={C + 40} textAnchor="middle">% OF BLOWN CALLS</text>
-      <text className="vt-g-brand" x={C} y={C + 134} textAnchor="middle">CH 7 · DECISION DESK</text>
-      <g className="vt-needle" style={{ transform: `rotate(${ang(rate)}deg)` }}>
-        <g className="vt-shake">
-          <path className="vt-g-needle" d={`M${C - 6},${C + 30} L${C},${C - 150} L${C + 6},${C + 30} Z`} />
-        </g>
-      </g>
-      <circle cx={C} cy={C} r={16} className="vt-g-hub" />
-      <circle cx={C} cy={C} r={172} fill="url(#vt-scan)" pointerEvents="none" />
-      <circle cx={C} cy={C} r={172} fill="#fff" filter="url(#vt-grain)" pointerEvents="none" />
-      <path className="vt-g-glare" d={`M${C - 150},${C - 30} A160,160 0 0 1 ${C + 60},${C - 158} A190,190 0 0 0 ${C - 150},${C - 30} Z`} />
     </svg>
   );
 }

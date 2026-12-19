@@ -140,7 +140,10 @@ function Swarm({ refs, sel }: { refs: Ref[]; sel: Ref | null }) {
                 <line x1={x(sel.lo)} x2={x(sel.hi)} y1={18} y2={18} />
                 <line x1={x(sel.lo)} x2={x(sel.lo)} y1={12} y2={24} />
                 <line x1={x(sel.hi)} x2={x(sel.hi)} y1={12} y2={24} />
-                <text className="lo-tx" x={x(sel.hi) + 8} y={22}>{sel.official.split(" ").slice(-1)[0]}'s likely range</text>
+                {/* label on whichever side of the bracket has room */}
+                {x(sel.hi) + 120 < w
+                  ? <text className="lo-tx" x={x(sel.hi) + 8} y={22}>likely range</text>
+                  : <text className="lo-tx" x={x(sel.lo) - 8} y={22} textAnchor="end">likely range</text>}
               </g>
             )}
             {dots.filter((p) => p.r.official === sel?.official).map((p) => (

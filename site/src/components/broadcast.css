@@ -1404,44 +1404,60 @@ tr.worst .cw-track span { background: #ffe100; }
 }
 .bx-glove .crease { fill: none; stroke: #000; stroke-width: 2.5; stroke-linecap: round; opacity: 0.55; }
 
-/* ===== CH 04 v8: traffic watch card ===== */
-.tw { height: 100%; min-height: 0; display: grid; align-items: center; }
-.tw-card { width: min(1040px, 100%); margin: 0 auto; background: #0a1d5e; border: 3px solid #a9c8ff; border-right-color: #06195a; border-bottom-color: #06195a; box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.55); }
-.tw-head { display: flex; align-items: baseline; gap: 14px; padding: 9px 16px; background: #1a45b8; border-bottom: 3px solid #ffe100; }
-.tw-head b { font: italic 900 24px/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; color: #fff; text-shadow: 2px 2px 0 #000; }
-.tw-head span { font: 400 22px/1 "VT323", monospace; color: #c7d8ff; text-transform: uppercase; }
-.tw-head em { margin-left: auto; font: 400 20px/1 "VT323", monospace; font-style: normal; color: #ffe100; text-transform: uppercase; }
-.tw-map { display: block; width: 100%; height: auto; max-height: calc(100vh - 330px); min-height: 220px; }
-.tw-map .bed { fill: #06195a; }
-.tw-map .edge { stroke: #a9c8ff; stroke-width: 3; }
-.tw-map .mid { stroke: #ffe100; stroke-width: 3; stroke-dasharray: 18 14; }
-.tw-map .car { stroke: #000; stroke-width: 1.5; }
-.tw-map .car.star { fill: #d0001c; } .tw-map .car.rest { fill: #7fd0f5; }
-.tw-map .car.east { animation: tw-e 10s linear infinite; } .tw-map .car.west { animation: tw-w 11s linear infinite; }
-.tw-map .car.north { animation: tw-n 5s linear infinite; } .tw-map .car.south { animation: tw-s 5.4s linear infinite; }
-@keyframes tw-e { to { transform: translateX(1080px); } }
-@keyframes tw-w { to { transform: translateX(-1080px); } }
-@keyframes tw-n { to { transform: translateY(-410px); } }
-@keyframes tw-s { to { transform: translateY(410px); } }
-.tw-map .tag rect { fill: #0a1d5e; stroke: #a9c8ff; stroke-width: 2; }
-.tw-map .tag text { font: 400 22px "VT323", monospace; fill: #ffe100; text-anchor: middle; text-transform: uppercase; }
-.tw-map .box .sh { fill: rgba(0, 0, 0, 0.5); }
-.tw-map .box .bg { fill: #12297a; stroke: #a9c8ff; stroke-width: 2; }
-.tw-map .box.star .hd { fill: #d0001c; } .tw-map .box.rest .hd { fill: #1a45b8; }
-.tw-map .box .dir { font: 400 20px "VT323", monospace; fill: #fff; text-transform: uppercase; }
-.tw-map .box .who { font: italic 900 20px "Archivo Variable", Arial, sans-serif; fill: #fff; text-transform: uppercase; }
-.tw-map .box.star .who { fill: #ff8a98; } .tw-map .box.rest .who { fill: #7fd0f5; }
-.tw-map .box .unit { font: 400 17px "VT323", monospace; fill: #c7d8ff; text-transform: uppercase; }
-.tw-map .box .num { font: italic 900 46px "Archivo Variable", Arial, sans-serif; fill: #fff; text-anchor: end; }
-.tw-foot { display: flex; align-items: baseline; gap: 18px; padding: 12px 18px; background: #06195a; border-top: 3px solid #a9c8ff; }
-.tw-foot b { flex: none; font: italic 900 24px/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; color: #ffe100; text-shadow: 2px 2px 0 #000; }
-.tw-foot span { margin-left: auto; text-align: right; font: 400 19px/1.1 "VT323", monospace; color: #c7d8ff; text-transform: uppercase; }
+/* ===== CH 04 v9: traffic cam still ===== */
+.cam { height: 100%; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 1.2vh; }
+.cam-feed { position: relative; margin: 0; min-height: 0; overflow: hidden; background: #111; border: 3px solid #a9c8ff; border-right-color: #06195a; border-bottom-color: #06195a; box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.55); }
+.cam-shot { position: absolute; inset: -3%; animation: cam-drift 14s ease-in-out infinite alternate; filter: grayscale(0.85) sepia(0.25) hue-rotate(180deg) saturate(1.6) contrast(1.15) brightness(0.9) blur(0.8px); }
+.cam-shot svg { width: 100%; height: 100%; display: block; }
+@keyframes cam-drift { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.04) translate(-1%, 0.6%); } }
+.cam-shot .sky { fill: #8a96a8; }
+.cam-shot .hills { fill: #5c6676; }
+.cam-shot .ground { fill: #4a5260; }
+.cam-shot .road { fill: #30353e; }
+.cam-shot .median { fill: #5a6270; }
+.cam-shot .lane { stroke: #c9ced6; stroke-width: 3; stroke-dasharray: 14 18; fill: none; }
+.cam-shot .car rect { fill: #9aa2ae; }
+.cam-shot .car:nth-child(3n) rect { fill: #c8ccd2; }
+.cam-shot .car:nth-child(3n + 1) rect { fill: #6f7682; }
+.cam-shot .car .win { fill: #2a2e36 !important; }
+.cam-shot .car .tail { fill: #e5e8ec !important; }
+.cam-shot .gantry rect { fill: #2a2e36; }
+.cam-shot .gantry .sign { fill: #4c5a70; stroke: #dfe3e8; stroke-width: 3; }
+.cam-shot .gantry text { font: bold 26px Arial, sans-serif; fill: #f2f4f6; text-anchor: middle; text-transform: uppercase; }
+.cam-shot .pole rect { fill: #2a2e36; }
+.cam-feed::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55)), repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 4px); }
+.cam-grain { position: absolute; inset: -50%; pointer-events: none; opacity: 0.14; mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: cam-grain 0.8s steps(4) infinite; }
+@keyframes cam-grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-6%, 4%); } 50% { transform: translate(5%, -3%); } 75% { transform: translate(-3%, -5%); } 100% { transform: translate(0, 0); } }
+.cam-roll { position: absolute; left: 0; right: 0; top: -20%; height: 18%; pointer-events: none; background: linear-gradient(transparent, rgba(255, 255, 255, 0.07), transparent); animation: cam-roll 9s linear infinite; }
+@keyframes cam-roll { to { top: 110%; } }
+.cam-id, .cam-time { position: absolute; z-index: 2; top: 12px; margin: 0; font: 400 24px/1 "VT323", monospace; color: #fff; text-transform: uppercase; text-shadow: 2px 2px 0 #000; letter-spacing: 0.04em; }
+.cam-id { left: 16px; } .cam-time { right: 16px; }
+.cam-key { position: absolute; z-index: 2; left: 16px; bottom: 14px; display: grid; gap: 8px; width: min(430px, calc(100% - 32px)); }
+.cam-box { background: rgba(0, 26, 102, 0.88); border: 2px solid #a9c8ff; }
+.cam-box p { margin: 0; }
+.cam-box-h { padding: 4px 10px 3px; font: italic 900 15px/1.1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; color: #fff; text-shadow: 1px 1px 0 #000; }
+.cam-box.first .cam-box-h { background: #d0001c; }
+.cam-box.again .cam-box-h { background: #ffe100; color: #001a66; text-shadow: none; }
+.cam-line { display: grid; grid-template-columns: 1fr auto 8.5em; align-items: baseline; gap: 12px; padding: 5px 10px; font: bold 17px/1 Arial, sans-serif; text-transform: uppercase; color: #fff; }
+.cam-line + .cam-line { border-top: 1px solid rgba(169, 200, 255, 0.35); }
+.cam-line b { font: italic 900 30px/1 "Archivo Variable", Arial, sans-serif; color: #fff; font-variant-numeric: tabular-nums; }
+.cam-line em { font: 400 19px/1 "VT323", monospace; font-style: normal; color: #ffe100; text-align: right; }
+.cam-foot { margin: 0; font: 15px/1.4 Arial, sans-serif; color: #c7d8ff; text-shadow: 1px 1px 0 #000; }
+.cam-foot b { color: #ffe100; text-transform: uppercase; }
 @media (max-width: 760px) {
-  .tw-head { flex-wrap: wrap; } .tw-head em { margin-left: 0; }
-  .tw-foot { flex-direction: column; gap: 6px; } .tw-foot span { margin-left: 0; text-align: left; }
-  .tw-map { min-height: 0; }
+  .cam { grid-template-rows: auto auto; }
+  .cam-feed { height: 460px; }
+  .cam-id, .cam-time { font-size: 18px; }
+  .cam-line { grid-template-columns: 1fr auto; } .cam-line em { grid-column: 1 / -1; text-align: left; }
 }
-@media (prefers-reduced-motion: reduce) { .tw-map .car { animation: none; } }
-.tw-map .box .who { font: italic 900 18px "Archivo Variable", Arial, sans-serif; text-anchor: end; fill: #fff !important; }
-.tw-map .box .num { text-anchor: start; font-size: 50px; }
-.tw-map .box .unit { text-anchor: end; }
+@media (prefers-reduced-motion: reduce) { .cam-shot, .cam-grain, .cam-roll { animation: none; } }
+.cam-key { width: min(380px, calc(100% - 32px)); } .cam-line { grid-template-columns: 1fr auto 7.5em; }
+@media (max-width: 760px) {
+  .cam-feed { height: auto; padding-top: 230px; }
+  .cam-shot { bottom: auto; height: 245px; }
+  .cam-key { position: relative; left: auto; bottom: auto; width: auto; margin: 0 8px 8px; }
+  .cam-line { grid-template-columns: 1fr auto auto; gap: 8px; } .cam-line em { grid-column: auto; text-align: right; font-size: 16px; }
+  .cam-line span { font-size: 14px; } .cam-line b { font-size: 26px; }
+}

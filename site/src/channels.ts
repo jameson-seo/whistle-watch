@@ -15,7 +15,7 @@ export const CHANNELS: Channel[] = [
   { path: "accuracy", nav: "Accuracy", show: "Market watch", what: "Are refs getting worse every year? The Whistle Index, season by season." },
   { path: "calls", nav: "Violations", show: "Crime watch", what: "Which calls get away with it in the final two minutes?" },
   { path: "home-court", nav: "Home court", show: "Decision desk", what: "Do the refs' mistakes favour the home team? Results are in." },
-  { path: "stars", nav: "Stars", show: "Replay center", what: "Do stars get the whistle? We go to the tape." },
+  { path: "stars", nav: "Stars", show: "At the pump", what: "Do stars get the whistle? Checking the prices." },
   { path: "refs", nav: "Referees", show: "Tonight's draw", what: "Does it matter which ref you get? Draw a crew and see." },
   { path: "teams", nav: "Teams", show: "Sports desk", what: "Do the refs have it out for your team? The luck standings." },
   { path: "misses", nav: "Caught on tape", show: "Caught on tape", what: "The latest blown calls, in the league's own words." },

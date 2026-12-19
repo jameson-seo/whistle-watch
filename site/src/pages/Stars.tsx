@@ -1,147 +1,146 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Broadcast, Reveal, useGlitch, useRoll } from "../components/Broadcast";
 import { useD } from "../components/Shell";
 import { num, pct, seasonLabel, type AllData, type Rate } from "../data";
 
 type Side = "disadvantaged" | "committing";
-type Round = 1 | 2;
 
 const SIDES: { id: Side; label: string; what: string }[] = [
   { id: "disadvantaged", label: "Star gets fouled", what: "fouls on them" },
   { id: "committing", label: "Star commits it", what: "their fouls" },
 ];
 
-/** CH 04, Replay center: a boxing-style tale of the tape. Round 1 is the call on the floor
- *  (raw numbers, stars look favoured). Go to the replay and round 2 compares the same call
- *  types in the same seasons: a draw. */
+/** CH 04, At the pump: a 90s gas-price report. The price is missed calls per 100 fouls.
+ *  "Posted" is the raw number (stars look cheaper); "Same grade" compares the same kind of
+ *  foul in the same season, and the prices match. */
 export function Stars() {
   const d = useD();
   const glitch = useGlitch();
   const [side, setSide] = useState<Side>("disadvantaged");
-  const [round, setRound] = useState<Round>(1);
-  const [wipe, setWipe] = useState(0);
-  const timer = useRef(0);
-  useEffect(() => () => clearTimeout(timer.current), []);
-
   const s = d.stars[side];
   const star = s.rates.find((r) => r.star)! as Rate;
   const rest = s.rates.find((r) => !r.star)! as Rate;
   const m = s.model;
-  const two = round === 2;
-  // Like-for-like: everyone else's rate times the odds ratio (close to a rate ratio at ~5%).
-  const starRate = two ? rest.rate * m.odds_ratio : star.rate;
-  const starRoll = useRoll(starRate * 100, 900);
-  const restRoll = useRoll(rest.rate * 100, 900);
-  const gap = two ? m.odds_ratio - 1 : star.rate / rest.rate - 1;
-  // "Favoured": fewer missed fouls on stars, or more of the stars' own fouls let go.
-  const favoured = side === "disadvantaged" ? gap < 0 : gap > 0;
-  const draw = two || Math.abs(gap) < 0.02;
+  // Same grade: everyone else's rate times the odds ratio (close to a rate ratio at ~5%).
+  const same = rest.rate * m.odds_ratio;
+  const raw = star.rate / rest.rate - 1;
   const sd = SIDES.find((x) => x.id === side)!;
-
-  const go = () => {
-    clearTimeout(timer.current);
-    if (two) { setRound(1); glitch(); return; }
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setWipe((w) => w + 1);
-    timer.current = window.setTimeout(() => setRound(2), calm ? 0 : 650);
-  };
   const pickSide = (x: Side) => {
     if (x === side) return;
     setSide(x);
-    setRound(1);
     glitch();
   };
 
   return (
     <Broadcast
-      className="bx-page"
-      dek={<>Do stars get the whistle? The raw numbers say yes. <b>Go to the replay</b> and compare the same calls in the same seasons.</>}
+      className="gs-page"
+      dek={<>Do stars get the whistle? Here's the price: <b>missed calls per 100 fouls</b>. Lower means refs get it right more often.</>}
       report={<Rankings d={d} />}
     >
-      <div className={`bx r${round}`}>
-        <div className="bx-top">
+      <div className="gs">
+        <div className="gs-top">
           <div className="cw-tabs" role="radiogroup" aria-label="Which side of the foul">
             {SIDES.map((x) => (
               <button key={x.id} role="radio" aria-checked={side === x.id} onClick={() => pickSide(x.id)}>{x.label}</button>
             ))}
           </div>
-          <button className="bb red bx-go" onClick={go}>{two ? "◄◄ Back to the floor" : "▶ Go to the replay"}</button>
         </div>
 
-        <section className="bx-ring" aria-live="polite">
-          <i className="bx-beam l" aria-hidden /><i className="bx-beam r" aria-hidden />
-
-          <div className="bx-corner red">
-            <Glove />
-            <p className="bx-name">Stars</p>
-            <p className="bx-sub">Top 25 scorers each season</p>
-          </div>
-
-          <div className="bx-tape">
-            <div className="bx-card" key={round}>
-              <b>Round {round}</b>
-              <span>{two ? "After review" : "Call on the floor"}</span>
+        <section className="gs-lot" aria-live="polite">
+          <Pennants />
+          <div className="gs-sign">
+            <header className="gs-sign-head"><span>★</span> Whistle <b>Price watch</b></header>
+            <div className="gs-board">
+              <span />
+              <p className="gs-col">Posted<small>raw numbers</small></p>
+              <p className="gs-col">Same grade<small>same foul, same season</small></p>
+              <p className="gs-grade star">Stars</p>
+              <Price v={star.rate} k={`s${side}`} />
+              <Price v={same} k={`ss${side}`} />
+              <p className="gs-grade">Everyone<br />else</p>
+              <Price v={rest.rate} k={`r${side}`} />
+              <Price v={rest.rate} k={`rr${side}`} />
             </div>
-            <p className="bx-tape-h">Tale of the tape</p>
-            <ol className="bx-lines" key={side}>
-              <Line i={0} label="Fouls graded" a={num(star.n)} b={num(rest.n)} />
-              <Line i={1} label="Missed" a={num(star.k)} b={num(rest.k)} />
-              <Line i={2} label={two ? "Miss rate, like for like" : "Miss rate"} a={`${starRoll.toFixed(1)}%`} b={`${restRoll.toFixed(1)}%`} hot />
-              <Line i={3} label="Odds vs everyone else" a={two ? `${m.odds_ratio.toFixed(2)}×` : "—"} b={two ? "1.00×" : "—"} dim={!two} />
-            </ol>
-            <div className={`bx-decision${draw ? " draw" : ""}`} key={`${round}${side}`}>
-              <span>{two ? "Decision" : "On points"}</span>
-              <b>{draw ? "Draw" : favoured ? "Stars win" : "Everyone else"}</b>
-              <em>
-                {two
-                  ? `Same foul, same season: no difference (${m.lo.toFixed(2)}–${m.hi.toFixed(2)}×)`
-                  : `${Math.abs(Math.round(gap * 100))}% ${gap < 0 ? "fewer" : "more"} of ${sd.what} missed`}
-              </em>
+            <p className="gs-sign-foot">Missed calls per 100 {sd.what} · {num(star.n + rest.n)} graded</p>
+            <i className="gs-pole" aria-hidden />
+          </div>
+
+          <div className="gs-side">
+            <Pump total={star.n + rest.n} missed={star.k + rest.k} k={side} />
+            <div className="gs-report">
+              <p className="gs-report-k">Reporting from the pump</p>
+              <p>
+                <b>Posted:</b> stars look {(side === "disadvantaged" ? raw < 0 : raw > 0) ? "cheaper" : "pricier"}.{" "}
+                {Math.abs(Math.round(raw * 100))}% {raw < 0 ? "fewer" : "more"} of {sd.what} get missed.
+              </p>
+              <p>
+                <b>Same grade:</b> compare the same kind of foul in the same season and it's the <em>same price</em> ({m.odds_ratio.toFixed(2)}× everyone else's).
+              </p>
+              <p className="gs-why">The raw gap comes from the mix: stars are in different kinds of fouls than everyone else, not treated differently.</p>
             </div>
           </div>
-
-          <div className="bx-corner blue">
-            <Glove flip />
-            <p className="bx-name">Everyone else</p>
-            <p className="bx-sub">Every other player</p>
-          </div>
-
-          {wipe > 0 && <div className="bx-wipe" key={wipe} aria-hidden><span><b>7</b><i>Replay</i></span></div>}
         </section>
       </div>
     </Broadcast>
   );
 }
 
-function Line({ i, label, a, b, hot, dim }: { i: number; label: string; a: string; b: string; hot?: boolean; dim?: boolean }) {
+/** A gas-sign price: whole and tenths big, hundredths small, rolling into place. */
+function Price({ v, k }: { v: number; k: string }) {
+  const x = useRoll(v * 100, 1100);
+  const [a, b] = x.toFixed(2).split(".");
   return (
-    <li className={`${hot ? "hot" : ""}${dim ? " dim" : ""}`} style={{ "--i": i } as CSSProperties}>
-      <span className="a">{a}</span>
-      <span className="l">{label}</span>
-      <span className="b">{b}</span>
-    </li>
+    <p className="gs-price" key={k}>
+      <span>{a}.{b[0]}</span><sup>{b[1]}</sup>
+    </p>
   );
 }
 
-function Glove({ flip }: { flip?: boolean }) {
+/** The pump keeps running: graded calls and missed calls count up, then reset. */
+function Pump({ total, missed, k }: { total: number; missed: number; k: string }) {
+  const [t, setT] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setT(1); return; }
+    setT(0);
+    const start = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const p = ((now - start) % 14000) / 11000;
+      setT(Math.min(1, p));
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [k]);
+  const g = Math.floor(total * t), mi = Math.floor(missed * t);
   return (
-    <span className={`bx-glove${flip ? " flip" : ""}`} aria-hidden>
-      <svg viewBox="0 0 120 90">
-        <rect className="cuff" x="4" y="30" width="34" height="46" rx="6" />
-        <rect className="band" x="14" y="30" width="8" height="46" />
-        <path className="mitt" d="M34 24 C 40 8, 70 3, 92 9 C 113 15, 119 40, 113 60 C 107 79, 86 85, 66 83 L 42 81 C 35 81, 32 75, 32 68 Z" />
-        <path className="thumb" d="M56 32 C 64 18, 88 15, 99 26 C 103 31, 99 39, 92 37 C 82 34, 70 34, 62 39 C 55 42, 52 37, 56 32 Z" />
-        <path className="crease" d="M66 56 C 82 53, 98 57, 108 66" />
-        <path className="shine" d="M46 22 C 56 12, 74 9, 86 11" />
-      </svg>
-    </span>
+    <div className="gs-pump" aria-label={`${num(total)} fouls graded, ${num(missed)} missed`}>
+      <p className="gs-pump-h">Pump 7</p>
+      <div className="gs-meter"><span>Fouls graded</span><b>{String(g).padStart(6, "0")}</b></div>
+      <div className="gs-meter"><span>Missed</span><b className="red">{String(mi).padStart(6, "0")}</b></div>
+      <i className="gs-hose" aria-hidden />
+    </div>
+  );
+}
+
+/** Gas-station pennant strings waving over the lot. */
+function Pennants() {
+  const n = 22;
+  return (
+    <div className="gs-flags" aria-hidden>
+      {[0, 1].map((row) => (
+        <div key={row} className={`row r${row}`}>
+          {Array.from({ length: n }, (_, i) => <i key={i} style={{ "--i": i } as CSSProperties} className={["r", "y", "b", "w"][(i + row) % 4]} />)}
+        </div>
+      ))}
+    </div>
   );
 }
 
 type Who = "committing" | "disadvantaged";
 type Sort = "missed" | "rate";
 
-/** Below the screen: pound-for-pound rankings. Pick a side of the foul, sort by count or
+/** Below the screen: the rankings. Pick a side of the foul, sort by count or
  *  rate, and change seasons like changing channels. A spotlight walks down the card. */
 function Rankings({ d }: { d: AllData }) {
   const [who, setWho] = useState<Who>("committing");
@@ -204,7 +203,7 @@ function Rankings({ d }: { d: AllData }) {
           {rows.map((r, i) => (
             <li key={r.player} className={`${i === spot ? "on" : ""}${i === 0 ? " champ" : ""}`} style={{ "--i": i } as CSSProperties} onMouseEnter={() => setSpot(i)}>
               <span className="pp-rank">{i + 1}</span>
-              <span className="pp-name">{r.player}{r.star && <b title="Star season">★</b>}{i === 0 && <Belt />}</span>
+              <span className="pp-name">{r.player}{r.star && <b title="Star season">★</b>}</span>
               <span className="pp-val">{sort === "missed" ? r.missed : pct(r.rate)}</span>
               <span className="pp-of">{sort === "missed" ? `of ${num(r.involved)} graded` : `${r.missed} of ${num(r.involved)}`}</span>
             </li>
@@ -213,16 +212,5 @@ function Rankings({ d }: { d: AllData }) {
         </ol>
       </div>
     </Reveal>
-  );
-}
-
-function Belt() {
-  return (
-    <svg className="pp-belt" viewBox="0 0 64 24" aria-label="Number one">
-      <rect x="0" y="7" width="64" height="10" rx="2" className="strap" />
-      <ellipse cx="32" cy="12" rx="14" ry="11" className="plate" />
-      <ellipse cx="32" cy="12" rx="9" ry="7" className="inner" />
-      <text x="32" y="15.5" textAnchor="middle">1</text>
-    </svg>
   );
 }

@@ -11,3 +11,12 @@ def test_latest_run_skips_a_gap_to_find_seven_days_in_a_row():
 def test_latest_run_falls_back_to_the_last_dates_without_a_full_week():
     dates = ["2026-10-21", "2026-10-23", "2026-10-25"]
     assert latest_run(dates, 7) == dates
+
+
+def test_latest_run_moves_forward_once_a_new_week_fills_in():
+    # Reports through 2026-12-17 (Dec 4-11 missing): still the old week, since Dec 12-17 is only six days.
+    have = ["2026-11-25"] + [f"2026-11-{d}" for d in range(27, 31)] + [f"2026-12-0{d}" for d in range(1, 4)] \
+        + [f"2026-12-{d}" for d in range(12, 18)]
+    assert latest_run(have, 7)[0] == "2026-11-27"
+    # One more night of reports and the homepage week jumps to Dec 12-18 on its own.
+    assert latest_run(have + ["2026-12-18"], 7) == [f"2026-12-{d}" for d in range(12, 19)]

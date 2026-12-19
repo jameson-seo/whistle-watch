@@ -37,7 +37,7 @@ export function Refs() {
   return (
     <Broadcast
       report={<PlayerLookup data={d.player_lookup} />}
-      dek={<>{r.refs.length} refs with {r.min_games}+ games. <b>Draw one</b>: adjust for the games they worked and none is clearly better or worse than average.</>}
+      dek={<>{r.refs.length} refs with {r.min_games}+ games. <b>Draw one</b> and compare their blown calls with what an average ref would blow in the same games. Almost all land at about average.</>}
     >
       <div className="lo">
         <section className="lo-machine bc-panel" aria-label="Draw a referee">
@@ -74,6 +74,7 @@ function RefCard({ r, n }: { r: Ref; n: number }) {
   const ratio = useRoll(r.ratio * 100 - 100, 800);
   const blown = useRoll(r.errors, 800);
   const expected = r.expected;
+  const raw = (r.errors / r.expected - 1) * 100;
   return (
     <article className="lo-card bc-glass" aria-live="polite">
       <div className="lo-ball" aria-hidden>{n}</div>
@@ -83,13 +84,18 @@ function RefCard({ r, n }: { r: Ref; n: number }) {
       </div>
       <div className="lo-vs">
         <p><b>{num(Math.round(blown))}</b> blown calls</p>
-        <p><b>{num(Math.round(expected))}</b> expected for their games</p>
+        <p><b>{num(Math.round(expected))}</b> for an average ref in the same games</p>
       </div>
       <div className="lo-score">
-        <p className="big-num">{ratio >= 0.5 ? "+" : ratio <= -0.5 ? "−" : "±"}{Math.abs(ratio).toFixed(0)}<small>%</small></p>
-        <p className="lo-cap">vs average, once luck is<br />taken out</p>
-        <p className="lo-tag">{r.lo > 1 ? "Clearly worse" : r.hi < 1 ? "Clearly better" : "Within luck"}</p>
+        <p className="big-num">{Math.abs(ratio) < 0.5 ? "±0" : `${ratio > 0 ? "+" : "−"}${Math.abs(ratio).toFixed(0)}`}<small>%</small></p>
+        <p className="lo-cap">best guess vs an average ref</p>
+        <p className="lo-tag">{r.lo > 1 ? "Worse than average" : r.hi < 1 ? "Better than average" : "About average"}</p>
       </div>
+      <p className="lo-why">
+        {Math.abs(raw) >= 2
+          ? <>{num(r.errors)} vs {num(Math.round(r.expected))} looks like {raw > 0 ? "+" : "−"}{Math.abs(raw).toFixed(0)}%, but over {num(r.games)} games most of a gap that size is chance, so the best guess is much closer to average.</>
+          : <>That's right in line with an average ref over {num(r.games)} games.</>}
+      </p>
     </article>
   );
 }
@@ -125,7 +131,7 @@ function Swarm({ refs, sel }: { refs: Ref[]; sel: Ref | null }) {
   const ticks = [0.9, 0.95, 1, 1.05, 1.1];
   return (
     <section className="lo-swarm bc-panel" aria-label="Every referee's score against average">
-      <p className="bc-strip"><b>Every ref</b><span>blown calls vs expected</span></p>
+      <p className="bc-strip"><b>Every ref</b><span>each dot is one ref's best guess · left = fewer mistakes, right = more</span></p>
       <div className="lo-plot" ref={box}>
         {w > 0 && (
           <svg width={w} height={h}>
@@ -140,6 +146,7 @@ function Swarm({ refs, sel }: { refs: Ref[]; sel: Ref | null }) {
                 <line x1={x(sel.lo)} x2={x(sel.hi)} y1={18} y2={18} />
                 <line x1={x(sel.lo)} x2={x(sel.lo)} y1={12} y2={24} />
                 <line x1={x(sel.hi)} x2={x(sel.hi)} y1={12} y2={24} />
+                <text className="lo-tx" x={x(sel.hi) + 8} y={22}>{sel.official.split(" ").slice(-1)[0]}'s likely range</text>
               </g>
             )}
             {dots.map((p, i) => (

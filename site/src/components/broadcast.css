@@ -1496,3 +1496,5 @@ button.pp-name:hover, button.pp-name:focus-visible { color: #ffe100; text-decora
   .pp-table td em { display: block; margin: 2px 0 0; }
   .pp-player-h { flex-wrap: wrap; } .pp-player-h button { margin-left: 0; }
 }
+.lo-vs p { max-width: 11em; }
+.lo-why { grid-column: 1 / -1; margin: 4px 0 0 !important; padding-top: 8px; border-top: 1px solid rgba(169, 200, 255, 0.3); font: 14px/1.35 Arial, sans-serif; color: #e6eeff; text-shadow: 1px 1px 0 #000; }

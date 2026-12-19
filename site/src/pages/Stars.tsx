@@ -1,132 +1,113 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Broadcast, Reveal, useRoll } from "../components/Broadcast";
 import { useD } from "../components/Shell";
-import { num, pct, seasonLabel, type AllData, type Lane, type Rate } from "../data";
+import { num, pct, seasonLabel, type AllData } from "../data";
 
-const LANES: Record<string, { name: string; ex: string }> = {
-  Personal: { name: "Personal fouls", ex: "reach-ins, holds, bumps" },
-  Shooting: { name: "Shooting fouls", ex: "contact on a shot" },
-  Offensive: { name: "Offensive fouls", ex: "charges, illegal screens" },
-  "Loose Ball": { name: "Loose-ball fouls", ex: "scrums for rebounds" },
-  Other: { name: "Everything else", ex: "mostly defensive 3 seconds" },
-};
-
-/** Traffic conditions, the way a 90s traffic report grades a road. */
-const condition = (r: number) => (r < 0.04 ? "Moving" : r < 0.06 ? "Slow" : "Jammed");
-
-/** CH 04, Chopper 7 traffic. Each foul type is a lane; how often refs miss that kind of
- *  foul is how jammed it is. Stars and everyone else are cars. Lane by lane the jams are
- *  the same for both; everyone else just drives more in the jammed lanes, so their
- *  average comes out worse. */
+/** CH 04, Chopper 7 traffic: two highways crossing. The east-west road is "star gets
+ *  fouled", the north-south road is "star commits it". On each road one direction is
+ *  stars, the other is everyone else, and each posts its missed calls per 100 fouls. */
 export function Stars() {
   const d = useD();
-  const s = d.stars.disadvantaged;
-  const star = s.rates.find((r) => r.star)! as Rate;
-  const rest = s.rates.find((r) => !r.star)! as Rate;
-  const c = d.stars.committing.rates;
-  const cStar = c.find((r) => r.star)!.rate, cRest = c.find((r) => !r.star)!.rate;
-  const lanes = s.lanes;
-  const nStar = lanes.reduce((t, l) => t + l.n_star, 0), nRest = lanes.reduce((t, l) => t + l.n_rest, 0);
-  const slow = lanes.filter((l) => l.rate >= 0.06);
-  const share = (n: number, of: number) => Math.round((n / of) * 100);
-  const slowStar = share(slow.reduce((t, l) => t + l.n_star, 0), nStar);
-  const slowRest = share(slow.reduce((t, l) => t + l.n_rest, 0), nRest);
+  const get = (side: "disadvantaged" | "committing") => {
+    const x = d.stars[side];
+    const star = x.rates.find((r) => r.star)!.rate * 100;
+    const rest = x.rates.find((r) => !r.star)!.rate * 100;
+    return { star, rest };
+  };
+  const f = get("disadvantaged"), c = get("committing");
+  const n = d.stars.disadvantaged.rates.reduce((t, r) => t + r.n, 0);
 
   return (
     <Broadcast
       className="tr-page"
-      dek={<>Do refs miss fewer fouls when the player getting fouled is a <b>star</b>? Chopper 7 checks the roads. Each lane is a kind of foul; the more calls refs miss there, the worse the jam.</>}
+      dek={<>Do stars get the whistle? Two highways, two directions each. The number is <b>missed calls per 100 fouls</b>. Lower is better.</>}
       report={<Rankings d={d} />}
     >
       <div className="tr">
-        <section className="tr-map">
-          <MapBack />
+        <div className="tr-map">
+          <Junction f={f} c={c} />
           <Chopper />
-          <div className="tr-roads">
-            <div className="tr-key">
-              <b>Key</b>
-              <span><i className="tr-car star" /> Stars</span>
-              <span><i className="tr-car rest" /> Everyone else</span>
-              <span className="tr-key-n"><em className="star">3.4</em><em className="rest">3.5</em> = missed calls per 100 fouls</span>
-            </div>
-            {lanes.map((l, i) => (
-              <LaneRow key={l.lane} l={l} i={i} nStar={nStar} nRest={nRest} />
-            ))}
-          </div>
-
-          <aside className="tr-trip">
-            <p className="tr-trip-k">Average trip</p>
-            <p className="tr-trip-q">Out of every 100 fouls on…</p>
-            <div className="tr-trip-row star"><span>★ Stars</span><b><Roll v={star.rate * 100} /></b><em>missed</em></div>
-            <div className="tr-trip-row rest"><span>Everyone else</span><b><Roll v={rest.rate * 100} /></b><em>missed</em></div>
-            <p className="tr-trip-why">
-              Looks like stars get the calls. But in the <b>four main lanes the jams are the same</b> for both.
-              The gap comes from the jammed lanes, where everyone else drives more: {slowRest}% of their fouls vs {slowStar}% for stars.
-            </p>
-            <p className="tr-trip-end">Verdict: no fast lane for stars.</p>
-            <p className="tr-trip-note">Same story when a star commits the foul: {(cStar * 100).toFixed(1)} vs {(cRest * 100).toFixed(1)}.</p>
-          </aside>
-
-          <p className="tr-tag"><b>Chopper 7 traffic</b> Jam = refs miss a lot of that foul · last 2 minutes of close games · {num(star.n + rest.n)} fouls</p>
-        </section>
+        </div>
+        <p className="tr-verdict">
+          <b>Chopper 7 says:</b> stars look clearer getting fouled ({f.star.toFixed(1)} vs {f.rest.toFixed(1)}), but only because they get fouled on different plays.
+          Same foul, same season, both directions read the same. <em>No fast lane for stars.</em>
+        </p>
+        <p className="tr-foot">Last 2 minutes of close games · {num(n)} fouls graded</p>
       </div>
     </Broadcast>
   );
 }
 
-function Roll({ v }: { v: number }) {
-  const x = useRoll(v, 1100);
-  return <>{x.toFixed(1)}</>;
-}
+type Road = { star: number; rest: number };
 
-/** One lane: its name, a road with cars in proportion to each group's share of fouls of
- *  this kind, the jam level, and the miss rate for each group. */
-function LaneRow({ l, i, nStar, nRest }: { l: Lane; i: number; nStar: number; nRest: number }) {
-  const info = LANES[l.lane] ?? { name: l.lane, ex: "" };
-  const cond = condition(l.rate);
-  // 10 cars per group across all lanes; at least one if the group has any fouls here.
-  const cs = Math.max(l.n_star ? 1 : 0, Math.round((l.n_star / nStar) * 10));
-  const cr = Math.max(l.n_rest ? 1 : 0, Math.round((l.n_rest / nRest) * 10));
-  const cars = [...Array(cs).fill("star"), ...Array(cr).fill("rest")];
-  // shuffle deterministically so the two groups interleave
-  const mixed = cars.map((c, j) => ({ c, o: (j * 7919) % 101 })).sort((a, b) => a.o - b.o).map((x) => x.c);
-  const sp = cond === "Moving" ? 7 : cond === "Slow" ? 11 : 20;
-  const f = (r: number | null) => (r == null ? "–" : (r * 100).toFixed(1));
+/** The map: two crossing highways drawn as one SVG so it always fits the screen. */
+function Junction({ f, c }: { f: Road; c: Road }) {
   return (
-    <div className={`tr-lane-row ${cond.toLowerCase()}`} style={{ "--i": i, "--sp": `${sp}s` } as CSSProperties}>
-      <p className="tr-lane-name"><i className="tr-shield">{i + 1}</i><span>{info.name}<small>{info.ex}</small></span></p>
-      <div className="tr-lane" aria-label={`${share(l.n_star, nStar)}% of star fouls, ${share(l.n_rest, nRest)}% of everyone else's`}>
-        {mixed.map((c, j) => <i key={j} className={`tr-car ${c}`} style={{ "--j": j, "--n": mixed.length } as CSSProperties} />)}
-        <span className={`tr-cond ${cond.toLowerCase()}`}>{cond}</span>
-      </div>
-      <p className="tr-lane-rate"><span className="star">★ {f(l.rate_star)}</span><span className="rest">{f(l.rate_rest)}</span></p>
-    </div>
-  );
-}
+    <svg className="tr-svg" viewBox="0 0 900 430" role="img" aria-label={`Star gets fouled: stars ${f.star.toFixed(1)}, everyone else ${f.rest.toFixed(1)} missed per 100. Star commits it: stars ${c.star.toFixed(1)}, everyone else ${c.rest.toFixed(1)}.`}>
+      <rect className="land" x="0" y="0" width="900" height="430" />
+      <rect className="blk" x="380" y="300" width="160" height="100" />
+      <path className="river" d="M560 430 C 600 360, 700 380, 760 320 S 860 270, 900 280" />
 
-const share = (n: number, of: number) => Math.round((n / of) * 100);
+      {/* north-south: star commits it */}
+      <g className="road">
+        <rect x="236" y="0" width="96" height="430" />
+        <line className="mid" x1="284" y1="0" x2="284" y2="430" />
+      </g>
+      {/* east-west: star gets fouled */}
+      <g className="road">
+        <rect x="0" y="176" width="900" height="96" />
+        <line className="mid" x1="0" y1="224" x2="900" y2="224" />
+      </g>
+      <rect className="box" x="236" y="176" width="96" height="96" />
 
-/** The map under the roads: a street grid and a river, drifting slowly like a chopper shot. */
-function MapBack() {
-  return (
-    <svg className="tr-back" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden>
-      <rect className="land" x="20" y="20" width="210" height="120" />
-      <rect className="land" x="260" y="10" width="160" height="90" />
-      <rect className="land b" x="450" y="30" width="200" height="110" />
-      <rect className="land" x="40" y="170" width="150" height="140" />
-      <rect className="land b" x="560" y="170" width="220" height="90" />
-      <circle className="park" cx="700" cy="70" r="40" />
-      <path className="river" d="M-20 350 C 120 300, 220 400, 360 345 S 600 280, 820 320" />
-      <text x="70" y="390">Channel 7 traffic map</text>
+      <g className="cars">
+        {[0, 1, 2].map((i) => <rect key={`e${i}`} className="car star east" style={{ animationDelay: `${-i * 3}s` }} x="-40" y="190" width="34" height="18" />)}
+        {[0, 1, 2].map((i) => <rect key={`w${i}`} className="car rest west" style={{ animationDelay: `${-i * 3.4}s` }} x="900" y="240" width="34" height="18" />)}
+        {[0, 1].map((i) => <rect key={`n${i}`} className="car star north" style={{ animationDelay: `${-i * 3.5}s` }} x="296" y="430" width="18" height="34" />)}
+        {[0, 1].map((i) => <rect key={`s${i}`} className="car rest south" style={{ animationDelay: `${-i * 3.9}s` }} x="254" y="-40" width="18" height="34" />)}
+      </g>
+
+      <Sign x={600} y={6} w={236} text="Star gets fouled" />
+      <Sign x={14} y={6} w={216} text="Star commits it" />
+
+      <Callout x={600} y={50} tone="star" dir="Eastbound ▶" who="Stars" v={f.star} />
+      <Callout x={600} y={290} tone="rest" dir="◀ Westbound" who="Everyone else" v={f.rest} />
+      <Callout x={14} y={50} tone="star" dir="▲ Northbound" who="Stars" v={c.star} />
+      <Callout x={14} y={290} tone="rest" dir="▼ Southbound" who="Everyone else" v={c.rest} />
     </svg>
   );
 }
 
-/** The news helicopter, bobbing in the corner with its spotlight sweeping the roads. */
+function Sign({ x, y, w, text }: { x: number; y: number; w: number; text: string }) {
+  return (
+    <g className="sign" transform={`translate(${x} ${y})`}>
+      <rect x="4" y="4" width={w} height="34" className="sh" />
+      <rect width={w} height="34" />
+      <text x={w / 2} y="24">{text}</text>
+    </g>
+  );
+}
+
+function Callout({ x, y, tone, dir, who, v }: { x: number; y: number; tone: string; dir: string; who: string; v: number }) {
+  const r = useRoll(v, 1100);
+  return (
+    <g className={`call ${tone}`} transform={`translate(${x} ${y})`}>
+      <rect x="6" y="6" width="200" height="116" className="sh" />
+      <rect width="200" height="116" className="bg" />
+      <rect width="200" height="30" className="hd" />
+      <text className="dir" x="10" y="21">{dir}</text>
+      <text className="who" x="10" y="56">{who}</text>
+      <text className="num" x="190" y="96">{r.toFixed(1)}</text>
+      <text className="unit" x="10" y="94">missed</text>
+      <text className="unit" x="10" y="110">per 100</text>
+    </g>
+  );
+}
+
+/** The news helicopter, bobbing over the junction. */
 function Chopper() {
   return (
     <div className="tr-chopper" aria-hidden>
-      <i className="tr-beam" />
       <svg viewBox="0 0 120 60">
         <rect className="rotor" x="8" y="4" width="92" height="4" />
         <rect className="mast" x="52" y="7" width="4" height="9" />

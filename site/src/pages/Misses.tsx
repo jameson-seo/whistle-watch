@@ -37,7 +37,6 @@ export function Misses() {
 
 
   const first = d.worst_misses[d.worst_misses.length - 1]?.game_date;
-  const next = Array.from({ length: Math.min(3, tape.length - 1) }, (_, j) => (at + j + 1) % tape.length);
 
   return (
     <Broadcast
@@ -75,20 +74,6 @@ export function Misses() {
           </div>
         </div>
 
-        <ol className="vt-next" aria-label="Up next">
-          <li className="vt-next-k vcr">Up next</li>
-          {next.map((i) => {
-            const x = tape[i];
-            return (
-              <li key={i}>
-                <button className="vt-tape" onClick={() => go(i)}>
-                  <b>{clock(x.clock_s)}</b>
-                  <span>{x.matchup}<em>{x.call_type.split(": ")[1] ?? x.call_type}</em></span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
       </div>
     </Broadcast>
   );

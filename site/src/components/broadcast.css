@@ -1783,3 +1783,7 @@ button.pp-name:hover, button.pp-name:focus-visible { color: #ffe100; text-decora
   .vt-label li { grid-template-columns: 8em minmax(0, 1fr) 2em; }
 }
 @media (prefers-reduced-motion: reduce) { .vt-reel.on, .vt-osd .play, .vt-next li .vt-tape { animation: none !important; } }
+/* CH 06 without the up-next row: TV + VCR fill the stage */
+.vt { grid-template-rows: minmax(0, 1fr) auto; gap: 12px; }
+.vt > * { width: min(100%, 1060px); }
+.vt-glass .tp-clip { padding: 20px 30px 20px; }

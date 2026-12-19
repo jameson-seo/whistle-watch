@@ -1008,3 +1008,69 @@ tr.worst .cw-track span { background: #ffe100; }
 .vt-side { padding-bottom: 8px; }
 .vt-exit-words h2 { display: inline-block; }
 @media (max-width: 760px) { .vt-dial { padding: 0 22px; } }
+/* exit poll: one left edge for kicker, headline and text, lined up with the pies */
+.vt-exit-words { max-width: 1100px; text-align: left; }
+.vt-exit-words p:not(.bc-story-k) { margin: 0; max-width: 64ch; }
+.vt-exit-words h2 { margin-left: 0; }
+.vt-pie figcaption b { display: block; }
+.vt-pie figcaption em { display: block; font-style: normal; color: #ffe100; font-size: 16px; }
+.vt-exit-key { max-width: 1100px; margin-left: auto; margin-right: auto; }
+
+/* ===== CH 03 v3: analog gauge, campaign buttons, season picker ===== */
+.vt-top { justify-content: flex-start; gap: 10px 22px; }
+.vt-seasons { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }
+.vt-seasons span { margin-right: 6px; font: 400 18px/1 "VT323", monospace; color: #8fb0f0; text-transform: uppercase; }
+.vt-seasons button { all: unset; cursor: pointer; padding: 6px 7px 4px; font: 400 21px/1 "VT323", monospace; color: #c7d8ff; border-bottom: 3px solid transparent; }
+.vt-seasons button:hover { color: #fff; border-bottom-color: rgba(255, 255, 255, 0.5); }
+.vt-seasons button[aria-checked="true"] { color: #ffe100; border-bottom-color: #ffe100; }
+.vt-seasons button:focus-visible { outline: 2px solid #fff; }
+.vt-board { grid-template-columns: minmax(160px, 1fr) minmax(0, 1.7fr) minmax(160px, 1fr); }
+.vt-dial svg.vt-gauge { width: auto; height: 100%; max-height: calc(100% - 64px); max-width: 100%; aspect-ratio: 1; overflow: visible; }
+.vt-g-shadow { fill: #000; opacity: 0.45; transform: translate(6px, 8px); }
+.vt-g-band { fill: none; stroke-width: 12; }
+.vt-g-band.home { stroke: #e0b400; }
+.vt-g-band.away { stroke: #1a45b8; }
+.vt-g-range { fill: none; stroke: #d0001c; stroke-width: 7; opacity: 0.85; animation: vt-band 0.6s steps(4) both; }
+.vt-g-tick { stroke: #1d1a12; stroke-width: 1.6; }
+.vt-g-tick.major { stroke-width: 3.4; }
+.vt-g-num { font: bold 26px/1 Arial, Helvetica, sans-serif; fill: #1d1a12; }
+.vt-g-side { font: bold 16px/1 Arial, Helvetica, sans-serif; fill: #1d1a12; letter-spacing: 0.06em; }
+.vt-g-unit { font: bold 12px/1 Arial, Helvetica, sans-serif; fill: #5b5240; letter-spacing: 0.12em; }
+.vt-g-brand { font: italic 900 13px/1 Arial, Helvetica, sans-serif; fill: #8a1020; letter-spacing: 0.1em; }
+.vt-g-needle { fill: #111; }
+.vt-g-tip { fill: #d0001c; }
+.vt-needle { transform-origin: 200px 200px; }
+.vt-shake { transform-origin: 200px 200px; }
+.vt-needle .vt-g-needle, .vt-needle path { stroke: none; filter: drop-shadow(2px 3px 1px rgba(0, 0, 0, 0.35)); }
+.vt-g-glare { fill: #fff; opacity: 0.16; pointer-events: none; }
+.vt-g-glare2 { fill: #fff; opacity: 0.12; pointer-events: none; }
+.vt-pin { display: block; width: clamp(96px, 9vw, 150px); margin: 0 auto 12px; animation: vt-rock 5s ease-in-out infinite; transform-origin: 50% 10%; }
+.vt-side.away .vt-pin { animation-delay: -2.5s; }
+@keyframes vt-rock { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.vt-pin svg { display: block; width: 100%; height: auto; filter: drop-shadow(4px 5px 0 rgba(0, 0, 0, 0.55)); }
+.vt-pin .rim { fill: #001a66; }
+.vt-pin .edge { fill: none; stroke: #000; stroke-width: 2; }
+.vt-pin .star { font: 13px/1 Arial, sans-serif; }
+.vt-pin .vote { font: bold 13px/1 Arial, Helvetica, sans-serif; fill: #d0001c; letter-spacing: 0.18em; }
+.vt-pin .name { font: 900 25px/1 "Archivo Variable", Arial, sans-serif; letter-spacing: -0.01em; }
+.vt-pin .team { font: bold 10px/1 Arial, Helvetica, sans-serif; letter-spacing: 0.3em; }
+.vt-side.home .vt-pin .face { fill: #ffe100; } .vt-side.home .vt-pin .star { fill: #ffe100; } .vt-side.home .vt-pin .name, .vt-side.home .vt-pin .team { fill: #001a66; }
+.vt-side.away .vt-pin .face { fill: #2aa3dd; } .vt-side.away .vt-pin .star { fill: #fff; } .vt-side.away .vt-pin .name, .vt-side.away .vt-pin .team { fill: #fff; }
+.vt-side.away .vt-pin .vote { fill: #001a66; }
+.vt-side.home .vt-pct { color: #ffe100; }
+.vt-side.away .vt-pct { color: #7fd0f5; }
+.vt-range { text-transform: none; font-size: 18px; }
+@media (max-width: 760px) {
+  .vt-seasons button { font-size: 18px; padding: 6px 5px 4px; }
+  .vt-dial svg.vt-gauge { height: auto; width: 100%; max-height: none; }
+  .vt-pin { width: 92px; }
+}
+@media (prefers-reduced-motion: reduce) { .vt-pin { animation: none; } }
+.vt-needle .vt-g-needle { fill: #111; }
+.vt-needle .vt-g-tip { fill: #d0001c; }
+.vt-side.home .vt-pin .rim { fill: #d0001c; }
+.vt-side.home .vt-pin .star, .vt-side.away .vt-pin .star { fill: #fff; }
+.vt-side.home .vt-pin .vote { fill: #d0001c; }
+.vt-pin { width: clamp(110px, 10.5vw, 170px); }
+@media (min-width: 761px) { .vt-dial svg.vt-gauge { height: clamp(300px, calc(100vh - 330px), 560px); max-height: none; } }
+.vt-exit-words .bc-story-k { display: table; }

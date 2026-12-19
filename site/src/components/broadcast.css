@@ -896,3 +896,13 @@ tr.worst .cw-track span { background: #ffe100; }
 .mk-wh-rows li.last .mk-wh-s, .mk-wh-rows li.last .mk-wh-v { color: #ffe100; }
 @media (max-width: 760px) { .mk-wh-rows li { grid-template-columns: 50px minmax(0, 1fr) 36px; gap: 6px; } .mk-wh-s { font-size: 11px; } .mk-wh-icons { gap: 1px; } }
 @media (prefers-reduced-motion: reduce) { .mk-wh .mk-wh-icons i { animation: none !important; opacity: 1; transform: none; } }
+/* the whistle icon, v2 */
+.mk-wh-icons { gap: 4px 5px; }
+.mk-wh-icons svg { filter: drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000) drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.5)); }
+.mk-wh-icons svg .body { fill: #c7d8ff; }
+.mk-wh-icons svg .ring { fill: none; stroke: #c7d8ff; stroke-width: 1.6; }
+.mk-wh-icons svg .slot { fill: #06195a; }
+.mk-wh-icons svg .shine { fill: #fff; }
+.mk-wh-rows li.last .mk-wh-icons svg .body { fill: #ffe100; }
+.mk-wh-rows li.last .mk-wh-icons svg .ring { stroke: #ffe100; }
+.mk-wh-rows { gap: 9px; }

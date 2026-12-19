@@ -301,11 +301,18 @@ function Whistles({ rows }: { rows: SeasonRow[] }) {
   );
 }
 
+/** A referee's whistle: round barrel, flat mouthpiece out the top, the air slot, and the
+ *  ring for the lanyard. Drawn with hard edges so it reads as a 90s TV graphic. */
 function WhistleIcon() {
   return (
-    <svg viewBox="0 0 24 16" shapeRendering="crispEdges">
-      <path d="M2 4h12v-2h8v6h-6v2h-2v2h-2v2h-6v-2h-2v-2h-2z" />
-      <path className="hole" d="M6 8h2v2h-2z" />
+    <svg viewBox="0 0 28 18" shapeRendering="crispEdges">
+      <circle className="ring" cx="4.5" cy="10" r="2.6" />
+      <g className="body">
+        <circle cx="12" cy="11" r="6" />
+        <rect x="12" y="5" width="15" height="6" />
+      </g>
+      <rect className="slot" x="14" y="5" width="4" height="2.5" />
+      <rect className="shine" x="8" y="8" width="2" height="2" />
     </svg>
   );
 }

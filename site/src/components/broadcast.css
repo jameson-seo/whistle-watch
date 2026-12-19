@@ -1074,3 +1074,56 @@ tr.worst .cw-track span { background: #ffe100; }
 .vt-pin { width: clamp(110px, 10.5vw, 170px); }
 @media (min-width: 761px) { .vt-dial svg.vt-gauge { height: clamp(300px, calc(100vh - 330px), 560px); max-height: none; } }
 .vt-exit-words .bc-story-k { display: table; }
+
+/* ===== CH 03 v4: navy broadcast gauge + exit poll split bars ===== */
+.vt-g-rim-out { fill: #06195a; stroke: #000; stroke-width: 2; }
+.vt-g-rim { fill: none; stroke: #a9c8ff; stroke-width: 14; }
+.vt-g-band.home { stroke: #ffe100; }
+.vt-g-band.away { stroke: #2aa3dd; }
+.vt-g-band { stroke-width: 14; }
+.vt-g-range { stroke: #fff; stroke-width: 6; stroke-dasharray: 3 3; opacity: 0.9; }
+.vt-g-tick { stroke: #fff; }
+.vt-g-num { font: italic 900 30px/1 "Archivo Variable", Arial, sans-serif; fill: #fff; paint-order: stroke; stroke: #000; stroke-width: 4px; }
+.vt-g-side { font: italic 900 17px/1 "Archivo Variable", Arial, sans-serif; letter-spacing: 0.02em; paint-order: stroke; stroke: #000; stroke-width: 3px; }
+.vt-g-side.home { fill: #ffe100; } .vt-g-side.away { fill: #7fd0f5; }
+.vt-g-unit { font: 400 17px/1 "VT323", monospace; fill: #c7d8ff; letter-spacing: 0.06em; }
+.vt-g-brand { font: italic 900 13px/1 "Archivo Variable", Arial, sans-serif; fill: #d0001c; letter-spacing: 0.08em; paint-order: stroke; stroke: #fff; stroke-width: 0; }
+.vt-needle .vt-g-needle { fill: #d0001c; stroke: #fff; stroke-width: 2.5; stroke-linejoin: round; filter: drop-shadow(3px 3px 0 #000); }
+.vt-g-hub { fill: #06195a; stroke: #a9c8ff; stroke-width: 5; }
+.vt-g-glare { opacity: 0.08; }
+
+.vt-polls { margin: 5vh auto 0; max-width: 1100px; display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; }
+.vt-poll-race { margin: 0 0 14px; font: 400 24px/1 "VT323", monospace; color: #ffe100; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 2px solid rgba(169, 200, 255, 0.35); padding-bottom: 8px; }
+.vt-split { margin-bottom: 26px; }
+.vt-split p { margin: 0; }
+.vt-split-q { font: bold 17px/1.2 Arial, sans-serif; color: #fff; text-shadow: 1px 1px 0 #000; }
+.vt-split-q b { color: #ffe100; text-transform: uppercase; }
+.vt-split-q small { margin-left: 8px; font: 400 16px/1 "VT323", monospace; color: #8fb0f0; text-transform: uppercase; text-shadow: none; }
+.vt-split-row { margin-top: 10px; display: grid; grid-template-columns: 54px minmax(0, 1fr) 54px; align-items: center; gap: 10px; }
+.vt-split-n { font: italic 900 24px/1 "Archivo Variable", Arial, sans-serif; text-shadow: 2px 2px 0 #000; }
+.vt-split-n.home { color: #ffe100; text-align: right; }
+.vt-split-n.away { color: #7fd0f5; }
+.vt-split-bar { position: relative; height: 26px; background: #06195a; border: 2px solid #000; box-shadow: 3px 3px 0 #000; }
+.vt-split-bar i { position: absolute; top: 0; bottom: 0; transition: width 0.9s cubic-bezier(0.3, 0.8, 0.3, 1) var(--d); width: 0; overflow: hidden; }
+.vt-split-bar i.home { right: 50%; background: #ffe100; }
+.vt-split-bar i.away { left: 50%; background: #2aa3dd; }
+.vt-polls.in .vt-split-bar i.home { width: 50%; right: auto; left: 0; width: var(--h); transition-property: width; }
+.vt-polls.in .vt-split-bar i.away { left: auto; right: 0; width: calc(100% - var(--h)); }
+.vt-split-bar i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 0 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60% 100%); background-size: 300% 100%; animation: vt-count 5s linear infinite; animation-delay: calc(var(--d) + 1s); }
+@keyframes vt-count { from { background-position: 150% 0; } to { background-position: -150% 0; } }
+.vt-split-bar .mid { position: absolute; left: 50%; top: -7px; bottom: -7px; width: 2px; margin-left: -1px; background: #fff; box-shadow: 1px 0 0 #000; }
+.vt-loser { position: absolute; top: calc(100% + 6px); padding: 2px 6px 1px; background: #d0001c; color: #fff; font: 400 15px/1 "VT323", monospace; text-transform: uppercase; letter-spacing: 0.08em; border: 1px solid #fff; }
+.vt-loser.home { left: 0; } .vt-loser.away { right: 0; }
+.vt-split-v { margin-top: 28px !important; padding-left: 64px; font: italic 900 16px/1 "Archivo Variable", Arial, sans-serif; color: #fff; text-transform: uppercase; text-shadow: 2px 2px 0 #000; }
+.vt-split-v.even { color: #c7d8ff; }
+.vt-split-v::before { content: "► "; color: #d0001c; }
+@media (max-width: 760px) { .vt-polls { grid-template-columns: 1fr; } .vt-split-v { padding-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .vt-split-bar i { transition: none; } .vt-split-bar i::after { animation: none; } }
+.vt-split-bar i.home { left: 0; right: auto; }
+.vt-split-bar i.away { right: 0; left: auto; }
+.vt-polls.in .vt-split-bar i.home { left: 0; width: var(--h); }
+.vt-polls.in .vt-split-bar i.away { right: 0; width: calc(100% - var(--h)); }
+.vt-exit .vt-exit-key { margin: 3vh auto 0; text-align: left; }
+.vt-exit-key i:first-child { margin-left: 0; }
+.vt-exit-key b { margin-left: 16px; padding: 2px 6px 1px; background: #d0001c; color: #fff; font-weight: 400; border: 1px solid #fff; }
+.vt-polls { margin-top: 3vh; }

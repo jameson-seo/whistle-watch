@@ -59,7 +59,7 @@ export function HomeCourt() {
               <span>Projection</span>
               {call ? `Edge: ${call.toLowerCase()} team` : "Too close to call"}
             </p>
-            <p className="vt-range">{num(r.n)} calls counted · {what} · likely range {pct(r.lo)}–{pct(r.hi)} home</p>
+            <p className="vt-range">{num(r.n)} calls counted · {what} · margin of error ±{((r.hi - r.lo) * 50).toFixed(1)} pts</p>
           </div>
           <Side who="Away" share={100 - home} votes={awayVotes} won={call === "Away"} k={String(pick)} />
         </section>
@@ -121,53 +121,55 @@ function Gauge({ rate, lo, hi, k }: { rate: number; lo: number; hi: number; k: s
   return (
     <svg className="vt-gauge" viewBox="0 0 400 400" role="img" aria-label={`Needle at ${pct(rate)} home`}>
       <defs>
-        <linearGradient id="vt-chrome" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset="0.3" stopColor="#9aa6c0" />
-          <stop offset="0.55" stopColor="#eef2fa" />
-          <stop offset="0.8" stopColor="#5f6c8c" />
-          <stop offset="1" stopColor="#c9d2e6" />
-        </linearGradient>
-        <radialGradient id="vt-face" cx="50%" cy="45%" r="60%">
-          <stop offset="0" stopColor="#f7f0da" />
-          <stop offset="0.8" stopColor="#e8dcb8" />
-          <stop offset="1" stopColor="#c9b98e" />
+        <radialGradient id="vt-face" cx="50%" cy="42%" r="62%">
+          <stop offset="0" stopColor="#163390" />
+          <stop offset="0.75" stopColor="#0a1d5e" />
+          <stop offset="1" stopColor="#040f3a" />
         </radialGradient>
+        <pattern id="vt-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+          <rect width="4" height="2" fill="#000" opacity="0.22" />
+        </pattern>
+        <filter id="vt-grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" />
+          <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.09 0" />
+          <feComposite in2="SourceGraphic" operator="in" />
+        </filter>
       </defs>
-      <circle cx={C} cy={C} r={194} className="vt-g-shadow" />
-      <circle cx={C} cy={C} r={184} fill="none" stroke="url(#vt-chrome)" strokeWidth={18} />
-      <circle cx={C} cy={C} r={175} fill="url(#vt-face)" />
-      <path className="vt-g-band home" d={arc(-120, 0, 158)} />
-      <path className="vt-g-band away" d={arc(0, 120, 158)} />
+      <circle cx={C} cy={C} r={196} className="vt-g-shadow" />
+      <circle cx={C} cy={C} r={190} className="vt-g-rim-out" />
+      <circle cx={C} cy={C} r={182} className="vt-g-rim" />
+      <circle cx={C} cy={C} r={172} fill="url(#vt-face)" />
+      <path className="vt-g-band home" d={arc(-120, 0, 156)} />
+      <path className="vt-g-band away" d={arc(0, 120, 156)} />
       <path className="vt-g-range" d={arc(ang(hi), ang(lo), 132)} key={k} />
       {ticks.map((t, i) => {
         const major = i % 5 === 0;
-        const [x1, y1] = pt(ang(t), major ? 136 : 144), [x2, y2] = pt(ang(t), 166);
+        const [x1, y1] = pt(ang(t), major ? 136 : 143), [x2, y2] = pt(ang(t), 164);
         return <line key={i} className={`vt-g-tick${major ? " major" : ""}`} x1={x1} y1={y1} x2={x2} y2={y2} />;
       })}
       {[0.4, 0.45, 0.5, 0.55, 0.6].map((t) => {
-        const [x, y] = pt(ang(t), 112);
-        return <text key={t} className="vt-g-num" x={x} y={y + 8} textAnchor="middle">{t === 0.5 ? "50" : Math.round(Math.max(t, 1 - t) * 100)}</text>;
+        const [x, y] = pt(ang(t), 110);
+        return <text key={t} className="vt-g-num" x={x} y={y + 9} textAnchor="middle">{t === 0.5 ? "50" : Math.round(Math.max(t, 1 - t) * 100)}</text>;
       })}
-      <text className="vt-g-side" x={C - 92} y={C + 98} textAnchor="middle">◄ HOME</text>
-      <text className="vt-g-side" x={C + 92} y={C + 98} textAnchor="middle">AWAY ►</text>
-      <text className="vt-g-unit" x={C} y={C + 38} textAnchor="middle">% OF BLOWN CALLS</text>
-      <text className="vt-g-brand" x={C} y={C + 132} textAnchor="middle">CH 7 · DECISION DESK</text>
+      <text className="vt-g-side home" x={C - 92} y={C + 98} textAnchor="middle">◄ HOME</text>
+      <text className="vt-g-side away" x={C + 92} y={C + 98} textAnchor="middle">AWAY ►</text>
+      <text className="vt-g-unit" x={C} y={C + 40} textAnchor="middle">% OF BLOWN CALLS</text>
+      <text className="vt-g-brand" x={C} y={C + 134} textAnchor="middle">CH 7 · DECISION DESK</text>
       <g className="vt-needle" style={{ transform: `rotate(${ang(rate)}deg)` }}>
         <g className="vt-shake">
-          <path className="vt-g-needle" d={`M${C - 4},${C + 34} L${C - 2},${C - 150} L${C + 2},${C - 150} L${C + 4},${C + 34} Z`} />
-          <path className="vt-g-tip" d={`M${C - 2.4},${C - 118} L${C - 2},${C - 150} L${C + 2},${C - 150} L${C + 2.4},${C - 118} Z`} />
+          <path className="vt-g-needle" d={`M${C - 6},${C + 30} L${C},${C - 150} L${C + 6},${C + 30} Z`} />
         </g>
       </g>
-      <circle cx={C} cy={C} r={15} fill="url(#vt-chrome)" stroke="#2b3550" strokeWidth={2} />
+      <circle cx={C} cy={C} r={16} className="vt-g-hub" />
+      <circle cx={C} cy={C} r={172} fill="url(#vt-scan)" pointerEvents="none" />
+      <circle cx={C} cy={C} r={172} fill="#fff" filter="url(#vt-grain)" pointerEvents="none" />
       <path className="vt-g-glare" d={`M${C - 150},${C - 30} A160,160 0 0 1 ${C + 60},${C - 158} A190,190 0 0 0 ${C - 150},${C - 30} Z`} />
-      <ellipse className="vt-g-glare2" cx={C - 70} cy={C - 95} rx={70} ry={30} transform={`rotate(-35 ${C - 70} ${C - 95})`} />
     </svg>
   );
 }
 
-/** Below the screen: an exit poll. When the home team won and when it lost, whose way did
- *  the blown calls go? Tilted 90s pie charts, turning slowly on the desk. */
+/** Below the screen: an exit poll. Games split by who won; for each, whose way did the
+ *  blown calls go? The bigger side keeps landing on the team that lost. */
 function ExitPoll({ d }: { d: AllData }) {
   const rows = d.home_bias.robustness_by_result;
   const get = (playoff: boolean, won: boolean) => rows.find((x) => x.playoff === playoff && x.home_won === won)!;
@@ -178,43 +180,41 @@ function ExitPoll({ d }: { d: AllData }) {
       <div className="vt-exit-words bc-words">
         <p className="bc-story-k">Exit poll</p>
         <h2>Mistakes lean toward the team that loses</h2>
-        <p>If refs were handing home teams wins, the calls helping them would pile up in games they won. The opposite happens: when the home team lost, <b>{pct(lost.rate, 0)}</b> of blown calls went its way; when it won, only <b>{pct(wonR.rate, 0)}</b>.</p>
+        <p>We split every game by who won, then asked whose way the blown calls went. If refs were handing home teams wins, home would get the bigger share when it won. Instead the bigger share keeps going to <b>whichever team lost</b>: {pct(lost.rate, 0)} to home when home lost, {pct(1 - wonR.rate, 0)} to away when away lost.</p>
       </div>
-      <div ref={ref} className={`vt-pies${seen ? " in" : ""}`}>
+      <p className="vt-exit-key"><i className="h" /> Blown calls that helped home <i className="a" /> Blown calls that helped away <b>Lost</b> = the team that lost</p>
+      <div ref={ref} className={`vt-polls${seen ? " in" : ""}`}>
         {([false, true] as const).map((po) => (
-          <div key={String(po)} className="vt-pie-group">
-            <p className="vt-pie-race">{po ? "Playoffs" : "Regular season"}</p>
-            <div className="vt-pie-pair">
-              {([true, false] as const).map((won) => {
-                const x = get(po, won);
-                return <Pie key={String(won)} label={won ? "Home team won" : "Home team lost"} rate={x.rate} n={x.n} />;
-              })}
-            </div>
+          <div key={String(po)} className="vt-poll">
+            <p className="vt-poll-race">{po ? "Playoffs" : "Regular season"}</p>
+            {([true, false] as const).map((won, i) => (
+              <Split key={String(won)} won={won} rate={get(po, won).rate} n={get(po, won).n} delay={(po ? 2 : 0) + i} />
+            ))}
           </div>
         ))}
       </div>
-      <p className="vt-exit-key"><i className="h" /> Helped the home team <i className="a" /> Helped the away team · share of blown calls</p>
     </Reveal>
   );
 }
 
-function Pie({ label, rate, n }: { label: string; rate: number; n: number }) {
-  const deg = rate * 360;
-  const style = { "--h": `${deg}deg` } as CSSProperties;
+/** One question: the home team won (or lost). Who got the blown calls? */
+function Split({ won, rate, n, delay }: { won: boolean; rate: number; n: number; delay: number }) {
+  const loser = won ? "away" : "home";
+  const even = Math.abs(rate - 0.5) < 0.02;
+  const more = rate > 0.5 ? "home" : "away";
+  const verdict = even ? "About even" : more === loser ? "Losing team got more help" : "Winning team got more help";
   return (
-    <figure className="vt-pie">
-      <div className="vt-pie-stage" aria-hidden>
-        <div className="vt-pie-disc" style={style}>
-          {[6, 5, 4, 3, 2, 1].map((z) => <i key={z} className="edge" style={{ "--z": z } as CSSProperties} />)}
-          <i className="top" />
+    <div className="vt-split" style={{ "--d": `${delay * 0.25}s`, "--h": `${rate * 100}%` } as CSSProperties}>
+      <p className="vt-split-q">When the home team <b>{won ? "won" : "lost"}</b> <small>{num(n)} calls</small></p>
+      <div className="vt-split-row">
+        <span className="vt-split-n home">{pct(rate, 0)}</span>
+        <div className="vt-split-bar">
+          <i className="home" /><i className="away" /><em className="mid" />
+          <b className={`vt-loser ${loser}`}>Lost</b>
         </div>
+        <span className="vt-split-n away">{pct(1 - rate, 0)}</span>
       </div>
-      <figcaption>
-        <b>{pct(rate, 0)}</b>
-        <em>helped home</em>
-        <span>{label}</span>
-        <small>{num(n)} calls</small>
-      </figcaption>
-    </figure>
+      <p className={`vt-split-v${even ? " even" : ""}`}>{verdict}</p>
+    </div>
   );
 }

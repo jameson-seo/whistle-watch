@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Broadcast, Reveal, useGlitch, useInView, useRoll } from "../components/Broadcast";
 import { useD } from "../components/Shell";
 import { num, pct, seasonLabel, type AllData } from "../data";
@@ -34,6 +34,7 @@ export function HomeCourt() {
       report={<ExitPoll d={d} />}
     >
       <div className="vt">
+        <Balloons />
         <div className="vt-top">
           <div className="cw-tabs" role="radiogroup" aria-label="Race">
             {(["regular", "playoffs"] as const).map((x) => (
@@ -78,7 +79,7 @@ function Row({ who, share, votes, pos, won, k }: { who: "Home" | "Away"; share: 
     <li className={`vt-row ${who.toLowerCase()}${won ? " won" : ""}`} style={{ "--pos": pos } as CSSProperties}>
       <span className="vt-pin" aria-hidden><Pin who={who} /></span>
       <div className="vt-row-name">
-        <p>{who} team</p>
+        <p>{who} team{pos === 0 && <span className="vt-lead">◄ Leading</span>}</p>
         <span className="vt-row-bar"><i style={{ width: `${share}%` }} /></span>
       </div>
       <p className="vt-row-votes">{num(Math.round(votes))}<small>calls</small></p>
@@ -140,8 +141,11 @@ function ExitPoll({ d }: { d: AllData }) {
       <div ref={ref} className={`vt-q${seen ? " in" : ""}`} style={{ "--h": `${all.rate * 100}%` } as CSSProperties}>
         <p className="vt-q-ask"><span>Q.</span> Who did the blown call help?</p>
         <div className="vt-q-row">
-          <p className="vt-q-side lose"><b>{pct(all.rate, 0)}</b>The team that lost</p>
-          <div className="vt-q-bar"><i className="lose" /><i className="win" /><em /></div>
+          <p className="vt-q-side lose"><b>{pct(all.rate, 0)}<Telestrator /></b>The team that lost</p>
+          <div className="vt-q-drop">
+            <Ballots on={seen} share={all.rate} />
+            <div className="vt-q-bar"><i className="lose" /><i className="win" /><em /></div>
+          </div>
           <p className="vt-q-side win"><b>{pct(1 - all.rate, 0)}</b>The team that won</p>
         </div>
         <p className="vt-q-note">{num(all.n)} blown calls in the last two minutes · regular season {pct(reg.rate, 0)}, playoffs {pct(po.rate, 0)}</p>
@@ -157,5 +161,58 @@ function ExitPoll({ d }: { d: AllData }) {
         <p className="vt-why-end">So the mistakes aren't deciding games. If they were, the team they helped would win more often.</p>
       </div>
     </Reveal>
+  );
+}
+
+/** Election-night balloons drifting up behind the results card. */
+function Balloons() {
+  const set = [
+    { x: 4, s: 46, c: "#d0001c", t: 19, d: -3 }, { x: 13, s: 34, c: "#ffe100", t: 23, d: -14 },
+    { x: 24, s: 40, c: "#2aa3dd", t: 21, d: -8 }, { x: 38, s: 30, c: "#fff", t: 26, d: -19 },
+    { x: 61, s: 38, c: "#d0001c", t: 22, d: -11 }, { x: 72, s: 48, c: "#ffe100", t: 20, d: -1 },
+    { x: 83, s: 32, c: "#2aa3dd", t: 25, d: -16 }, { x: 93, s: 42, c: "#fff", t: 18, d: -6 },
+  ];
+  return (
+    <div className="vt-balloons" aria-hidden>
+      {set.map((b, i) => (
+        <span key={i} style={{ left: `${b.x}%`, width: b.s, animationDuration: `${b.t}s`, animationDelay: `${b.d}s`, "--c": b.c } as CSSProperties}>
+          <svg viewBox="0 0 40 70"><ellipse cx="20" cy="20" rx="17" ry="20" /><path d="M17 39 L23 39 L20 43 Z" /><path className="str" d="M20 43 Q14 52 21 60 T19 70" /><ellipse className="hi" cx="13" cy="12" rx="4" ry="6" /></svg>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** A sportscaster's telestrator loop, drawn around the number over and over. */
+function Telestrator() {
+  return (
+    <svg className="vt-tele" viewBox="0 0 200 100" aria-hidden preserveAspectRatio="none">
+      <path d="M150 18 C 120 4, 40 6, 18 34 C 2 58, 40 92, 104 90 C 170 88, 196 62, 186 38 C 178 20, 150 10, 122 12" pathLength={1} />
+    </svg>
+  );
+}
+
+/** Paper ballots dropping into the bar, one side or the other, in the real 55/45 ratio. */
+function Ballots({ on, share }: { on: boolean; share: number }) {
+  const [list, setList] = useState<{ id: number; side: "lose" | "win"; x: number }[]>([]);
+  const n = useRef(0);
+  useEffect(() => {
+    if (!on || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let acc = 0;
+    const id = window.setInterval(() => {
+      // Spread the losers' share evenly: a ballot goes to "lose" whenever the running
+      // share falls behind the real one.
+      const i = n.current++;
+      const side = acc / Math.max(i, 1) < share ? "lose" : "win";
+      if (side === "lose") acc++;
+      const x = side === "lose" ? 6 + ((i * 37) % 88) * share : share * 100 + 4 + ((i * 53) % 88) * (1 - share);
+      setList((l) => [...l.slice(-6), { id: i, side, x }]);
+    }, 700);
+    return () => clearInterval(id);
+  }, [on, share]);
+  return (
+    <div className="vt-ballots" aria-hidden>
+      {list.map((b) => <i key={b.id} className={b.side} style={{ left: `${b.x}%` }}>✕</i>)}
+    </div>
   );
 }

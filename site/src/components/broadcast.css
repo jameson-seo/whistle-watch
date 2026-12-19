@@ -1218,3 +1218,50 @@ tr.worst .cw-track span { background: #ffe100; }
   .vt-why ol { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .vt-q-bar i { transition: none; } .vt-q-bar i::after { animation: none; } }
+
+/* ===== CH 03 motion: balloons, leader tag, telestrator, ballots, reason cycle ===== */
+.vt { position: relative; }
+.vt > :not(.vt-balloons) { position: relative; z-index: 1; }
+.vt-balloons { position: absolute; inset: -4vh -5vw -2vh; overflow: hidden; pointer-events: none; z-index: 0; }
+.vt-balloons span { position: absolute; bottom: 0; display: block; opacity: 0.55; animation: vt-rise linear infinite; }
+.vt-balloons svg { display: block; width: 100%; height: auto; overflow: visible; animation: vt-sway 3.6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.vt-balloons ellipse:not(.hi), .vt-balloons path:not(.str) { fill: var(--c); stroke: #000; stroke-width: 1.5; }
+.vt-balloons .str { fill: none; stroke: #c7d8ff; stroke-width: 1.2; }
+.vt-balloons .hi { fill: #fff; opacity: 0.6; }
+@keyframes vt-rise { from { transform: translateY(120%); } to { transform: translateY(calc(-100vh - 140%)); } }
+@keyframes vt-sway { from { transform: rotate(-6deg) translateX(-6px); } to { transform: rotate(6deg) translateX(6px); } }
+.vt-lead { display: inline-block; margin-left: 16px; padding: 3px 8px 2px; vertical-align: middle; background: #ffe100; color: #001a66; font: 400 18px/1 "VT323", monospace; font-style: normal; text-shadow: none; letter-spacing: 0.06em; box-shadow: 2px 2px 0 #000; animation: vt-nudge 1.6s steps(2) infinite; }
+@keyframes vt-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-5px); } }
+.vt-card-head { position: relative; overflow: hidden; }
+.vt-card-head::after { content: ""; position: absolute; top: 0; bottom: 0; width: 120px; left: -140px; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent); animation: vt-gloss 7s ease-in-out infinite 2s; }
+@keyframes vt-gloss { 0%, 100% { left: -140px; } 40%, 60% { left: 110%; } }
+
+.vt-q-side b { position: relative; display: inline-block; }
+.vt-q-side.lose b { display: block; }
+.vt-tele { position: absolute; left: 46%; top: 50%; width: 130px; height: 82px; transform: translate(-50%, -50%) rotate(-4deg); overflow: visible; pointer-events: none; }
+.vt-tele path { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(2px 2px 0 #000); animation: vt-tele 5s ease-in-out infinite 1.5s; vector-effect: non-scaling-stroke; }
+@keyframes vt-tele { 0% { stroke-dashoffset: 1; opacity: 1; } 18% { stroke-dashoffset: 0; opacity: 1; } 75% { stroke-dashoffset: 0; opacity: 1; } 90%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+.vt-q-drop { position: relative; }
+.vt-ballots { position: absolute; left: 0; right: 0; bottom: 100%; height: 70px; pointer-events: none; }
+.vt-ballots i { position: absolute; bottom: 0; width: 22px; height: 16px; margin-left: -11px; display: grid; place-items: center; background: #fff; border: 1.5px solid #000; font: bold 11px/1 Arial, sans-serif; font-style: normal; color: #d0001c; animation: vt-ballot 1.1s cubic-bezier(0.5, 0, 1, 1) forwards; }
+.vt-ballots i.win { color: #001a66; }
+@keyframes vt-ballot { 0% { transform: translateY(-60px) rotate(-18deg); opacity: 0; } 15% { opacity: 1; } 80% { transform: translateY(6px) rotate(8deg); opacity: 1; } 100% { transform: translateY(26px) rotate(0); opacity: 0; } }
+.vt-q-row { align-items: end; }
+.vt-q { padding-top: 22px; }
+
+.vt-why li { position: relative; padding: 10px; margin: -10px; border: 2px solid transparent; animation: vt-turn 9s steps(1) infinite; }
+.vt-why li:nth-child(2) { animation-delay: 3s; } .vt-why li:nth-child(3) { animation-delay: 6s; }
+@keyframes vt-turn { 0% { background: rgba(255, 225, 0, 0.1); border-color: #ffe100; } 33.33%, 100% { background: transparent; border-color: transparent; } }
+.vt-why li b { animation: vt-turnb 9s steps(1) infinite; animation-delay: inherit; }
+@keyframes vt-turnb { 0% { background: #ffe100; color: #001a66; } 33.33%, 100% { background: #d0001c; color: #fff; } }
+.vt-why ol { gap: 30px; }
+@media (max-width: 760px) { .vt-balloons span { opacity: 0.35; } .vt-lead { font-size: 14px; margin-left: 8px; } }
+@media (prefers-reduced-motion: reduce) {
+  .vt-balloons { display: none; }
+  .vt-lead, .vt-card-head::after, .vt-tele path, .vt-why li, .vt-why li b { animation: none; }
+  .vt-tele path { stroke-dashoffset: 0; }
+}
+.vt-q-side.win b { display: block; }
+.vt-q-row { margin-top: 30px; }
+.vt-ballots { height: 40px; }
+@keyframes vt-ballot { 0% { transform: translateY(-30px) rotate(-18deg); opacity: 0; } 20% { opacity: 1; } 80% { transform: translateY(6px) rotate(8deg); opacity: 1; } 100% { transform: translateY(24px) rotate(0); opacity: 0; } }

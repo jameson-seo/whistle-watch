@@ -1566,3 +1566,92 @@ button.pp-name:hover, button.pp-name:focus-visible { color: #ffe100; text-decora
 .mk-sbar.on .yr { fill: #fff; }
 @media (max-width: 760px) { .mk-bar { flex-wrap: wrap; white-space: normal; } .mk-sbar .val { font-size: 13px; } .mk-sbar.on .val { font-size: 16px; } .mk-sbar .yr { font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .mk-flip, .mk-sbar .bar { animation: none !important; } }
+
+/* CH 05 Sports desk: score bug across the top, conference standings below */
+.ds { height: 100%; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
+.ds-bug { position: relative; display: grid; grid-template-columns: auto auto auto auto minmax(0, 1fr); align-items: stretch; background: #0a1d5e; border: 3px solid; border-color: #a9c8ff #06195a #06195a #a9c8ff; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5); overflow: hidden; animation: ds-wipe 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+@keyframes ds-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.ds-bug > * { padding: 10px 16px 18px; border-right: 2px solid #06195a; min-width: 0; }
+.ds-plate { background: #ffe100; color: #001a66; text-shadow: none; display: flex; flex-direction: column; justify-content: center; }
+.ds-plate h2 { margin: 0; font: italic 900 clamp(46px, 4.6vw, 72px)/0.9 "Archivo Variable", Arial, sans-serif; color: #001a66; }
+.ds-plate .vcr { margin: 0 0 4px; color: #d0001c; font-size: 20px; }
+.ds-led { display: flex; flex-direction: column; justify-content: center; background: #000814; }
+.ds-led p { margin: 0 0 4px; font: bold 12px/1 Arial, sans-serif; text-transform: uppercase; color: #c7d8ff; }
+.ds-led b { font: 400 clamp(46px, 4.4vw, 70px)/0.85 "VT323", monospace; color: #ffe100; text-shadow: 0 0 8px rgba(255, 225, 0, 0.45); }
+.ds-verdict { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 6px; }
+.ds-verdict .big-num { margin: 0; font-size: clamp(40px, 4vw, 64px); line-height: 0.9; }
+.ds-verdict span { padding: 4px 8px 3px; background: #001a66; border: 2px solid #a9c8ff; font: 400 18px/1 "VT323", monospace; text-transform: uppercase; white-space: nowrap; }
+.ds-verdict.flag span { background: #d0001c; border-color: #fff; }
+.ds-spark { display: flex; gap: 3px; border-right: 0; padding-bottom: 22px; }
+.ds-spark span { position: relative; flex: 1; min-width: 0; }
+.ds-spark span::before { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 8px); border-top: 1px solid rgba(169, 200, 255, 0.35); }
+.ds-spark i { position: absolute; left: 12%; right: 12%; border: 2px solid #000; max-height: calc(50% - 8px); animation: lu-rise 0.4s ease-out both; animation-delay: calc(0.3s + var(--i) * 0.04s); }
+.ds-spark i.up { bottom: calc(50% + 8px); background: #ffe100; transform-origin: bottom; }
+.ds-spark i.dn { top: calc(50% - 8px); background: #2aa3dd; transform-origin: top; }
+.ds-spark em { position: absolute; bottom: -18px; left: 0; right: 0; font: 400 14px/1 "VT323", monospace; font-style: normal; color: #c7d8ff; text-align: center; }
+.ds-tour { position: absolute; left: 0; right: 0; bottom: 0; height: 16px; padding: 0 !important; border: 0 !important; display: flex; align-items: center; background: #001a66; border-top: 1px solid #06195a !important; }
+.ds-onair { display: flex; align-items: center; gap: 6px; padding: 0 10px; font: 400 15px/1 "VT323", monospace; text-transform: uppercase; color: #fff; white-space: nowrap; }
+.ds-onair i { width: 7px; height: 7px; border-radius: 50%; background: #d0001c; animation: bc-blink 1.2s steps(2) infinite; }
+.ds-timer { flex: 1; align-self: stretch; margin: 5px 10px 5px 0; background: #ffe100; transform-origin: left; animation: ds-count linear both; }
+@keyframes ds-count { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.ds-tour button { all: unset; cursor: pointer; padding: 0 10px; font: 400 15px/1 "VT323", monospace; text-transform: uppercase; color: #ffe100; }
+.ds-tour button:hover, .ds-tour button:focus-visible { color: #fff; outline: none; text-decoration: underline; }
+
+.ds-board { display: flex; flex-direction: column; min-height: 0; }
+.ds-confs { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; padding: 8px 12px 10px; }
+.ds-conf { display: flex; flex-direction: column; min-height: 0; }
+.ds-conf-h { display: flex; justify-content: space-between; margin: 0 0 4px; padding: 4px 8px 3px; background: #d0001c; border: 2px solid #fff; font: italic 900 15px/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; color: #fff; }
+.ds-conf-h em { font: 400 17px/1 "VT323", monospace; }
+.ds-conf ol { flex: 1; min-height: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: minmax(0, 1fr); }
+.ds-conf li { min-height: 0; border-bottom: 1px solid rgba(169, 200, 255, 0.16); animation: sd-in 0.3s steps(3) both; animation-delay: calc(0.2s + var(--i) * 0.03s); }
+.ds-row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; height: 100%; display: grid; grid-template-columns: 24px 64px minmax(0, 1fr) 44px; align-items: center; gap: 10px; padding: 0 8px; transition: background 0.25s; }
+.ds-row:hover { background: rgba(255, 225, 0, 0.14); }
+.ds-row:focus-visible { outline: 3px solid #ffe100; outline-offset: -3px; }
+.ds-row.on { background: #ffe100; color: #001a66; text-shadow: none; }
+.ds-rk { font: 400 19px/1 "VT323", monospace; color: #c7d8ff; text-align: right; }
+.ds-row.on .ds-rk { color: #001a66; }
+.ds-tm { font: italic 900 16px/1 "Archivo Variable", Arial, sans-serif; white-space: nowrap; }
+.ds-tm b { margin-left: 4px; color: #ffe100; font-style: normal; display: inline-block; animation: pp-twinkle 2.8s ease-in-out infinite; }
+.ds-row.on .ds-tm b { color: #d0001c; }
+.ds-bar { position: relative; height: 55%; max-height: 14px; }
+.ds-bar::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 2px solid rgba(255, 255, 255, 0.4); }
+.ds-bar i { position: absolute; top: 0; bottom: 0; border: 2px solid #000; transform-origin: left; animation: lu-grow 0.5s ease-out both; animation-delay: calc(0.3s + var(--i) * 0.03s); }
+.ds-bar i.up { left: 50%; background: #ffe100; }
+.ds-bar i.dn { right: 50%; background: #2aa3dd; transform-origin: right; }
+.ds-row.on .ds-bar i.up { background: #001a66; }
+.ds-net { text-align: right; font: 400 20px/1 "VT323", monospace; }
+
+/* lower section: does luck stick */
+.ds-streak { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 32px; align-items: start; }
+.ds-streak-h h2 { margin: 0 0 12px; font: italic 900 clamp(28px, 3vw, 44px)/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; color: #fff; text-shadow: 3px 3px 0 #000; }
+.ds-streak-h > p:not(.bc-story-k) { font: 17px/1.5 Arial, sans-serif; color: #e6eeff; text-shadow: 1px 1px 0 #000; max-width: 34em; }
+.ds-streak-h b { color: #ffe100; }
+.ds-pairs ol { list-style: none; margin: 0; padding: 8px 14px 12px; }
+.ds-pairs li { display: grid; grid-template-columns: 70px 48px minmax(0, 1fr) 18px minmax(0, 1fr); align-items: center; gap: 10px; padding: 5px 0; border-bottom: 1px solid rgba(169, 200, 255, 0.16); }
+.ds-ps { font: 400 18px/1 "VT323", monospace; color: #c7d8ff; }
+.ds-pt { font: italic 900 16px/1 "Archivo Variable", Arial, sans-serif; color: #fff; }
+.ds-pb { position: relative; height: 18px; display: flex; align-items: center; }
+.ds-pb i { height: 100%; border: 2px solid #000; transform-origin: left; transform: scaleX(0); transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.ds-pairs.in .ds-pb i { transform: scaleX(1); transition-delay: calc(var(--i) * 0.08s); }
+.ds-pairs.in .ds-pb i:is(.next, .neg) { transition-delay: calc(0.5s + var(--i) * 0.08s); }
+.ds-pb i.now { background: #ffe100; }
+.ds-pb i.next { background: #a9c8ff; }
+.ds-pb i.neg { width: 0; border: 0; }
+.ds-pb b { margin-left: 8px; font: 400 19px/1 "VT323", monospace; color: #fff; }
+.ds-arrow { color: #ffe100; font-size: 13px; animation: ds-nudge 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * 0.12s); }
+@keyframes ds-nudge { 50% { transform: translateX(4px); } }
+
+@media (max-height: 760px) and (min-width: 761px) { .ds-bug > * { padding-top: 6px; } .ds-plate h2 { font-size: 44px; } .ds-led b { font-size: 46px; } }
+@media (max-width: 760px) {
+  .ds { height: auto; }
+  .ds-bug { grid-template-columns: auto 1fr 1fr; }
+  .ds-verdict { grid-column: 1 / -1; flex-direction: row; align-items: center; border-top: 2px solid #06195a; }
+  .ds-spark { grid-column: 1 / -1; height: 90px; border-top: 2px solid #06195a; margin-bottom: 16px; }
+  .ds-confs { grid-template-columns: 1fr; gap: 14px; }
+  .ds-conf li { height: 30px; }
+  .ds-streak { grid-template-columns: 1fr; gap: 16px; }
+  .ds-pairs li { grid-template-columns: 58px 40px minmax(0, 1fr) 14px minmax(0, 1fr); gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .ds-bug, .ds-timer, .ds-arrow, .ds-tm b, .ds-onair i { animation: none !important; } }
+.ds-spark { position: relative; padding-top: 26px !important; }
+.ds-spark::after { content: "Net by season"; position: absolute; top: 7px; left: 16px; font: bold 12px/1 Arial, sans-serif; text-transform: uppercase; color: #c7d8ff; }

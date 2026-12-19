@@ -1719,3 +1719,67 @@ button.pp-name:hover, button.pp-name:focus-visible { color: #ffe100; text-decora
 .mk-bar::after { content: ""; position: absolute; top: 0; bottom: 0; width: 22%; left: -25%; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent); transform: skewX(-18deg); animation: mk-barshine 7s ease-in-out 2s infinite; }
 @keyframes mk-barshine { 0%, 60% { left: -25%; } 100% { left: 125%; } }
 @media (prefers-reduced-motion: reduce) { .mk-bar::after { animation: none; display: none; } }
+
+/* CH 06 Caught on tape: a TV set sitting on a VCR, the next tapes lined up beneath */
+.vt { height: 100%; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; justify-items: center; gap: 10px; }
+.vt > * { width: min(100%, 980px); }
+.vt-tv { min-height: 0; display: flex; padding: 14px 16px; background: #12297a; border: 3px solid; border-color: #a9c8ff #06195a #06195a #a9c8ff; border-radius: 18px; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55), inset 0 0 0 3px #06195a; }
+.vt-glass { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 26px / 34px; border: 3px solid #000; background: radial-gradient(ellipse at 50% 40%, #1a45b8, #0a1d5e 70%, #06195a); box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.65); }
+.vt-glass::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px), radial-gradient(ellipse at 30% 12%, rgba(255, 255, 255, 0.16), transparent 45%); }
+.vt-glass .tp-clip { padding: 16px 26px 16px; }
+.vt-osd { position: absolute; z-index: 3; top: 14px; right: 22px; margin: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; color: #fff; font-size: 24px; text-shadow: 2px 2px 0 #000; }
+.vt-osd .play { animation: vt-osd 2s ease-in-out infinite; }
+@keyframes vt-osd { 50% { opacity: 0.55; } }
+.vt-date { position: absolute; z-index: 3; right: 22px; bottom: 12px; margin: 0; color: #fff; font-size: 22px; text-shadow: 2px 2px 0 #000; }
+.vt-glass .tp-cc { padding-right: 110px; }
+
+.vt-vcr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 10px 14px; }
+.vt-lcd { display: flex; align-items: center; gap: 12px; padding: 6px 12px; background: #000814; border: 2px solid; border-color: #06195a #a9c8ff #a9c8ff #06195a; }
+.vt-lcd-mid { flex: 1; min-width: 0; }
+.vt-lcd-mid p { margin: 0 0 4px; color: #ffe100; font-size: 22px; text-shadow: 0 0 6px rgba(255, 225, 0, 0.5); }
+.vt-reel { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 3px solid #a9c8ff; background: conic-gradient(#a9c8ff 0 12%, transparent 12% 33%, #a9c8ff 33% 45%, transparent 45% 66%, #a9c8ff 66% 78%, transparent 78%); }
+.vt-reel.on { animation: vt-spin 1.6s linear infinite; }
+@keyframes vt-spin { to { transform: rotate(360deg); } }
+.vt-vcr .tp-kinds .bb { flex: none; padding: 7px 10px; font-size: 13px; white-space: nowrap; }
+
+.vt-next { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+.vt-next-k { align-self: center; color: #ffe100; font-size: 20px; }
+.vt-tape { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; height: 100%; display: flex; align-items: center; gap: 10px; padding: 6px 10px; background: #000814; border: 2px solid #06195a; border-left: 8px solid #d0001c; box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5); transition: transform 0.15s; }
+.vt-tape span { min-width: 0; padding: 3px 8px; background: #f2f2e8; color: #001a66; text-shadow: none; font: italic 900 14px/1.1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; flex: 1; }
+.vt-tape em { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: bold 11px/1.3 Arial, sans-serif; color: #12297a; font-style: normal; }
+.vt-tape b { flex: none; color: #ffe100; font: 400 20px/1 "VT323", monospace; }
+.vt-tape:hover { transform: translateY(-3px); border-color: #ffe100; }
+.vt-tape:focus-visible { outline: 3px solid #ffe100; outline-offset: 2px; }
+.vt-next li:nth-child(2) .vt-tape { animation: vt-nudge 3.6s ease-in-out infinite; }
+@keyframes vt-nudge { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-4px); } 90% { transform: translateY(0); } }
+
+/* lower section: the tape's label */
+.vt-tally { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 34px; align-items: start; }
+.vt-tally-h h2 { margin: 0 0 12px; font: italic 900 clamp(28px, 3vw, 44px)/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; color: #fff; text-shadow: 3px 3px 0 #000; }
+.vt-tally-h > p:not(.bc-story-k) { font: 17px/1.5 Arial, sans-serif; color: #e6eeff; text-shadow: 1px 1px 0 #000; max-width: 34em; }
+.vt-tally-h b { color: #ffe100; }
+.vt-label { padding: 14px 18px 16px; background: #f2f2e8; color: #001a66; text-shadow: none; border: 3px solid #000; border-top: 14px solid #d0001c; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55); transform: rotate(-1deg); }
+.vt-label-h { display: flex; justify-content: space-between; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 2px solid #001a66; font: italic 900 20px/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; }
+.vt-label-h em { font: 400 20px/1 "VT323", monospace; font-style: normal; }
+.vt-label ol { list-style: none; margin: 0; padding: 0; }
+.vt-label li { display: grid; grid-template-columns: 11em minmax(0, 1fr) 2.4em; align-items: center; gap: 10px; padding: 5px 0; border-bottom: 1px dashed rgba(0, 26, 102, 0.35); }
+.vt-k { font: bold 15px/1.2 Arial, sans-serif; text-transform: uppercase; }
+.vt-marks { font: 400 24px/1 "VT323", monospace; letter-spacing: 1px; color: #001a66; white-space: normal; }
+.vt-marks s { margin-right: 8px; text-decoration-color: #d0001c; text-decoration-thickness: 2px; }
+.vt-label b { text-align: right; font: 400 24px/1 "VT323", monospace; }
+.vt-label li { opacity: 0; transform: translateX(-10px); transition: opacity 0.3s, transform 0.3s; }
+.vt-tally.in .vt-label li { opacity: 1; transform: none; transition-delay: calc(0.2s + var(--i) * 0.12s); }
+
+.vt-page .bc-hero.no-h1 { grid-template-rows: auto minmax(360px, 1fr) 56px; }
+@media (max-height: 760px) and (min-width: 761px) { .vt-glass .tp-call h2 { font-size: 40px; } .vt-tv { padding: 10px 12px; } .vt-tape { padding: 4px 8px; } }
+@media (max-width: 760px) {
+  .vt { height: auto; }
+  .vt-tv { min-height: 420px; padding: 8px; }
+  .vt-glass .tp-cc { padding-right: 0; }
+  .vt-date { display: none; }
+  .vt-vcr { grid-template-columns: 1fr; }
+  .vt-next { grid-template-columns: 1fr; }
+  .vt-tally { grid-template-columns: 1fr; gap: 18px; }
+  .vt-label li { grid-template-columns: 8em minmax(0, 1fr) 2em; }
+}
+@media (prefers-reduced-motion: reduce) { .vt-reel.on, .vt-osd .play, .vt-next li .vt-tape { animation: none !important; } }

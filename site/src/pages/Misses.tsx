@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Bars, Broadcast, Checked, Stats, Story, useGlitch } from "../components/Broadcast";
+import { useEffect, useState, type CSSProperties } from "react";
+import { Broadcast, Reveal, useGlitch } from "../components/Broadcast";
 import { useD } from "../components/Shell";
 import { type AllData, type Miss } from "../data";
 
@@ -34,58 +34,75 @@ export function Misses() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing, at, kind]);
   const pickKind = (k: Kind) => { if (k !== kind) { setKind(k); setAt(0); glitch(); } };
-  const missed = d.worst_misses.filter((x) => x.decision === "INC").length;
 
-  // the tape index: this clip and the next few
-  const index = Array.from({ length: Math.min(6, tape.length) }, (_, j) => (at + j) % tape.length);
+
+  const first = d.worst_misses[d.worst_misses.length - 1]?.game_date;
+  const next = Array.from({ length: Math.min(3, tape.length - 1) }, (_, j) => (at + j + 1) % tape.length);
 
   return (
     <Broadcast
-      report={<Report d={d} missed={missed} />}
-      title="Blown in the final 30 seconds"
-      dek="The latest mistakes in games decided by three points or fewer, in the league's own words."
+      className="vt-page"
+      report={<Tally d={d} />}
+      dek={<>Rolling tape: the <b>{d.worst_misses.length} latest blown calls</b> from the final 30 seconds of games decided by three points or fewer, newest first, back to {first ? md(first) : ""}. The captions are the league's own words.</>}
     >
-      <div className="tp">
-        <section className="tp-screen bc-panel" aria-live="polite" aria-label="Now playing">
-          {m && <Clip key={kind + at} m={m} />}
-          <div className="tp-deck">
-            <div className="tp-btns">
-              <button className="bb" onClick={() => go(at - 1)} aria-label="Previous clip">◄◄</button>
-              <button className="bb red" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause" : "Play"}>{playing ? "❚❚" : "►"}</button>
-              <button className="bb" onClick={() => go(at + 1)} aria-label="Next clip">►►</button>
-            </div>
-            <div className="tp-reel" aria-hidden>
-              <span style={{ width: `${((at + 1) / tape.length) * 100}%` }} />
-              {playing && <i key={kind + at} style={{ animationDuration: `${HOLD}ms` }} />}
-            </div>
-            <p className="tp-count vcr">CLIP {String(at + 1).padStart(2, "0")}/{String(tape.length).padStart(2, "0")}</p>
+      <div className="vt">
+        <section className="vt-tv" aria-live="polite" aria-label="Now playing">
+          <div className="vt-glass">
+            {m && <Clip key={kind + at} m={m} />}
+            <p className="vt-osd vcr" aria-hidden><span className={playing ? "play" : ""}>{playing ? "► PLAY" : "❚❚ PAUSE"}</span><Counter key={kind + at} run={playing} /></p>
+            <p className="vt-date vcr" aria-hidden>{m ? md(m.game_date) : ""}</p>
           </div>
         </section>
 
-        <aside className="tp-index bc-glass">
+        <div className="vt-vcr bc-panel">
+          <div className="tp-btns">
+            <button className="bb" onClick={() => go(at - 1)} aria-label="Previous clip">◄◄</button>
+            <button className="bb red" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause" : "Play"}>{playing ? "❚❚" : "►"}</button>
+            <button className="bb" onClick={() => go(at + 1)} aria-label="Next clip">►►</button>
+          </div>
+          <div className="vt-lcd" aria-hidden>
+            <i className={`vt-reel${playing ? " on" : ""}`} />
+            <div className="vt-lcd-mid">
+              <p className="vcr">CLIP {String(at + 1).padStart(2, "0")}/{String(tape.length).padStart(2, "0")}</p>
+              <div className="tp-reel"><span style={{ width: `${((at + 1) / tape.length) * 100}%` }} />{playing && <i key={kind + at} style={{ animationDuration: `${HOLD}ms` }} />}</div>
+            </div>
+            <i className={`vt-reel${playing ? " on" : ""}`} />
+          </div>
           <div className="tp-kinds" role="radiogroup" aria-label="Which mistakes">
             {KINDS.map((k) => (
               <button key={k.id} className="bb" role="radio" aria-checked={kind === k.id} onClick={() => pickKind(k.id)}>{k.label}</button>
             ))}
           </div>
-          <p className="tp-label vcr">Up next on this tape</p>
-          <ol>
-            {index.map((i, j) => {
-              const x = tape[i];
-              return (
-                <li key={i}>
-                  <button className={`tp-item${j === 0 ? " on" : ""}`} onClick={() => go(i)} aria-current={j === 0 ? "true" : undefined}>
-                    <b>{clock(x.clock_s)}</b>
-                    <span>{x.matchup}<em>{x.call_type.split(": ")[1] ?? x.call_type}</em></span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-        </aside>
+        </div>
+
+        <ol className="vt-next" aria-label="Up next">
+          <li className="vt-next-k vcr">Up next</li>
+          {next.map((i) => {
+            const x = tape[i];
+            return (
+              <li key={i}>
+                <button className="vt-tape" onClick={() => go(i)}>
+                  <b>{clock(x.clock_s)}</b>
+                  <span>{x.matchup}<em>{x.call_type.split(": ")[1] ?? x.call_type}</em></span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </Broadcast>
   );
+}
+
+/** The VCR's running tape counter for the clip on screen. */
+function Counter({ run }: { run: boolean }) {
+  const [t, setT] = useState(0);
+  useEffect(() => {
+    if (!run) return;
+    const id = window.setInterval(() => setT((x) => x + 1), 1000);
+    return () => clearInterval(id);
+  }, [run]);
+  return <span>0:00:{String(t).padStart(2, "0")}</span>;
 }
 
 /** One clip: the game's score bug, the call, who was involved, and the league's comment as captions typed out. */
@@ -124,45 +141,40 @@ function Clip({ m }: { m: Miss }) {
   );
 }
 
-function Report({ d, missed }: { d: AllData; missed: number }) {
+/** One focused section: what the tape is made of, counted in tally marks like a
+ *  hand-written VHS label. */
+function Tally({ d }: { d: AllData }) {
   const all = d.worst_misses;
   const n = all.length;
-  const dates = all.map((m) => m.game_date).sort();
-  const tight = all.filter((m) => m.clock_s <= 10).length;
-  const home = all.filter((m) => m.benefit_side === "home").length;
-  const away = all.filter((m) => m.benefit_side === "away").length;
-  const ot = all.filter((m) => m.period !== "Q4").length;
-  const kinds = Object.entries(all.reduce<Record<string, number>>((a, m) => { a[m.call_type] = (a[m.call_type] ?? 0) + 1; return a; }, {}))
-    .sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const missed = all.filter((m) => m.decision === "INC").length;
   const name = (t: string) => { const [f, s] = t.split(": "); return s ? (f === "Foul" ? `${s} foul` : s) : t; };
+  const kinds = Object.entries(all.reduce<Record<string, number>>((a, m) => { a[m.call_type] = (a[m.call_type] ?? 0) + 1; return a; }, {}))
+    .sort((a, b) => b[1] - a[1]);
+  const top = kinds.slice(0, 5);
+  const rest = n - top.reduce((a, [, v]) => a + v, 0);
+  const rows: [string, number][] = [...top.map(([k, v]) => [name(k), v] as [string, number]), ...(rest > 0 ? [["Everything else", rest] as [string, number]] : [])];
+  // tally marks: groups of four sticks struck through, then the leftovers
+  const tally = (v: number) => <>{Array.from({ length: Math.floor(v / 5) }, (_, g) => <s key={g}>||||</s>)}{v % 5 ? <span>{"|".repeat(v % 5)}</span> : null}</>;
   return (
-    <>
-      <Stats items={[
-        { value: n, format: (v) => `${Math.round(v)}`, label: "Clips on this tape", note: `Blown calls from ${md(dates[0])} to ${md(dates[n - 1])}.` },
-        { value: (missed / n) * 100, format: (v) => `${Math.round(v)}%`, label: "were no-calls", note: `${missed} missed calls, ${n - missed} wrong whistles.` },
-        { value: tight, format: (v) => `${Math.round(v)}`, label: "with 10 seconds or less left", note: "When there's no time to make up for it." },
-        { value: ot, format: (v) => `${Math.round(v)}`, label: "in overtime", note: "The rest came in the fourth quarter." },
-      ]} />
-
-      <Story kicker="At the buzzer" title="What gets blown at the buzzer"
-        figure={<>
-          <Bars title="What the 60 clips were" unit="by call" format={(v) => String(v)} rows={kinds.map(([k, v], i) => ({ label: name(k), value: v, hot: i === 0 }))} />
-          <Bars title="Who they helped" format={(v) => String(v)} max={Math.max(home, away) * 1.1}
-            rows={[{ label: "Home team", value: home, tone: "a" }, { label: "Away team", value: away, tone: "b" }]} />
-        </>}>
-        <p>These are the most painful mistakes in the data: blown calls in the <b>last 30 seconds</b> of games decided by <b>three points or fewer</b>. Each one could have changed the result.</p>
-        <p>Most are whistles that never came: a foul nobody called, a travel nobody saw. In the clips, {home} helped the home team and {away} the away team; that lean is about what chance gives with only {home + away} calls (CH 03 tests it properly on thousands).</p>
-        <p>The captions are the league's own explanation from each report, word for word.</p>
-      </Story>
-
-      <Checked
-        how={<p>From every report we take the blown calls (incorrect calls and incorrect non-calls) with 30 seconds or less on the clock in the fourth quarter or overtime, in games that ended within three points. The tape plays the latest {n}, newest first, and updates each night.</p>}
-        limits={[
-          "\"Decided by three or fewer\" uses the final score, not the score when the call happened.",
-          "A blown call late doesn't mean it changed who won; the other team still had chances.",
-          "Wording is the league's; player names are as the report gives them.",
-        ]}
-      />
-    </>
+    <Reveal as="section" className="vt-tally">
+      <div className="vt-tally-h">
+        <p className="bc-story-k">What's on the tape</p>
+        <h2>Mostly whistles that never came</h2>
+        <p><b>{missed} of {n}</b> clips are calls the refs should have made and didn't: a foul nobody called, a step nobody saw. The other {n - missed} are whistles that shouldn't have blown.</p>
+        <p>Each one came with the game within three points and 30 seconds or less to play.</p>
+      </div>
+      <div className="vt-label">
+        <p className="vt-label-h"><span>Tape contents</span><em>{n} clips</em></p>
+        <ol>
+          {rows.map(([k, v], i) => (
+            <li key={k} style={{ "--i": i } as CSSProperties}>
+              <span className="vt-k">{k}</span>
+              <span className="vt-marks" aria-hidden>{tally(v)}</span>
+              <b>{v}</b>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Reveal>
   );
 }

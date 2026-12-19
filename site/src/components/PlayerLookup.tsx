@@ -77,10 +77,8 @@ export function PlayerLookup({ data }: { data: Lookup }) {
           {q.trim().length >= 2 && hits.length === 0 && <p className="pp-nohit">No player by that name with 10+ graded fouls.</p>}
         </div>
 
-        {card ? (
-          <PlayerCard name={card.name} rows={card.seasons} onBack={() => setOpen(null)} />
-        ) : (
-          <>
+        <div className="pp-body">
+          <div className="pp-leaders" aria-hidden={!!card} style={card ? { visibility: "hidden" } : undefined}>
             <header className="pp-controls">
               <div className="pp-seg" role="radiogroup" aria-label="Side of the foul">
                 <button role="radio" aria-checked={who === "committing"} onClick={() => setWho("committing")}>Got away with it</button>
@@ -114,8 +112,9 @@ export function PlayerLookup({ data }: { data: Lookup }) {
               ))}
               {rows.length === 0 && <li className="pp-none">Not enough graded fouls this season yet.</li>}
             </ol>
-          </>
-        )}
+          </div>
+          {card && <PlayerCard name={card.name} rows={card.seasons} onBack={() => setOpen(null)} />}
+        </div>
       </div>
     </Reveal>
   );
@@ -131,6 +130,7 @@ function PlayerCard({ name, rows, onBack }: { name: string; rows: number[][]; on
         <p>{name}</p>
         <button onClick={onBack}>◄ Back to the leaders</button>
       </header>
+      <div className="pp-scroll">
       <table className="pp-table">
         <thead>
           <tr><th>Season</th><th>Got away with it<small>their fouls refs missed</small></th><th>Didn't get the call<small>fouls on them refs missed</small></th></tr>
@@ -148,6 +148,7 @@ function PlayerCard({ name, rows, onBack }: { name: string; rows: number[][]; on
           <tr><td>All seasons</td><td>{cell(tot[0], tot[1])}</td><td>{cell(tot[2], tot[3])}</td></tr>
         </tfoot>
       </table>
+      </div>
     </div>
   );
 }

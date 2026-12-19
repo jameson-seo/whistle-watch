@@ -10,7 +10,13 @@
   "hi": 0.15529,
   "missed_calls": 184,
   "bad_calls": 21,
-  "errors_per_game": 1.81416
+  "errors_per_game": 1.81416,
+  "worst_game": {
+   "k": 10,
+   "date": "2015-03-15",
+   "away": "DEN",
+   "home": "NOP"
+  }
  },
  {
   "season": 2015,
@@ -23,7 +29,13 @@
   "hi": 0.14134,
   "missed_calls": 46,
   "bad_calls": 5,
-  "errors_per_game": 1.96154
+  "errors_per_game": 1.96154,
+  "worst_game": {
+   "k": 6,
+   "date": "2015-04-18",
+   "away": "WAS",
+   "home": "TOR"
+  }
  },
  {
   "season": 2016,
@@ -36,7 +48,13 @@
   "hi": 0.12321,
   "missed_calls": 593,
   "bad_calls": 106,
-  "errors_per_game": 1.70488
+  "errors_per_game": 1.70488,
+  "worst_game": {
+   "k": 18,
+   "date": "2016-02-22",
+   "away": "IND",
+   "home": "MIA"
+  }
  },
  {
   "season": 2016,
@@ -49,7 +67,13 @@
   "hi": 0.14956,
   "missed_calls": 60,
   "bad_calls": 6,
-  "errors_per_game": 2.27586
+  "errors_per_game": 2.27586,
+  "worst_game": {
+   "k": 7,
+   "date": "2016-05-02",
+   "away": "OKC",
+   "home": "SAS"
+  }
  },
  {
   "season": 2017,
@@ -62,7 +86,13 @@
   "hi": 0.09296,
   "missed_calls": 508,
   "bad_calls": 38,
-  "errors_per_game": 1.35484
+  "errors_per_game": 1.35484,
+  "worst_game": {
+   "k": 12,
+   "date": "2017-01-29",
+   "away": "NYK",
+   "home": "ATL"
+  }
  },
  {
   "season": 2017,
@@ -75,7 +105,13 @@
   "hi": 0.1236,
   "missed_calls": 43,
   "bad_calls": 1,
-  "errors_per_game": 1.76
+  "errors_per_game": 1.76,
+  "worst_game": {
+   "k": 5,
+   "date": "2017-05-09",
+   "away": "HOU",
+   "home": "SAS"
+  }
  },
  {
   "season": 2018,
@@ -88,7 +124,13 @@
   "hi": 0.06619,
   "missed_calls": 516,
   "bad_calls": 58,
-  "errors_per_game": 1.26991
+  "errors_per_game": 1.26991,
+  "worst_game": {
+   "k": 5,
+   "date": "2017-10-28",
+   "away": "PHX",
+   "home": "POR"
+  }
  },
  {
   "season": 2018,
@@ -101,7 +143,13 @@
   "hi": 0.0995,
   "missed_calls": 23,
   "bad_calls": 6,
-  "errors_per_game": 1.26087
+  "errors_per_game": 1.26087,
+  "worst_game": {
+   "k": 5,
+   "date": "2018-04-15",
+   "away": "MIL",
+   "home": "BOS"
+  }
  },
  {
   "season": 2019,
@@ -114,7 +162,13 @@
   "hi": 0.07393,
   "missed_calls": 615,
   "bad_calls": 63,
-  "errors_per_game": 1.59906
+  "errors_per_game": 1.59906,
+  "worst_game": {
+   "k": 8,
+   "date": "2018-11-30",
+   "away": "MEM",
+   "home": "BKN"
+  }
  },
  {
   "season": 2019,
@@ -127,7 +181,13 @@
   "hi": 0.06992,
   "missed_calls": 38,
   "bad_calls": 6,
-  "errors_per_game": 1.41935
+  "errors_per_game": 1.41935,
+  "worst_game": {
+   "k": 4,
+   "date": "2019-05-19",
+   "away": "MIL",
+   "home": "TOR"
+  }
  },
  {
   "season": 2020,
@@ -140,7 +200,13 @@
   "hi": 0.07462,
   "missed_calls": 458,
   "bad_calls": 64,
-  "errors_per_game": 1.41463
+  "errors_per_game": 1.41463,
+  "worst_game": {
+   "k": 6,
+   "date": "2019-10-27",
+   "away": "BKN",
+   "home": "MEM"
+  }
  },
  {
   "season": 2020,
@@ -153,7 +219,13 @@
   "hi": 0.07614,
   "missed_calls": 30,
   "bad_calls": 4,
-  "errors_per_game": 1.30769
+  "errors_per_game": 1.30769,
+  "worst_game": {
+   "k": 3,
+   "date": "2020-08-22",
+   "away": "IND",
+   "home": "MIA"
+  }
  },
  {
   "season": 2021,
@@ -166,7 +238,13 @@
   "hi": 0.06474,
   "missed_calls": 356,
   "bad_calls": 79,
-  "errors_per_game": 1.14474
+  "errors_per_game": 1.14474,
+  "worst_game": {
+   "k": 6,
+   "date": "2021-03-03",
+   "away": "UTA",
+   "home": "PHI"
+  }
  },
  {
   "season": 2021,
@@ -179,7 +257,13 @@
   "hi": 0.11301,
   "missed_calls": 39,
   "bad_calls": 9,
-  "errors_per_game": 1.84615
+  "errors_per_game": 1.84615,
+  "worst_game": {
+   "k": 6,
+   "date": "2021-05-22",
+   "away": "MIA",
+   "home": "MIL"
+  }
  },
  {
   "season": 2022,
@@ -192,7 +276,13 @@
   "hi": 0.0827,
   "missed_calls": 540,
   "bad_calls": 90,
-  "errors_per_game": 1.52542
+  "errors_per_game": 1.52542,
+  "worst_game": {
+   "k": 8,
+   "date": "2022-01-29",
+   "away": "TOR",
+   "home": "MIA"
+  }
  },
  {
   "season": 2022,
@@ -205,7 +295,13 @@
   "hi": 0.09704,
   "missed_calls": 40,
   "bad_calls": 7,
-  "errors_per_game": 1.62069
+  "errors_per_game": 1.62069,
+  "worst_game": {
+   "k": 6,
+   "date": "2022-05-27",
+   "away": "MIA",
+   "home": "BOS"
+  }
  },
  {
   "season": 2023,
@@ -218,7 +314,13 @@
   "hi": 0.06642,
   "missed_calls": 574,
   "bad_calls": 83,
-  "errors_per_game": 1.48643
+  "errors_per_game": 1.48643,
+  "worst_game": {
+   "k": 7,
+   "date": "2023-01-04",
+   "away": "IND",
+   "home": "PHI"
+  }
  },
  {
   "season": 2023,
@@ -231,7 +333,13 @@
   "hi": 0.07422,
   "missed_calls": 42,
   "bad_calls": 5,
-  "errors_per_game": 1.46875
+  "errors_per_game": 1.46875,
+  "worst_game": {
+   "k": 4,
+   "date": "2023-05-18",
+   "away": "LAL",
+   "home": "DEN"
+  }
  },
  {
   "season": 2024,
@@ -244,7 +352,13 @@
   "hi": 0.06556,
   "missed_calls": 388,
   "bad_calls": 72,
-  "errors_per_game": 1.19481
+  "errors_per_game": 1.19481,
+  "worst_game": {
+   "k": 10,
+   "date": "2024-01-22",
+   "away": "CHA",
+   "home": "MIN"
+  }
  },
  {
   "season": 2024,
@@ -257,7 +371,13 @@
   "hi": 0.09266,
   "missed_calls": 35,
   "bad_calls": 7,
-  "errors_per_game": 1.61538
+  "errors_per_game": 1.61538,
+  "worst_game": {
+   "k": 4,
+   "date": "2024-04-22",
+   "away": "PHI",
+   "home": "NYK"
+  }
  },
  {
   "season": 2025,
@@ -270,7 +390,13 @@
   "hi": 0.05119,
   "missed_calls": 246,
   "bad_calls": 63,
-  "errors_per_game": 0.7725
+  "errors_per_game": 0.7725,
+  "worst_game": {
+   "k": 4,
+   "date": "2024-11-16",
+   "away": "TOR",
+   "home": "BOS"
+  }
  },
  {
   "season": 2025,
@@ -283,7 +409,13 @@
   "hi": 0.0701,
   "missed_calls": 17,
   "bad_calls": 3,
-  "errors_per_game": 0.86957
+  "errors_per_game": 0.86957,
+  "worst_game": {
+   "k": 3,
+   "date": "2025-05-06",
+   "away": "IND",
+   "home": "CLE"
+  }
  },
  {
   "season": 2026,
@@ -296,7 +428,13 @@
   "hi": 0.05632,
   "missed_calls": 308,
   "bad_calls": 68,
-  "errors_per_game": 0.97409
+  "errors_per_game": 0.97409,
+  "worst_game": {
+   "k": 6,
+   "date": "2026-03-25",
+   "away": "HOU",
+   "home": "MIN"
+  }
  },
  {
   "season": 2026,
@@ -309,7 +447,13 @@
   "hi": 0.07017,
   "missed_calls": 26,
   "bad_calls": 6,
-  "errors_per_game": 1.23077
+  "errors_per_game": 1.23077,
+  "worst_game": {
+   "k": 7,
+   "date": "2026-04-26",
+   "away": "CLE",
+   "home": "TOR"
+  }
  },
  {
   "season": 2027,
@@ -322,6 +466,12 @@
   "hi": 0.06536,
   "missed_calls": 119,
   "bad_calls": 18,
-  "errors_per_game": 1.22321
+  "errors_per_game": 1.22321,
+  "worst_game": {
+   "k": 6,
+   "date": "2026-11-12",
+   "away": "DET",
+   "home": "WAS"
+  }
  }
 ]

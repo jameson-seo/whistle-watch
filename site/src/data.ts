@@ -29,6 +29,7 @@ export interface SeasonRow extends Rate {
   missed_calls: number;
   bad_calls: number;
   errors_per_game: number;
+  worst_game: { k: number; date: string; away: string; home: string };
 }
 
 export interface CallTypeRow extends Rate {

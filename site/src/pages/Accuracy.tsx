@@ -320,6 +320,7 @@ function SeasonQuote({ rows, sel }: { rows: SeasonRow[]; sel: number | null }) {
         <div><dt>Blown</dt><dd>{num(r.k)} <span>calls</span></dd></div>
         <div><dt>Graded</dt><dd>{num(r.n)} <span>calls</span></dd></div>
         <div><dt>Per game</dt><dd>{r.errors_per_game.toFixed(1)} <span>blown</span></dd></div>
+        <div><dt>Worst game</dt><dd>{r.worst_game.k} <span>{r.worst_game.away} @ {r.worst_game.home} {mdy(r.worst_game.date)}</span></dd></div>
         <div><dt>Best yr</dt><dd>{(best.rate * 100).toFixed(1)} <span>{seasonLabel(best.season)}</span></dd></div>
         <div><dt>Worst yr</dt><dd>{(worst.rate * 100).toFixed(1)} <span>{seasonLabel(worst.season)}</span></dd></div>
       </dl>

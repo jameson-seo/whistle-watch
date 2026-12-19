@@ -119,11 +119,21 @@ def by_season(con):
                   count(distinct game_id) games
            from plays group by all order by season, playoff"""
     ).df()
+    # the game with the most blown calls in each season, for the season quote board
+    worst = con.execute(
+        """select season, playoff, game_id, any_value(game_date) d, any_value(away) away, any_value(home) home,
+                  count(*) filter (where is_error) k
+           from plays group by season, playoff, game_id
+           qualify row_number() over (partition by season, playoff order by k desc, d) = 1"""
+    ).df()
+    worst = {(int(w.season), bool(w.playoff)): w for w in worst.itertuples()}
     rows = []
     for r in df.itertuples():
         row = rate_row(r.k, r.n, season=int(r.season), playoff=bool(r.playoff), games=int(r.games))
         row["missed_calls"], row["bad_calls"] = int(r.inc), int(r.ic)
         row["errors_per_game"] = r.k / r.games
+        w = worst[(int(r.season), bool(r.playoff))]
+        row["worst_game"] = {"k": int(w.k), "date": str(w.d), "away": w.away, "home": w.home}
         rows.append(row)
     return rows
 

@@ -115,53 +115,47 @@ function Pin({ who }: { who: "Home" | "Away" }) {
   );
 }
 
-/** Below the screen: an exit poll. Games split by who won; for each, whose way did the
- *  blown calls go? The bigger side keeps landing on the team that lost. */
+/** Below the screen: an exit poll with one question. Who did the blown calls help: the team
+ *  that went on to win, or the team that lost? Then why, in three lines. */
 function ExitPoll({ d }: { d: AllData }) {
   const rows = d.home_bias.robustness_by_result;
-  const get = (playoff: boolean, won: boolean) => rows.find((x) => x.playoff === playoff && x.home_won === won)!;
+  // A call that helped home counts for the loser when home lost; one that helped away
+  // counts for the loser when home won.
+  const loser = (xs: typeof rows) => {
+    const n = xs.reduce((t, x) => t + x.n, 0);
+    const k = xs.reduce((t, x) => t + (x.home_won ? x.n - x.k : x.k), 0);
+    return { n, k, rate: k / n };
+  };
+  const all = loser(rows), reg = loser(rows.filter((x) => !x.playoff)), po = loser(rows.filter((x) => x.playoff));
   const [ref, seen] = useInView<HTMLDivElement>();
-  const lost = get(false, false), wonR = get(false, true);
+  const per100 = Math.round(all.rate * 100);
   return (
     <Reveal as="section" className="vt-exit">
       <div className="vt-exit-words bc-words">
         <p className="bc-story-k">Exit poll</p>
-        <h2>Mistakes lean toward the team that loses</h2>
-        <p>We split every game by who won, then asked whose way the blown calls went. If refs were handing home teams wins, home would get the bigger share when it won. Instead the bigger share keeps going to <b>whichever team lost</b>: {pct(lost.rate, 0)} to home when home lost, {pct(1 - wonR.rate, 0)} to away when away lost.</p>
+        <h2>Blown calls help the team that's losing</h2>
+        <p>You'd think the team that gets the bad calls goes on to win. It's the other way around: <b>{per100} of every 100</b> blown calls helped the team that lost the game.</p>
       </div>
-      <p className="vt-exit-key"><i className="h" /> Blown calls that helped home <i className="a" /> Blown calls that helped away <b>Lost</b> = the team that lost</p>
-      <div ref={ref} className={`vt-polls${seen ? " in" : ""}`}>
-        {([false, true] as const).map((po) => (
-          <div key={String(po)} className="vt-poll">
-            <p className="vt-poll-race">{po ? "Playoffs" : "Regular season"}</p>
-            {([true, false] as const).map((won, i) => (
-              <Split key={String(won)} won={won} rate={get(po, won).rate} n={get(po, won).n} delay={(po ? 2 : 0) + i} />
-            ))}
-          </div>
-        ))}
+
+      <div ref={ref} className={`vt-q${seen ? " in" : ""}`} style={{ "--h": `${all.rate * 100}%` } as CSSProperties}>
+        <p className="vt-q-ask"><span>Q.</span> Who did the blown call help?</p>
+        <div className="vt-q-row">
+          <p className="vt-q-side lose"><b>{pct(all.rate, 0)}</b>The team that lost</p>
+          <div className="vt-q-bar"><i className="lose" /><i className="win" /><em /></div>
+          <p className="vt-q-side win"><b>{pct(1 - all.rate, 0)}</b>The team that won</p>
+        </div>
+        <p className="vt-q-note">{num(all.n)} blown calls in the last two minutes · regular season {pct(reg.rate, 0)}, playoffs {pct(po.rate, 0)}</p>
+      </div>
+
+      <div className="vt-why">
+        <p className="vt-why-h">Why? It's the losing that brings the calls, not the other way around.</p>
+        <ol>
+          <li><b>1</b><p><strong>Only the last two minutes.</strong> Most of the game is already decided. One blown call rarely flips it.</p></li>
+          <li><b>2</b><p><strong>The team that's behind causes the chaos.</strong> It fouls on purpose, gambles for steals and drives for contact, so more of the close calls involve it.</p></li>
+          <li><b>3</b><p><strong>A missed foul counts for the fouler.</strong> The trailing team commits most late fouls, so when one is missed, it lands in its column.</p></li>
+        </ol>
+        <p className="vt-why-end">So the mistakes aren't deciding games. If they were, the team they helped would win more often.</p>
       </div>
     </Reveal>
-  );
-}
-
-/** One question: the home team won (or lost). Who got the blown calls? */
-function Split({ won, rate, n, delay }: { won: boolean; rate: number; n: number; delay: number }) {
-  const loser = won ? "away" : "home";
-  const even = Math.abs(rate - 0.5) < 0.02;
-  const more = rate > 0.5 ? "home" : "away";
-  const verdict = even ? "About even" : more === loser ? "Losing team got more help" : "Winning team got more help";
-  return (
-    <div className="vt-split" style={{ "--d": `${delay * 0.25}s`, "--h": `${rate * 100}%` } as CSSProperties}>
-      <p className="vt-split-q">When the home team <b>{won ? "won" : "lost"}</b> <small>{num(n)} calls</small></p>
-      <div className="vt-split-row">
-        <span className="vt-split-n home">{pct(rate, 0)}</span>
-        <div className="vt-split-bar">
-          <i className="home" /><i className="away" /><em className="mid" />
-          <b className={`vt-loser ${loser}`}>Lost</b>
-        </div>
-        <span className="vt-split-n away">{pct(1 - rate, 0)}</span>
-      </div>
-      <p className={`vt-split-v${even ? " even" : ""}`}>{verdict}</p>
-    </div>
   );
 }

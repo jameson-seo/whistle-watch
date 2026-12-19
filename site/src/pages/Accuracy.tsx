@@ -30,6 +30,10 @@ export function Accuracy() {
   const all = d.index_daily.days;
   const [range, setRange] = useState<RangeId>("MAX");
   const [hover, setHover] = useState<number | null>(null);
+  const [view, setView] = useState<"daily" | "season">("daily");
+  const seasons = d.seasons.filter((r) => !r.playoff);
+  const [si, setSi] = useState<number | null>(null);
+  const flip = (v: "daily" | "season") => { if (v !== view) { setView(v); setHover(null); setSi(null); glitch(); } };
 
   const days = useMemo(() => {
     const r = RANGES.find((x) => x.id === range)!;
@@ -62,35 +66,46 @@ export function Accuracy() {
           <header className="mk-bar">
             <b>WHX</b>
             <span className="mk-name">Whistle Index</span>
-            <span className="mk-live"><i />As of {mdy(all[all.length - 1].d)}</span>
-            <div className="mk-ranges" role="tablist" aria-label="Time range">
-              {RANGES.map((r) => (
-                <button key={r.id} role="tab" aria-selected={range === r.id} onClick={() => pick(r.id)}>{r.id}</button>
-              ))}
+            <div className="mk-view" role="radiogroup" aria-label="Chart view">
+              <button role="radio" aria-checked={view === "daily"} onClick={() => flip("daily")}>Daily</button>
+              <button role="radio" aria-checked={view === "season"} onClick={() => flip("season")}>By season</button>
             </div>
+            {view === "daily" ? (
+              <div className="mk-ranges" role="tablist" aria-label="Time range">
+                {RANGES.map((r) => (
+                  <button key={r.id} role="tab" aria-selected={range === r.id} onClick={() => pick(r.id)}>{r.id}</button>
+                ))}
+              </div>
+            ) : <span className="mk-live"><i />Regular seasons</span>}
           </header>
-          <Chart key={range} days={days} range={range} hover={hover} setHover={setHover} />
-          <p className="mk-hint">◄ Drag across the chart ►</p>
+          <div className="mk-flip" key={view}>
+            {view === "daily"
+              ? <Chart key={range} days={days} range={range} hover={hover} setHover={setHover} />
+              : <SeasonChart rows={seasons} sel={si} setSel={setSi} />}
+          </div>
+          <p className="mk-hint">{view === "daily" ? "◄ Drag across the chart ►" : "◄ Point at a season ►"}</p>
         </section>
 
-        <aside className="mk-quote bc-glass" aria-live="polite">
-          <p className="mk-sym">WHX <span>% of calls wrong</span></p>
-          <p className="mk-q-date">{hover === null ? "Last sale" : "Close"} · {mdy(shown.d)}</p>
-          <p className="mk-price"><span key={range} className="mk-flash" />{price.toFixed(2)}<small>%</small></p>
-          <p className={`mk-chg ${change <= 0 ? "down" : "up"}`}>
-            {change <= 0 ? "▼" : "▲"} {Math.abs(change).toFixed(2)} <span>({changePct > 0 ? "+" : "−"}{Math.abs(changePct).toFixed(1)}%)</span>
-            <em>{range === "MAX" ? "all time" : range}</em>
-          </p>
-          <dl className="mk-rows" key={range}>
-            <div style={{ animationDelay: "0ms" }}><dt>Open</dt><dd>{p2(open.r)} <span>{mdy(open.d)}</span></dd></div>
-            <div style={{ animationDelay: "60ms" }}><dt>High</dt><dd>{p2(hi.r)} <span>{mdy(hi.d)}</span></dd></div>
-            <div style={{ animationDelay: "120ms" }}><dt>Low</dt><dd>{p2(lo.r)} <span>{mdy(lo.d)}</span></dd></div>
-            <div style={{ animationDelay: "180ms" }}><dt>Last sale</dt><dd>{p2(last.r)} <span>{mdy(last.d)}</span></dd></div>
-            <div style={{ animationDelay: "240ms" }}><dt>Volume</dt><dd>{num(vol)} <span>calls</span></dd></div>
-            <div style={{ animationDelay: "300ms" }}><dt>Blown</dt><dd>{num(blown)} <span>calls</span></dd></div>
-          </dl>
-          <p className="mk-note">Price: share of calls graded wrong over the last {d.index_daily.window} game days. Volume: calls graded.</p>
-        </aside>
+        {view === "daily" ? (
+          <aside className="mk-quote bc-glass" aria-live="polite">
+            <p className="mk-sym">WHX <span>% of calls wrong</span></p>
+            <p className="mk-q-date">{hover === null ? "Last sale" : "Close"} · {mdy(shown.d)}</p>
+            <p className="mk-price"><span key={range} className="mk-flash" />{price.toFixed(2)}<small>%</small></p>
+            <p className={`mk-chg ${change <= 0 ? "down" : "up"}`}>
+              {change <= 0 ? "▼" : "▲"} {Math.abs(change).toFixed(2)} <span>({changePct > 0 ? "+" : "−"}{Math.abs(changePct).toFixed(1)}%)</span>
+              <em>{range === "MAX" ? "all time" : range}</em>
+            </p>
+            <dl className="mk-rows" key={range}>
+              <div style={{ animationDelay: "0ms" }}><dt>Open</dt><dd>{p2(open.r)} <span>{mdy(open.d)}</span></dd></div>
+              <div style={{ animationDelay: "60ms" }}><dt>High</dt><dd>{p2(hi.r)} <span>{mdy(hi.d)}</span></dd></div>
+              <div style={{ animationDelay: "120ms" }}><dt>Low</dt><dd>{p2(lo.r)} <span>{mdy(lo.d)}</span></dd></div>
+              <div style={{ animationDelay: "180ms" }}><dt>Last sale</dt><dd>{p2(last.r)} <span>{mdy(last.d)}</span></dd></div>
+              <div style={{ animationDelay: "240ms" }}><dt>Volume</dt><dd>{num(vol)} <span>calls</span></dd></div>
+              <div style={{ animationDelay: "300ms" }}><dt>Blown</dt><dd>{num(blown)} <span>calls</span></dd></div>
+            </dl>
+            <p className="mk-note">Price: share of calls graded wrong over the last {d.index_daily.window} game days. Volume: calls graded.</p>
+          </aside>
+        ) : <SeasonQuote rows={seasons} sel={si} />}
       </div>
     </Broadcast>
   );
@@ -248,6 +263,71 @@ function Chart({ days, range, hover, setHover }: {
 }
 
 /** Below the screen: the trend in games, not percentages. */
+/** The flip side of the chart: one plain bar per regular season, the share of calls
+ *  graded wrong, labelled on top. Point at a bar to put that season on the quote board. */
+function SeasonChart({ rows, sel, setSel }: { rows: SeasonRow[]; sel: number | null; setSel: (i: number | null) => void }) {
+  const [box, { w: W, h: H }] = useSize<HTMLDivElement>();
+  const n = rows.length;
+  const L = 12, R = 12, T = 30, B = 30;
+  const top = Math.max(...rows.map((r) => r.rate)) * 1.1;
+  const slot = (W - L - R) / n;
+  const bw = Math.min(54, slot * 0.66);
+  const y = (v: number) => T + (1 - v / top) * (H - T - B);
+  const on = sel ?? n - 1;
+  return (
+    <div className="mk-plot mk-seasons" ref={box} onMouseLeave={() => setSel(null)}>
+      {W > 0 && H > 0 && (
+        <svg width={W} height={H} role="img" aria-label="Share of calls graded wrong, each regular season">
+          <line className="mk-base" x1={L} x2={W - R} y1={H - B} y2={H - B} />
+          {rows.map((r, i) => {
+            const cx = L + slot * (i + 0.5);
+            const partial = i === n - 1;
+            return (
+              <g key={r.season} className={`mk-sbar${i === on ? " on" : ""}${partial ? " part" : ""}`} style={{ "--i": i } as CSSProperties}
+                onMouseEnter={() => setSel(i)} onClick={() => setSel(i)}>
+                <rect className="hit" x={cx - slot / 2} y={T - 24} width={slot} height={H - T - B + 24 + B} />
+                <rect className="bar" x={cx - bw / 2} y={y(r.rate)} width={bw} height={H - B - y(r.rate)} />
+                <text className="val" x={cx} y={y(r.rate) - 8} textAnchor="middle">{(r.rate * 100).toFixed(1)}</text>
+                <text className="yr" x={cx} y={H - 10} textAnchor="middle">'{String(r.season).slice(2)}{partial ? "*" : ""}</text>
+              </g>
+            );
+          })}
+        </svg>
+      )}
+    </div>
+  );
+}
+
+/** Quote board for the season view: the season you point at, against the one before. */
+function SeasonQuote({ rows, sel }: { rows: SeasonRow[]; sel: number | null }) {
+  const i = sel ?? rows.length - 1;
+  const r = rows[i];
+  const prev = rows[i - 1];
+  const done = rows.slice(0, -1);
+  const best = done.reduce((a, b) => (b.rate < a.rate ? b : a));
+  const worst = done.reduce((a, b) => (b.rate > a.rate ? b : a));
+  const price = useRoll(r.rate * 100, 500);
+  const chg = prev ? (r.rate - prev.rate) * 100 : 0;
+  return (
+    <aside className="mk-quote bc-glass" aria-live="polite">
+      <p className="mk-sym">WHX <span>% of calls wrong</span></p>
+      <p className="mk-q-date">Season · {seasonLabel(r.season)}{i === rows.length - 1 ? " (so far)" : ""}</p>
+      <p className="mk-price">{price.toFixed(1)}<small>%</small></p>
+      {prev
+        ? <p className={`mk-chg ${chg <= 0 ? "down" : "up"}`}>{chg <= 0 ? "▼" : "▲"} {Math.abs(chg).toFixed(1)} <span>pts</span><em>vs {seasonLabel(prev.season)}</em></p>
+        : <p className="mk-chg"><em>first season on record</em></p>}
+      <dl className="mk-rows" key={r.season}>
+        <div><dt>Blown</dt><dd>{num(r.k)} <span>calls</span></dd></div>
+        <div><dt>Graded</dt><dd>{num(r.n)} <span>calls</span></dd></div>
+        <div><dt>Per game</dt><dd>{r.errors_per_game.toFixed(1)} <span>blown</span></dd></div>
+        <div><dt>Best yr</dt><dd>{(best.rate * 100).toFixed(1)} <span>{seasonLabel(best.season)}</span></dd></div>
+        <div><dt>Worst yr</dt><dd>{(worst.rate * 100).toFixed(1)} <span>{seasonLabel(worst.season)}</span></dd></div>
+      </dl>
+      <p className="mk-note">Each bar: share of late-game calls the league graded wrong that regular season. * season in progress.</p>
+    </aside>
+  );
+}
+
 function Report({ d }: { d: AllData }) {
   const reg = d.seasons.filter((r) => !r.playoff);
   const typical = [...reg].sort((a, b) => a.n - b.n)[Math.floor(reg.length / 2)].n;

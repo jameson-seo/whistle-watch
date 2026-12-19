@@ -1541,3 +1541,28 @@ button.pp-name:hover, button.pp-name:focus-visible { color: #ffe100; text-decora
 @keyframes pp-twinkle { 0%, 100% { transform: rotate(0) scale(1); text-shadow: 0 0 0 rgba(255, 225, 0, 0); } 50% { transform: rotate(72deg) scale(1.3); text-shadow: 0 0 8px rgba(255, 225, 0, 0.8); } }
 @media (prefers-reduced-motion: reduce) { .pp-name b, .pp-st { animation: none; } }
 .pp-scroll { overflow-x: hidden; } .pp-table { table-layout: fixed; } .pp-table th:first-child, .pp-table td:first-child { width: 22%; }
+
+/* CH 01 flip: Daily stock chart <-> plain by-season bars */
+.mk-view { display: flex; margin-left: 8px; border: 2px solid #06195a; box-shadow: 0 0 0 1px #a9c8ff; }
+.mk-view button { all: unset; cursor: pointer; padding: 5px 10px 3px; font: 400 20px/1 "VT323", monospace; text-transform: uppercase; color: #c7d8ff; background: #0a1d5e; text-shadow: none; }
+.mk-view button + button { border-left: 1px solid #06195a; }
+.mk-view button:hover { color: #fff; background: #12297a; }
+.mk-view button[aria-checked="true"] { background: #d0001c; color: #fff; }
+.mk-view button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+.mk-bar .mk-view ~ .mk-live { margin-left: auto !important; }
+.mk-flip { flex: 1; min-height: 0; display: flex; flex-direction: column; animation: mk-flipin 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) both; transform-origin: center; }
+@keyframes mk-flipin { from { transform: perspective(900px) rotateX(-80deg); opacity: 0; } }
+.mk-seasons svg { cursor: pointer; }
+.mk-sbar .hit { fill: transparent; }
+.mk-sbar .bar { fill: #1a45b8; stroke: #a9c8ff; stroke-width: 1.5; transform-box: fill-box; transform-origin: bottom; animation: mk-grow 0.6s cubic-bezier(0.2, 1.1, 0.4, 1) both; animation-delay: calc(var(--i) * 45ms); }
+.mk-sbar.part .bar { fill: rgba(26, 69, 184, 0.45); stroke-dasharray: 4 3; }
+.mk-sbar:hover .bar { fill: #2a5ad8; }
+.mk-sbar.on .bar { fill: #ffe100; stroke: #fff; animation: mk-grow 0.6s cubic-bezier(0.2, 1.1, 0.4, 1) both, mk-breathe 2.4s ease-in-out 0.8s infinite; animation-delay: calc(var(--i) * 45ms), 0.8s; }
+@keyframes mk-grow { from { transform: scaleY(0); } }
+@keyframes mk-breathe { 50% { opacity: 0.78; } }
+.mk-sbar .val { font: 400 17px/1 "VT323", monospace; fill: #c7d8ff; }
+.mk-sbar.on .val { fill: #ffe100; font-size: 22px; }
+.mk-sbar .yr { font: 400 17px/1 "VT323", monospace; fill: #8fb0f0; }
+.mk-sbar.on .yr { fill: #fff; }
+@media (max-width: 760px) { .mk-bar { flex-wrap: wrap; white-space: normal; } .mk-sbar .val { font-size: 13px; } .mk-sbar.on .val { font-size: 16px; } .mk-sbar .yr { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .mk-flip, .mk-sbar .bar { animation: none !important; } }

@@ -1696,3 +1696,19 @@ button.pp-name:hover, button.pp-name:focus-visible { color: #ffe100; text-decora
 .ds-page .bc-hero.no-h1 { grid-template-rows: auto minmax(330px, 1fr) 56px; }
 .ds-page .bc-hero.no-h1 .bc-dek { max-width: 70em; }
 @media (max-height: 700px) and (min-width: 761px) { .ds-bug > * { padding-top: 4px; padding-bottom: 17px; } .ds-plate h2, .ds-led b { font-size: 38px; } .ds-verdict .big-num { font-size: 36px; } .ds-spark { padding-top: 22px !important; } }
+/* CH 05 tidy: no bob, no bottom strip, spark centred, picked season = white bar + star */
+.ds-verdict .big-num { animation: ds-glow 2.6s ease-in-out infinite; }
+.ds-bug > * { padding-bottom: 10px; }
+.ds-glint { bottom: 0; }
+.ds-spark { padding: 24px 16px 24px !important; }
+.ds-spark span::before { top: 50%; }
+.ds-spark i { max-height: 50%; }
+.ds-spark i.up { bottom: 50%; } .ds-spark i.dn { top: 50%; }
+.ds-spark em { bottom: -20px; }
+.ds-spark span.on::after { content: none; }
+.ds-spark span.on i { background: #fff; }
+.ds-spark span.on em { color: #fff; }
+.ds-star { position: absolute; left: 0; right: 0; top: -20px; text-align: center; color: #ffe100; font-size: 14px; line-height: 1; animation: pp-twinkle 2.8s ease-in-out infinite; }
+@media (max-height: 820px) and (min-width: 761px) { .ds-bug > * { padding-bottom: 8px; } }
+@media (max-height: 700px) and (min-width: 761px) { .ds-bug > * { padding-bottom: 6px; } .ds-spark { padding: 22px 14px 22px !important; } }
+.ds-star { position: static; display: inline-block; margin-right: 1px; font-size: 12px; }

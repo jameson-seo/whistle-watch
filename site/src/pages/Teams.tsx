@@ -58,7 +58,7 @@ export function Teams() {
     <Broadcast
       className="ds-page"
       report={<Streaks d={d} />}
-      dek={<>Tonight on the sports desk: the <b>luck standings</b>, blown calls that went a team's way minus ones against it since 2015. Chance alone would flag about {Math.round(t.expected_beyond_2sd_by_chance)} team; <b>{t.beyond_2sd} are ★</b>.</>}
+      dek={<>Tonight on the sports desk: the <b>luck standings</b>, blown calls that went a team's way minus ones against it since 2015.<br />Chance alone would flag about {Math.round(t.expected_beyond_2sd_by_chance)} team; <b>{t.beyond_2sd} are ★</b>.</>}
     >
       <div className="ds">
         <Bug key={`${sel.team}${season}`} r={sel} season={season} rank={rows.indexOf(sel) + 1}
@@ -106,12 +106,11 @@ function Bug({ r, rank, seasons, season }: {
         {seasons.map((s, i) => (
           <span key={s.season} className={s.season === season ? "on" : undefined} title={`${seasonLabel(s.season)}: ${signed(s.net)}`} style={{ "--i": i } as CSSProperties}>
             <i className={s.net >= 0 ? "up" : "dn"} style={{ height: `${(Math.abs(s.net) / max) * 50}%` }} />
-            <em>'{String(s.season).slice(2)}</em>
+            <em>{s.season === season && <b className="ds-star" aria-hidden>★</b>}'{String(s.season).slice(2)}</em>
           </span>
         ))}
       </div>
       <i className="ds-glint" aria-hidden />
-      <p className="ds-tour"><span className="ds-onair"><i />On the desk</span><span className="ds-hint">◄ pick any team below ►</span></p>
     </section>
   );
 }

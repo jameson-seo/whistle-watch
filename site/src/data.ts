@@ -123,6 +123,10 @@ export interface PlayerRow {
   rate: number;
 }
 
+export interface BoardRow { season: number; player: string; involved: number; missed: number; rate: number; star: boolean }
+/** CH 04 leaderboards. season 0 = all seasons. */
+export interface PlayersBoard { committing: BoardRow[]; disadvantaged: BoardRow[] }
+
 export interface Players {
   got_away_with: PlayerRow[];
   didnt_get_the_call: PlayerRow[];
@@ -167,6 +171,7 @@ export interface AllData {
   referees: Referees;
   teams: Teams;
   players: Players;
+  players_board: PlayersBoard;
   national_tv: NationalTv;
   worst_misses: Miss[];
   report_sheets: Sheet[];
@@ -208,7 +213,7 @@ export type Sheet = {
 
 const FILES: (keyof AllData)[] = [
   "overview", "seasons", "call_types", "clock", "home_bias", "stars",
-  "referees", "teams", "players", "national_tv", "worst_misses", "report_sheets",
+  "referees", "teams", "players", "players_board", "national_tv", "worst_misses", "report_sheets",
   "recent_days",
   "index_daily",
 ];

@@ -412,6 +412,32 @@ def players(con):
     return out
 
 
+def players_board(con):
+    """Player leaderboards for CH 04, all seasons and each season, for both sides of the
+    foul. Each scope keeps the top 12 by missed count and the top 12 by miss rate (with a
+    minimum number of graded fouls so tiny samples don't top the rate list)."""
+    q = """select {col} player, season, count(*) filter (where is_graded) involved,
+                  count(*) filter (where decision='INC') missed, bool_or({col}_star) star
+           from plays where call_family = 'Foul' and {col} is not null and {col}_matched
+           group by 1, 2"""
+    out = {}
+    for role, col in (("committing", "committing"), ("disadvantaged", "disadvantaged")):
+        df = con.execute(q.format(col=col)).df()
+        tot = df.groupby("player", as_index=False).agg(involved=("involved", "sum"), missed=("missed", "sum"), star=("star", "any"))
+        tot["season"] = 0
+        rows = []
+        for scope, g, floor in [(0, tot, 200)] + [(int(sv), sg, 30) for sv, sg in df.groupby("season")]:
+            g = g[g.involved > 0].copy()
+            g["rate"] = g.missed / g.involved
+            top_n = g.sort_values(["missed", "involved", "player"], ascending=[False, True, True]).head(12)
+            top_r = g[g.involved >= floor].sort_values(["rate", "involved", "player"], ascending=[False, False, True]).head(12)
+            keep = pd.concat([top_n, top_r]).drop_duplicates("player").sort_values("player")
+            rows += [{"season": scope, "player": r.player, "involved": int(r.involved), "missed": int(r.missed),
+                      "rate": r.missed / r.involved, "star": bool(r.star)} for r in keep.itertuples()]
+        out[role] = rows
+    return out
+
+
 def national_tv(con):
     df = con.execute(
         """select national_tv, count(*) filter (where is_graded) n, count(*) filter (where is_error) k
@@ -524,6 +550,7 @@ SECTIONS = {
     "referees": referees,
     "teams": teams,
     "players": players,
+    "players_board": players_board,
     "national_tv": national_tv,
     "worst_misses": worst_misses,
     "report_sheets": report_sheets,

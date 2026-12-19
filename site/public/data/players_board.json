@@ -1,0 +1,3862 @@
+{
+ "committing": [
+  {
+   "season": 0,
+   "player": "Al Horford",
+   "involved": 561,
+   "missed": 43,
+   "rate": 0.07665,
+   "star": false
+  },
+  {
+   "season": 0,
+   "player": "Andre Drummond",
+   "involved": 338,
+   "missed": 35,
+   "rate": 0.10355,
+   "star": false
+  },
+  {
+   "season": 0,
+   "player": "Bam Adebayo",
+   "involved": 690,
+   "missed": 40,
+   "rate": 0.05797,
+   "star": false
+  },
+  {
+   "season": 0,
+   "player": "Blake Griffin",
+   "involved": 285,
+   "missed": 24,
+   "rate": 0.08421,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "Brook Lopez",
+   "involved": 506,
+   "missed": 37,
+   "rate": 0.07312,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "Cody Zeller",
+   "involved": 287,
+   "missed": 26,
+   "rate": 0.09059,
+   "star": false
+  },
+  {
+   "season": 0,
+   "player": "Domantas Sabonis",
+   "involved": 616,
+   "missed": 35,
+   "rate": 0.05682,
+   "star": false
+  },
+  {
+   "season": 0,
+   "player": "Draymond Green",
+   "involved": 731,
+   "missed": 59,
+   "rate": 0.08071,
+   "star": false
+  },
+  {
+   "season": 0,
+   "player": "Dwight Howard",
+   "involved": 209,
+   "missed": 25,
+   "rate": 0.11962,
+   "star": false
+  },
+  {
+   "season": 0,
+   "player": "James Harden",
+   "involved": 648,
+   "missed": 55,
+   "rate": 0.08488,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "Karl-Anthony Towns",
+   "involved": 721,
+   "missed": 54,
+   "rate": 0.0749,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "Marc Gasol",
+   "involved": 300,
+   "missed": 25,
+   "rate": 0.08333,
+   "star": false
+  },
+  {
+   "season": 0,
+   "player": "Marcin Gortat",
+   "involved": 254,
+   "missed": 40,
+   "rate": 0.15748,
+   "star": false
+  },
+  {
+   "season": 0,
+   "player": "Marcus Morris",
+   "involved": 228,
+   "missed": 20,
+   "rate": 0.08772,
+   "star": false
+  },
+  {
+   "season": 0,
+   "player": "Nikola Jokic",
+   "involved": 871,
+   "missed": 49,
+   "rate": 0.05626,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "Paul Millsap",
+   "involved": 233,
+   "missed": 20,
+   "rate": 0.08584,
+   "star": false
+  },
+  {
+   "season": 0,
+   "player": "Robin Lopez",
+   "involved": 213,
+   "missed": 18,
+   "rate": 0.08451,
+   "star": false
+  },
+  {
+   "season": 0,
+   "player": "Rudy Gobert",
+   "involved": 776,
+   "missed": 58,
+   "rate": 0.07474,
+   "star": false
+  },
+  {
+   "season": 0,
+   "player": "Russell Westbrook",
+   "involved": 471,
+   "missed": 40,
+   "rate": 0.08493,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "Serge Ibaka",
+   "involved": 324,
+   "missed": 27,
+   "rate": 0.08333,
+   "star": false
+  },
+  {
+   "season": 2015,
+   "player": "Andrew Bogut",
+   "involved": 17,
+   "missed": 3,
+   "rate": 0.17647,
+   "star": false
+  },
+  {
+   "season": 2015,
+   "player": "Brook Lopez",
+   "involved": 23,
+   "missed": 4,
+   "rate": 0.17391,
+   "star": false
+  },
+  {
+   "season": 2015,
+   "player": "Dante Cunningham",
+   "involved": 9,
+   "missed": 3,
+   "rate": 0.33333,
+   "star": false
+  },
+  {
+   "season": 2015,
+   "player": "Draymond Green",
+   "involved": 20,
+   "missed": 3,
+   "rate": 0.15,
+   "star": false
+  },
+  {
+   "season": 2015,
+   "player": "James Harden",
+   "involved": 13,
+   "missed": 3,
+   "rate": 0.23077,
+   "star": true
+  },
+  {
+   "season": 2015,
+   "player": "Khris Middleton",
+   "involved": 15,
+   "missed": 3,
+   "rate": 0.2,
+   "star": false
+  },
+  {
+   "season": 2015,
+   "player": "Marcin Gortat",
+   "involved": 31,
+   "missed": 8,
+   "rate": 0.25806,
+   "star": false
+  },
+  {
+   "season": 2015,
+   "player": "Nerlens Noel",
+   "involved": 14,
+   "missed": 3,
+   "rate": 0.21429,
+   "star": false
+  },
+  {
+   "season": 2015,
+   "player": "Nikola Vucevic",
+   "involved": 18,
+   "missed": 4,
+   "rate": 0.22222,
+   "star": true
+  },
+  {
+   "season": 2015,
+   "player": "Roy Hibbert",
+   "involved": 7,
+   "missed": 3,
+   "rate": 0.42857,
+   "star": false
+  },
+  {
+   "season": 2015,
+   "player": "Tyreke Evans",
+   "involved": 17,
+   "missed": 5,
+   "rate": 0.29412,
+   "star": false
+  },
+  {
+   "season": 2015,
+   "player": "Tyson Chandler",
+   "involved": 12,
+   "missed": 3,
+   "rate": 0.25,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Al Horford",
+   "involved": 70,
+   "missed": 11,
+   "rate": 0.15714,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Brook Lopez",
+   "involved": 63,
+   "missed": 11,
+   "rate": 0.1746,
+   "star": true
+  },
+  {
+   "season": 2016,
+   "player": "Carmelo Anthony",
+   "involved": 30,
+   "missed": 8,
+   "rate": 0.26667,
+   "star": true
+  },
+  {
+   "season": 2016,
+   "player": "Cody Zeller",
+   "involved": 66,
+   "missed": 9,
+   "rate": 0.13636,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Dirk Nowitzki",
+   "involved": 55,
+   "missed": 10,
+   "rate": 0.18182,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Dwight Howard",
+   "involved": 52,
+   "missed": 12,
+   "rate": 0.23077,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Hassan Whiteside",
+   "involved": 38,
+   "missed": 6,
+   "rate": 0.15789,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "James Harden",
+   "involved": 56,
+   "missed": 12,
+   "rate": 0.21429,
+   "star": true
+  },
+  {
+   "season": 2016,
+   "player": "Jonas Valanciunas",
+   "involved": 35,
+   "missed": 7,
+   "rate": 0.2,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Karl-Anthony Towns",
+   "involved": 72,
+   "missed": 11,
+   "rate": 0.15278,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Kenneth Faried",
+   "involved": 52,
+   "missed": 12,
+   "rate": 0.23077,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Marcin Gortat",
+   "involved": 35,
+   "missed": 9,
+   "rate": 0.25714,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Mason Plumlee",
+   "involved": 37,
+   "missed": 9,
+   "rate": 0.24324,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Matt Barnes",
+   "involved": 26,
+   "missed": 8,
+   "rate": 0.30769,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Reggie Jackson",
+   "involved": 40,
+   "missed": 7,
+   "rate": 0.175,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Al Horford",
+   "involved": 71,
+   "missed": 10,
+   "rate": 0.14085,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Aron Baynes",
+   "involved": 20,
+   "missed": 6,
+   "rate": 0.3,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Blake Griffin",
+   "involved": 27,
+   "missed": 6,
+   "rate": 0.22222,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Chris Paul",
+   "involved": 37,
+   "missed": 4,
+   "rate": 0.10811,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Cory Joseph",
+   "involved": 30,
+   "missed": 4,
+   "rate": 0.13333,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Draymond Green",
+   "involved": 62,
+   "missed": 6,
+   "rate": 0.09677,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Dwight Howard",
+   "involved": 36,
+   "missed": 5,
+   "rate": 0.13889,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Hassan Whiteside",
+   "involved": 53,
+   "missed": 9,
+   "rate": 0.16981,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "James Harden",
+   "involved": 53,
+   "missed": 7,
+   "rate": 0.13208,
+   "star": true
+  },
+  {
+   "season": 2017,
+   "player": "Karl-Anthony Towns",
+   "involved": 54,
+   "missed": 6,
+   "rate": 0.11111,
+   "star": true
+  },
+  {
+   "season": 2017,
+   "player": "Kent Bazemore",
+   "involved": 34,
+   "missed": 4,
+   "rate": 0.11765,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Marcin Gortat",
+   "involved": 102,
+   "missed": 11,
+   "rate": 0.10784,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Mason Plumlee",
+   "involved": 43,
+   "missed": 6,
+   "rate": 0.13953,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Nikola Jokic",
+   "involved": 37,
+   "missed": 4,
+   "rate": 0.10811,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Rudy Gobert",
+   "involved": 56,
+   "missed": 10,
+   "rate": 0.17857,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Russell Westbrook",
+   "involved": 29,
+   "missed": 6,
+   "rate": 0.2069,
+   "star": true
+  },
+  {
+   "season": 2017,
+   "player": "Tyson Chandler",
+   "involved": 56,
+   "missed": 7,
+   "rate": 0.125,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Al-Farouq Aminu",
+   "involved": 38,
+   "missed": 4,
+   "rate": 0.10526,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Andre Drummond",
+   "involved": 83,
+   "missed": 7,
+   "rate": 0.08434,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Bam Adebayo",
+   "involved": 45,
+   "missed": 6,
+   "rate": 0.13333,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Blake Griffin",
+   "involved": 51,
+   "missed": 9,
+   "rate": 0.17647,
+   "star": true
+  },
+  {
+   "season": 2018,
+   "player": "DeAndre Jordan",
+   "involved": 61,
+   "missed": 6,
+   "rate": 0.09836,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Hassan Whiteside",
+   "involved": 39,
+   "missed": 4,
+   "rate": 0.10256,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Joel Embiid",
+   "involved": 51,
+   "missed": 5,
+   "rate": 0.09804,
+   "star": true
+  },
+  {
+   "season": 2018,
+   "player": "Kelly Oubre",
+   "involved": 37,
+   "missed": 4,
+   "rate": 0.10811,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Marc Gasol",
+   "involved": 55,
+   "missed": 5,
+   "rate": 0.09091,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Marcin Gortat",
+   "involved": 86,
+   "missed": 12,
+   "rate": 0.13953,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Markieff Morris",
+   "involved": 38,
+   "missed": 4,
+   "rate": 0.10526,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Robin Lopez",
+   "involved": 65,
+   "missed": 5,
+   "rate": 0.07692,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Rudy Gobert",
+   "involved": 61,
+   "missed": 6,
+   "rate": 0.09836,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Serge Ibaka",
+   "involved": 86,
+   "missed": 7,
+   "rate": 0.0814,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Taj Gibson",
+   "involved": 63,
+   "missed": 6,
+   "rate": 0.09524,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Tobias Harris",
+   "involved": 30,
+   "missed": 3,
+   "rate": 0.1,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Will Barton",
+   "involved": 42,
+   "missed": 6,
+   "rate": 0.14286,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Bradley Beal",
+   "involved": 55,
+   "missed": 7,
+   "rate": 0.12727,
+   "star": true
+  },
+  {
+   "season": 2019,
+   "player": "Bryn Forbes",
+   "involved": 38,
+   "missed": 6,
+   "rate": 0.15789,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Cody Zeller",
+   "involved": 73,
+   "missed": 9,
+   "rate": 0.12329,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Devin Booker",
+   "involved": 49,
+   "missed": 7,
+   "rate": 0.14286,
+   "star": true
+  },
+  {
+   "season": 2019,
+   "player": "James Harden",
+   "involved": 118,
+   "missed": 10,
+   "rate": 0.08475,
+   "star": true
+  },
+  {
+   "season": 2019,
+   "player": "Jayson Tatum",
+   "involved": 48,
+   "missed": 6,
+   "rate": 0.125,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Jusuf Nurkic",
+   "involved": 89,
+   "missed": 10,
+   "rate": 0.11236,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Karl-Anthony Towns",
+   "involved": 113,
+   "missed": 12,
+   "rate": 0.10619,
+   "star": true
+  },
+  {
+   "season": 2019,
+   "player": "Kelly Oubre",
+   "involved": 48,
+   "missed": 7,
+   "rate": 0.14583,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Marc Gasol",
+   "involved": 118,
+   "missed": 10,
+   "rate": 0.08475,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Marvin Williams",
+   "involved": 44,
+   "missed": 5,
+   "rate": 0.11364,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Nikola Jokic",
+   "involved": 150,
+   "missed": 10,
+   "rate": 0.06667,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "PJ Tucker",
+   "involved": 108,
+   "missed": 8,
+   "rate": 0.07407,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Patrick Beverley",
+   "involved": 50,
+   "missed": 7,
+   "rate": 0.14,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Paul George",
+   "involved": 80,
+   "missed": 10,
+   "rate": 0.125,
+   "star": true
+  },
+  {
+   "season": 2019,
+   "player": "Shelvin Mack",
+   "involved": 31,
+   "missed": 6,
+   "rate": 0.19355,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Andre Drummond",
+   "involved": 52,
+   "missed": 5,
+   "rate": 0.09615,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Chris Paul",
+   "involved": 75,
+   "missed": 5,
+   "rate": 0.06667,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Dennis Schroder",
+   "involved": 51,
+   "missed": 7,
+   "rate": 0.13725,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Domantas Sabonis",
+   "involved": 77,
+   "missed": 8,
+   "rate": 0.1039,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Gary Harris",
+   "involved": 34,
+   "missed": 4,
+   "rate": 0.11765,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Jaren Jackson Jr.",
+   "involved": 51,
+   "missed": 5,
+   "rate": 0.09804,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Jarrett Allen",
+   "involved": 62,
+   "missed": 5,
+   "rate": 0.08065,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Kris Dunn",
+   "involved": 33,
+   "missed": 3,
+   "rate": 0.09091,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Kyle Lowry",
+   "involved": 59,
+   "missed": 6,
+   "rate": 0.10169,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "LaMarcus Aldridge",
+   "involved": 57,
+   "missed": 5,
+   "rate": 0.08772,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Markelle Fultz",
+   "involved": 33,
+   "missed": 3,
+   "rate": 0.09091,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Richaun Holmes",
+   "involved": 66,
+   "missed": 6,
+   "rate": 0.09091,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Rudy Gobert",
+   "involved": 91,
+   "missed": 5,
+   "rate": 0.05495,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Steven Adams",
+   "involved": 96,
+   "missed": 6,
+   "rate": 0.0625,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "T.J. Warren",
+   "involved": 33,
+   "missed": 4,
+   "rate": 0.12121,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Tristan Thompson",
+   "involved": 52,
+   "missed": 7,
+   "rate": 0.13462,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Zach LaVine",
+   "involved": 33,
+   "missed": 3,
+   "rate": 0.09091,
+   "star": true
+  },
+  {
+   "season": 2021,
+   "player": "Andre Drummond",
+   "involved": 29,
+   "missed": 5,
+   "rate": 0.17241,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Blake Griffin",
+   "involved": 34,
+   "missed": 3,
+   "rate": 0.08824,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Brook Lopez",
+   "involved": 37,
+   "missed": 3,
+   "rate": 0.08108,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "D'Angelo Russell",
+   "involved": 31,
+   "missed": 4,
+   "rate": 0.12903,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Deni Avdija",
+   "involved": 10,
+   "missed": 3,
+   "rate": 0.3,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Domantas Sabonis",
+   "involved": 105,
+   "missed": 4,
+   "rate": 0.0381,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Giannis Antetokounmpo",
+   "involved": 54,
+   "missed": 4,
+   "rate": 0.07407,
+   "star": true
+  },
+  {
+   "season": 2021,
+   "player": "Harrison Barnes",
+   "involved": 31,
+   "missed": 3,
+   "rate": 0.09677,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "John Collins",
+   "involved": 67,
+   "missed": 5,
+   "rate": 0.07463,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Julius Randle",
+   "involved": 74,
+   "missed": 5,
+   "rate": 0.06757,
+   "star": true
+  },
+  {
+   "season": 2021,
+   "player": "Keldon Johnson",
+   "involved": 35,
+   "missed": 3,
+   "rate": 0.08571,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Kelly Oubre",
+   "involved": 13,
+   "missed": 3,
+   "rate": 0.23077,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Kevin Durant",
+   "involved": 32,
+   "missed": 3,
+   "rate": 0.09375,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Kevon Looney",
+   "involved": 16,
+   "missed": 3,
+   "rate": 0.1875,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Lonzo Ball",
+   "involved": 39,
+   "missed": 3,
+   "rate": 0.07692,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Marcus Smart",
+   "involved": 47,
+   "missed": 4,
+   "rate": 0.08511,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Matisse Thybulle",
+   "involved": 26,
+   "missed": 4,
+   "rate": 0.15385,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Myles Turner",
+   "involved": 42,
+   "missed": 3,
+   "rate": 0.07143,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Steven Adams",
+   "involved": 50,
+   "missed": 4,
+   "rate": 0.08,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Bam Adebayo",
+   "involved": 73,
+   "missed": 6,
+   "rate": 0.08219,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "D'Angelo Russell",
+   "involved": 38,
+   "missed": 6,
+   "rate": 0.15789,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Dorian Finney-Smith",
+   "involved": 41,
+   "missed": 4,
+   "rate": 0.09756,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Giannis Antetokounmpo",
+   "involved": 46,
+   "missed": 5,
+   "rate": 0.1087,
+   "star": true
+  },
+  {
+   "season": 2022,
+   "player": "Jaren Jackson Jr.",
+   "involved": 50,
+   "missed": 6,
+   "rate": 0.12,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "John Collins",
+   "involved": 33,
+   "missed": 4,
+   "rate": 0.12121,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Josh Giddey",
+   "involved": 25,
+   "missed": 6,
+   "rate": 0.24,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Karl-Anthony Towns",
+   "involved": 61,
+   "missed": 8,
+   "rate": 0.13115,
+   "star": true
+  },
+  {
+   "season": 2022,
+   "player": "Kristaps Porzingis",
+   "involved": 34,
+   "missed": 4,
+   "rate": 0.11765,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Nikola Jokic",
+   "involved": 89,
+   "missed": 6,
+   "rate": 0.06742,
+   "star": true
+  },
+  {
+   "season": 2022,
+   "player": "OG Anunoby",
+   "involved": 50,
+   "missed": 6,
+   "rate": 0.12,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "PJ Tucker",
+   "involved": 41,
+   "missed": 5,
+   "rate": 0.12195,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Rudy Gobert",
+   "involved": 97,
+   "missed": 10,
+   "rate": 0.10309,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Russell Westbrook",
+   "involved": 61,
+   "missed": 8,
+   "rate": 0.13115,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Seth Curry",
+   "involved": 46,
+   "missed": 7,
+   "rate": 0.15217,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Bam Adebayo",
+   "involved": 153,
+   "missed": 12,
+   "rate": 0.07843,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Bennedict Mathurin",
+   "involved": 33,
+   "missed": 5,
+   "rate": 0.15152,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Christian Wood",
+   "involved": 43,
+   "missed": 6,
+   "rate": 0.13953,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "D'Angelo Russell",
+   "involved": 36,
+   "missed": 4,
+   "rate": 0.11111,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Domantas Sabonis",
+   "involved": 101,
+   "missed": 6,
+   "rate": 0.05941,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Dorian Finney-Smith",
+   "involved": 53,
+   "missed": 5,
+   "rate": 0.09434,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Draymond Green",
+   "involved": 111,
+   "missed": 6,
+   "rate": 0.05405,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Jaden McDaniels",
+   "involved": 54,
+   "missed": 6,
+   "rate": 0.11111,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Josh Hart",
+   "involved": 50,
+   "missed": 5,
+   "rate": 0.1,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Klay Thompson",
+   "involved": 40,
+   "missed": 4,
+   "rate": 0.1,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "LeBron James",
+   "involved": 57,
+   "missed": 6,
+   "rate": 0.10526,
+   "star": true
+  },
+  {
+   "season": 2023,
+   "player": "Luguentz Dort",
+   "involved": 91,
+   "missed": 7,
+   "rate": 0.07692,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Myles Turner",
+   "involved": 86,
+   "missed": 7,
+   "rate": 0.0814,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Royce O'Neale",
+   "involved": 36,
+   "missed": 5,
+   "rate": 0.13889,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Russell Westbrook",
+   "involved": 66,
+   "missed": 8,
+   "rate": 0.12121,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Shai Gilgeous-Alexander",
+   "involved": 80,
+   "missed": 10,
+   "rate": 0.125,
+   "star": true
+  },
+  {
+   "season": 2023,
+   "player": "Walker Kessler",
+   "involved": 33,
+   "missed": 4,
+   "rate": 0.12121,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Aaron Gordon",
+   "involved": 36,
+   "missed": 3,
+   "rate": 0.08333,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Alperen Sengun",
+   "involved": 60,
+   "missed": 5,
+   "rate": 0.08333,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Deni Avdija",
+   "involved": 31,
+   "missed": 3,
+   "rate": 0.09677,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Dillon Brooks",
+   "involved": 47,
+   "missed": 5,
+   "rate": 0.10638,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Domantas Sabonis",
+   "involved": 108,
+   "missed": 6,
+   "rate": 0.05556,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Draymond Green",
+   "involved": 50,
+   "missed": 8,
+   "rate": 0.16,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Ivica Zubac",
+   "involved": 19,
+   "missed": 3,
+   "rate": 0.15789,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Jabari Smith Jr.",
+   "involved": 36,
+   "missed": 3,
+   "rate": 0.08333,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Jalen Duren",
+   "involved": 44,
+   "missed": 5,
+   "rate": 0.11364,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "James Harden",
+   "involved": 31,
+   "missed": 3,
+   "rate": 0.09677,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Kyle Anderson",
+   "involved": 18,
+   "missed": 4,
+   "rate": 0.22222,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Myles Turner",
+   "involved": 80,
+   "missed": 7,
+   "rate": 0.0875,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Nikola Jokic",
+   "involved": 57,
+   "missed": 5,
+   "rate": 0.08772,
+   "star": true
+  },
+  {
+   "season": 2024,
+   "player": "Nikola Vucevic",
+   "involved": 65,
+   "missed": 6,
+   "rate": 0.09231,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Pascal Siakam",
+   "involved": 76,
+   "missed": 5,
+   "rate": 0.06579,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Rudy Gobert",
+   "involved": 88,
+   "missed": 5,
+   "rate": 0.05682,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Trae Young",
+   "involved": 31,
+   "missed": 3,
+   "rate": 0.09677,
+   "star": true
+  },
+  {
+   "season": 2025,
+   "player": "Anthony Edwards",
+   "involved": 50,
+   "missed": 3,
+   "rate": 0.06,
+   "star": true
+  },
+  {
+   "season": 2025,
+   "player": "Brook Lopez",
+   "involved": 38,
+   "missed": 3,
+   "rate": 0.07895,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "De'Aaron Fox",
+   "involved": 41,
+   "missed": 2,
+   "rate": 0.04878,
+   "star": true
+  },
+  {
+   "season": 2025,
+   "player": "Dillon Brooks",
+   "involved": 53,
+   "missed": 3,
+   "rate": 0.0566,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Draymond Green",
+   "involved": 55,
+   "missed": 6,
+   "rate": 0.10909,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Jalen Duren",
+   "involved": 42,
+   "missed": 2,
+   "rate": 0.04762,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Jalen Suggs",
+   "involved": 20,
+   "missed": 3,
+   "rate": 0.15,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Jamal Murray",
+   "involved": 30,
+   "missed": 2,
+   "rate": 0.06667,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Jayson Tatum",
+   "involved": 39,
+   "missed": 2,
+   "rate": 0.05128,
+   "star": true
+  },
+  {
+   "season": 2025,
+   "player": "Josh Green",
+   "involved": 31,
+   "missed": 2,
+   "rate": 0.06452,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Josh Hart",
+   "involved": 46,
+   "missed": 3,
+   "rate": 0.06522,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Karl-Anthony Towns",
+   "involved": 66,
+   "missed": 4,
+   "rate": 0.06061,
+   "star": true
+  },
+  {
+   "season": 2025,
+   "player": "Malik Monk",
+   "involved": 23,
+   "missed": 3,
+   "rate": 0.13043,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Mason Plumlee",
+   "involved": 27,
+   "missed": 3,
+   "rate": 0.11111,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Nikola Jokic",
+   "involved": 64,
+   "missed": 3,
+   "rate": 0.04688,
+   "star": true
+  },
+  {
+   "season": 2025,
+   "player": "Wendell Carter Jr.",
+   "involved": 36,
+   "missed": 4,
+   "rate": 0.11111,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Zach LaVine",
+   "involved": 19,
+   "missed": 3,
+   "rate": 0.15789,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Ausar Thompson",
+   "involved": 28,
+   "missed": 3,
+   "rate": 0.10714,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Bam Adebayo",
+   "involved": 37,
+   "missed": 3,
+   "rate": 0.08108,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Cooper Flagg",
+   "involved": 36,
+   "missed": 4,
+   "rate": 0.11111,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Deandre Ayton",
+   "involved": 32,
+   "missed": 2,
+   "rate": 0.0625,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Draymond Green",
+   "involved": 70,
+   "missed": 9,
+   "rate": 0.12857,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Evan Mobley",
+   "involved": 43,
+   "missed": 3,
+   "rate": 0.06977,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Herbert Jones",
+   "involved": 38,
+   "missed": 3,
+   "rate": 0.07895,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Isaac Okoro",
+   "involved": 32,
+   "missed": 2,
+   "rate": 0.0625,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Jalen Duren",
+   "involved": 67,
+   "missed": 4,
+   "rate": 0.0597,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Jaylon Tyson",
+   "involved": 24,
+   "missed": 3,
+   "rate": 0.125,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Kyle Filipowski",
+   "involved": 31,
+   "missed": 2,
+   "rate": 0.06452,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Mark Williams",
+   "involved": 19,
+   "missed": 3,
+   "rate": 0.15789,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Quentin Grimes",
+   "involved": 40,
+   "missed": 5,
+   "rate": 0.125,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Tim Hardaway Jr.",
+   "involved": 38,
+   "missed": 3,
+   "rate": 0.07895,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Tre Jones",
+   "involved": 32,
+   "missed": 2,
+   "rate": 0.0625,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Wendell Carter Jr.",
+   "involved": 97,
+   "missed": 8,
+   "rate": 0.08247,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Ausar Thompson",
+   "involved": 12,
+   "missed": 3,
+   "rate": 0.25,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Bam Adebayo",
+   "involved": 16,
+   "missed": 2,
+   "rate": 0.125,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Caleb Wilson",
+   "involved": 3,
+   "missed": 1,
+   "rate": 0.33333,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Cedric Coward",
+   "involved": 10,
+   "missed": 2,
+   "rate": 0.2,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Collin Murray-Boyles",
+   "involved": 13,
+   "missed": 2,
+   "rate": 0.15385,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Giannis Antetokounmpo",
+   "involved": 33,
+   "missed": 0,
+   "rate": 0.0,
+   "star": true
+  },
+  {
+   "season": 2027,
+   "player": "James Harden",
+   "involved": 10,
+   "missed": 3,
+   "rate": 0.3,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Josh Giddey",
+   "involved": 9,
+   "missed": 2,
+   "rate": 0.22222,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Jusuf Nurkic",
+   "involved": 3,
+   "missed": 1,
+   "rate": 0.33333,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Karl-Anthony Towns",
+   "involved": 30,
+   "missed": 1,
+   "rate": 0.03333,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "LaMelo Ball",
+   "involved": 11,
+   "missed": 3,
+   "rate": 0.27273,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Luka Doncic",
+   "involved": 16,
+   "missed": 2,
+   "rate": 0.125,
+   "star": true
+  },
+  {
+   "season": 2027,
+   "player": "Myles Turner",
+   "involved": 12,
+   "missed": 2,
+   "rate": 0.16667,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Zion Williamson",
+   "involved": 28,
+   "missed": 2,
+   "rate": 0.07143,
+   "star": true
+  }
+ ],
+ "disadvantaged": [
+  {
+   "season": 0,
+   "player": "Anthony Davis",
+   "involved": 622,
+   "missed": 39,
+   "rate": 0.0627,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "Blake Griffin",
+   "involved": 242,
+   "missed": 23,
+   "rate": 0.09504,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "Collin Sexton",
+   "involved": 264,
+   "missed": 21,
+   "rate": 0.07955,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "Damian Lillard",
+   "involved": 836,
+   "missed": 39,
+   "rate": 0.04665,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "DeMar DeRozan",
+   "involved": 1022,
+   "missed": 37,
+   "rate": 0.0362,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "George Hill",
+   "involved": 216,
+   "missed": 17,
+   "rate": 0.0787,
+   "star": false
+  },
+  {
+   "season": 0,
+   "player": "Giannis Antetokounmpo",
+   "involved": 679,
+   "missed": 35,
+   "rate": 0.05155,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "Gordon Hayward",
+   "involved": 262,
+   "missed": 20,
+   "rate": 0.07634,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "James Harden",
+   "involved": 904,
+   "missed": 40,
+   "rate": 0.04425,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "Jarrett Allen",
+   "involved": 308,
+   "missed": 29,
+   "rate": 0.09416,
+   "star": false
+  },
+  {
+   "season": 0,
+   "player": "Jimmy Butler",
+   "involved": 736,
+   "missed": 32,
+   "rate": 0.04348,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "Joel Embiid",
+   "involved": 581,
+   "missed": 30,
+   "rate": 0.05164,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "John Collins",
+   "involved": 223,
+   "missed": 16,
+   "rate": 0.07175,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "Kemba Walker",
+   "involved": 497,
+   "missed": 33,
+   "rate": 0.0664,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "LeBron James",
+   "involved": 788,
+   "missed": 39,
+   "rate": 0.04949,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "Nikola Jokic",
+   "involved": 975,
+   "missed": 53,
+   "rate": 0.05436,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "PJ Tucker",
+   "involved": 228,
+   "missed": 18,
+   "rate": 0.07895,
+   "star": false
+  },
+  {
+   "season": 0,
+   "player": "Paul George",
+   "involved": 610,
+   "missed": 34,
+   "rate": 0.05574,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "Paul Millsap",
+   "involved": 223,
+   "missed": 18,
+   "rate": 0.08072,
+   "star": false
+  },
+  {
+   "season": 0,
+   "player": "Rudy Gobert",
+   "involved": 454,
+   "missed": 36,
+   "rate": 0.0793,
+   "star": false
+  },
+  {
+   "season": 0,
+   "player": "Steven Adams",
+   "involved": 218,
+   "missed": 20,
+   "rate": 0.09174,
+   "star": false
+  },
+  {
+   "season": 0,
+   "player": "Tyrese Maxey",
+   "involved": 336,
+   "missed": 24,
+   "rate": 0.07143,
+   "star": true
+  },
+  {
+   "season": 0,
+   "player": "Will Barton",
+   "involved": 276,
+   "missed": 20,
+   "rate": 0.07246,
+   "star": false
+  },
+  {
+   "season": 2015,
+   "player": "Andrew Wiggins",
+   "involved": 15,
+   "missed": 3,
+   "rate": 0.2,
+   "star": false
+  },
+  {
+   "season": 2015,
+   "player": "Anthony Davis",
+   "involved": 21,
+   "missed": 3,
+   "rate": 0.14286,
+   "star": true
+  },
+  {
+   "season": 2015,
+   "player": "Archie Goodwin",
+   "involved": 4,
+   "missed": 2,
+   "rate": 0.5,
+   "star": false
+  },
+  {
+   "season": 2015,
+   "player": "Avery Bradley",
+   "involved": 5,
+   "missed": 2,
+   "rate": 0.4,
+   "star": false
+  },
+  {
+   "season": 2015,
+   "player": "Danilo Gallinari",
+   "involved": 10,
+   "missed": 4,
+   "rate": 0.4,
+   "star": false
+  },
+  {
+   "season": 2015,
+   "player": "DeMarcus Cousins",
+   "involved": 21,
+   "missed": 5,
+   "rate": 0.2381,
+   "star": true
+  },
+  {
+   "season": 2015,
+   "player": "James Harden",
+   "involved": 22,
+   "missed": 4,
+   "rate": 0.18182,
+   "star": true
+  },
+  {
+   "season": 2015,
+   "player": "John Wall",
+   "involved": 25,
+   "missed": 3,
+   "rate": 0.12,
+   "star": true
+  },
+  {
+   "season": 2015,
+   "player": "Kemba Walker",
+   "involved": 13,
+   "missed": 3,
+   "rate": 0.23077,
+   "star": false
+  },
+  {
+   "season": 2015,
+   "player": "LeBron James",
+   "involved": 43,
+   "missed": 4,
+   "rate": 0.09302,
+   "star": true
+  },
+  {
+   "season": 2015,
+   "player": "Otto Porter Jr.",
+   "involved": 13,
+   "missed": 4,
+   "rate": 0.30769,
+   "star": false
+  },
+  {
+   "season": 2015,
+   "player": "PJ Tucker",
+   "involved": 9,
+   "missed": 5,
+   "rate": 0.55556,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Andre Iguodala",
+   "involved": 27,
+   "missed": 6,
+   "rate": 0.22222,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Andrew Wiggins",
+   "involved": 87,
+   "missed": 7,
+   "rate": 0.08046,
+   "star": true
+  },
+  {
+   "season": 2016,
+   "player": "Anthony Davis",
+   "involved": 31,
+   "missed": 4,
+   "rate": 0.12903,
+   "star": true
+  },
+  {
+   "season": 2016,
+   "player": "Dirk Nowitzki",
+   "involved": 55,
+   "missed": 7,
+   "rate": 0.12727,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Dwight Howard",
+   "involved": 32,
+   "missed": 4,
+   "rate": 0.125,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Evan Fournier",
+   "involved": 33,
+   "missed": 4,
+   "rate": 0.12121,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "George Hill",
+   "involved": 50,
+   "missed": 7,
+   "rate": 0.14,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Giannis Antetokounmpo",
+   "involved": 32,
+   "missed": 5,
+   "rate": 0.15625,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Goran Dragic",
+   "involved": 51,
+   "missed": 7,
+   "rate": 0.13725,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Gordon Hayward",
+   "involved": 62,
+   "missed": 10,
+   "rate": 0.16129,
+   "star": true
+  },
+  {
+   "season": 2016,
+   "player": "Isaiah Thomas",
+   "involved": 71,
+   "missed": 6,
+   "rate": 0.08451,
+   "star": true
+  },
+  {
+   "season": 2016,
+   "player": "Kemba Walker",
+   "involved": 77,
+   "missed": 7,
+   "rate": 0.09091,
+   "star": true
+  },
+  {
+   "season": 2016,
+   "player": "Kent Bazemore",
+   "involved": 41,
+   "missed": 8,
+   "rate": 0.19512,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "LeBron James",
+   "involved": 77,
+   "missed": 7,
+   "rate": 0.09091,
+   "star": true
+  },
+  {
+   "season": 2016,
+   "player": "Marc Gasol",
+   "involved": 31,
+   "missed": 4,
+   "rate": 0.12903,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Nerlens Noel",
+   "involved": 21,
+   "missed": 6,
+   "rate": 0.28571,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Nikola Vucevic",
+   "involved": 38,
+   "missed": 4,
+   "rate": 0.10526,
+   "star": false
+  },
+  {
+   "season": 2016,
+   "player": "Wesley Matthews",
+   "involved": 47,
+   "missed": 9,
+   "rate": 0.19149,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Al Horford",
+   "involved": 36,
+   "missed": 3,
+   "rate": 0.08333,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Damian Lillard",
+   "involved": 102,
+   "missed": 6,
+   "rate": 0.05882,
+   "star": true
+  },
+  {
+   "season": 2017,
+   "player": "Dario Saric",
+   "involved": 38,
+   "missed": 5,
+   "rate": 0.13158,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "DeAndre Jordan",
+   "involved": 22,
+   "missed": 5,
+   "rate": 0.22727,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "DeMar DeRozan",
+   "involved": 78,
+   "missed": 6,
+   "rate": 0.07692,
+   "star": true
+  },
+  {
+   "season": 2017,
+   "player": "Giannis Antetokounmpo",
+   "involved": 58,
+   "missed": 6,
+   "rate": 0.10345,
+   "star": true
+  },
+  {
+   "season": 2017,
+   "player": "James Harden",
+   "involved": 87,
+   "missed": 6,
+   "rate": 0.06897,
+   "star": true
+  },
+  {
+   "season": 2017,
+   "player": "Jimmy Butler",
+   "involved": 70,
+   "missed": 8,
+   "rate": 0.11429,
+   "star": true
+  },
+  {
+   "season": 2017,
+   "player": "Joel Embiid",
+   "involved": 36,
+   "missed": 3,
+   "rate": 0.08333,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Karl-Anthony Towns",
+   "involved": 44,
+   "missed": 4,
+   "rate": 0.09091,
+   "star": true
+  },
+  {
+   "season": 2017,
+   "player": "Kyrie Irving",
+   "involved": 61,
+   "missed": 5,
+   "rate": 0.08197,
+   "star": true
+  },
+  {
+   "season": 2017,
+   "player": "Marc Gasol",
+   "involved": 32,
+   "missed": 3,
+   "rate": 0.09375,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Mike Conley",
+   "involved": 68,
+   "missed": 5,
+   "rate": 0.07353,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Paul George",
+   "involved": 80,
+   "missed": 6,
+   "rate": 0.075,
+   "star": true
+  },
+  {
+   "season": 2017,
+   "player": "Paul Millsap",
+   "involved": 58,
+   "missed": 5,
+   "rate": 0.08621,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Robert Covington",
+   "involved": 34,
+   "missed": 3,
+   "rate": 0.08824,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Rudy Gobert",
+   "involved": 43,
+   "missed": 9,
+   "rate": 0.2093,
+   "star": false
+  },
+  {
+   "season": 2017,
+   "player": "Stephen Curry",
+   "involved": 33,
+   "missed": 4,
+   "rate": 0.12121,
+   "star": true
+  },
+  {
+   "season": 2017,
+   "player": "Tim Hardaway Jr.",
+   "involved": 36,
+   "missed": 3,
+   "rate": 0.08333,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Caris LeVert",
+   "involved": 58,
+   "missed": 7,
+   "rate": 0.12069,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "DeMar DeRozan",
+   "involved": 150,
+   "missed": 9,
+   "rate": 0.06,
+   "star": true
+  },
+  {
+   "season": 2018,
+   "player": "Dennis Smith Jr.",
+   "involved": 61,
+   "missed": 7,
+   "rate": 0.11475,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Dwight Howard",
+   "involved": 30,
+   "missed": 3,
+   "rate": 0.1,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Ersan Ilyasova",
+   "involved": 31,
+   "missed": 4,
+   "rate": 0.12903,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Gary Harris",
+   "involved": 31,
+   "missed": 3,
+   "rate": 0.09677,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Jonas Valanciunas",
+   "involved": 30,
+   "missed": 3,
+   "rate": 0.1,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Josh Jackson",
+   "involved": 23,
+   "missed": 5,
+   "rate": 0.21739,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Josh Richardson",
+   "involved": 98,
+   "missed": 6,
+   "rate": 0.06122,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Kelly Olynyk",
+   "involved": 44,
+   "missed": 4,
+   "rate": 0.09091,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Kemba Walker",
+   "involved": 99,
+   "missed": 8,
+   "rate": 0.08081,
+   "star": true
+  },
+  {
+   "season": 2018,
+   "player": "Kristaps Porzingis",
+   "involved": 55,
+   "missed": 6,
+   "rate": 0.10909,
+   "star": true
+  },
+  {
+   "season": 2018,
+   "player": "LeBron James",
+   "involved": 126,
+   "missed": 9,
+   "rate": 0.07143,
+   "star": true
+  },
+  {
+   "season": 2018,
+   "player": "Manu Ginobili",
+   "involved": 37,
+   "missed": 4,
+   "rate": 0.10811,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Marcus Smart",
+   "involved": 55,
+   "missed": 6,
+   "rate": 0.10909,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Spencer Dinwiddie",
+   "involved": 111,
+   "missed": 10,
+   "rate": 0.09009,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Steven Adams",
+   "involved": 40,
+   "missed": 5,
+   "rate": 0.125,
+   "star": false
+  },
+  {
+   "season": 2018,
+   "player": "Will Barton",
+   "involved": 74,
+   "missed": 8,
+   "rate": 0.10811,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Ben Simmons",
+   "involved": 59,
+   "missed": 7,
+   "rate": 0.11864,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Blake Griffin",
+   "involved": 99,
+   "missed": 7,
+   "rate": 0.07071,
+   "star": true
+  },
+  {
+   "season": 2019,
+   "player": "Bogdan Bogdanovic",
+   "involved": 39,
+   "missed": 4,
+   "rate": 0.10256,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Brandon Ingram",
+   "involved": 36,
+   "missed": 6,
+   "rate": 0.16667,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Collin Sexton",
+   "involved": 47,
+   "missed": 5,
+   "rate": 0.10638,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Damian Lillard",
+   "involved": 136,
+   "missed": 7,
+   "rate": 0.05147,
+   "star": true
+  },
+  {
+   "season": 2019,
+   "player": "De'Aaron Fox",
+   "involved": 93,
+   "missed": 7,
+   "rate": 0.07527,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Eric Gordon",
+   "involved": 32,
+   "missed": 4,
+   "rate": 0.125,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Jamal Murray",
+   "involved": 113,
+   "missed": 8,
+   "rate": 0.0708,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Jarrett Allen",
+   "involved": 54,
+   "missed": 8,
+   "rate": 0.14815,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Jonathan Isaac",
+   "involved": 19,
+   "missed": 6,
+   "rate": 0.31579,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Josh Hart",
+   "involved": 31,
+   "missed": 4,
+   "rate": 0.12903,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Jrue Holiday",
+   "involved": 82,
+   "missed": 8,
+   "rate": 0.09756,
+   "star": true
+  },
+  {
+   "season": 2019,
+   "player": "Kelly Oubre",
+   "involved": 33,
+   "missed": 4,
+   "rate": 0.12121,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Kemba Walker",
+   "involved": 120,
+   "missed": 7,
+   "rate": 0.05833,
+   "star": true
+  },
+  {
+   "season": 2019,
+   "player": "Lou Williams",
+   "involved": 71,
+   "missed": 7,
+   "rate": 0.09859,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Marcus Morris",
+   "involved": 44,
+   "missed": 5,
+   "rate": 0.11364,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Nikola Jokic",
+   "involved": 102,
+   "missed": 8,
+   "rate": 0.07843,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Paul George",
+   "involved": 108,
+   "missed": 7,
+   "rate": 0.06481,
+   "star": true
+  },
+  {
+   "season": 2019,
+   "player": "Rodney Hood",
+   "involved": 30,
+   "missed": 3,
+   "rate": 0.1,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Rudy Gobert",
+   "involved": 38,
+   "missed": 4,
+   "rate": 0.10526,
+   "star": false
+  },
+  {
+   "season": 2019,
+   "player": "Trevor Ariza",
+   "involved": 34,
+   "missed": 4,
+   "rate": 0.11765,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Anthony Davis",
+   "involved": 64,
+   "missed": 5,
+   "rate": 0.07812,
+   "star": true
+  },
+  {
+   "season": 2020,
+   "player": "CJ McCollum",
+   "involved": 33,
+   "missed": 3,
+   "rate": 0.09091,
+   "star": true
+  },
+  {
+   "season": 2020,
+   "player": "DeMar DeRozan",
+   "involved": 96,
+   "missed": 6,
+   "rate": 0.0625,
+   "star": true
+  },
+  {
+   "season": 2020,
+   "player": "Elfrid Payton",
+   "involved": 36,
+   "missed": 5,
+   "rate": 0.13889,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Gary Harris",
+   "involved": 30,
+   "missed": 3,
+   "rate": 0.1,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Goran Dragic",
+   "involved": 47,
+   "missed": 4,
+   "rate": 0.08511,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "James Harden",
+   "involved": 98,
+   "missed": 5,
+   "rate": 0.05102,
+   "star": true
+  },
+  {
+   "season": 2020,
+   "player": "Jarrett Allen",
+   "involved": 33,
+   "missed": 4,
+   "rate": 0.12121,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Jimmy Butler",
+   "involved": 106,
+   "missed": 5,
+   "rate": 0.04717,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Josh Richardson",
+   "involved": 35,
+   "missed": 3,
+   "rate": 0.08571,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Julius Randle",
+   "involved": 72,
+   "missed": 6,
+   "rate": 0.08333,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Luka Doncic",
+   "involved": 104,
+   "missed": 8,
+   "rate": 0.07692,
+   "star": true
+  },
+  {
+   "season": 2020,
+   "player": "Nikola Jokic",
+   "involved": 90,
+   "missed": 5,
+   "rate": 0.05556,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Russell Westbrook",
+   "involved": 48,
+   "missed": 4,
+   "rate": 0.08333,
+   "star": true
+  },
+  {
+   "season": 2020,
+   "player": "Terry Rozier",
+   "involved": 53,
+   "missed": 4,
+   "rate": 0.07547,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Will Barton",
+   "involved": 49,
+   "missed": 4,
+   "rate": 0.08163,
+   "star": false
+  },
+  {
+   "season": 2020,
+   "player": "Zach LaVine",
+   "involved": 80,
+   "missed": 6,
+   "rate": 0.075,
+   "star": true
+  },
+  {
+   "season": 2021,
+   "player": "Andrew Wiggins",
+   "involved": 31,
+   "missed": 3,
+   "rate": 0.09677,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Ben Simmons",
+   "involved": 66,
+   "missed": 4,
+   "rate": 0.06061,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Blake Griffin",
+   "involved": 32,
+   "missed": 7,
+   "rate": 0.21875,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Christian Wood",
+   "involved": 30,
+   "missed": 2,
+   "rate": 0.06667,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Deandre Ayton",
+   "involved": 35,
+   "missed": 3,
+   "rate": 0.08571,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Devin Booker",
+   "involved": 104,
+   "missed": 5,
+   "rate": 0.04808,
+   "star": true
+  },
+  {
+   "season": 2021,
+   "player": "Dillon Brooks",
+   "involved": 53,
+   "missed": 4,
+   "rate": 0.07547,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Giannis Antetokounmpo",
+   "involved": 55,
+   "missed": 4,
+   "rate": 0.07273,
+   "star": true
+  },
+  {
+   "season": 2021,
+   "player": "Grayson Allen",
+   "involved": 19,
+   "missed": 4,
+   "rate": 0.21053,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Ja Morant",
+   "involved": 83,
+   "missed": 4,
+   "rate": 0.04819,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Joel Embiid",
+   "involved": 72,
+   "missed": 5,
+   "rate": 0.06944,
+   "star": true
+  },
+  {
+   "season": 2021,
+   "player": "John Collins",
+   "involved": 39,
+   "missed": 3,
+   "rate": 0.07692,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Kyle Anderson",
+   "involved": 31,
+   "missed": 3,
+   "rate": 0.09677,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Malik Beasley",
+   "involved": 33,
+   "missed": 3,
+   "rate": 0.09091,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Nikola Jokic",
+   "involved": 111,
+   "missed": 15,
+   "rate": 0.13514,
+   "star": true
+  },
+  {
+   "season": 2021,
+   "player": "Rudy Gobert",
+   "involved": 38,
+   "missed": 5,
+   "rate": 0.13158,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Russell Westbrook",
+   "involved": 65,
+   "missed": 4,
+   "rate": 0.06154,
+   "star": false
+  },
+  {
+   "season": 2021,
+   "player": "Wendell Carter Jr.",
+   "involved": 19,
+   "missed": 4,
+   "rate": 0.21053,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Alec Burks",
+   "involved": 28,
+   "missed": 4,
+   "rate": 0.14286,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Anthony Davis",
+   "involved": 52,
+   "missed": 5,
+   "rate": 0.09615,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Bam Adebayo",
+   "involved": 41,
+   "missed": 4,
+   "rate": 0.09756,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Damian Lillard",
+   "involved": 29,
+   "missed": 4,
+   "rate": 0.13793,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Donovan Mitchell",
+   "involved": 81,
+   "missed": 5,
+   "rate": 0.06173,
+   "star": true
+  },
+  {
+   "season": 2022,
+   "player": "Harrison Barnes",
+   "involved": 38,
+   "missed": 3,
+   "rate": 0.07895,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Jarrett Allen",
+   "involved": 45,
+   "missed": 6,
+   "rate": 0.13333,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Joel Embiid",
+   "involved": 80,
+   "missed": 7,
+   "rate": 0.0875,
+   "star": true
+  },
+  {
+   "season": 2022,
+   "player": "John Collins",
+   "involved": 32,
+   "missed": 3,
+   "rate": 0.09375,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Jrue Holiday",
+   "involved": 54,
+   "missed": 5,
+   "rate": 0.09259,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Montrezl Harrell",
+   "involved": 32,
+   "missed": 4,
+   "rate": 0.125,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Nikola Jokic",
+   "involved": 113,
+   "missed": 11,
+   "rate": 0.09735,
+   "star": true
+  },
+  {
+   "season": 2022,
+   "player": "P.J. Washington",
+   "involved": 32,
+   "missed": 4,
+   "rate": 0.125,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Rudy Gobert",
+   "involved": 62,
+   "missed": 5,
+   "rate": 0.08065,
+   "star": false
+  },
+  {
+   "season": 2022,
+   "player": "Trae Young",
+   "involved": 78,
+   "missed": 5,
+   "rate": 0.0641,
+   "star": true
+  },
+  {
+   "season": 2022,
+   "player": "Tyrese Maxey",
+   "involved": 48,
+   "missed": 5,
+   "rate": 0.10417,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Aaron Gordon",
+   "involved": 33,
+   "missed": 4,
+   "rate": 0.12121,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Anthony Davis",
+   "involved": 85,
+   "missed": 5,
+   "rate": 0.05882,
+   "star": true
+  },
+  {
+   "season": 2023,
+   "player": "Bennedict Mathurin",
+   "involved": 35,
+   "missed": 3,
+   "rate": 0.08571,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Bojan Bogdanovic",
+   "involved": 58,
+   "missed": 7,
+   "rate": 0.12069,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Christian Wood",
+   "involved": 43,
+   "missed": 4,
+   "rate": 0.09302,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "De'Aaron Fox",
+   "involved": 117,
+   "missed": 7,
+   "rate": 0.05983,
+   "star": true
+  },
+  {
+   "season": 2023,
+   "player": "DeMar DeRozan",
+   "involved": 101,
+   "missed": 5,
+   "rate": 0.0495,
+   "star": true
+  },
+  {
+   "season": 2023,
+   "player": "Donovan Mitchell",
+   "involved": 107,
+   "missed": 6,
+   "rate": 0.05607,
+   "star": true
+  },
+  {
+   "season": 2023,
+   "player": "Jayson Tatum",
+   "involved": 110,
+   "missed": 7,
+   "rate": 0.06364,
+   "star": true
+  },
+  {
+   "season": 2023,
+   "player": "Jimmy Butler",
+   "involved": 129,
+   "missed": 5,
+   "rate": 0.03876,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Josh Giddey",
+   "involved": 47,
+   "missed": 4,
+   "rate": 0.08511,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Julius Randle",
+   "involved": 128,
+   "missed": 5,
+   "rate": 0.03906,
+   "star": true
+  },
+  {
+   "season": 2023,
+   "player": "Keldon Johnson",
+   "involved": 33,
+   "missed": 3,
+   "rate": 0.09091,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Maxi Kleber",
+   "involved": 31,
+   "missed": 3,
+   "rate": 0.09677,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Myles Turner",
+   "involved": 35,
+   "missed": 4,
+   "rate": 0.11429,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Paolo Banchero",
+   "involved": 54,
+   "missed": 5,
+   "rate": 0.09259,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Quentin Grimes",
+   "involved": 37,
+   "missed": 3,
+   "rate": 0.08108,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Scottie Barnes",
+   "involved": 70,
+   "missed": 5,
+   "rate": 0.07143,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Shai Gilgeous-Alexander",
+   "involved": 109,
+   "missed": 9,
+   "rate": 0.08257,
+   "star": true
+  },
+  {
+   "season": 2023,
+   "player": "Tre Jones",
+   "involved": 37,
+   "missed": 3,
+   "rate": 0.08108,
+   "star": false
+  },
+  {
+   "season": 2023,
+   "player": "Tyrese Haliburton",
+   "involved": 74,
+   "missed": 5,
+   "rate": 0.06757,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Anthony Davis",
+   "involved": 64,
+   "missed": 4,
+   "rate": 0.0625,
+   "star": true
+  },
+  {
+   "season": 2024,
+   "player": "Austin Reaves",
+   "involved": 76,
+   "missed": 4,
+   "rate": 0.05263,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Brook Lopez",
+   "involved": 13,
+   "missed": 3,
+   "rate": 0.23077,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "D'Angelo Russell",
+   "involved": 31,
+   "missed": 2,
+   "rate": 0.06452,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Damian Lillard",
+   "involved": 79,
+   "missed": 5,
+   "rate": 0.06329,
+   "star": true
+  },
+  {
+   "season": 2024,
+   "player": "Domantas Sabonis",
+   "involved": 43,
+   "missed": 3,
+   "rate": 0.06977,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Fred VanVleet",
+   "involved": 46,
+   "missed": 5,
+   "rate": 0.1087,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Isaiah Hartenstein",
+   "involved": 15,
+   "missed": 3,
+   "rate": 0.2,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Jabari Smith Jr.",
+   "involved": 30,
+   "missed": 2,
+   "rate": 0.06667,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Jaden McDaniels",
+   "involved": 38,
+   "missed": 3,
+   "rate": 0.07895,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Jalen Green",
+   "involved": 37,
+   "missed": 6,
+   "rate": 0.16216,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Jalen Williams",
+   "involved": 49,
+   "missed": 5,
+   "rate": 0.10204,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Jusuf Nurkic",
+   "involved": 25,
+   "missed": 3,
+   "rate": 0.12,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Keldon Johnson",
+   "involved": 31,
+   "missed": 2,
+   "rate": 0.06452,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "LaMelo Ball",
+   "involved": 20,
+   "missed": 3,
+   "rate": 0.15,
+   "star": false
+  },
+  {
+   "season": 2024,
+   "player": "Tyrese Maxey",
+   "involved": 64,
+   "missed": 8,
+   "rate": 0.125,
+   "star": true
+  },
+  {
+   "season": 2024,
+   "player": "Victor Wembanyama",
+   "involved": 67,
+   "missed": 6,
+   "rate": 0.08955,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Anthony Davis",
+   "involved": 33,
+   "missed": 2,
+   "rate": 0.06061,
+   "star": true
+  },
+  {
+   "season": 2025,
+   "player": "Coby White",
+   "involved": 31,
+   "missed": 2,
+   "rate": 0.06452,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "D'Angelo Russell",
+   "involved": 16,
+   "missed": 2,
+   "rate": 0.125,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Devin Vassell",
+   "involved": 19,
+   "missed": 2,
+   "rate": 0.10526,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Domantas Sabonis",
+   "involved": 34,
+   "missed": 2,
+   "rate": 0.05882,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Evan Mobley",
+   "involved": 18,
+   "missed": 2,
+   "rate": 0.11111,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Ja Morant",
+   "involved": 51,
+   "missed": 2,
+   "rate": 0.03922,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Jaden McDaniels",
+   "involved": 40,
+   "missed": 2,
+   "rate": 0.05,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Jalen Duren",
+   "involved": 23,
+   "missed": 2,
+   "rate": 0.08696,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Jaren Jackson Jr.",
+   "involved": 49,
+   "missed": 3,
+   "rate": 0.06122,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Jaylen Brown",
+   "involved": 50,
+   "missed": 2,
+   "rate": 0.04,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Jaylen Wells",
+   "involved": 14,
+   "missed": 2,
+   "rate": 0.14286,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Kristaps Porzingis",
+   "involved": 12,
+   "missed": 2,
+   "rate": 0.16667,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "LaMelo Ball",
+   "involved": 44,
+   "missed": 2,
+   "rate": 0.04545,
+   "star": true
+  },
+  {
+   "season": 2025,
+   "player": "Luka Doncic",
+   "involved": 26,
+   "missed": 3,
+   "rate": 0.11538,
+   "star": true
+  },
+  {
+   "season": 2025,
+   "player": "Nickeil Alexander-Walker",
+   "involved": 35,
+   "missed": 2,
+   "rate": 0.05714,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Paul George",
+   "involved": 18,
+   "missed": 3,
+   "rate": 0.16667,
+   "star": false
+  },
+  {
+   "season": 2025,
+   "player": "Tyler Herro",
+   "involved": 58,
+   "missed": 3,
+   "rate": 0.05172,
+   "star": true
+  },
+  {
+   "season": 2025,
+   "player": "Tyrese Maxey",
+   "involved": 58,
+   "missed": 3,
+   "rate": 0.05172,
+   "star": true
+  },
+  {
+   "season": 2025,
+   "player": "Zach LaVine",
+   "involved": 35,
+   "missed": 3,
+   "rate": 0.08571,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Aaron Nesmith",
+   "involved": 24,
+   "missed": 3,
+   "rate": 0.125,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Amen Thompson",
+   "involved": 70,
+   "missed": 6,
+   "rate": 0.08571,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Anthony Edwards",
+   "involved": 60,
+   "missed": 3,
+   "rate": 0.05,
+   "star": true
+  },
+  {
+   "season": 2026,
+   "player": "Collin Sexton",
+   "involved": 12,
+   "missed": 3,
+   "rate": 0.25,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Derrick White",
+   "involved": 39,
+   "missed": 2,
+   "rate": 0.05128,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Donovan Mitchell",
+   "involved": 71,
+   "missed": 4,
+   "rate": 0.05634,
+   "star": true
+  },
+  {
+   "season": 2026,
+   "player": "Franz Wagner",
+   "involved": 30,
+   "missed": 2,
+   "rate": 0.06667,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Giannis Antetokounmpo",
+   "involved": 47,
+   "missed": 3,
+   "rate": 0.06383,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Jalen Duren",
+   "involved": 34,
+   "missed": 2,
+   "rate": 0.05882,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Jalen Suggs",
+   "involved": 34,
+   "missed": 2,
+   "rate": 0.05882,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Jerami Grant",
+   "involved": 37,
+   "missed": 3,
+   "rate": 0.08108,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Kevin Durant",
+   "involved": 92,
+   "missed": 4,
+   "rate": 0.04348,
+   "star": true
+  },
+  {
+   "season": 2026,
+   "player": "Nikola Vucevic",
+   "involved": 32,
+   "missed": 3,
+   "rate": 0.09375,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Sam Merrill",
+   "involved": 25,
+   "missed": 4,
+   "rate": 0.16,
+   "star": false
+  },
+  {
+   "season": 2026,
+   "player": "Stephen Curry",
+   "involved": 35,
+   "missed": 2,
+   "rate": 0.05714,
+   "star": true
+  },
+  {
+   "season": 2026,
+   "player": "Tyrese Maxey",
+   "involved": 99,
+   "missed": 4,
+   "rate": 0.0404,
+   "star": true
+  },
+  {
+   "season": 2026,
+   "player": "Wendell Carter Jr.",
+   "involved": 51,
+   "missed": 5,
+   "rate": 0.09804,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "AJ Dybantsa",
+   "involved": 18,
+   "missed": 3,
+   "rate": 0.16667,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Cam Spencer",
+   "involved": 4,
+   "missed": 1,
+   "rate": 0.25,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Collin Sexton",
+   "involved": 4,
+   "missed": 2,
+   "rate": 0.5,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Day'Ron Sharpe",
+   "involved": 4,
+   "missed": 1,
+   "rate": 0.25,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "De'Andre Hunter",
+   "involved": 3,
+   "missed": 1,
+   "rate": 0.33333,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Evan Mobley",
+   "involved": 6,
+   "missed": 2,
+   "rate": 0.33333,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Isaiah Jackson",
+   "involved": 4,
+   "missed": 1,
+   "rate": 0.25,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Jalen Brunson",
+   "involved": 41,
+   "missed": 0,
+   "rate": 0.0,
+   "star": true
+  },
+  {
+   "season": 2027,
+   "player": "Jamal Shead",
+   "involved": 4,
+   "missed": 1,
+   "rate": 0.25,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Jayson Tatum",
+   "involved": 30,
+   "missed": 0,
+   "rate": 0.0,
+   "star": true
+  },
+  {
+   "season": 2027,
+   "player": "LeBron James",
+   "involved": 13,
+   "missed": 2,
+   "rate": 0.15385,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Mo Bamba",
+   "involved": 4,
+   "missed": 1,
+   "rate": 0.25,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Nickeil Alexander-Walker",
+   "involved": 44,
+   "missed": 0,
+   "rate": 0.0,
+   "star": false
+  },
+  {
+   "season": 2027,
+   "player": "Tyrese Maxey",
+   "involved": 24,
+   "missed": 2,
+   "rate": 0.08333,
+   "star": true
+  },
+  {
+   "season": 2027,
+   "player": "Walter Clayton Jr.",
+   "involved": 4,
+   "missed": 1,
+   "rate": 0.25,
+   "star": false
+  }
+ ]
+}

@@ -1,163 +1,228 @@
-import { useEffect, useRef, useState } from "react";
-import { Bars, Broadcast, Checked, Stats, Story, useGlitch, useRoll } from "../components/Broadcast";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Broadcast, Reveal, useGlitch, useRoll } from "../components/Broadcast";
 import { useD } from "../components/Shell";
-import { num, pct, type AllData, type Model, type Rate } from "../data";
+import { num, pct, seasonLabel, type AllData, type Rate } from "../data";
 
 type Side = "disadvantaged" | "committing";
-type Phase = "floor" | "review" | "after";
+type Round = 1 | 2;
 
-const SIDES: { id: Side; label: string; worse: string }[] = [
-  { id: "disadvantaged", label: "Star gets fouled", worse: "of fouls on them missed" },
-  { id: "committing", label: "Star commits it", worse: "of their fouls missed" },
+const SIDES: { id: Side; label: string; what: string }[] = [
+  { id: "disadvantaged", label: "Star gets fouled", what: "fouls on them" },
+  { id: "committing", label: "Star commits it", what: "their fouls" },
 ];
 
-/** CH 04, Replay center: the raw numbers are the call on the floor (stars look favoured).
- *  Go to the replay and the comparison becomes like-for-like (same call types, same
- *  seasons), and the gap closes. */
+/** CH 04, Replay center: a boxing-style tale of the tape. Round 1 is the call on the floor
+ *  (raw numbers, stars look favoured). Go to the replay and round 2 compares the same call
+ *  types in the same seasons: a draw. */
 export function Stars() {
   const d = useD();
   const glitch = useGlitch();
   const [side, setSide] = useState<Side>("disadvantaged");
-  const [phase, setPhase] = useState<Phase>("floor");
+  const [round, setRound] = useState<Round>(1);
+  const [wipe, setWipe] = useState(0);
   const timer = useRef(0);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const s = d.stars[side];
   const star = s.rates.find((r) => r.star)! as Rate;
   const rest = s.rates.find((r) => !r.star)! as Rate;
-  const m: Model = s.model;
-  const after = phase === "after";
-  // like-for-like: everyone else's rate times the odds ratio (close to a rate ratio at ~5%)
-  const starShown = after ? rest.rate * m.odds_ratio : star.rate;
-  const gap = after ? m.odds_ratio - 1 : star.rate / rest.rate - 1;
-  const gapRoll = useRoll(gap * 100, 900);
-  const starRoll = useRoll(starShown * 100, 900);
-  const max = Math.max(star.rate, rest.rate) * 1.25;
+  const m = s.model;
+  const two = round === 2;
+  // Like-for-like: everyone else's rate times the odds ratio (close to a rate ratio at ~5%).
+  const starRate = two ? rest.rate * m.odds_ratio : star.rate;
+  const starRoll = useRoll(starRate * 100, 900);
+  const restRoll = useRoll(rest.rate * 100, 900);
+  const gap = two ? m.odds_ratio - 1 : star.rate / rest.rate - 1;
+  // "Favoured": fewer missed fouls on stars, or more of the stars' own fouls let go.
+  const favoured = side === "disadvantaged" ? gap < 0 : gap > 0;
+  const draw = two || Math.abs(gap) < 0.02;
   const sd = SIDES.find((x) => x.id === side)!;
-  const favoured = side === "disadvantaged" ? star.rate < rest.rate : star.rate > rest.rate;
 
-  const review = () => {
+  const go = () => {
     clearTimeout(timer.current);
-    if (phase !== "floor") { setPhase("floor"); glitch(); return; }
+    if (two) { setRound(1); glitch(); return; }
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setPhase("review");
-    timer.current = window.setTimeout(() => { setPhase("after"); glitch(); }, calm ? 0 : 1500);
+    setWipe((w) => w + 1);
+    timer.current = window.setTimeout(() => setRound(2), calm ? 0 : 650);
   };
   const pickSide = (x: Side) => {
     if (x === side) return;
     setSide(x);
-    setPhase("floor");
+    setRound(1);
     glitch();
   };
 
   return (
     <Broadcast
-      report={<Report d={d} />}
-      title="Stars don't get the whistle"
-      dek="Raw numbers say stars get the benefit. Compare the same calls in the same seasons and the gap is gone."
+      className="bx-page"
+      dek={<>Do stars get the whistle? The raw numbers say yes. <b>Go to the replay</b> and compare the same calls in the same seasons.</>}
+      report={<Rankings d={d} />}
     >
-      <div className={`rp ${phase}`}>
-        <section className="rp-monitor bc-panel" aria-live="polite">
-          <header className="bc-strip rp-head">
-            <div role="tablist" aria-label="Which side of the foul" className="rp-tabs">
-              {SIDES.map((x) => (
-                <button key={x.id} className="bb" role="tab" aria-selected={side === x.id} onClick={() => pickSide(x.id)}>{x.label}</button>
-              ))}
+      <div className={`bx r${round}`}>
+        <div className="bx-top">
+          <div className="cw-tabs" role="radiogroup" aria-label="Which side of the foul">
+            {SIDES.map((x) => (
+              <button key={x.id} role="radio" aria-checked={side === x.id} onClick={() => pickSide(x.id)}>{x.label}</button>
+            ))}
+          </div>
+          <button className="bb red bx-go" onClick={go}>{two ? "◄◄ Back to the floor" : "▶ Go to the replay"}</button>
+        </div>
+
+        <section className="bx-ring" aria-live="polite">
+          <i className="bx-beam l" aria-hidden /><i className="bx-beam r" aria-hidden />
+
+          <div className="bx-corner red">
+            <Glove />
+            <p className="bx-name">Stars</p>
+            <p className="bx-sub">Top 25 scorers each season</p>
+          </div>
+
+          <div className="bx-tape">
+            <div className="bx-card" key={round}>
+              <b>Round {round}</b>
+              <span>{two ? "After review" : "Call on the floor"}</span>
             </div>
-            <span>{after ? "After review · same call types, same seasons" : "Call on the floor · raw numbers"}</span>
-          </header>
+            <p className="bx-tape-h">Tale of the tape</p>
+            <ol className="bx-lines" key={side}>
+              <Line i={0} label="Fouls graded" a={num(star.n)} b={num(rest.n)} />
+              <Line i={1} label="Missed" a={num(star.k)} b={num(rest.k)} />
+              <Line i={2} label={two ? "Miss rate, like for like" : "Miss rate"} a={`${starRoll.toFixed(1)}%`} b={`${restRoll.toFixed(1)}%`} hot />
+              <Line i={3} label="Odds vs everyone else" a={two ? `${m.odds_ratio.toFixed(2)}×` : "—"} b={two ? "1.00×" : "—"} dim={!two} />
+            </ol>
+            <div className={`bx-decision${draw ? " draw" : ""}`} key={`${round}${side}`}>
+              <span>{two ? "Decision" : "On points"}</span>
+              <b>{draw ? "Draw" : favoured ? "Stars win" : "Everyone else"}</b>
+              <em>
+                {two
+                  ? `Same foul, same season: no difference (${m.lo.toFixed(2)}–${m.hi.toFixed(2)}×)`
+                  : `${Math.abs(Math.round(gap * 100))}% ${gap < 0 ? "fewer" : "more"} of ${sd.what} missed`}
+              </em>
+            </div>
+          </div>
 
-          <div className="rp-bars">
-            <Row label="Stars" value={starRoll / 100} max={max} hot />
-            <Row label="Everyone else" value={rest.rate} max={max} />
-            <p className="rp-axis vcr">share {sd.worse}</p>
+          <div className="bx-corner blue">
+            <Glove flip />
+            <p className="bx-name">Everyone else</p>
+            <p className="bx-sub">Every other player</p>
           </div>
-          <div className="rp-scrub" aria-hidden>
-            <p>◄◄ REVIEW</p>
-            <i />
-          </div>
+
+          {wipe > 0 && <div className="bx-wipe" key={wipe} aria-hidden><span><b>7</b><i>Replay</i></span></div>}
         </section>
-
-        <aside className="rp-call bc-glass">
-          <p className="rp-label">{after ? "After review" : "Call on the floor"}</p>
-          <p className="big-num">{gapRoll > 0 ? "+" : gapRoll < 0 ? "−" : ""}{Math.abs(gapRoll).toFixed(0)}<small>%</small></p>
-          <p className="rp-cap">{gap <= 0 ? "fewer" : "more"} {side === "disadvantaged" ? "fouls on stars missed" : "star fouls missed"} than everyone else's</p>
-          <p className={`rp-verdict${after ? " out" : ""}`} key={phase + side}>
-            {phase === "review" ? "Under review…" : after ? "No star treatment" : favoured ? "Stars favoured" : "Stars not favoured"}
-          </p>
-          {after && <p className="rp-small vcr">Likely range {(m.lo).toFixed(2)}–{(m.hi).toFixed(2)}x the odds · {num(m.n)} calls</p>}
-          <button className="bb red rp-go" onClick={review} disabled={phase === "review"}>
-            {phase === "floor" ? "▶ Go to the replay" : phase === "review" ? "Reviewing…" : "◄◄ Back to the floor"}
-          </button>
-        </aside>
       </div>
     </Broadcast>
   );
 }
 
-function Row({ label, value, max, hot }: { label: string; value: number; max: number; hot?: boolean }) {
+function Line({ i, label, a, b, hot, dim }: { i: number; label: string; a: string; b: string; hot?: boolean; dim?: boolean }) {
   return (
-    <div className={`rp-row${hot ? " hot" : ""}`}>
-      <p>{label}</p>
-      <div className="rp-track">
-        <span style={{ width: `${(value / max) * 100}%` }} />
-        <b style={{ left: `${(value / max) * 100}%` }}>{pct(value)}</b>
-      </div>
-    </div>
+    <li className={`${hot ? "hot" : ""}${dim ? " dim" : ""}`} style={{ "--i": i } as CSSProperties}>
+      <span className="a">{a}</span>
+      <span className="l">{label}</span>
+      <span className="b">{b}</span>
+    </li>
   );
 }
 
-function Report({ d }: { d: AllData }) {
-  const ratio = (side: "disadvantaged" | "committing") => {
-    const r = d.stars[side].rates;
-    return r.find((x) => x.star)!.rate / r.find((x) => !x.star)!.rate;
-  };
-  const tv = d.national_tv;
-  const tvOn = tv.rates.find((r) => r.national_tv)!;
-  const tvOff = tv.rates.find((r) => !r.national_tv)!;
-  const got = d.players.got_away_with.slice(0, 6);
-  const didnt = d.players.didnt_get_the_call.slice(0, 6);
+function Glove({ flip }: { flip?: boolean }) {
   return (
-    <>
-      <Stats items={[
-        { value: (1 - ratio("disadvantaged")) * 100, format: (v) => `${Math.round(v)}%`, label: "fewer missed fouls on stars, raw", note: "What fans see: stars seem to get the call." },
-        { value: d.stars.disadvantaged.model.odds_ratio, format: (v) => `${v.toFixed(2)}x`, label: "Like-for-like odds", note: "Same foul type, same season: no difference (1.00x would be none)." },
-        { value: 25, format: (v) => `${Math.round(v)}`, label: "Stars each season", note: "The top 25 scorers per game, playing at least half the season." },
-        { value: tv.model.odds_ratio, format: (v) => `${v.toFixed(2)}x`, label: "Odds of a mistake on national TV", note: `${pct(tvOn.rate)} on national TV vs ${pct(tvOff.rate)} otherwise: no spotlight effect either.` },
-      ]} />
+    <span className={`bx-glove${flip ? " flip" : ""}`} aria-hidden>
+      <svg viewBox="0 0 120 90">
+        <rect className="cuff" x="4" y="30" width="34" height="46" rx="6" />
+        <rect className="band" x="14" y="30" width="8" height="46" />
+        <path className="mitt" d="M34 24 C 40 8, 70 3, 92 9 C 113 15, 119 40, 113 60 C 107 79, 86 85, 66 83 L 42 81 C 35 81, 32 75, 32 68 Z" />
+        <path className="thumb" d="M56 32 C 64 18, 88 15, 99 26 C 103 31, 99 39, 92 37 C 82 34, 70 34, 62 39 C 55 42, 52 37, 56 32 Z" />
+        <path className="crease" d="M66 56 C 82 53, 98 57, 108 66" />
+        <path className="shine" d="M46 22 C 56 12, 74 9, 86 11" />
+      </svg>
+    </span>
+  );
+}
 
-      <Story kicker="Why the gap goes away" title="Stars get fouled differently, not treated differently"
-        figure={<Bars title="Stars vs everyone else" unit="1.00x = no difference" format={(v) => `${v.toFixed(2)}x`} max={1.25}
-          rows={[
-            { label: "Star fouled · raw", value: ratio("disadvantaged"), tone: "a" },
-            { label: "Star fouled · like-for-like", value: d.stars.disadvantaged.model.odds_ratio, tone: "b", note: `range ${d.stars.disadvantaged.model.lo.toFixed(2)}–${d.stars.disadvantaged.model.hi.toFixed(2)}` },
-            { label: "Star fouls · raw", value: ratio("committing"), tone: "a" },
-            { label: "Star fouls · like-for-like", value: d.stars.committing.model.odds_ratio, tone: "b", note: `range ${d.stars.committing.model.lo.toFixed(2)}–${d.stars.committing.model.hi.toFixed(2)}` },
-          ]} />}>
-        <p>Raw numbers make it look like stars get the whistle: a foul on a star is missed <b>{Math.round((1 - ratio("disadvantaged")) * 100)}%</b> less often than a foul on anyone else.</p>
-        <p>But stars are involved in a different mix of fouls, and the league got better over time. Compare a star and a non-star on the <b>same kind of foul in the same season</b> and the difference is gone, whichever side of the foul the star is on.</p>
-      </Story>
+type Who = "committing" | "disadvantaged";
+type Sort = "missed" | "rate";
 
-      <Story flip kicker="The players" title="Whose fouls go uncalled most"
-        figure={<>
-          <Bars title="Missed fouls they committed" unit="since 2015" format={(v) => String(v)} rows={got.map((p, i) => ({ label: p.player, value: p.missed, hot: i === 0, note: `of ${num(p.involved)}` }))} />
-          <Bars title="Missed fouls on them" unit="since 2015" format={(v) => String(v)} rows={didnt.map((p, i) => ({ label: p.player, value: p.missed, hot: i === 0, tone: "b", note: `of ${num(p.involved)}` }))} />
-        </>}>
-        <p><b>{got[0].player}</b> has had the most fouls go uncalled: {got[0].missed} of {num(got[0].involved)} graded. On the other end, <b>{didnt[0].player}</b> has had the most fouls on him missed ({didnt[0].missed}).</p>
-        <p>These are counts, so they favour players who are in a lot of close-game action. As a rate, {got[0].player}'s fouls go uncalled {pct(got[0].rate)} of the time.</p>
-      </Story>
+/** Below the screen: pound-for-pound rankings. Pick a side of the foul, sort by count or
+ *  rate, and change seasons like changing channels. A spotlight walks down the card. */
+function Rankings({ d }: { d: AllData }) {
+  const [who, setWho] = useState<Who>("committing");
+  const [sort, setSort] = useState<Sort>("missed");
+  const board = d.players_board[who];
+  const seasons = useMemo(() => [...new Set(board.map((r) => r.season))].sort((a, b) => a - b), [board]);
+  const [si, setSi] = useState(0); // 0 = all seasons
+  const season = seasons[si] ?? 0;
+  const floor = season === 0 ? 200 : 30;
+  const rows = board
+    .filter((r) => r.season === season && (sort === "missed" || r.involved >= floor))
+    .sort((a, b) => sort === "missed" ? b.missed - a.missed || a.involved - b.involved : b.rate - a.rate || b.involved - a.involved)
+    .slice(0, 10);
+  const key = `${who}${sort}${season}`;
+  const [spot, setSpot] = useState(0);
+  const [held, setHeld] = useState(false);
+  useEffect(() => { setSpot(0); }, [key]);
+  useEffect(() => {
+    if (held || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setSpot((x) => (x + 1) % Math.max(rows.length, 1)), 2600);
+    return () => clearInterval(id);
+  }, [held, rows.length]);
+  const step = (dir: number) => setSi((x) => (x + dir + seasons.length) % seasons.length);
+  const stars = rows.filter((r) => r.star).length;
+  const rateTop = d.players_board.committing.filter((r) => r.season === 0 && r.involved >= 200)
+    .sort((a, b) => b.rate - a.rate).slice(0, 3).map((r) => r.player);
 
-      <Checked
-        how={<>
-          <p>We looked at every graded foul where the players were matched to their season scoring. A <b>missed foul</b> is an incorrect non-call.</p>
-          <p>The like-for-like numbers come from one logistic regression: missed or not, explained by whether a star committed it, whether a star was fouled, the home side, the foul type and the season. Foul types with fewer than 200 graded calls are left out.</p>
-        </>}
-        limits={[
-          "Stars are defined by scoring only; a defensive star counts as a regular player.",
-          "Players are matched by name; a few with unusual spellings are dropped.",
-          "Only fouls are tested here, not violations.",
-        ]}
-      />
-    </>
+  return (
+    <Reveal as="section" className="pp">
+      <div className="pp-words bc-words">
+        <p className="bc-story-k">The rankings</p>
+        <h2>Whose fouls get missed most</h2>
+        <p>By raw count, stars crowd the top, but they're in the most late-game action. Sort by <b>highest rate</b> and the list turns into bigs who live in the paint: {rateTop.join(", ")}. <b>★</b> marks a star season.</p>
+      </div>
+
+      <div className="pp-card">
+        <header className="pp-controls">
+          <div className="pp-seg" role="radiogroup" aria-label="Side of the foul">
+            <button role="radio" aria-checked={who === "committing"} onClick={() => setWho("committing")}>Got away with it</button>
+            <button role="radio" aria-checked={who === "disadvantaged"} onClick={() => setWho("disadvantaged")}>Didn't get the call</button>
+          </div>
+          <div className="pp-seg" role="radiogroup" aria-label="Sort by">
+            <button role="radio" aria-checked={sort === "missed"} onClick={() => setSort("missed")}>Most missed</button>
+            <button role="radio" aria-checked={sort === "rate"} onClick={() => setSort("rate")}>Highest rate</button>
+          </div>
+          <div className="pp-chan" aria-label="Season">
+            <button onClick={() => step(-1)} aria-label="Previous season">◄</button>
+            <p><small>Season</small>{season === 0 ? "All seasons" : seasonLabel(season)}</p>
+            <button onClick={() => step(1)} aria-label="Next season">►</button>
+          </div>
+        </header>
+
+        <p className="pp-explain">
+          {who === "committing" ? "Fouls they committed that refs missed" : "Fouls on them that refs missed"}
+          {sort === "rate" && ` · share missed, min. ${floor} graded`}
+          {stars > 0 && ` · ${stars} star${stars > 1 ? "s" : ""} in the top ${rows.length}`}
+        </p>
+
+        <ol className="pp-list" key={key} onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
+          {rows.map((r, i) => (
+            <li key={r.player} className={`${i === spot ? "on" : ""}${i === 0 ? " champ" : ""}`} style={{ "--i": i } as CSSProperties} onMouseEnter={() => setSpot(i)}>
+              <span className="pp-rank">{i + 1}</span>
+              <span className="pp-name">{r.player}{r.star && <b title="Star season">★</b>}{i === 0 && <Belt />}</span>
+              <span className="pp-val">{sort === "missed" ? r.missed : pct(r.rate)}</span>
+              <span className="pp-of">{sort === "missed" ? `of ${num(r.involved)} graded` : `${r.missed} of ${num(r.involved)}`}</span>
+            </li>
+          ))}
+          {rows.length === 0 && <li className="pp-none">Not enough graded fouls this season yet.</li>}
+        </ol>
+      </div>
+    </Reveal>
+  );
+}
+
+function Belt() {
+  return (
+    <svg className="pp-belt" viewBox="0 0 64 24" aria-label="Number one">
+      <rect x="0" y="7" width="64" height="10" rx="2" className="strap" />
+      <ellipse cx="32" cy="12" rx="14" ry="11" className="plate" />
+      <ellipse cx="32" cy="12" rx="9" ry="7" className="inner" />
+      <text x="32" y="15.5" textAnchor="middle">1</text>
+    </svg>
   );
 }

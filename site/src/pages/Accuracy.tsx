@@ -70,7 +70,7 @@ export function Accuracy() {
             </div>
           </header>
           <Chart key={range} days={days} range={range} hover={hover} setHover={setHover} />
-          <p className="mk-hint">◄ Drag across the chart · ←/→ keys ►</p>
+          <p className="mk-hint">◄ Drag across the chart ►</p>
         </section>
 
         <aside className="mk-quote bc-glass" aria-live="polite">

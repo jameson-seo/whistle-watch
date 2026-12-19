@@ -813,3 +813,6 @@ tr.worst .cw-track span { background: #ffe100; }
 @media (max-width: 760px) { .cw-stamp { right: auto; margin-left: 6px; font-size: 11px; } }
 .bc-hero.no-head { grid-template-rows: minmax(480px, 1fr) 70px; }
 @media (max-width: 760px) { .bc-hero.no-head { grid-template-rows: auto 60px; } }
+/* CH 02 uses the shared segment header now: room + file fill the rest */
+.cw-page .cw { grid-template-rows: minmax(0, 1fr) auto; }
+.cw-page .cw-room { margin-top: 4px; }

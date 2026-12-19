@@ -24,8 +24,10 @@ export function Calls() {
   const pool = d.call_types.filter((r) => r.n >= 150);
   const lineup = [...pool].sort((a, b) => (mode === "rate" ? b.rate - a.rate : b.k - a.k)).slice(0, 6);
   const val = (r: CallTypeRow) => (mode === "rate" ? r.rate : r.k);
-  const top = mode === "rate" ? 0.6 : Math.ceil(val(lineup[0]) / 400) * 400;
-  const lines = Array.from({ length: 7 }, (_, i) => (top / 6) * i);
+  // leave headroom above the tallest suspect so its head and number stay on the wall
+  const step = mode === "rate" ? 0.1 : 400;
+  const top = Math.ceil((val(lineup[0]) * 1.2) / step) * step;
+  const lines = Array.from({ length: Math.round(top / step) + 1 }, (_, i) => i * step);
   const sel = lineup[Math.min(pick, lineup.length - 1)];
 
   const change = (m: Mode) => {
@@ -36,13 +38,9 @@ export function Calls() {
   };
 
   return (
-    <Broadcast head={false} className="cw-page" report={<Blotter d={d} />}>
+    <Broadcast className="cw-page" report={<Blotter d={d} />}
+      dek={<>The late-game calls refs blow, lined up from the league's own grades. <b>Pick a suspect</b> to print its file.</>}>
       <div className="cw">
-        <header className="cw-head">
-          <p className="cw-ch">Channel 7 · CH 02</p>
-          <h1>Crime Watch</h1>
-          <p className="cw-dek">The late-game calls refs blow, lined up from the league's own grades. Pick a suspect to print its file.</p>
-        </header>
 
         <section className="cw-room" aria-label="The lineup">
           <div className="cw-tabs" role="radiogroup" aria-label="Line them up by">
@@ -52,7 +50,7 @@ export function Calls() {
           </div>
           <div className="cw-wall">
             {lines.map((v, i) => (
-              <p key={i} className="cw-line" style={{ bottom: `${(i / 6) * 100}%` }}>
+              <p key={i} className="cw-line" style={{ bottom: `${(v / top) * 100}%` }}>
                 <span>{mode === "rate" ? `${Math.round(v * 100)}%` : num(Math.round(v))}</span>
               </p>
             ))}

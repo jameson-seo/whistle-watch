@@ -77,7 +77,7 @@ const PAGES: Page[] = [
   },
 ];
 
-/** CH 08, Teletext: the station's text service. Five pages on how the numbers were made;
+/** CH 07, Teletext: the station's text service. Five pages on how the numbers were made;
  *  it flips through them on its own like the real thing, or press 1–5 or a coloured key. */
 export function Method() {
   const d = useD();
@@ -148,9 +148,8 @@ function Report({ d }: { d: AllData }) {
     { ch: "01", path: "accuracy", q: "Are refs getting worse?", a: `No. Wrong calls fell from ${pct(reg[0].rate)} to about 5%.`, test: "Season rates, Wilson intervals" },
     { ch: "02", path: "calls", q: "Which calls get away?", a: `No-calls: ${pct(o.missed_call_share, 0)} of mistakes. Turnovers are blown far more than fouls.`, test: "Rates by call type and time left" },
     { ch: "03", path: "home-court", q: "Do home teams get the calls?", a: `Not in the regular season (${pct(h.regular_season.rate)}). A lean in the playoffs (${pct(h.playoffs.rate)}).`, test: "Binomial tests, logistic regression" },
-    { ch: "04", path: "stars", q: "Do stars get the whistle?", a: "No, once the same fouls in the same seasons are compared.", test: "Logistic regression, fixed effects" },
-    { ch: "05", path: "refs", q: "Does your ref matter?", a: `Barely. ${d.referees.credibly_better + d.referees.credibly_worse} of ${d.referees.refs.length} refs stand out.`, test: "Observed vs expected, empirical Bayes" },
-    { ch: "06", path: "teams", q: "Do refs have it out for a team?", a: `${d.teams.beyond_2sd} teams sit past luck (about ${d.teams.expected_beyond_2sd_by_chance.toFixed(1)} expected), but luck doesn't carry over.`, test: "Z-scores against a coin-flip model" },
+    { ch: "04", path: "refs", q: "Does your ref matter?", a: `Barely. ${d.referees.credibly_better + d.referees.credibly_worse} of ${d.referees.refs.length} refs stand out.`, test: "Observed vs expected, empirical Bayes" },
+    { ch: "05", path: "teams", q: "Do refs have it out for a team?", a: `${d.teams.beyond_2sd} teams sit past luck (about ${d.teams.expected_beyond_2sd_by_chance.toFixed(1)} expected), but luck doesn't carry over.`, test: "Z-scores against a coin-flip model" },
   ];
   return (
     <>
@@ -162,7 +161,7 @@ function Report({ d }: { d: AllData }) {
       ]} />
 
       <Reveal as="section" className="tt-answers bc-panel">
-        <p className="bc-strip"><b>Six questions, answered</b><span>tap one to watch the segment</span></p>
+        <p className="bc-strip"><b>Five questions, answered</b><span>tap one to watch the segment</span></p>
         <table>
           <thead><tr><th>CH</th><th>The question</th><th>What the data says</th><th>How it was tested</th></tr></thead>
           <tbody>

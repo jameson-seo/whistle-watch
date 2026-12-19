@@ -6,7 +6,7 @@ import { seasonLabel, type AllData, type TeamTotal } from "../data";
 const WORDS = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
 const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : "0");
 
-/** CH 06, Sports desk: the luck standings. All 30 teams ranked by blown calls that helped
+/** CH 05, Sports desk: the luck standings. All 30 teams ranked by blown calls that helped
  *  them minus ones that hurt them. Most sit inside what luck alone would do; the flagged
  *  ones don't. Pick a team for its scoreboard and its season-by-season record. */
 export function Teams() {

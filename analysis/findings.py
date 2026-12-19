@@ -429,30 +429,30 @@ def players(con):
     return out
 
 
-def players_board(con):
-    """Player leaderboards for CH 04, all seasons and each season, for both sides of the
-    foul. Each scope keeps the top 12 by missed count and the top 12 by miss rate (with a
-    minimum number of graded fouls so tiny samples don't top the rate list)."""
-    q = """select {col} player, season, count(*) filter (where is_graded) involved,
-                  count(*) filter (where decision='INC') missed, bool_or({col}_star) star
+def player_lookup(con):
+    """Every player's fouls by season, both sides of the foul, for the player lookup.
+    Each season row is [season, committed graded, committed missed, fouled graded,
+    fouled missed, star that season (0/1)]. Players with fewer than 10 graded fouls in
+    total are left out."""
+    q = """select {col} player, season, count(*) filter (where is_graded) n,
+                  count(*) filter (where decision='INC') k, bool_or({col}_star) star
            from plays where call_family = 'Foul' and {col} is not null and {col}_matched
            group by 1, 2"""
-    out = {}
-    for role, col in (("committing", "committing"), ("disadvantaged", "disadvantaged")):
-        df = con.execute(q.format(col=col)).df()
-        tot = df.groupby("player", as_index=False).agg(involved=("involved", "sum"), missed=("missed", "sum"), star=("star", "any"))
-        tot["season"] = 0
-        rows = []
-        for scope, g, floor in [(0, tot, 200)] + [(int(sv), sg, 30) for sv, sg in df.groupby("season")]:
-            g = g[g.involved > 0].copy()
-            g["rate"] = g.missed / g.involved
-            top_n = g.sort_values(["missed", "involved", "player"], ascending=[False, True, True]).head(12)
-            top_r = g[g.involved >= floor].sort_values(["rate", "involved", "player"], ascending=[False, False, True]).head(12)
-            keep = pd.concat([top_n, top_r]).drop_duplicates("player").sort_values("player")
-            rows += [{"season": scope, "player": r.player, "involved": int(r.involved), "missed": int(r.missed),
-                      "rate": r.missed / r.involved, "star": bool(r.star)} for r in keep.itertuples()]
-        out[role] = rows
-    return out
+    c = con.execute(q.format(col="committing")).df()
+    d = con.execute(q.format(col="disadvantaged")).df()
+    m = c.merge(d, on=["player", "season"], how="outer", suffixes=("_c", "_d"))
+    for col in ("n_c", "k_c", "n_d", "k_d"):
+        m[col] = m[col].fillna(0).astype(int)
+    m["star"] = (m.star_c.fillna(False).astype(bool) | m.star_d.fillna(False).astype(bool)).astype(int)
+    tot = m.groupby("player")[["n_c", "n_d"]].sum().sum(axis=1)
+    m = m[m.player.isin(tot[tot >= 10].index)].sort_values(["player", "season"])
+    return {
+        "fields": ["season", "committed", "committed_missed", "fouled", "fouled_missed", "star"],
+        "players": [
+            {"name": name, "seasons": [[int(r.season), r.n_c, r.k_c, r.n_d, r.k_d, int(r.star)] for r in g.itertuples()]}
+            for name, g in m.groupby("player", sort=True)
+        ],
+    }
 
 
 def national_tv(con):
@@ -567,7 +567,7 @@ SECTIONS = {
     "referees": referees,
     "teams": teams,
     "players": players,
-    "players_board": players_board,
+    "player_lookup": player_lookup,
     "national_tv": national_tv,
     "worst_misses": worst_misses,
     "report_sheets": report_sheets,
@@ -594,7 +594,9 @@ def main():
     con = duckdb.connect(str(WAREHOUSE), read_only=True)
     for name, fn in SECTIONS.items():
         data = _clean(fn(con))
-        (SITE_DATA / f"{name}.json").write_text(json.dumps(data, indent=1), encoding="utf-8")
+        # the lookup is big and only read by the site: write it compact
+        dump = json.dumps(data, separators=(",", ":")) if name == "player_lookup" else json.dumps(data, indent=1)
+        (SITE_DATA / f"{name}.json").write_text(dump, encoding="utf-8")
         print(f"wrote {name}.json")
     con.close()
 

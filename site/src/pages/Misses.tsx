@@ -14,7 +14,7 @@ const KINDS: { id: Kind; label: string }[] = [
   { id: "IC", label: "Wrong calls" },
 ];
 
-/** CH 07, Caught on tape: the latest blown calls in the last 30 seconds of close games,
+/** CH 06, Caught on tape: the latest blown calls in the last 30 seconds of close games,
  *  played back one by one like a VHS tape. The league's own words come up as closed
  *  captions. Rewind, pause, fast-forward, or jump to a clip from the tape index. */
 export function Misses() {

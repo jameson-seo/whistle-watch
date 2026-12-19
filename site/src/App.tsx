@@ -6,7 +6,6 @@ import { HomeCourt } from "./pages/HomeCourt";
 import { Method } from "./pages/Method";
 import { Misses } from "./pages/Misses";
 import { Refs } from "./pages/Refs";
-import { Stars } from "./pages/Stars";
 import { Teams } from "./pages/Teams";
 import { Home } from "./home/Home";
 import { ChannelChange } from "./components/ChannelChange";
@@ -22,7 +21,6 @@ export default function App() {
           <Route path="accuracy" element={<Accuracy />} />
           <Route path="calls" element={<Calls />} />
           <Route path="home-court" element={<HomeCourt />} />
-          <Route path="stars" element={<Stars />} />
           <Route path="refs" element={<Refs />} />
           <Route path="teams" element={<Teams />} />
           <Route path="misses" element={<Misses />} />

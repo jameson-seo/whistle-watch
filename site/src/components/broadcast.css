@@ -906,3 +906,5 @@ tr.worst .cw-track span { background: #ffe100; }
 .mk-wh-rows li.last .mk-wh-icons svg .body { fill: #ffe100; }
 .mk-wh-rows li.last .mk-wh-icons svg .ring { stroke: #ffe100; }
 .mk-wh-rows { gap: 9px; }
+/* pictogram badge: no inherited drop shadow on the yellow */
+.mk-cols-head b { text-shadow: none; font: 800 15px/1 Arial, sans-serif; letter-spacing: 0.08em; padding: 5px 8px 4px; }

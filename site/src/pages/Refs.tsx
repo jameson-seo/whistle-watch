@@ -2,7 +2,7 @@ import { PlayerLookup } from "../components/PlayerLookup";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Broadcast, useGlitch, useRoll, useSize } from "../components/Broadcast";
 import { useD } from "../components/Shell";
-import { num, type Ref } from "../data";
+import { num, seasonLabel, type Ref } from "../data";
 
 const LO = 0.9, HI = 1.1;
 const BALLS = 15;
@@ -37,7 +37,7 @@ export function Refs() {
   return (
     <Broadcast
       report={<PlayerLookup data={d.player_lookup} />}
-      dek={<><b>Draw a ref</b> and see how they stack up. Almost all {r.refs.length} land right at average.</>}
+      dek={<>Tonight's drum holds {r.refs.length} referees. <b>Draw a ball</b> to pull one and check their blown calls against what an average ref would blow in the same games. No jackpot here: almost every number comes up average.</>}
     >
       <div className="lo">
         <section className="lo-machine bc-panel" aria-label="Draw a referee">
@@ -73,23 +73,22 @@ export function Refs() {
 function RefCard({ r, n }: { r: Ref; n: number }) {
   const ratio = useRoll(r.ratio * 100 - 100, 800);
   const blown = useRoll(r.errors, 800);
-  const expected = r.expected;
   return (
     <article className="lo-card bc-glass" aria-live="polite">
       <div className="lo-ball" aria-hidden>{n}</div>
       <div className="lo-who">
         <h2>{r.official}</h2>
-        <p className="lo-most"><span>Most missed:</span> {r.most_missed.map(([k, n], i) => <i key={k}>{i > 0 && " · "}{n} {k}</i>)}</p>
+        <p className="vcr">{num(r.games)} games · {seasonLabel(r.seasons[0])} to {seasonLabel(r.seasons[1])}</p>
       </div>
       <div className="lo-vs">
-        <p><b>{num(Math.round(blown))}</b> blown in {num(r.games)} games</p>
-        <p><b>{num(Math.round(expected))}</b> average ref</p>
+        <p><b>{num(Math.round(blown))}</b> blown calls</p>
       </div>
       <div className="lo-score">
         <p className="big-num">{Math.abs(ratio) < 0.5 ? "±0" : `${ratio > 0 ? "+" : "−"}${Math.abs(ratio).toFixed(0)}`}<small>%</small></p>
         <p className="lo-cap">best guess vs an average ref</p>
         <p className="lo-tag">{r.lo > 1 ? "Worse than average" : r.hi < 1 ? "Better than average" : "About average"}</p>
       </div>
+      <p className="lo-most lo-why"><span>Most missed:</span> {r.most_missed.map(([k, n], i) => <span key={k}>{i > 0 && " · "}<i>{n} {k}</i></span>)}</p>
     </article>
   );
 }
@@ -125,7 +124,7 @@ function Swarm({ refs, sel }: { refs: Ref[]; sel: Ref | null }) {
   const ticks = [0.9, 0.95, 1, 1.05, 1.1];
   return (
     <section className="lo-swarm bc-panel" aria-label="Every referee's score against average">
-      <p className="bc-strip"><b>Every ref</b><span>each dot is one ref's best guess · left = fewer mistakes, right = more</span></p>
+      <p className="bc-strip"><b>Every ref</b><span>each dot is a ref · left = fewer mistakes</span></p>
       <div className="lo-plot" ref={box}>
         {w > 0 && (
           <svg width={w} height={h}>

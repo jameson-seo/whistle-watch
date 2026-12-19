@@ -10,9 +10,9 @@ const SIDES: { id: Side; label: string; what: string }[] = [
   { id: "committing", label: "Star commits it", what: "their fouls" },
 ];
 
-/** CH 04, At the pump: a 90s gas-price report. The price is missed calls per 100 fouls.
- *  "Posted" is the raw number (stars look cheaper); "Same grade" compares the same kind of
- *  foul in the same season, and the prices match. */
+/** CH 04, Chopper 7 traffic: the two kinds of player as two roads seen from the news
+ *  helicopter. Each road posts its missed calls per 100 fouls twice: on the surface (raw)
+ *  and for the same foul in the same season. The star road only looks clearer. */
 export function Stars() {
   const d = useD();
   const glitch = useGlitch();
@@ -21,7 +21,6 @@ export function Stars() {
   const star = s.rates.find((r) => r.star)! as Rate;
   const rest = s.rates.find((r) => !r.star)! as Rate;
   const m = s.model;
-  // Same grade: everyone else's rate times the odds ratio (close to a rate ratio at ~5%).
   const same = rest.rate * m.odds_ratio;
   const raw = star.rate / rest.rate - 1;
   const sd = SIDES.find((x) => x.id === side)!;
@@ -33,12 +32,12 @@ export function Stars() {
 
   return (
     <Broadcast
-      className="gs-page"
-      dek={<>Do stars get the whistle? Here's the price: <b>missed calls per 100 fouls</b>. Lower means refs get it right more often.</>}
+      className="tr-page"
+      dek={<>Do stars get the whistle? Chopper 7 is over the league. The number on each road is <b>missed calls per 100 {sd.what}</b>: lower means refs get it right more.</>}
       report={<Rankings d={d} />}
     >
-      <div className="gs">
-        <div className="gs-top">
+      <div className="tr">
+        <div className="tr-top">
           <div className="cw-tabs" role="radiogroup" aria-label="Which side of the foul">
             {SIDES.map((x) => (
               <button key={x.id} role="radio" aria-checked={side === x.id} onClick={() => pickSide(x.id)}>{x.label}</button>
@@ -46,93 +45,80 @@ export function Stars() {
           </div>
         </div>
 
-        <section className="gs-lot" aria-live="polite">
-          <Pennants />
-          <div className="gs-sign">
-            <header className="gs-sign-head"><span>★</span> Whistle <b>Price watch</b></header>
-            <div className="gs-board">
-              <span />
-              <p className="gs-col">Posted<small>raw numbers</small></p>
-              <p className="gs-col">Same grade<small>same foul, same season</small></p>
-              <p className="gs-grade star">Stars</p>
-              <Price v={star.rate} k={`s${side}`} />
-              <Price v={same} k={`ss${side}`} />
-              <p className="gs-grade">Everyone<br />else</p>
-              <Price v={rest.rate} k={`r${side}`} />
-              <Price v={rest.rate} k={`rr${side}`} />
-            </div>
-            <p className="gs-sign-foot">Missed calls per 100 {sd.what} · {num(star.n + rest.n)} graded</p>
-            <i className="gs-pole" aria-hidden />
+        <section className="tr-map" aria-live="polite">
+          <MapBack />
+          <Chopper />
+          <div className="tr-heads" aria-hidden>
+            <span />
+            <p>On the surface<small>raw numbers</small></p>
+            <p>Same foul, same season<small>like for like</small></p>
           </div>
-
-          <div className="gs-side">
-            <Pump total={star.n + rest.n} missed={star.k + rest.k} k={side} />
-            <div className="gs-report">
-              <p className="gs-report-k">Reporting from the pump</p>
-              <p>
-                <b>Posted:</b> stars look {(side === "disadvantaged" ? raw < 0 : raw > 0) ? "cheaper" : "pricier"}.{" "}
-                {Math.abs(Math.round(raw * 100))}% {raw < 0 ? "fewer" : "more"} of {sd.what} get missed.
-              </p>
-              <p>
-                <b>Same grade:</b> compare the same kind of foul in the same season and it's the <em>same price</em> ({m.odds_ratio.toFixed(2)}× everyone else's).
-              </p>
-              <p className="gs-why">The raw gap comes from the mix: stars are in different kinds of fouls than everyone else, not treated differently.</p>
-            </div>
-          </div>
+          <Road cls="star" shield="★" name="Star Expwy" note="Top 25 scorers each season" a={star.rate} b={same} k={`s${side}`} speed={5.2} />
+          <Road cls="rest" shield="1" name="Everyone Else Ave" note="Every other player" a={rest.rate} b={rest.rate} k={`r${side}`} speed={6} />
+          <p className="tr-report">
+            <b>Chopper 7 says:</b> the star road <em>looks</em> {Math.abs(Math.round(raw * 100))}% {raw < 0 ? "clearer" : "busier"}, but it carries different traffic.
+            Same foul, same season, both roads read the same ({m.odds_ratio.toFixed(2)}×). <b>No fast lane for stars.</b>
+          </p>
+          <p className="tr-tag"><b>Chopper 7</b> Live over the league · {num(star.n + rest.n)} fouls graded</p>
         </section>
       </div>
     </Broadcast>
   );
 }
 
-/** A gas-sign price: whole and tenths big, hundredths small, rolling into place. */
-function Price({ v, k }: { v: number; k: string }) {
-  const x = useRoll(v * 100, 1100);
-  const [a, b] = x.toFixed(2).split(".");
+/** One road: shield, moving lane with cars, and its two posted readings. */
+function Road({ cls, shield, name, note, a, b, k, speed }: { cls: string; shield: string; name: string; note: string; a: number; b: number; k: string; speed: number }) {
   return (
-    <p className="gs-price" key={k}>
-      <span>{a}.{b[0]}</span><sup>{b[1]}</sup>
-    </p>
-  );
-}
-
-/** The pump keeps running: graded calls and missed calls count up, then reset. */
-function Pump({ total, missed, k }: { total: number; missed: number; k: string }) {
-  const [t, setT] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setT(1); return; }
-    setT(0);
-    const start = performance.now();
-    let raf = 0;
-    const tick = (now: number) => {
-      const p = ((now - start) % 14000) / 11000;
-      setT(Math.min(1, p));
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [k]);
-  const g = Math.floor(total * t), mi = Math.floor(missed * t);
-  return (
-    <div className="gs-pump" aria-label={`${num(total)} fouls graded, ${num(missed)} missed`}>
-      <p className="gs-pump-h">Pump 7</p>
-      <div className="gs-meter"><span>Fouls graded</span><b>{String(g).padStart(6, "0")}</b></div>
-      <div className="gs-meter"><span>Missed</span><b className="red">{String(mi).padStart(6, "0")}</b></div>
-      <i className="gs-hose" aria-hidden />
+    <div className={`tr-road ${cls}`} style={{ "--sp": `${speed}s` } as CSSProperties}>
+      <div className="tr-id">
+        <i className="tr-shield">{shield}</i>
+        <p>{name}<small>{note}</small></p>
+      </div>
+      <div className="tr-lane" aria-hidden>
+        {Array.from({ length: 6 }, (_, i) => <i key={i} className={`tr-car c${i % 3}`} style={{ "--i": i } as CSSProperties} />)}
+      </div>
+      <Reading v={a} k={`${k}a`} />
+      <Reading v={b} k={`${k}b`} />
     </div>
   );
 }
 
-/** Gas-station pennant strings waving over the lot. */
-function Pennants() {
-  const n = 22;
+function Reading({ v, k }: { v: number; k: string }) {
+  const x = useRoll(v * 100, 1000);
+  return <p className="tr-read" key={k}>{x.toFixed(1)}</p>;
+}
+
+/** The map under the roads: a street grid and a river, drifting slowly like a chopper shot. */
+function MapBack() {
   return (
-    <div className="gs-flags" aria-hidden>
-      {[0, 1].map((row) => (
-        <div key={row} className={`row r${row}`}>
-          {Array.from({ length: n }, (_, i) => <i key={i} style={{ "--i": i } as CSSProperties} className={["r", "y", "b", "w"][(i + row) % 4]} />)}
-        </div>
-      ))}
+    <svg className="tr-back" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden>
+      <g className="grid">
+        {Array.from({ length: 17 }, (_, i) => <line key={`v${i}`} x1={i * 50} y1="0" x2={i * 50 - 60} y2="400" />)}
+        {Array.from({ length: 9 }, (_, i) => <line key={`h${i}`} x1="0" y1={i * 50} x2="800" y2={i * 50 + 20} />)}
+      </g>
+      <path className="river" d="M-20 330 C 120 280, 220 380, 360 330 S 600 260, 820 300" />
+      <rect className="blk" x="560" y="40" width="70" height="40" />
+      <rect className="blk" x="120" y="60" width="50" height="30" />
+      <circle className="park" cx="690" cy="350" r="34" />
+    </svg>
+  );
+}
+
+/** The news helicopter, bobbing in the corner with its spotlight sweeping the roads. */
+function Chopper() {
+  return (
+    <div className="tr-chopper" aria-hidden>
+      <i className="tr-beam" />
+      <svg viewBox="0 0 120 60">
+        <rect className="rotor" x="8" y="4" width="92" height="4" />
+        <rect className="mast" x="52" y="7" width="4" height="9" />
+        <path className="tail" d="M70 26 L 112 22 L 112 28 L 72 34 Z" />
+        <rect className="tailrotor" x="108" y="14" width="4" height="20" />
+        <path className="body" d="M26 20 C 30 14, 64 13, 74 22 C 80 28, 76 40, 62 42 L 34 42 C 20 42, 18 28, 26 20 Z" />
+        <path className="glass" d="M28 22 C 32 18, 44 17, 48 20 L 48 32 L 26 32 C 24 28, 25 25, 28 22 Z" />
+        <text x="54" y="35">7</text>
+        <path className="skid" d="M26 50 L 72 50 M34 42 L 32 50 M62 42 L 64 50" />
+      </svg>
     </div>
   );
 }

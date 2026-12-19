@@ -25,7 +25,49 @@
    "hi": 1.11247,
    "p_value": 0.73198,
    "n": 86255
-  }
+  },
+  "lanes": [
+   {
+    "lane": "Personal",
+    "n_star": 3920,
+    "rate_star": 0.04005,
+    "n_rest": 25797,
+    "rate_rest": 0.03369,
+    "rate": 0.03453
+   },
+   {
+    "lane": "Shooting",
+    "n_star": 3269,
+    "rate_star": 0.04619,
+    "n_rest": 22856,
+    "rate_rest": 0.04786,
+    "rate": 0.04766
+   },
+   {
+    "lane": "Offensive",
+    "n_star": 3102,
+    "rate_star": 0.04255,
+    "n_rest": 15585,
+    "rate_rest": 0.04305,
+    "rate": 0.04297
+   },
+   {
+    "lane": "Loose Ball",
+    "n_star": 1156,
+    "rate_star": 0.0718,
+    "n_rest": 7903,
+    "rate_rest": 0.07326,
+    "rate": 0.07308
+   },
+   {
+    "lane": "Other",
+    "n_star": 402,
+    "rate_star": 0.21642,
+    "n_rest": 2265,
+    "rate_rest": 0.20132,
+    "rate": 0.2036
+   }
+  ]
  },
  "disadvantaged": {
   "rates": [
@@ -52,6 +94,48 @@
    "hi": 1.07584,
    "p_value": 0.86407,
    "n": 86255
-  }
+  },
+  "lanes": [
+   {
+    "lane": "Personal",
+    "n_star": 8405,
+    "rate_star": 0.03415,
+    "n_rest": 21312,
+    "rate_rest": 0.03468,
+    "rate": 0.03453
+   },
+   {
+    "lane": "Shooting",
+    "n_star": 7518,
+    "rate_star": 0.04815,
+    "n_rest": 18607,
+    "rate_rest": 0.04746,
+    "rate": 0.04766
+   },
+   {
+    "lane": "Offensive",
+    "n_star": 2085,
+    "rate_star": 0.04652,
+    "n_rest": 16602,
+    "rate_rest": 0.04252,
+    "rate": 0.04297
+   },
+   {
+    "lane": "Loose Ball",
+    "n_star": 1147,
+    "rate_star": 0.07498,
+    "n_rest": 7912,
+    "rate_rest": 0.0728,
+    "rate": 0.07308
+   },
+   {
+    "lane": "Other",
+    "n_star": 370,
+    "rate_star": 0.04054,
+    "n_rest": 2297,
+    "rate_rest": 0.22987,
+    "rate": 0.2036
+   }
+  ]
  }
 }

@@ -63,10 +63,19 @@ export interface HomeBias {
   model_missed_foul_home: Model;
 }
 
+export interface Lane {
+  lane: string;
+  n_star: number;
+  n_rest: number;
+  rate_star: number | null;
+  rate_rest: number | null;
+  rate: number;
+}
+
 export interface Stars {
   definition: string;
-  committing: { rates: (Rate & { star: boolean })[]; model: Model };
-  disadvantaged: { rates: (Rate & { star: boolean })[]; model: Model };
+  committing: { rates: (Rate & { star: boolean })[]; model: Model; lanes: Lane[] };
+  disadvantaged: { rates: (Rate & { star: boolean })[]; model: Model; lanes: Lane[] };
 }
 
 export interface Ref {

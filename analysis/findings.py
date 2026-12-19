@@ -246,10 +246,27 @@ def star_effect(con):
     def rates(col):
         return [rate_row(int(g.missed.sum()), len(g), star=bool(v)) for v, g in df.groupby(col)]
 
+    top = list(df.subtype.value_counts().index[:4])
+
+    def lanes(col):
+        """The foul-type mix: how each group's fouls split across call types, and the
+        miss rate inside each type. Smaller types fold into 'Other'."""
+        g = df.assign(lane=df.subtype.where(df.subtype.isin(top), "Other"))
+        out = []
+        for lane in top + ["Other"]:
+            row = {"lane": lane}
+            for flag, key in ((1, "star"), (0, "rest")):
+                x = g[(g.lane == lane) & (g[col] == flag)]
+                row[f"n_{key}"] = len(x)
+                row[f"rate_{key}"] = round(float(x.missed.mean()), 5) if len(x) else None
+            row["rate"] = round(float(g[g.lane == lane].missed.mean()), 5)
+            out.append(row)
+        return out
+
     return {
         "definition": "Top 25 in points per game that season (min. half the season's games).",
-        "committing": {"rates": rates("c_star"), "model": logit_or(df, f, "c_star")},
-        "disadvantaged": {"rates": rates("d_star"), "model": logit_or(df, f, "d_star")},
+        "committing": {"rates": rates("c_star"), "model": logit_or(df, f, "c_star"), "lanes": lanes("c_star")},
+        "disadvantaged": {"rates": rates("d_star"), "model": logit_or(df, f, "d_star"), "lanes": lanes("d_star")},
     }
 
 

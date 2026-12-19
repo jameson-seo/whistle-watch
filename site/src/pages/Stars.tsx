@@ -1,92 +1,110 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { Broadcast, Reveal, useGlitch, useRoll } from "../components/Broadcast";
+import { Broadcast, Reveal, useRoll } from "../components/Broadcast";
 import { useD } from "../components/Shell";
-import { num, pct, seasonLabel, type AllData, type Rate } from "../data";
+import { num, pct, seasonLabel, type AllData, type Lane, type Rate } from "../data";
 
-type Side = "disadvantaged" | "committing";
+const LANES: Record<string, { name: string; ex: string }> = {
+  Personal: { name: "Personal fouls", ex: "reach-ins, holds, bumps" },
+  Shooting: { name: "Shooting fouls", ex: "contact on a shot" },
+  Offensive: { name: "Offensive fouls", ex: "charges, illegal screens" },
+  "Loose Ball": { name: "Loose-ball fouls", ex: "scrums for rebounds" },
+  Other: { name: "Everything else", ex: "mostly defensive 3 seconds" },
+};
 
-const SIDES: { id: Side; label: string; what: string }[] = [
-  { id: "disadvantaged", label: "Star gets fouled", what: "fouls on them" },
-  { id: "committing", label: "Star commits it", what: "their fouls" },
-];
+/** Traffic conditions, the way a 90s traffic report grades a road. */
+const condition = (r: number) => (r < 0.04 ? "Moving" : r < 0.06 ? "Slow" : "Jammed");
 
-/** CH 04, Chopper 7 traffic: the two kinds of player as two roads seen from the news
- *  helicopter. Each road posts its missed calls per 100 fouls twice: on the surface (raw)
- *  and for the same foul in the same season. The star road only looks clearer. */
+/** CH 04, Chopper 7 traffic. Each foul type is a lane; how often refs miss that kind of
+ *  foul is how jammed it is. Stars and everyone else are cars. Lane by lane the jams are
+ *  the same for both; everyone else just drives more in the jammed lanes, so their
+ *  average comes out worse. */
 export function Stars() {
   const d = useD();
-  const glitch = useGlitch();
-  const [side, setSide] = useState<Side>("disadvantaged");
-  const s = d.stars[side];
+  const s = d.stars.disadvantaged;
   const star = s.rates.find((r) => r.star)! as Rate;
   const rest = s.rates.find((r) => !r.star)! as Rate;
-  const m = s.model;
-  const same = rest.rate * m.odds_ratio;
-  const raw = star.rate / rest.rate - 1;
-  const sd = SIDES.find((x) => x.id === side)!;
-  const pickSide = (x: Side) => {
-    if (x === side) return;
-    setSide(x);
-    glitch();
-  };
+  const c = d.stars.committing.rates;
+  const cStar = c.find((r) => r.star)!.rate, cRest = c.find((r) => !r.star)!.rate;
+  const lanes = s.lanes;
+  const nStar = lanes.reduce((t, l) => t + l.n_star, 0), nRest = lanes.reduce((t, l) => t + l.n_rest, 0);
+  const slow = lanes.filter((l) => l.rate >= 0.06);
+  const share = (n: number, of: number) => Math.round((n / of) * 100);
+  const slowStar = share(slow.reduce((t, l) => t + l.n_star, 0), nStar);
+  const slowRest = share(slow.reduce((t, l) => t + l.n_rest, 0), nRest);
 
   return (
     <Broadcast
       className="tr-page"
-      dek={<>Do stars get the whistle? Chopper 7 is over the league. The number on each road is <b>missed calls per 100 {sd.what}</b>: lower means refs get it right more.</>}
+      dek={<>Do refs miss fewer fouls when the player getting fouled is a <b>star</b>? Chopper 7 checks the roads. Each lane is a kind of foul; the more calls refs miss there, the worse the jam.</>}
       report={<Rankings d={d} />}
     >
       <div className="tr">
-        <div className="tr-top">
-          <div className="cw-tabs" role="radiogroup" aria-label="Which side of the foul">
-            {SIDES.map((x) => (
-              <button key={x.id} role="radio" aria-checked={side === x.id} onClick={() => pickSide(x.id)}>{x.label}</button>
-            ))}
-          </div>
-        </div>
-
-        <section className="tr-map" aria-live="polite">
+        <section className="tr-map">
           <MapBack />
           <Chopper />
-          <div className="tr-heads" aria-hidden>
-            <span />
-            <p>On the surface<small>raw numbers</small></p>
-            <p>Same foul, same season<small>like for like</small></p>
+          <div className="tr-roads">
+            <div className="tr-heads" aria-hidden>
+              <p>Lane<small>kind of foul</small></p>
+              <p>Traffic<small>share of each group's fouls: <i className="dot star" /> stars <i className="dot rest" /> everyone else</small></p>
+              <p>Missed per 100<small><i className="dot star" /> star · <i className="dot rest" /> rest</small></p>
+            </div>
+            {lanes.map((l, i) => (
+              <LaneRow key={l.lane} l={l} i={i} nStar={nStar} nRest={nRest} />
+            ))}
           </div>
-          <Road cls="star" shield="★" name="Star Expwy" note="Top 25 scorers each season" a={star.rate} b={same} k={`s${side}`} speed={5.2} />
-          <Road cls="rest" shield="1" name="Everyone Else Ave" note="Every other player" a={rest.rate} b={rest.rate} k={`r${side}`} speed={6} />
-          <p className="tr-report">
-            <b>Chopper 7 says:</b> the star road <em>looks</em> {Math.abs(Math.round(raw * 100))}% {raw < 0 ? "clearer" : "busier"}, but it carries different traffic.
-            Same foul, same season, both roads read the same ({m.odds_ratio.toFixed(2)}×). <b>No fast lane for stars.</b>
-          </p>
-          <p className="tr-tag"><b>Chopper 7</b> Live over the league · {num(star.n + rest.n)} fouls graded</p>
+
+          <aside className="tr-trip">
+            <p className="tr-trip-k">Average trip</p>
+            <p className="tr-trip-q">Out of every 100 fouls on…</p>
+            <div className="tr-trip-row star"><span>★ Stars</span><b><Roll v={star.rate * 100} /></b><em>missed</em></div>
+            <div className="tr-trip-row rest"><span>Everyone else</span><b><Roll v={rest.rate * 100} /></b><em>missed</em></div>
+            <p className="tr-trip-why">
+              Looks like stars get the calls. But in the <b>four main lanes the jams are the same</b> for both.
+              The gap comes from the jammed lanes, where everyone else drives more: {slowRest}% of their fouls vs {slowStar}% for stars.
+            </p>
+            <p className="tr-trip-end">Verdict: no fast lane for stars.</p>
+            <p className="tr-trip-note">Same story when a star commits the foul: {(cStar * 100).toFixed(1)} vs {(cRest * 100).toFixed(1)}.</p>
+          </aside>
+
+          <p className="tr-tag"><b>Chopper 7 traffic</b> Jam = refs miss a lot of that foul · last 2 minutes of close games · {num(star.n + rest.n)} fouls</p>
         </section>
       </div>
     </Broadcast>
   );
 }
 
-/** One road: shield, moving lane with cars, and its two posted readings. */
-function Road({ cls, shield, name, note, a, b, k, speed }: { cls: string; shield: string; name: string; note: string; a: number; b: number; k: string; speed: number }) {
+function Roll({ v }: { v: number }) {
+  const x = useRoll(v, 1100);
+  return <>{x.toFixed(1)}</>;
+}
+
+/** One lane: its name, a road with cars in proportion to each group's share of fouls of
+ *  this kind, the jam level, and the miss rate for each group. */
+function LaneRow({ l, i, nStar, nRest }: { l: Lane; i: number; nStar: number; nRest: number }) {
+  const info = LANES[l.lane] ?? { name: l.lane, ex: "" };
+  const cond = condition(l.rate);
+  // 10 cars per group across all lanes; at least one if the group has any fouls here.
+  const cs = Math.max(l.n_star ? 1 : 0, Math.round((l.n_star / nStar) * 10));
+  const cr = Math.max(l.n_rest ? 1 : 0, Math.round((l.n_rest / nRest) * 10));
+  const cars = [...Array(cs).fill("star"), ...Array(cr).fill("rest")];
+  // shuffle deterministically so the two groups interleave
+  const mixed = cars.map((c, j) => ({ c, o: (j * 7919) % 101 })).sort((a, b) => a.o - b.o).map((x) => x.c);
+  const sp = cond === "Moving" ? 7 : cond === "Slow" ? 11 : 20;
+  const f = (r: number | null) => (r == null ? "–" : (r * 100).toFixed(1));
   return (
-    <div className={`tr-road ${cls}`} style={{ "--sp": `${speed}s` } as CSSProperties}>
-      <div className="tr-id">
-        <i className="tr-shield">{shield}</i>
-        <p>{name}<small>{note}</small></p>
+    <div className={`tr-lane-row ${cond.toLowerCase()}`} style={{ "--i": i, "--sp": `${sp}s` } as CSSProperties}>
+      <p className="tr-lane-name">{info.name}<small>{info.ex}</small></p>
+      <div className="tr-lane" aria-label={`${share(l.n_star, nStar)}% of star fouls, ${share(l.n_rest, nRest)}% of everyone else's`}>
+        {mixed.map((c, j) => <i key={j} className={`tr-car ${c}`} style={{ "--j": j, "--n": mixed.length } as CSSProperties} />)}
+        <span className="tr-share"><b>{share(l.n_star, nStar)}%</b> <em>{share(l.n_rest, nRest)}%</em></span>
+        <span className={`tr-cond ${cond.toLowerCase()}`}>{cond}</span>
       </div>
-      <div className="tr-lane" aria-hidden>
-        {Array.from({ length: 6 }, (_, i) => <i key={i} className={`tr-car c${i % 3}`} style={{ "--i": i } as CSSProperties} />)}
-      </div>
-      <Reading v={a} k={`${k}a`} />
-      <Reading v={b} k={`${k}b`} />
+      <p className="tr-lane-rate"><span className="star">{f(l.rate_star)}</span><span className="rest">{f(l.rate_rest)}</span></p>
     </div>
   );
 }
 
-function Reading({ v, k }: { v: number; k: string }) {
-  const x = useRoll(v * 100, 1000);
-  return <p className="tr-read" key={k}>{x.toFixed(1)}</p>;
-}
+const share = (n: number, of: number) => Math.round((n / of) * 100);
 
 /** The map under the roads: a street grid and a river, drifting slowly like a chopper shot. */
 function MapBack() {

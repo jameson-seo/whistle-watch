@@ -95,6 +95,8 @@ export interface Ref {
   home_hi: number;
   home_n: number;
   seasons: [number, number];
+  /** The three kinds of call most often blown in their games: [kind, count]. */
+  most_missed: [string, number][];
 }
 
 export interface Referees {

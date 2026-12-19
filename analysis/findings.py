@@ -332,6 +332,29 @@ def referees(con):
     df["lo"] = stats.gamma.ppf(0.05, pa, scale=1 / pb)
     df["hi"] = stats.gamma.ppf(0.95, pa, scale=1 / pb)
 
+    # each ref's most-blown kinds of call, for the card under their name
+    def kind(fam, sub):
+        sub = sub if isinstance(sub, str) and sub else "Other"
+        special = {"Defense 3 Second": "defensive 3 seconds", "Away from Play": "away-from-play fouls",
+                   "Out-of-Bounds": "out-of-bounds calls", "Traveling": "traveling",
+                   "Loose Ball": "loose-ball fouls"}
+        if sub in special:
+            return special[sub]
+        if fam == "Foul":
+            return f"{sub.lower()} fouls"
+        if fam == "Violation":
+            return f"{sub.lower()} violations"
+        return sub.lower() + ("s" if sub.endswith("Violation") else "")
+    errs = con.execute(
+        """select o.official, p.call_family fam, p.call_subtype sub, count(*) k
+           from plays p join (select distinct game_id, official from officials) o using (game_id)
+           where p.is_error group by all"""
+    ).df()
+    errs["kind"] = [kind(f, s_) for f, s_ in zip(errs.fam, errs["sub"])]
+    errs = errs.groupby(["official", "kind"], as_index=False).k.sum()
+    top_kinds = {o: [[r.kind, int(r.k)] for r in g.sort_values(["k", "kind"], ascending=[False, True]).head(3).itertuples()]
+                 for o, g in errs.groupby("official")}
+
     hb = shrink(df.rename(columns={"home_k": "hk", "side_n": "hn"}), "hk", "hn")
     league_home = df.home_k.sum() / df.side_n.sum()
 
@@ -355,6 +378,7 @@ def referees(con):
                 "home_hi": hb.loc[i, "hi"],
                 "home_n": int(r.side_n),
                 "seasons": [int(r.first_season), int(r.last_season)],
+                "most_missed": top_kinds.get(r.official, []),
             }
         )
     return {

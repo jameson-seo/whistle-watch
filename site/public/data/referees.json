@@ -31,6 +31,20 @@
    "seasons": [
     2016,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     68
+    ],
+    [
+     "personal fouls",
+     55
+    ],
+    [
+     "traveling",
+     42
+    ]
    ]
   },
   {
@@ -52,6 +66,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     75
+    ],
+    [
+     "personal fouls",
+     63
+    ],
+    [
+     "loose-ball fouls",
+     40
+    ]
    ]
   },
   {
@@ -73,6 +101,20 @@
    "seasons": [
     2018,
     2027
+   ],
+   "most_missed": [
+    [
+     "personal fouls",
+     44
+    ],
+    [
+     "shooting fouls",
+     44
+    ],
+    [
+     "traveling",
+     18
+    ]
    ]
   },
   {
@@ -94,6 +136,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     54
+    ],
+    [
+     "personal fouls",
+     41
+    ],
+    [
+     "offensive fouls",
+     30
+    ]
    ]
   },
   {
@@ -115,6 +171,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     80
+    ],
+    [
+     "personal fouls",
+     75
+    ],
+    [
+     "traveling",
+     42
+    ]
    ]
   },
   {
@@ -136,6 +206,20 @@
    "seasons": [
     2016,
     2027
+   ],
+   "most_missed": [
+    [
+     "personal fouls",
+     65
+    ],
+    [
+     "shooting fouls",
+     65
+    ],
+    [
+     "loose-ball fouls",
+     38
+    ]
    ]
   },
   {
@@ -157,6 +241,20 @@
    "seasons": [
     2015,
     2018
+   ],
+   "most_missed": [
+    [
+     "personal fouls",
+     24
+    ],
+    [
+     "shooting fouls",
+     23
+    ],
+    [
+     "offensive fouls",
+     19
+    ]
    ]
   },
   {
@@ -178,6 +276,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     56
+    ],
+    [
+     "personal fouls",
+     48
+    ],
+    [
+     "defensive 3 seconds",
+     28
+    ]
    ]
   },
   {
@@ -199,6 +311,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     51
+    ],
+    [
+     "personal fouls",
+     44
+    ],
+    [
+     "offensive fouls",
+     36
+    ]
    ]
   },
   {
@@ -220,6 +346,20 @@
    "seasons": [
     2017,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     43
+    ],
+    [
+     "personal fouls",
+     21
+    ],
+    [
+     "offensive fouls",
+     17
+    ]
    ]
   },
   {
@@ -241,6 +381,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     67
+    ],
+    [
+     "personal fouls",
+     56
+    ],
+    [
+     "traveling",
+     36
+    ]
    ]
   },
   {
@@ -262,6 +416,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "personal fouls",
+     72
+    ],
+    [
+     "shooting fouls",
+     68
+    ],
+    [
+     "offensive fouls",
+     57
+    ]
    ]
   },
   {
@@ -283,6 +451,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     61
+    ],
+    [
+     "offensive fouls",
+     36
+    ],
+    [
+     "personal fouls",
+     34
+    ]
    ]
   },
   {
@@ -304,6 +486,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     88
+    ],
+    [
+     "personal fouls",
+     71
+    ],
+    [
+     "traveling",
+     48
+    ]
    ]
   },
   {
@@ -325,6 +521,20 @@
    "seasons": [
     2015,
     2025
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     53
+    ],
+    [
+     "personal fouls",
+     42
+    ],
+    [
+     "offensive fouls",
+     29
+    ]
    ]
   },
   {
@@ -346,6 +556,20 @@
    "seasons": [
     2019,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     39
+    ],
+    [
+     "personal fouls",
+     31
+    ],
+    [
+     "traveling",
+     21
+    ]
    ]
   },
   {
@@ -367,6 +591,20 @@
    "seasons": [
     2016,
     2027
+   ],
+   "most_missed": [
+    [
+     "personal fouls",
+     68
+    ],
+    [
+     "shooting fouls",
+     64
+    ],
+    [
+     "offensive fouls",
+     44
+    ]
    ]
   },
   {
@@ -388,6 +626,20 @@
    "seasons": [
     2021,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     18
+    ],
+    [
+     "personal fouls",
+     13
+    ],
+    [
+     "defensive 3 seconds",
+     9
+    ]
    ]
   },
   {
@@ -409,6 +661,20 @@
    "seasons": [
     2016,
     2025
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     46
+    ],
+    [
+     "personal fouls",
+     25
+    ],
+    [
+     "offensive fouls",
+     15
+    ]
    ]
   },
   {
@@ -430,6 +696,20 @@
    "seasons": [
     2015,
     2022
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     67
+    ],
+    [
+     "personal fouls",
+     48
+    ],
+    [
+     "offensive fouls",
+     39
+    ]
    ]
   },
   {
@@ -451,6 +731,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     85
+    ],
+    [
+     "personal fouls",
+     58
+    ],
+    [
+     "traveling",
+     43
+    ]
    ]
   },
   {
@@ -472,6 +766,20 @@
    "seasons": [
     2015,
     2019
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     36
+    ],
+    [
+     "personal fouls",
+     30
+    ],
+    [
+     "offensive fouls",
+     24
+    ]
    ]
   },
   {
@@ -493,6 +801,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "personal fouls",
+     59
+    ],
+    [
+     "shooting fouls",
+     55
+    ],
+    [
+     "offensive fouls",
+     39
+    ]
    ]
   },
   {
@@ -514,6 +836,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "personal fouls",
+     105
+    ],
+    [
+     "shooting fouls",
+     89
+    ],
+    [
+     "traveling",
+     60
+    ]
    ]
   },
   {
@@ -535,6 +871,20 @@
    "seasons": [
     2018,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     41
+    ],
+    [
+     "personal fouls",
+     29
+    ],
+    [
+     "traveling",
+     18
+    ]
    ]
   },
   {
@@ -556,6 +906,20 @@
    "seasons": [
     2015,
     2024
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     33
+    ],
+    [
+     "personal fouls",
+     29
+    ],
+    [
+     "traveling",
+     27
+    ]
    ]
   },
   {
@@ -577,6 +941,20 @@
    "seasons": [
     2020,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     12
+    ],
+    [
+     "personal fouls",
+     10
+    ],
+    [
+     "traveling",
+     8
+    ]
    ]
   },
   {
@@ -598,6 +976,20 @@
    "seasons": [
     2015,
     2025
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     76
+    ],
+    [
+     "personal fouls",
+     52
+    ],
+    [
+     "offensive fouls",
+     39
+    ]
    ]
   },
   {
@@ -619,6 +1011,20 @@
    "seasons": [
     2019,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     38
+    ],
+    [
+     "personal fouls",
+     23
+    ],
+    [
+     "traveling",
+     22
+    ]
    ]
   },
   {
@@ -640,6 +1046,20 @@
    "seasons": [
     2015,
     2017
+   ],
+   "most_missed": [
+    [
+     "personal fouls",
+     17
+    ],
+    [
+     "shooting fouls",
+     15
+    ],
+    [
+     "offensive fouls",
+     13
+    ]
    ]
   },
   {
@@ -661,6 +1081,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     57
+    ],
+    [
+     "personal fouls",
+     46
+    ],
+    [
+     "traveling",
+     40
+    ]
    ]
   },
   {
@@ -682,6 +1116,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     85
+    ],
+    [
+     "personal fouls",
+     69
+    ],
+    [
+     "loose-ball fouls",
+     55
+    ]
    ]
   },
   {
@@ -703,6 +1151,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     77
+    ],
+    [
+     "personal fouls",
+     59
+    ],
+    [
+     "offensive fouls",
+     48
+    ]
    ]
   },
   {
@@ -724,6 +1186,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     72
+    ],
+    [
+     "personal fouls",
+     46
+    ],
+    [
+     "offensive fouls",
+     36
+    ]
    ]
   },
   {
@@ -745,6 +1221,20 @@
    "seasons": [
     2016,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     46
+    ],
+    [
+     "loose-ball fouls",
+     35
+    ],
+    [
+     "personal fouls",
+     31
+    ]
    ]
   },
   {
@@ -766,6 +1256,20 @@
    "seasons": [
     2019,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     26
+    ],
+    [
+     "personal fouls",
+     25
+    ],
+    [
+     "defensive 3 seconds",
+     13
+    ]
    ]
   },
   {
@@ -787,6 +1291,20 @@
    "seasons": [
     2021,
     2026
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     20
+    ],
+    [
+     "personal fouls",
+     17
+    ],
+    [
+     "loose-ball fouls",
+     8
+    ]
    ]
   },
   {
@@ -808,6 +1326,20 @@
    "seasons": [
     2019,
     2027
+   ],
+   "most_missed": [
+    [
+     "personal fouls",
+     24
+    ],
+    [
+     "shooting fouls",
+     21
+    ],
+    [
+     "traveling",
+     14
+    ]
    ]
   },
   {
@@ -829,6 +1361,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     81
+    ],
+    [
+     "personal fouls",
+     70
+    ],
+    [
+     "offensive fouls",
+     41
+    ]
    ]
   },
   {
@@ -850,6 +1396,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     81
+    ],
+    [
+     "personal fouls",
+     52
+    ],
+    [
+     "loose-ball fouls",
+     36
+    ]
    ]
   },
   {
@@ -871,6 +1431,20 @@
    "seasons": [
     2020,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     27
+    ],
+    [
+     "personal fouls",
+     23
+    ],
+    [
+     "offensive fouls",
+     17
+    ]
    ]
   },
   {
@@ -892,6 +1466,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     76
+    ],
+    [
+     "personal fouls",
+     49
+    ],
+    [
+     "traveling",
+     36
+    ]
    ]
   },
   {
@@ -913,6 +1501,20 @@
    "seasons": [
     2021,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     18
+    ],
+    [
+     "personal fouls",
+     12
+    ],
+    [
+     "traveling",
+     12
+    ]
    ]
   },
   {
@@ -934,6 +1536,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     93
+    ],
+    [
+     "personal fouls",
+     68
+    ],
+    [
+     "loose-ball fouls",
+     49
+    ]
    ]
   },
   {
@@ -955,6 +1571,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     67
+    ],
+    [
+     "personal fouls",
+     58
+    ],
+    [
+     "offensive fouls",
+     42
+    ]
    ]
   },
   {
@@ -976,6 +1606,20 @@
    "seasons": [
     2019,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     39
+    ],
+    [
+     "personal fouls",
+     37
+    ],
+    [
+     "traveling",
+     19
+    ]
    ]
   },
   {
@@ -997,6 +1641,20 @@
    "seasons": [
     2018,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     43
+    ],
+    [
+     "personal fouls",
+     35
+    ],
+    [
+     "offensive fouls",
+     23
+    ]
    ]
   },
   {
@@ -1018,6 +1676,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     73
+    ],
+    [
+     "personal fouls",
+     62
+    ],
+    [
+     "offensive fouls",
+     33
+    ]
    ]
   },
   {
@@ -1039,6 +1711,20 @@
    "seasons": [
     2015,
     2021
+   ],
+   "most_missed": [
+    [
+     "offensive fouls",
+     18
+    ],
+    [
+     "shooting fouls",
+     16
+    ],
+    [
+     "traveling",
+     13
+    ]
    ]
   },
   {
@@ -1060,6 +1746,20 @@
    "seasons": [
     2018,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     57
+    ],
+    [
+     "personal fouls",
+     41
+    ],
+    [
+     "traveling",
+     35
+    ]
    ]
   },
   {
@@ -1081,6 +1781,20 @@
    "seasons": [
     2020,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     26
+    ],
+    [
+     "personal fouls",
+     23
+    ],
+    [
+     "traveling",
+     14
+    ]
    ]
   },
   {
@@ -1102,6 +1816,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     81
+    ],
+    [
+     "personal fouls",
+     53
+    ],
+    [
+     "offensive fouls",
+     42
+    ]
    ]
   },
   {
@@ -1123,6 +1851,20 @@
    "seasons": [
     2015,
     2021
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     42
+    ],
+    [
+     "personal fouls",
+     38
+    ],
+    [
+     "offensive fouls",
+     29
+    ]
    ]
   },
   {
@@ -1144,6 +1886,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     71
+    ],
+    [
+     "personal fouls",
+     57
+    ],
+    [
+     "offensive fouls",
+     39
+    ]
    ]
   },
   {
@@ -1165,6 +1921,20 @@
    "seasons": [
     2018,
     2025
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     64
+    ],
+    [
+     "personal fouls",
+     50
+    ],
+    [
+     "offensive fouls",
+     30
+    ]
    ]
   },
   {
@@ -1186,6 +1956,20 @@
    "seasons": [
     2016,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     63
+    ],
+    [
+     "personal fouls",
+     39
+    ],
+    [
+     "loose-ball fouls",
+     29
+    ]
    ]
   },
   {
@@ -1207,6 +1991,20 @@
    "seasons": [
     2021,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     22
+    ],
+    [
+     "personal fouls",
+     13
+    ],
+    [
+     "traveling",
+     12
+    ]
    ]
   },
   {
@@ -1228,6 +2026,20 @@
    "seasons": [
     2018,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     45
+    ],
+    [
+     "personal fouls",
+     32
+    ],
+    [
+     "traveling",
+     22
+    ]
    ]
   },
   {
@@ -1249,6 +2061,20 @@
    "seasons": [
     2015,
     2021
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     40
+    ],
+    [
+     "personal fouls",
+     34
+    ],
+    [
+     "offensive fouls",
+     28
+    ]
    ]
   },
   {
@@ -1270,6 +2096,20 @@
    "seasons": [
     2020,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     31
+    ],
+    [
+     "personal fouls",
+     16
+    ],
+    [
+     "traveling",
+     15
+    ]
    ]
   },
   {
@@ -1291,6 +2131,20 @@
    "seasons": [
     2015,
     2019
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     40
+    ],
+    [
+     "personal fouls",
+     36
+    ],
+    [
+     "offensive fouls",
+     33
+    ]
    ]
   },
   {
@@ -1312,6 +2166,20 @@
    "seasons": [
     2015,
     2021
+   ],
+   "most_missed": [
+    [
+     "personal fouls",
+     38
+    ],
+    [
+     "shooting fouls",
+     35
+    ],
+    [
+     "offensive fouls",
+     24
+    ]
    ]
   },
   {
@@ -1333,6 +2201,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     88
+    ],
+    [
+     "personal fouls",
+     73
+    ],
+    [
+     "offensive fouls",
+     57
+    ]
    ]
   },
   {
@@ -1354,6 +2236,20 @@
    "seasons": [
     2016,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     57
+    ],
+    [
+     "personal fouls",
+     52
+    ],
+    [
+     "offensive fouls",
+     47
+    ]
    ]
   },
   {
@@ -1375,6 +2271,20 @@
    "seasons": [
     2015,
     2021
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     46
+    ],
+    [
+     "personal fouls",
+     43
+    ],
+    [
+     "offensive fouls",
+     35
+    ]
    ]
   },
   {
@@ -1396,6 +2306,20 @@
    "seasons": [
     2019,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     37
+    ],
+    [
+     "personal fouls",
+     26
+    ],
+    [
+     "loose-ball fouls",
+     15
+    ]
    ]
   },
   {
@@ -1417,6 +2341,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     75
+    ],
+    [
+     "personal fouls",
+     57
+    ],
+    [
+     "loose-ball fouls",
+     43
+    ]
    ]
   },
   {
@@ -1438,6 +2376,20 @@
    "seasons": [
     2015,
     2026
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     82
+    ],
+    [
+     "personal fouls",
+     50
+    ],
+    [
+     "offensive fouls",
+     37
+    ]
    ]
   },
   {
@@ -1459,6 +2411,20 @@
    "seasons": [
     2015,
     2026
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     85
+    ],
+    [
+     "traveling",
+     46
+    ],
+    [
+     "personal fouls",
+     44
+    ]
    ]
   },
   {
@@ -1480,6 +2446,20 @@
    "seasons": [
     2015,
     2022
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     31
+    ],
+    [
+     "offensive fouls",
+     26
+    ],
+    [
+     "personal fouls",
+     25
+    ]
    ]
   },
   {
@@ -1501,6 +2481,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     55
+    ],
+    [
+     "offensive fouls",
+     44
+    ],
+    [
+     "personal fouls",
+     44
+    ]
    ]
   },
   {
@@ -1522,6 +2516,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     70
+    ],
+    [
+     "personal fouls",
+     59
+    ],
+    [
+     "offensive fouls",
+     40
+    ]
    ]
   },
   {
@@ -1543,6 +2551,20 @@
    "seasons": [
     2015,
     2018
+   ],
+   "most_missed": [
+    [
+     "loose-ball fouls",
+     30
+    ],
+    [
+     "shooting fouls",
+     26
+    ],
+    [
+     "offensive fouls",
+     24
+    ]
    ]
   },
   {
@@ -1564,6 +2586,20 @@
    "seasons": [
     2017,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     72
+    ],
+    [
+     "personal fouls",
+     46
+    ],
+    [
+     "offensive fouls",
+     32
+    ]
    ]
   },
   {
@@ -1585,6 +2621,20 @@
    "seasons": [
     2015,
     2019
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     34
+    ],
+    [
+     "offensive fouls",
+     28
+    ],
+    [
+     "personal fouls",
+     19
+    ]
    ]
   },
   {
@@ -1606,6 +2656,20 @@
    "seasons": [
     2015,
     2025
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     65
+    ],
+    [
+     "personal fouls",
+     56
+    ],
+    [
+     "offensive fouls",
+     43
+    ]
    ]
   },
   {
@@ -1627,6 +2691,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     72
+    ],
+    [
+     "personal fouls",
+     63
+    ],
+    [
+     "offensive fouls",
+     41
+    ]
    ]
   },
   {
@@ -1648,6 +2726,20 @@
    "seasons": [
     2015,
     2025
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     61
+    ],
+    [
+     "personal fouls",
+     50
+    ],
+    [
+     "offensive fouls",
+     39
+    ]
    ]
   },
   {
@@ -1669,6 +2761,20 @@
    "seasons": [
     2020,
     2027
+   ],
+   "most_missed": [
+    [
+     "personal fouls",
+     32
+    ],
+    [
+     "shooting fouls",
+     20
+    ],
+    [
+     "offensive fouls",
+     15
+    ]
    ]
   },
   {
@@ -1690,6 +2796,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     83
+    ],
+    [
+     "personal fouls",
+     72
+    ],
+    [
+     "offensive fouls",
+     38
+    ]
    ]
   },
   {
@@ -1711,6 +2831,20 @@
    "seasons": [
     2015,
     2024
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     58
+    ],
+    [
+     "personal fouls",
+     50
+    ],
+    [
+     "loose-ball fouls",
+     27
+    ]
    ]
   },
   {
@@ -1732,6 +2866,20 @@
    "seasons": [
     2015,
     2021
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     51
+    ],
+    [
+     "personal fouls",
+     40
+    ],
+    [
+     "offensive fouls",
+     38
+    ]
    ]
   },
   {
@@ -1753,6 +2901,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     70
+    ],
+    [
+     "personal fouls",
+     64
+    ],
+    [
+     "offensive fouls",
+     43
+    ]
    ]
   },
   {
@@ -1774,6 +2936,20 @@
    "seasons": [
     2015,
     2018
+   ],
+   "most_missed": [
+    [
+     "personal fouls",
+     33
+    ],
+    [
+     "shooting fouls",
+     28
+    ],
+    [
+     "offensive fouls",
+     24
+    ]
    ]
   },
   {
@@ -1795,6 +2971,20 @@
    "seasons": [
     2015,
     2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     79
+    ],
+    [
+     "personal fouls",
+     56
+    ],
+    [
+     "offensive fouls",
+     49
+    ]
    ]
   }
  ]

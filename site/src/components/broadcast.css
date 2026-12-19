@@ -1498,3 +1498,7 @@ button.pp-name:hover, button.pp-name:focus-visible { color: #ffe100; text-decora
 }
 .lo-vs p { max-width: 11em; }
 .lo-why { grid-column: 1 / -1; margin: 4px 0 0 !important; padding-top: 8px; border-top: 1px solid rgba(169, 200, 255, 0.3); font: 14px/1.35 Arial, sans-serif; color: #e6eeff; text-shadow: 1px 1px 0 #000; }
+.lo-most { margin: 4px 0 0 !important; font: 400 19px/1.15 "VT323", monospace; color: #fff; text-transform: uppercase; }
+.lo-most span { color: #ffe100; }
+.lo-vs p { max-width: none; white-space: nowrap; }
+.lo-most i { font-style: normal; white-space: nowrap; }

@@ -123,7 +123,7 @@ body:has(.rt) { padding: 0; background: #0a1e6e; }
 .rt-crawl .roll { padding-left: 100%; white-space: pre; font: bold 19px/1 Arial, sans-serif; color: #ffe100; text-shadow: 2px 2px 0 #000; animation: rt-crawl linear infinite; }
 @keyframes rt-crawl { to { transform: translateX(-100%); } }
 
-.rt-bug { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; z-index: 3; right: 4vw; bottom: calc(5vh + 66px); display: flex; align-items: center; gap: 8px; opacity: 0.85; color: #fff; }
+.rt-bug { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; z-index: 3; right: 4vw; bottom: calc(5vh + 52px); display: flex; align-items: center; gap: 8px; opacity: 0.75; /* sits just above the ticker, like a station bug */ color: #fff; }
 .rt-bug:hover, .rt-bug:focus-visible, .rt-bug[aria-expanded="true"] { opacity: 1; }
 .rt-bug:focus-visible { outline: 3px dashed #ffe100; outline-offset: 6px; }
 /* the pointer: a small yellow line under the station name */

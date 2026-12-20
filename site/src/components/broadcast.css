@@ -1875,3 +1875,6 @@ button.pp-name:hover, button.pp-name:focus-visible { color: #ffe100; text-decora
 .ds-row.on .ds-tm b { color: #ffe100; }
 .ds-row.on .ds-bar i.up { background: #ffe100; }
 .ds-row.on::after { background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent); }
+/* the picked row's white frame sits on top of the team chip */
+.ds-row.on { box-shadow: none; }
+.ds-row.on::before { content: ""; position: absolute; inset: 0; z-index: 2; border: 2px solid #fff; pointer-events: none; }

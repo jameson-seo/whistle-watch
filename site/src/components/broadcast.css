@@ -1856,3 +1856,22 @@ button.pp-name:hover, button.pp-name:focus-visible { color: #ffe100; text-decora
 .ds-nx.held { color: #ffe100; }
 .ds-to { color: #8fb0f0; font-size: 11px; text-align: center; }
 @media (max-width: 760px) { .ds-res { grid-template-columns: 1fr; } }
+
+/* CH 06: drag the tape bar to search through clips */
+.vt-scrub { cursor: ew-resize; touch-action: none; height: 16px; }
+.vt-scrub:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.vt-scrub span { transition: none; }
+.vt-thumb { position: absolute; right: -6px; top: -5px; bottom: -5px; width: 12px; background: #fff; border: 2px solid #000; box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6); }
+.vt-scrub:hover .vt-thumb, .vt-scrub.on .vt-thumb { background: #ffe100; }
+.vt-reel.fast { animation-duration: 0.25s; }
+.tp-clip.quick { animation: tp-quick 0.12s steps(2) both; }
+@keyframes tp-quick { from { transform: translateX(-2%) skewX(-4deg); filter: brightness(1.6); } }
+
+/* CH 05: picked standings row, no yellow fill now that teams have colours */
+.ds-row.on { background: #12297a; color: #fff; text-shadow: 1px 1px 0 #000; box-shadow: inset 0 0 0 2px #fff; }
+.ds-row.on .ds-rk { color: #fff; }
+.ds-row.on .ds-rk::before { content: "►"; margin-right: 2px; color: #ffe100; font-size: 13px; animation: ds-nudge 1.6s ease-in-out infinite; display: inline-block; }
+.ds-row.on .ds-tm { outline: none; }
+.ds-row.on .ds-tm b { color: #ffe100; }
+.ds-row.on .ds-bar i.up { background: #ffe100; }
+.ds-row.on::after { background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent); }

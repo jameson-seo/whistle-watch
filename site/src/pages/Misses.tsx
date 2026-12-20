@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { Broadcast, Reveal, useGlitch } from "../components/Broadcast";
 import { useD } from "../components/Shell";
 import { type AllData, type Miss } from "../data";
@@ -24,16 +24,27 @@ export function Misses() {
   const [kind, setKind] = useState<Kind>("all");
   const [at, setAt] = useState(0);
   const [playing, setPlaying] = useState(true);
+  const [scrub, setScrub] = useState(false);
   const tape = d.worst_misses.filter((m) => kind === "all" || m.decision === kind);
   const m = tape[Math.min(at, tape.length - 1)];
 
   const go = (i: number) => { setAt((i + tape.length) % tape.length); glitch(); };
   useEffect(() => {
-    if (!playing || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!playing || scrub || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setTimeout(() => go(at + 1), HOLD);
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [playing, at, kind]);
+  }, [playing, at, kind, scrub]);
+  // scrub: drag along the tape bar to fast-forward / rewind through the clips
+  const scrubTo = (e: PointerEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const f = Math.min(0.9999, Math.max(0, (e.clientX - r.left) / r.width));
+    setAt(Math.floor(f * tape.length));
+  };
+  const scrubKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(at - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1); }
+  };
   const pickKind = (k: Kind) => { if (k !== kind) { setKind(k); setAt(0); glitch(); } };
 
 
@@ -48,7 +59,7 @@ export function Misses() {
       <div className="vt">
         <section className="vt-tv" aria-live="polite" aria-label="Now playing">
           <div className="vt-glass">
-            {m && <Clip key={kind + at} m={m} />}
+            {m && <Clip key={kind + at} m={m} quick={scrub} />}
             <p className="vt-osd vcr" aria-hidden><span className={playing ? "play" : ""}>{playing ? "► PLAY" : "❚❚ PAUSE"}</span><Counter key={kind + at} run={playing} /></p>
             <p className="vt-date vcr" aria-hidden>{m ? md(m.game_date) : ""}</p>
           </div>
@@ -60,13 +71,21 @@ export function Misses() {
             <button className="bb red" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause" : "Play"}>{playing ? "❚❚" : "►"}</button>
             <button className="bb" onClick={() => go(at + 1)} aria-label="Next clip">►►</button>
           </div>
-          <div className="vt-lcd" aria-hidden>
-            <i className={`vt-reel${playing ? " on" : ""}`} />
+          <div className="vt-lcd">
+            <i className={`vt-reel${playing || scrub ? " on" : ""}${scrub ? " fast" : ""}`} aria-hidden />
             <div className="vt-lcd-mid">
-              <p className="vcr">CLIP {String(at + 1).padStart(2, "0")}/{String(tape.length).padStart(2, "0")}</p>
-              <div className="tp-reel"><span style={{ width: `${((at + 1) / tape.length) * 100}%` }} />{playing && <i key={kind + at} style={{ animationDuration: `${HOLD}ms` }} />}</div>
+              <p className="vcr" aria-hidden>{scrub ? "►► SEARCH" : "CLIP"} {String(at + 1).padStart(2, "0")}/{String(tape.length).padStart(2, "0")}</p>
+              <div className={`tp-reel vt-scrub${scrub ? " on" : ""}`} role="slider" tabIndex={0} aria-label="Clip" aria-valuemin={1} aria-valuemax={tape.length} aria-valuenow={at + 1}
+                onKeyDown={scrubKey}
+                onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setScrub(true); scrubTo(e); }}
+                onPointerMove={(e) => { if (scrub) scrubTo(e); }}
+                onPointerUp={() => { setScrub(false); glitch(); }}
+                onPointerCancel={() => setScrub(false)}>
+                <span style={{ width: `${((at + 1) / tape.length) * 100}%` }}><b className="vt-thumb" /></span>
+                {playing && !scrub && <i key={kind + at} style={{ animationDuration: `${HOLD}ms` }} />}
+              </div>
             </div>
-            <i className={`vt-reel${playing ? " on" : ""}`} />
+            <i className={`vt-reel${playing || scrub ? " on" : ""}${scrub ? " fast" : ""}`} aria-hidden />
           </div>
           <div className="tp-kinds" role="radiogroup" aria-label="Which mistakes">
             {KINDS.map((k) => (
@@ -97,11 +116,11 @@ const chip = (t: string): CSSProperties | undefined => {
 };
 
 /** One clip: the game's score bug, the call, who was involved, and the league's comment as captions typed out. */
-function Clip({ m }: { m: Miss }) {
+function Clip({ m, quick }: { m: Miss; quick?: boolean }) {
   const [away, home] = m.matchup.split(" @ ");
   const [n, setN] = useState(0);
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setN(m.comment.length); return; }
+    if (quick || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setN(m.comment.length); return; }
     let i = 0;
     const id = window.setInterval(() => { i += 2; setN(Math.min(i, m.comment.length)); if (i >= m.comment.length) clearInterval(id); }, 28);
     return () => clearInterval(id);
@@ -109,7 +128,7 @@ function Clip({ m }: { m: Miss }) {
   const [fam, sub] = m.call_type.includes(": ") ? m.call_type.split(": ") : ["", m.call_type];
   const helped = m.benefit_side === "home" ? home : m.benefit_side === "away" ? away : null;
   return (
-    <div className="tp-clip">
+    <div className={`tp-clip${quick ? " quick" : ""}`}>
       <div className="tp-bug">
         <span className={`tc${m.benefit_side === "away" ? " won" : ""}`} style={chip(away)}>{away} <b>{m.away_score}</b></span>
         <span className={`tc${m.benefit_side === "home" ? " won" : ""}`} style={chip(home)}>{home} <b>{m.home_score}</b></span>

@@ -1916,3 +1916,13 @@ button.pp-name:hover, button.pp-name:focus-visible { color: #ffe100; text-decora
 @media (max-width: 760px) { .vt-cd { grid-template-columns: 1fr; gap: 16px; } }
 @media (prefers-reduced-motion: reduce) { .vt-cd-zone { animation: none; } .vt-cd-dot { transition: none; } }
 .vt-cd-h > p.vt-cd-hint { font: 400 19px/1.2 "VT323", monospace; color: #ffe100; text-transform: uppercase; }
+/* countdown: flash + shake once the clock hits the last ten seconds, buzzer at 0:00 */
+.vt-cd-h h2, .vt-cd-h > p { text-wrap: balance; }
+.vt-cd-panel.late { animation: vt-shake 0.5s steps(6) both; }
+@keyframes vt-shake { 0%, 100% { transform: none; } 20% { transform: translate(-5px, 2px); } 40% { transform: translate(5px, -2px); } 60% { transform: translate(-4px, 1px); } 80% { transform: translate(3px, -1px); } }
+.vt-cd-panel.late .vt-cd-clock { animation: vt-flash 0.5s steps(1) infinite; }
+@keyframes vt-flash { 50% { background: #d0001c; color: #fff; border-color: #fff; } }
+.vt-cd-panel.buzz .vt-cd-clock { animation: vt-flash 0.35s steps(1) 4; color: #ff5a6e; }
+.vt-cd-panel.late .vt-cd-zone { animation-duration: 0.8s; }
+.vt-cd-dot:not(.in) { transition-duration: 0.25s, 0.25s; }
+@media (prefers-reduced-motion: reduce) { .vt-cd-panel.late, .vt-cd-panel.late .vt-cd-clock, .vt-cd-panel.buzz .vt-cd-clock { animation: none; } }

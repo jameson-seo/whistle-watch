@@ -162,14 +162,19 @@ function Countdown({ d, onPick }: { d: AllData; onPick: (i: number) => void }) {
   const [box, { w }] = useSize<HTMLDivElement>();
   const [t, setT] = useState(30);
   const [tip, setTip] = useState<number | null>(null);
+  // the clock runs down when it comes into view, holds at the buzzer, then resets and
+  // runs again, so the section keeps moving
+  const [run, setRun] = useState(0);
   useEffect(() => {
     if (!seen) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setT(0); return; }
     let raf = 0; const t0 = performance.now(); const RUN = 4200;
+    setT(30);
     const tick = (now: number) => { const f = Math.min(1, (now - t0) / RUN); setT(30 * (1 - f)); if (f < 1) raf = requestAnimationFrame(tick); };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [seen]);
+    const start = window.setTimeout(() => { raf = requestAnimationFrame(tick); }, 500);
+    const again = window.setTimeout(() => setRun((r) => r + 1), 500 + RUN + 6500);
+    return () => { cancelAnimationFrame(raf); clearTimeout(start); clearTimeout(again); };
+  }, [seen, run]);
 
   const SLOT = 2, NS = 15, H = 250, B = 34, R = 7, GAP = 16;
   const L = 16, Rt = 16;
@@ -189,12 +194,12 @@ function Countdown({ d, onPick }: { d: AllData; onPick: (i: number) => void }) {
         <p className="bc-story-k">The final 30 seconds</p>
         <h2>Nearly half came in the last ten seconds</h2>
         <p>Every clip on the tape, placed at the moment it happened. <b>{late} of {n}</b> came with ten seconds or less on the clock, when there's barely time to answer back.</p>
-        <p className="vt-cd-hint">Point at a dot for the play · click it to watch it on the TV.</p>
+        <p className="vt-cd-hint">Point at a dot for the play.<br />Click it to watch it on the TV.</p>
       </div>
-      <div ref={ref} className="vt-cd-panel bc-panel">
+      <div ref={ref} className={`vt-cd-panel bc-panel${t <= 10 && t > 0 ? " late" : ""}${t === 0 ? " buzz" : ""}`}>
         <div className="bc-strip vt-cd-strip">
           <b>Game clock</b><span>each dot = one blown call</span>
-          <p className={`vt-cd-clock${secs <= 10 ? " late" : ""}`} aria-hidden>0:{String(secs).padStart(2, "0")}</p>
+          <p className={`vt-cd-clock${secs <= 10 ? " late" : ""}`} key={secs <= 10 ? "late" : "early"} aria-hidden>0:{String(secs).padStart(2, "0")}</p>
         </div>
         <div ref={box} className="vt-cd-plot">
           {w > 0 && (

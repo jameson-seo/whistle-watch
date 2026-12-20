@@ -49,7 +49,7 @@ def _forget_recent_misses(ids: list[str]):
     if not found:
         return
     last = found[-1]
-    for g in ids[max(0, last - RECHECK_RECENT): last + STOP_AFTER_MISSES + 1]:
+    for g in ids[max(0, last - RECHECK_RECENT) : last + STOP_AFTER_MISSES + 1]:
         m = _path(g).with_suffix(".json.missing")
         m.unlink(missing_ok=True)
 
@@ -81,7 +81,7 @@ def fetch_season(season: int, in_progress: bool) -> int:
         json.loads(body)  # fail loudly on a malformed file
         got += 1
     if in_progress:
-        for gid in _held_back(ids)[max(0, walked - HELD_BACK[0] + 1):]:  # skip any the walk already reached
+        for gid in _held_back(ids)[max(0, walked - HELD_BACK[0] + 1) :]:  # skip any the walk already reached
             body = cached_fetch(URL.format(gid), _path(gid), NBA_OFFICIAL_DELAY_S)
             if body is not None:
                 json.loads(body)

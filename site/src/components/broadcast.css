@@ -2,7 +2,8 @@
    bevelled glass boxes, grey buttons, VT323 for machine text), but each page is a scrolling
    segment: the interactive graphic on top, the written report underneath. */
 
-.bc { position: relative; min-height: 100vh; color: #fff; -webkit-font-smoothing: antialiased;
+/* clip, not hidden: the background swooshes can't widen the page on phones, and sticky bars still work */
+.bc { position: relative; min-height: 100vh; overflow-x: clip; color: #fff; -webkit-font-smoothing: antialiased;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
 body:has(.bc) { padding: 0; background: #071660; }
 .bc-loading { position: fixed; inset: 0; display: grid; place-items: center; margin: 0; font: 400 40px/1 "VT323", monospace; color: #fff; }

@@ -251,3 +251,23 @@ export const clock = (s: number) => {
 };
 export const seasonLabel = (s: number) => `${s - 1}–${String(s).slice(2)}`;
 export const pval = (p: number) => (p < 0.001 ? "p < 0.001" : `p = ${p.toFixed(p < 0.01 ? 3 : 2)}`);
+
+/** Each finished season's luckiest team (best net) and its net the season after: does luck carry over? */
+export function luckPairs(t: Teams) {
+  const last = Math.max(...t.by_season.map((r) => r.season));
+  const net = new Map(t.by_season.map((r) => [`${r.team}${r.season}`, r.net]));
+  const seasons = [...new Set(t.by_season.map((r) => r.season))].filter((s) => s < last).sort((a, b) => a - b);
+  const pairs = seasons.map((s) => {
+    const top = t.by_season.filter((r) => r.season === s).reduce((a, b) => (b.net > a.net ? b : a));
+    return { season: s, team: top.team, now: top.net, next: net.get(`${top.team}${s + 1}`) ?? 0 };
+  });
+  const avg = (f: (p: (typeof pairs)[number]) => number) => pairs.reduce((a, p) => a + f(p), 0) / pairs.length;
+  return { pairs, kept: pairs.filter((p) => p.next >= p.now).length, avgNow: avg((p) => p.now), avgNext: avg((p) => p.next) };
+}
+
+/** Blown-call rate for each family of call (Foul, Turnover, Violation...), pooled over subtypes. */
+export function familyRates(rows: CallTypeRow[]) {
+  const by = new Map<string, { k: number; n: number }>();
+  for (const r of rows) { const f = by.get(r.family) ?? { k: 0, n: 0 }; f.k += r.k; f.n += r.n; by.set(r.family, f); }
+  return new Map([...by].map(([f, { k, n }]) => [f, k / n]));
+}

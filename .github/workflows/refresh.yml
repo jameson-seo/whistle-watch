@@ -23,6 +23,12 @@ jobs:
 
       - uses: astral-sh/setup-uv@v5
 
+      # Style first: it takes seconds, so a slip fails here instead of after the pipeline.
+      - name: Lint Python (ruff)
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
       # Every download is cached on disk, so after the first run a night only fetches new games.
       - name: Restore raw-data cache
         uses: actions/cache@v4
@@ -44,10 +50,11 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
 
-      - name: Check the site still builds
+      - name: Lint and build the site
         working-directory: site
         run: |
           npm ci
+          npm run lint
           npm run build
 
       - name: Save the new numbers

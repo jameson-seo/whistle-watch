@@ -1,11 +1,9 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { CHANNELS, EXTRAS, ORDER, pad } from "../channels";
-import { useData, type AllData } from "../data";
-import { useChannel } from "./ChannelChange";
-
-const DataCtx = createContext<AllData | null>(null);
-export const useD = () => useContext(DataCtx)!;
+import { useData } from "../data";
+import { DataCtx, useChannel } from "./hooks";
 
 /** Every inner page is a full-screen Broadcast segment; the shell only supplies the data
  *  and the channel guide. */
@@ -39,7 +37,9 @@ export function Nav({ home = false }: { home?: boolean }) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => setOpen(false), [pathname]);
+  // tuning to another page closes the guide
+  const [openOn, setOpenOn] = useState(pathname);
+  if (openOn !== pathname) { setOpenOn(pathname); setOpen(false); }
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && open) {
@@ -67,13 +67,20 @@ export function Nav({ home = false }: { home?: boolean }) {
 
   return (
     <>
-      {!home && (
+      {home ? (
+        // on the homepage the station logo is the way in: same corner as the Guide button elsewhere
+        <button ref={button} className="rt-bug" aria-expanded={open} aria-controls="guide" aria-keyshortcuts="G" onClick={() => setOpen((o) => !o)}>
+          <b aria-hidden>7</b>
+          <span>Whistle<br />Watch<small>{open ? "Close" : "Guide · G"}</small></span>
+        </button>
+      ) : (
         <button ref={button} className="guide-btn" aria-expanded={open} aria-controls="guide" aria-keyshortcuts="G" title="Channel guide (G)" onClick={() => setOpen((o) => !o)}>
           <b aria-hidden>7</b>
           <span>{open ? "Close" : "Guide"}</span>
         </button>
       )}
-      {open && <Guide here={here} close={() => setOpen(false)} />}
+      {/* portalled to <body>: the homepage's screen jitters with a transform, which would trap a fixed overlay */}
+      {open && createPortal(<Guide here={here} close={() => setOpen(false)} />, document.body)}
     </>
   );
 }

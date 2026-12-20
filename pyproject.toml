@@ -18,4 +18,15 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "ruff>=0.17",
 ]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+# pyflakes + pycodestyle, import order, bugbear, modern syntax, blind excepts, ruff's own
+select = ["E", "F", "W", "I", "B", "UP", "BLE", "RUF"]
+# the formatter owns line length; the few long lines left are report text it leaves whole on purpose
+ignore = ["E501"]

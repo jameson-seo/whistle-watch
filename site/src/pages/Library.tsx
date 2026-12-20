@@ -1,11 +1,11 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { Broadcast, useGlitch } from "../components/Broadcast";
-import { useChannel } from "../components/ChannelChange";
-import { useD } from "../components/Shell";
+import { Broadcast } from "../components/Broadcast";
+
 import { num, type AllData } from "../data";
 import { clockOf, mdy, periodOf, search, teamName, useLibrary, type Call, type Hit, type Kind, type Library as Lib } from "../library";
 import { TEAM_COLORS } from "../teamColors";
 import "./library.css";
+import { useChannel, useD, useGlitch } from "../components/hooks";
 
 /** CH 07, The archive: the station's card catalogue. Type anything (a player, team, ref,
  *  date or kind of call) and the drawers fill with index cards; open one for the full file. */
@@ -59,13 +59,15 @@ export function Library() {
   const back = () => { setStack((s) => s.slice(0, -1)); glitch(); };
   const find = (text: string) => { setQ(text); setStack([]); input.current?.focus(); };
 
-  useEffect(() => { setStack([]); }, [query, drawer]);
+  // a new search or another drawer closes any open file
+  const [stackFor, setStackFor] = useState(`${query}|${drawer}`);
+  if (stackFor !== `${query}|${drawer}`) { setStackFor(`${query}|${drawer}`); setStack([]); }
   // a new file or a new set of cards starts at its top, just under the stuck bar
   useEffect(() => {
     const b = body.current, h = bar.current; if (!b || !h || open?.call !== undefined) return; // a picked call scrolls itself into view
     const top = b.getBoundingClientRect().top, under = h.offsetHeight;
     if (top < under) window.scrollBy({ top: top - under - 8 });
-  }, [stack.length, open?.key, query, drawer]);
+  }, [stack.length, open?.key, open?.call, query, drawer]);
 
   const shown = useMemo(() => {
     if (drawer !== "all") return hits.filter((h) => inDrawer(h.kind, drawer)).slice(0, PAGE);
@@ -215,13 +217,14 @@ function Idle({ lib, d, show, find }: { lib: Lib; d: AllData; show: (o: Open) =>
 function OpenCard({ lib, d, o, show, back }: { lib: Lib; d: AllData; o: Open; show: (o: Open) => void; back: () => void }) {
   const go = useChannel();
   let head: ReactNode, facts: [string, ReactNode][] = [], list: ReactNode = null, no = "";
+  const fact = (label: string, value: ReactNode): [string, ReactNode] => [label, value]; // one row of the file's facts
   const callList = (ids: number[], label: string) => <Calls lib={lib} ids={ids} label={label} show={show} focus={o.call} here={o.kind === "game" ? +o.key : undefined} />;
 
   if (o.kind === "player") {
     const p = lib.players[lib.playerAt.get(o.key)!];
     head = <h3>{p.name}</h3>; no = `P-${String(lib.playerAt.get(o.key)).padStart(4, "0")}`;
-    facts = [["Teams", <span className="lb-teams">{p.teams.map((t) => <Team key={t} t={t} onClick={() => show({ kind: "team", key: t })} />)}</span>],
-      ["Blown calls", num(p.calls.length)], ["Went their way", <b className="up">{p.helped}</b>], ["Went against", <b className="down">{p.hurt}</b>], ["Graded plays", num(p.graded)]];
+    facts = [fact("Teams", <span className="lb-teams">{p.teams.map((t) => <Team key={t} t={t} onClick={() => show({ kind: "team", key: t })} />)}</span>),
+      fact("Blown calls", num(p.calls.length)), fact("Went their way", <b className="up">{p.helped}</b>), fact("Went against", <b className="down">{p.hurt}</b>), fact("Graded plays", num(p.graded))];
     list = callList(p.calls, "Their blown calls, newest first");
   } else if (o.kind === "team") {
     const t = o.key; const tot = d.teams.total.find((r) => r.team === t);
@@ -229,8 +232,8 @@ function OpenCard({ lib, d, o, show, back }: { lib: Lib; d: AllData; o: Open; sh
     const seasons = d.teams.by_season.filter((r) => r.team === t);
     const max = Math.max(1, ...seasons.map((r) => Math.abs(r.net)));
     head = <h3><Team t={t} /> {teamName(t)}</h3>; no = `T-${t}`;
-    facts = tot ? [["Went their way", <b className="up">{tot.for}</b>], ["Went against", <b className="down">{tot.against}</b>], ["Net", tot.net > 0 ? `+${tot.net}` : tot.net],
-      ["Luck standings", <button className="lb-link" onClick={() => go("/teams")}>#{rank} of 30 ►</button>]] : [];
+    facts = tot ? [fact("Went their way", <b className="up">{tot.for}</b>), fact("Went against", <b className="down">{tot.against}</b>), fact("Net", tot.net > 0 ? `+${tot.net}` : tot.net),
+      fact("Luck standings", <button className="lb-link" onClick={() => go("/teams")}>#{rank} of 30 ►</button>)] : [];
     list = (
       <>
         <div className="lb-seasons" aria-label="Net calls by season">
@@ -246,22 +249,22 @@ function OpenCard({ lib, d, o, show, back }: { lib: Lib; d: AllData; o: Open; sh
   } else if (o.kind === "ref") {
     const name = lib.refs[+o.key]; const r = d.referees.refs.find((x) => x.official === name);
     head = <h3>{name}</h3>; no = `R-${String(+o.key + 1).padStart(3, "0")}`;
-    facts = [["Games", num(lib.refGames[+o.key].length)],
-      ...(r ? ([["Blown in their games", <b className={r.errors > r.expected ? "down" : "up"}>{num(r.errors)}</b>], ["An average ref", num(Math.round(r.expected))],
-        ["Most missed", r.most_missed[0]?.[0] ?? "–"]] as [string, ReactNode][]) : [])];
+    facts = [fact("Games", num(lib.refGames[+o.key].length)),
+      ...(r ? ([fact("Blown in their games", <b className={r.errors > r.expected ? "down" : "up"}>{num(r.errors)}</b>), fact("An average ref", num(Math.round(r.expected))),
+        fact("Most missed", r.most_missed[0]?.[0] ?? "–")]) : [])];
     list = <Games lib={lib} ids={lib.refGames[+o.key]} label="Their games, newest first" show={show} />;
   } else if (o.kind === "type") {
     const ids = lib.typeCalls.get(o.key)!; const missed = ids.filter((i) => lib.calls[i].missed).length;
     head = <h3>{o.key}</h3>; no = `C-${String(ids.length).padStart(4, "0")}`;
-    facts = [["Blown", num(ids.length)], ["Missed (no whistle)", num(missed)], ["Wrong whistle", num(ids.length - missed)]];
+    facts = [fact("Blown", num(ids.length)), fact("Missed (no whistle)", num(missed)), fact("Wrong whistle", num(ids.length - missed))];
     list = callList(ids, "Newest first");
   } else {
     const g = lib.games[+o.key];
     head = <h3><Team t={g.away} onClick={() => show({ kind: "team", key: g.away })} /> {g.as} <small>@</small> <Team t={g.home} onClick={() => show({ kind: "team", key: g.home })} /> {g.hs}</h3>;
     no = g.id;
-    facts = [["Date", `${mdy(g.date)}${g.playoff ? " · playoffs" : ""}`],
-      ["Crew", <span className="lb-crew">{g.crew.map((r) => <button key={r} className="lb-link" onClick={() => show({ kind: "ref", key: String(r) })}>{lib.refs[r]}</button>)}</span>],
-      ["Calls graded", num(g.graded)], ["Blown", <b className={g.calls.length ? "down" : ""}>{g.calls.length}</b>]];
+    facts = [fact("Date", `${mdy(g.date)}${g.playoff ? " · playoffs" : ""}`),
+      fact("Crew", <span className="lb-crew">{g.crew.map((r) => <button key={r} className="lb-link" onClick={() => show({ kind: "ref", key: String(r) })}>{lib.refs[r]}</button>)}</span>),
+      fact("Calls graded", num(g.graded)), fact("Blown", <b className={g.calls.length ? "down" : ""}>{g.calls.length}</b>)];
     list = g.calls.length ? callList(g.calls, "In the final two minutes") : <p className="lb-none">The league graded {g.graded} calls in this one and got every one right.</p>;
   }
 

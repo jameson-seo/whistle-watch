@@ -47,7 +47,9 @@ export function PlayerLookup({ data }: { data: Lookup }) {
   const key = `${who}${sort}${season}`;
   const [spot, setSpot] = useState(0);
   const [held, setHeld] = useState(false);
-  useEffect(() => { setSpot(0); }, [key]);
+  // a new list starts its spotlight at the top (set during render, React's pattern for resetting on a change)
+  const [spotFor, setSpotFor] = useState(key);
+  if (spotFor !== key) { setSpotFor(key); setSpot(0); }
   useEffect(() => {
     if (held || open || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => setSpot((x) => (x + 1) % Math.max(rows.length, 1)), 2600);

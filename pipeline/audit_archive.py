@@ -136,12 +136,15 @@ def align(pdf_rows: list[dict], arc_rows: list[dict]):
     block where the clocks disagree, rows are paired in order when they otherwise look alike
     (at least two of call type, players, decision agree), so a typo in a clock shows up as a
     clock mismatch instead of one missing and one extra row."""
-    key = lambda r: r["clock"]  # noqa: E731
+
+    def key(r):
+        return r["clock"]
+
     sm = difflib.SequenceMatcher(a=[key(r) for r in pdf_rows], b=[key(r) for r in arc_rows], autojunk=False)
     pairs, pdf_only, arc_only = [], [], []
     for op, i1, i2, j1, j2 in sm.get_opcodes():
         if op == "equal":
-            pairs += list(zip(pdf_rows[i1:i2], arc_rows[j1:j2]))
+            pairs += list(zip(pdf_rows[i1:i2], arc_rows[j1:j2], strict=True))
             continue
         ps, as_ = pdf_rows[i1:i2], arc_rows[j1:j2]
         used = set()
@@ -163,9 +166,10 @@ def align(pdf_rows: list[dict], arc_rows: list[dict]):
     # Second pass: the same play listed in a different order (e.g. two plays at one clock).
     for p in list(pdf_only):
         for a in arc_only:
-            if p["clock"] == a["clock"] and sum(
-                _same(f, p, a) for f in ("call_type", "committing", "disadvantaged", "decision")
-            ) >= 2:
+            if (
+                p["clock"] == a["clock"]
+                and sum(_same(f, p, a) for f in ("call_type", "committing", "disadvantaged", "decision")) >= 2
+            ):
                 pairs.append((p, a))
                 pdf_only.remove(p)
                 arc_only.remove(a)
@@ -212,10 +216,18 @@ def run(per_season: int = PER_SEASON) -> dict:
         else:
             try:
                 pdf_rows = [
-                    _row(p["period"], p["time"], p["call_type"], p["committing"], p["disadvantaged"], p["decision"], p["comment"])
+                    _row(
+                        p["period"],
+                        p["time"],
+                        p["call_type"],
+                        p["committing"],
+                        p["disadvantaged"],
+                        p["decision"],
+                        p["comment"],
+                    )
                     for p in parse_pdf(path)
                 ]
-            except Exception as e:  # a corrupt or image-only PDF should not stop the audit
+            except Exception as e:  # noqa: BLE001 -- a corrupt or image-only PDF should not stop the audit
                 status = f"unreadable: {type(e).__name__}"
             if status == "ok" and not pdf_rows:
                 status = "no table found (image-only PDF?)"
@@ -225,8 +237,16 @@ def run(per_season: int = PER_SEASON) -> dict:
             for r in g.itertuples()
         ]
         game_id = g["gid"].iloc[0]
-        games.append({"season": season, "file": name, "game_id": game_id, "status": status,
-                      "pdf_rows": len(pdf_rows), "archive_rows": len(arc_rows)})
+        games.append(
+            {
+                "season": season,
+                "file": name,
+                "game_id": game_id,
+                "status": status,
+                "pdf_rows": len(pdf_rows),
+                "archive_rows": len(arc_rows),
+            }
+        )
         if status != "ok":
             continue
         pairs, pdf_only, arc_only = align(pdf_rows, arc_rows)
@@ -236,30 +256,53 @@ def run(per_season: int = PER_SEASON) -> dict:
             pair_rows.append({"season": season, "diffs": diffs, "loose": loose})
             for f in diffs:
                 show = (lambda r: f"{r['period']} {r['time']}") if f == "clock" else (lambda r, f=f: r[f])
-                disagreements.append({
-                    "season": season, "file": name, "game_id": game_id,
-                    "pdf_period": p["period"], "pdf_time": p["time"], "field": f,
-                    "category": categorise(f, p[f], a[f]),
-                    "pdf_value": show(p), "archive_value": show(a),
-                    "url": links[name],
-                })
+                disagreements.append(
+                    {
+                        "season": season,
+                        "file": name,
+                        "game_id": game_id,
+                        "pdf_period": p["period"],
+                        "pdf_time": p["time"],
+                        "field": f,
+                        "category": categorise(f, p[f], a[f]),
+                        "pdf_value": show(p),
+                        "archive_value": show(a),
+                        "url": links[name],
+                    }
+                )
         for side, rows in (("only in PDF", pdf_only), ("only in archive", arc_only)):
             for r in rows:
                 unmatched.append({"season": season, "file": name, "side": side})
-                disagreements.append({
-                    "season": season, "file": name, "game_id": game_id,
-                    "pdf_period": r["period"], "pdf_time": r["time"], "field": "row",
-                    "category": f"row: {side}",
-                    "pdf_value": _describe(r) if side == "only in PDF" else "",
-                    "archive_value": _describe(r) if side == "only in archive" else "",
-                    "url": links[name],
-                })
-    return {"per_season": per_season, "sample": sample, "games": games, "pairs": pair_rows, "unmatched": unmatched,
-            "disagreements": disagreements, "links": links, "archive": archive}
+                disagreements.append(
+                    {
+                        "season": season,
+                        "file": name,
+                        "game_id": game_id,
+                        "pdf_period": r["period"],
+                        "pdf_time": r["time"],
+                        "field": "row",
+                        "category": f"row: {side}",
+                        "pdf_value": _describe(r) if side == "only in PDF" else "",
+                        "archive_value": _describe(r) if side == "only in archive" else "",
+                        "url": links[name],
+                    }
+                )
+    return {
+        "per_season": per_season,
+        "sample": sample,
+        "games": games,
+        "pairs": pair_rows,
+        "unmatched": unmatched,
+        "disagreements": disagreements,
+        "links": links,
+        "archive": archive,
+    }
 
 
 def _describe(r: dict) -> str:
-    return " | ".join(str(r[k] or "") for k in ("period", "time", "call_type", "committing", "disadvantaged", "decision"))
+    return " | ".join(
+        str(r[k] or "") for k in ("period", "time", "call_type", "committing", "disadvantaged", "decision")
+    )
 
 
 # ---------------------------------------------------------------- the report
@@ -274,22 +317,29 @@ def write_report(res: dict) -> None:
     ok = [g for g in games if g["status"] == "ok"]
     n_pairs = len(pairs)
     n_pdf = sum(g["pdf_rows"] for g in ok)
-    n_arc = sum(g["archive_rows"] for g in ok)
     only_pdf = sum(1 for u in res["unmatched"] if u["side"] == "only in PDF")
     only_arc = sum(1 for u in res["unmatched"] if u["side"] == "only in archive")
     perfect = sum(1 for p in pairs if not p["diffs"])
     perfect_loose = sum(1 for p in pairs if not p["loose"])
     field_ok = {f: sum(1 for p in pairs if f not in p["diffs"]) for f in FIELDS}
     field_loose = {f: sum(1 for p in pairs if f not in p["loose"]) for f in FIELDS}
-    games_perfect = sum(
-        1 for g in ok
-        if not any(d["file"] == g["file"] for d in dis)
-    )
+    games_perfect = sum(1 for g in ok if not any(d["file"] == g["file"] for d in dis))
     archive_files = set(res["archive"]["file"])
     links = res["links"]
 
     with DISAGREEMENTS.open("w", newline="", encoding="utf-8") as fh:
-        cols = ["season", "file", "game_id", "pdf_period", "pdf_time", "field", "category", "pdf_value", "archive_value", "url"]
+        cols = [
+            "season",
+            "file",
+            "game_id",
+            "pdf_period",
+            "pdf_time",
+            "field",
+            "category",
+            "pdf_value",
+            "archive_value",
+            "url",
+        ]
         w = csv.DictWriter(fh, fieldnames=cols)
         w.writeheader()
         w.writerows(sorted(dis, key=lambda d: (d["season"], d["file"], d["field"])))
@@ -312,31 +362,50 @@ def write_report(res: dict) -> None:
     failed = [g for g in games if g["status"] != "ok"]
     L = []
     L.append("# Archive audit: the atlhawksfanatic/L2M archive vs the league's original PDFs\n")
-    L.append(f"_Generated by `uv run python -m pipeline.audit_archive` on {date.today().isoformat()}. "
-             f"Every disagreement is in [`archive_audit_disagreements.csv`](archive_audit_disagreements.csv)._\n")
+    L.append(
+        f"_Generated by `uv run python -m pipeline.audit_archive` on {date.today().isoformat()}. "
+        f"Every disagreement is in [`archive_audit_disagreements.csv`](archive_audit_disagreements.csv)._\n"
+    )
     L.append("## Headline\n")
     L.append(
         f"For **{len(ok)} games** sampled across the PDF-era seasons (March 2015 to early 2019-20), our own "
         f"parser read the league's original PDF and we compared it row by row with the archive.\n"
     )
-    L.append(f"* **{_pct(perfect_loose, n_pairs)}** of matched plays agree on all five fields "
-             f"(clock, call type, committing player, disadvantaged player, decision) once differences of "
-             f"form are ignored ({perfect_loose:,} of {n_pairs:,}); **{_pct(perfect, n_pairs)}** agree character for character.")
-    L.append(f"* **{_pct(n_pairs, n_pdf)}** of the plays in the PDFs were found in the archive "
-             f"({only_pdf} only in the PDF, {only_arc} only in the archive).")
-    L.append(f"* **{games_perfect} of {len(ok)} games** ({_pct(games_perfect, len(ok))}) match with no disagreement at all.\n")
-    L.append("_Exact_ means character for character (after collapsing spaces). _Same meaning_ also accepts "
-             "differences of form only: name suffixes, accents and punctuation (the same normalisation "
-             "`pipeline/names.py` applies before any analysis), case, and the `*` the 2015 PDFs add to some grades.\n")
+    L.append(
+        f"* **{_pct(perfect_loose, n_pairs)}** of matched plays agree on all five fields "
+        f"(clock, call type, committing player, disadvantaged player, decision) once differences of "
+        f"form are ignored ({perfect_loose:,} of {n_pairs:,}); **{_pct(perfect, n_pairs)}** agree character for character."
+    )
+    L.append(
+        f"* **{_pct(n_pairs, n_pdf)}** of the plays in the PDFs were found in the archive "
+        f"({only_pdf} only in the PDF, {only_arc} only in the archive)."
+    )
+    L.append(
+        f"* **{games_perfect} of {len(ok)} games** ({_pct(games_perfect, len(ok))}) match with no disagreement at all.\n"
+    )
+    L.append(
+        "_Exact_ means character for character (after collapsing spaces). _Same meaning_ also accepts "
+        "differences of form only: name suffixes, accents and punctuation (the same normalisation "
+        "`pipeline/names.py` applies before any analysis), case, and the `*` the 2015 PDFs add to some grades.\n"
+    )
     L.append("| field | exact | rate | same meaning | rate |\n|---|---:|---:|---:|---:|")
-    names = {"clock": "clock (period + time)", "call_type": "call type", "committing": "committing player",
-             "disadvantaged": "disadvantaged player", "decision": "decision (CC/CNC/IC/INC)"}
+    names = {
+        "clock": "clock (period + time)",
+        "call_type": "call type",
+        "committing": "committing player",
+        "disadvantaged": "disadvantaged player",
+        "decision": "decision (CC/CNC/IC/INC)",
+    }
     for f in FIELDS:
-        L.append(f"| {names[f]} | {field_ok[f]:,} / {n_pairs:,} | {_pct(field_ok[f], n_pairs)} "
-                 f"| {field_loose[f]:,} / {n_pairs:,} | {_pct(field_loose[f], n_pairs)} |")
+        L.append(
+            f"| {names[f]} | {field_ok[f]:,} / {n_pairs:,} | {_pct(field_ok[f], n_pairs)} "
+            f"| {field_loose[f]:,} / {n_pairs:,} | {_pct(field_loose[f], n_pairs)} |"
+        )
     L.append("")
     L.append("By season (share of matched plays that agree on every field; rows that could not be paired):\n")
-    L.append("| season | games | matched plays | exact | same meaning | unpaired rows |\n|---|---:|---:|---:|---:|---:|")
+    L.append(
+        "| season | games | matched plays | exact | same meaning | unpaired rows |\n|---|---:|---:|---:|---:|---:|"
+    )
     n_games = Counter(g["season"] for g in ok)
     for s in sorted(by_season):
         m, good, loose, un = by_season[s]
@@ -351,8 +420,10 @@ def write_report(res: dict) -> None:
     L.append("### Examples\n")
     for c, _ in cats.most_common():
         for d in examples[c]:
-            L.append(f"* **{c}**: `{d['file']}` at {d['pdf_period'] or ''} {d['pdf_time'] or ''}: "
-                     f"PDF `{d['pdf_value'] or '(blank)'}`, archive `{d['archive_value'] or '(blank)'}`")
+            L.append(
+                f"* **{c}**: `{d['file']}` at {d['pdf_period'] or ''} {d['pdf_time'] or ''}: "
+                f"PDF `{d['pdf_value'] or '(blank)'}`, archive `{d['archive_value'] or '(blank)'}`"
+            )
     L.append("")
 
     L.append("## How the check works\n")
@@ -360,21 +431,26 @@ def write_report(res: dict) -> None:
         f"1. **Where the PDFs come from.** Links are read from the league's own archive page "
         f"({ARCHIVE_PAGE}), which lists {len(links):,} L2M PDFs. "
         f"{len(archive_files & links.keys()):,} of the archive's {len(archive_files):,} PDF file names are linked there. "
-        f"Downloads go through `pipeline/http.py` (one at a time, {NBA_PDF_DELAY_S} s apart, cached in `data/raw/l2m_pdf/`).")
+        f"Downloads go through `pipeline/http.py` (one at a time, {NBA_PDF_DELAY_S} s apart, cached in `data/raw/l2m_pdf/`)."
+    )
     L.append(
         f"2. **Sample.** Up to {res['per_season']} games per season, drawn at random with a fixed seed ({SEED}) "
-        f"from the files that appear both in the archive and on the league's page: {len(games)} games.")
+        f"from the files that appear both in the archive and on the league's page: {len(games)} games."
+    )
     L.append(
         "3. **Our parser** (`pipeline/parse_pdf.py`) reads each character's position on the page, finds the "
-        "table header, and assigns text to columns by position. It never looks at the archive.")
+        "table header, and assigns text to columns by position. It never looks at the archive."
+    )
     L.append(
         "4. **Pairing rows.** Within a game, rows are aligned on (period, clock) in report order. Where "
         "clocks disagree, rows that agree on at least two of call type, players and decision are still paired, "
-        "so a wrong clock counts as a clock mismatch rather than a missing play.")
+        "so a wrong clock counts as a clock mismatch rather than a missing play."
+    )
     L.append(
         "5. **Comparing.** Text is compared exactly after collapsing whitespace (so `Glenn Robinson III` vs "
         "`Glenn Robinson` counts as a disagreement, then is labelled as a suffix difference). Clocks are "
-        "compared as seconds, so `01:46` and `01:46.0` agree.\n")
+        "compared as seconds, so `01:46` and `01:46.0` agree.\n"
+    )
     if failed:
         L.append("Games that could not be checked:\n")
         for g in failed:
@@ -387,29 +463,22 @@ def write_report(res: dict) -> None:
 
 
 MEANING = {
-    "player: suffix, accent or punctuation (Jr., III, J.R.)":
-        "Same player once `names.py` normalises the name; harmless for the analysis.",
-    "player: accented letter garbled in archive":
-        "The archive has `?` where the PDF has an accent; `names.resolve_garbled` already repairs these.",
-    "player: same surname, different first name (Ishmael / Ish)":
-        "The PDF uses one form of the first name, the archive another (often the archive's is the common form).",
-    "player: different person":
-        "The two sources name different players. Worth reading one by one.",
+    "player: suffix, accent or punctuation (Jr., III, J.R.)": "Same player once `names.py` normalises the name; harmless for the analysis.",
+    "player: accented letter garbled in archive": "The archive has `?` where the PDF has an accent; `names.resolve_garbled` already repairs these.",
+    "player: same surname, different first name (Ishmael / Ish)": "The PDF uses one form of the first name, the archive another (often the archive's is the common form).",
+    "player: different person": "The two sources name different players. Worth reading one by one.",
     "player: partly the same name": "Names share a word but are not the same; usually a typo.",
     "player: in PDF, blank in archive": "The archive dropped a name the PDF has.",
     "player: capitalisation only": "e.g. `Demar DeRozan` in the PDF, `DeMar DeRozan` in the archive.",
-    "decision: in PDF, blank in archive":
-        "The PDF grades the play but the archive leaves the grade empty (mostly instant-replay rows).",
+    "decision: in PDF, blank in archive": "The PDF grades the play but the archive leaves the grade empty (mostly instant-replay rows).",
     "player: blank in PDF, filled in archive": "The archive has a name the PDF column is empty for.",
     "clock: different time": "Same play, different clock.",
     "clock: different period": "Same play, different period (e.g. Q4 vs Q5).",
     "call type: spacing only": "Same call type, different spacing.",
     "call type: same family, different detail": "e.g. `Foul: Personal` vs `Foul: Shooting`.",
-    "call type: different family":
-        "Mostly the PDF's bare `Other` (or `Other: Jump Ball`, `Shot Clock`), which the archive files as `Violation: ...`.",
+    "call type: different family": "Mostly the PDF's bare `Other` (or `Other: Jump Ball`, `Shot Clock`), which the archive files as `Violation: ...`.",
     "decision: different value": "The grade differs. This is the field the analysis depends on most.",
-    "decision: '*' (indirect play) marker not kept":
-        "2015 PDFs write `CNC*` for plays only indirectly related to the outcome; the archive keeps `CNC`. Same grade.",
+    "decision: '*' (indirect play) marker not kept": "2015 PDFs write `CNC*` for plays only indirectly related to the outcome; the archive keeps `CNC`. Same grade.",
     "row: only in PDF": "A play our parser found that has no partner in the archive.",
     "row: only in archive": "An archive row with no partner in the PDF.",
 }

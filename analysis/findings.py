@@ -73,7 +73,13 @@ def shrink(df: pd.DataFrame, k: str, n: str) -> pd.DataFrame:
 
 def logit_or(df: pd.DataFrame, formula: str, term: str) -> dict:
     """Odds ratio for one term of a logistic regression, with a 95% CI."""
-    df = df.dropna().astype({c: "float64" for c in df.columns if df[c].dtype.kind in "biu" or str(df[c].dtype) in ("Int32", "Int64", "boolean")})
+    df = df.dropna().astype(
+        {
+            c: "float64"
+            for c in df.columns
+            if df[c].dtype.kind in "biu" or str(df[c].dtype) in ("Int32", "Int64", "boolean")
+        }
+    )
     m = smf.logit(formula, data=df).fit(disp=0, maxiter=200)
     b, se = m.params[term], m.bse[term]
     return {
@@ -220,9 +226,7 @@ def home_bias(con):
            from plays p join games g using (game_id)
            where is_error and benefit_side is not null group by all order by all"""
     ).df()
-    robustness = [
-        rate_row(r.k, r.n, playoff=bool(r.playoff), home_won=bool(r.home_won)) for r in strata.itertuples()
-    ]
+    robustness = [rate_row(r.k, r.n, playoff=bool(r.playoff), home_won=bool(r.home_won)) for r in strata.itertuples()]
     return {
         "robustness_by_result": robustness,
         "errors_with_side": n,
@@ -232,8 +236,11 @@ def home_bias(con):
         # smallest home share we could have told apart from 50% (80% power)
         "detectable_share": 0.5 + 2.8 * math.sqrt(0.25 / n),
         "regular_season": rate_row(rs_k, len(rs)),
-        "playoffs": {**rate_row(po_k, len(po)), "p_value": stats.binomtest(po_k, len(po), 0.5).pvalue,
-                     "p_value_vs_regular": 2 * stats.norm.sf(abs(z_diff))},
+        "playoffs": {
+            **rate_row(po_k, len(po)),
+            "p_value": stats.binomtest(po_k, len(po), 0.5).pvalue,
+            "p_value_vs_regular": 2 * stats.norm.sf(abs(z_diff)),
+        },
         "by_season": seasons,
         "model_missed_foul_home": model,
     }
@@ -263,7 +270,7 @@ def star_effect(con):
         miss rate inside each type. Smaller types fold into 'Other'."""
         g = df.assign(lane=df.subtype.where(df.subtype.isin(top), "Other"))
         out = []
-        for lane in top + ["Other"]:
+        for lane in [*top, "Other"]:
             row = {"lane": lane}
             for flag, key in ((1, "star"), (0, "rest")):
                 x = g[(g.lane == lane) & (g[col] == flag)]
@@ -345,9 +352,13 @@ def referees(con):
     # each ref's most-blown kinds of call, for the card under their name
     def kind(fam, sub):
         sub = sub if isinstance(sub, str) and sub else "Other"
-        special = {"Defense 3 Second": "defensive 3 seconds", "Away from Play": "away-from-play fouls",
-                   "Out-of-Bounds": "out-of-bounds calls", "Traveling": "traveling",
-                   "Loose Ball": "loose-ball fouls"}
+        special = {
+            "Defense 3 Second": "defensive 3 seconds",
+            "Away from Play": "away-from-play fouls",
+            "Out-of-Bounds": "out-of-bounds calls",
+            "Traveling": "traveling",
+            "Loose Ball": "loose-ball fouls",
+        }
         if sub in special:
             return special[sub]
         if fam == "Foul":
@@ -355,15 +366,18 @@ def referees(con):
         if fam == "Violation":
             return f"{sub.lower()} violations"
         return sub.lower() + ("s" if sub.endswith("Violation") else "")
+
     errs = con.execute(
         """select o.official, p.call_family fam, p.call_subtype sub, count(*) k
            from plays p join (select distinct game_id, official from officials) o using (game_id)
            where p.is_error group by all"""
     ).df()
-    errs["kind"] = [kind(f, s_) for f, s_ in zip(errs.fam, errs["sub"])]
+    errs["kind"] = [kind(f, s_) for f, s_ in zip(errs.fam, errs["sub"], strict=True)]
     errs = errs.groupby(["official", "kind"], as_index=False).k.sum()
-    top_kinds = {o: [[r.kind, int(r.k)] for r in g.sort_values(["k", "kind"], ascending=[False, True]).head(3).itertuples()]
-                 for o, g in errs.groupby("official")}
+    top_kinds = {
+        o: [[r.kind, int(r.k)] for r in g.sort_values(["k", "kind"], ascending=[False, True]).head(3).itertuples()]
+        for o, g in errs.groupby("official")
+    }
 
     hb = shrink(df.rename(columns={"home_k": "hk", "side_n": "hn"}), "hk", "hn")
     league_home = df.home_k.sum() / df.side_n.sum()
@@ -416,34 +430,47 @@ def teams(con):
            select team, season, sum(fav) for_, sum(ag) against, count(distinct game_id) games
            from e group by all order by season, team"""
     ).df()
-    g = (
-        con.execute(
-            """select team, season, count(*) report_games from (
+    g = con.execute(
+        """select team, season, count(*) report_games from (
                  select home team, season, game_id from games where not playoff
                  union all select away, season, game_id from games where not playoff)
                group by all"""
-        )
-        .df()
-    )
+    ).df()
     df = df.drop(columns="games").merge(g, on=["team", "season"], how="right").fillna(0)
     df = df.sort_values(["season", "team"]).reset_index(drop=True)
     df["net"] = df.for_ - df.against
     seasons = [
-        {"team": r.team, "season": int(r.season), "for": int(r.for_), "against": int(r.against),
-         "net": int(r.net), "games": int(r.report_games)}
+        {
+            "team": r.team,
+            "season": int(r.season),
+            "for": int(r.for_),
+            "against": int(r.against),
+            "net": int(r.net),
+            "games": int(r.report_games),
+        }
         for r in df.itertuples()
     ]
     tot = df.groupby("team")[["for_", "against", "net", "report_games"]].sum().reset_index()
     total = [
-        {"team": r.team, "for": int(r.for_), "against": int(r.against), "net": int(r.net),
-         "games": int(r.report_games), "net_per_100": 100 * r.net / r.report_games,
-         # if every error were a coin flip, net would be ~N(0, sqrt(errors))
-         "z": r.net / math.sqrt(r.for_ + r.against)}
+        {
+            "team": r.team,
+            "for": int(r.for_),
+            "against": int(r.against),
+            "net": int(r.net),
+            "games": int(r.report_games),
+            "net_per_100": 100 * r.net / r.report_games,
+            # if every error were a coin flip, net would be ~N(0, sqrt(errors))
+            "z": r.net / math.sqrt(r.for_ + r.against),
+        }
         for r in tot.sort_values(["net", "team"], ascending=[False, True]).itertuples()
     ]
     beyond2 = sum(abs(t["z"]) > 2 for t in total)
-    return {"total": total, "by_season": seasons, "beyond_2sd": beyond2,
-            "expected_beyond_2sd_by_chance": round(len(total) * 0.0455, 1)}
+    return {
+        "total": total,
+        "by_season": seasons,
+        "beyond_2sd": beyond2,
+        "expected_beyond_2sd_by_chance": round(len(total) * 0.0455, 1),
+    }
 
 
 def players(con):
@@ -483,7 +510,10 @@ def player_lookup(con):
     return {
         "fields": ["season", "committed", "committed_missed", "fouled", "fouled_missed", "star"],
         "players": [
-            {"name": name, "seasons": [[int(r.season), r.n_c, r.k_c, r.n_d, r.k_d, int(r.star)] for r in g.itertuples()]}
+            {
+                "name": name,
+                "seasons": [[int(r.season), r.n_c, r.k_c, r.n_d, r.k_d, int(r.star)] for r in g.itertuples()],
+            }
             for name, g in m.groupby("player", sort=True)
         ],
     }
@@ -539,11 +569,16 @@ def report_sheets(con):
                order by clock_s desc""",
             [g.game_id],
         ).df()
-        out.append({
-            "game_date": str(g.game_date)[:10], "away": g.away, "home": g.home,
-            "away_score": int(g.away_score), "home_score": int(g.home_score),
-            "rows": json.loads(rows.to_json(orient="records")),
-        })
+        out.append(
+            {
+                "game_date": str(g.game_date)[:10],
+                "away": g.away,
+                "home": g.home,
+                "away_score": int(g.away_score),
+                "home_score": int(g.home_score),
+                "rows": json.loads(rows.to_json(orient="records")),
+            }
+        )
     return out
 
 
@@ -552,7 +587,7 @@ def latest_run(dates: list[str], days: int) -> list[str]:
     Falls back to the last `days` dates if there is no such run yet (early in a season)."""
     have = sorted(set(dates))
     for i in range(len(have) - days, -1, -1):
-        run = have[i:i + days]
+        run = have[i : i + days]
         if (date.fromisoformat(run[-1]) - date.fromisoformat(run[0])).days == days - 1:
             return run
     return have[-days:]
@@ -562,9 +597,16 @@ def recent_days(con, days: int = 7):
     """The latest full week: the most recent 7 days in a row that all have graded reports,
     each with its games and their errors. Moves forward as the pipeline runs. Feeds the
     homepage forecast."""
-    dates = latest_run([r[0] for r in con.execute(
-        """select distinct game_date from games g
-           where exists (select 1 from plays p where p.game_id = g.game_id and p.is_graded)""").fetchall()], days)
+    dates = latest_run(
+        [
+            r[0]
+            for r in con.execute(
+                """select distinct game_date from games g
+           where exists (select 1 from plays p where p.game_id = g.game_id and p.is_graded)"""
+            ).fetchall()
+        ],
+        days,
+    )
     out = []
     for dte in dates:
         games = con.execute(
@@ -572,17 +614,27 @@ def recent_days(con, days: int = 7):
                       count(*) filter (where p.is_graded) graded,
                       count(*) filter (where p.is_error) errors
                from games g join plays p using (game_id)
-               where g.game_date = ? group by all order by errors desc, g.home""", [dte]).df()
+               where g.game_date = ? group by all order by errors desc, g.home""",
+            [dte],
+        ).df()
         rows = []
         for gm in games.itertuples():
             errs = con.execute(
                 """select period, clock_s, call_type, decision, committing from plays
-                   where game_id = ? and is_error order by period desc, clock_s desc""", [gm.game_id]).df()
-            rows.append({
-                "away": gm.away, "home": gm.home, "away_score": int(gm.away_score), "home_score": int(gm.home_score),
-                "graded": int(gm.graded), "errors": int(gm.errors),
-                "calls": json.loads(errs.to_json(orient="records")),
-            })
+                   where game_id = ? and is_error order by period desc, clock_s desc""",
+                [gm.game_id],
+            ).df()
+            rows.append(
+                {
+                    "away": gm.away,
+                    "home": gm.home,
+                    "away_score": int(gm.away_score),
+                    "home_score": int(gm.home_score),
+                    "graded": int(gm.graded),
+                    "errors": int(gm.errors),
+                    "calls": json.loads(errs.to_json(orient="records")),
+                }
+            )
         out.append({"date": dte, "games": rows})
     return out
 
@@ -629,15 +681,38 @@ def library(con):
 
     return {
         "refs": refs,
-        "players": [[p, int(n)] for p, n in zip(players.player, players.graded)],
+        "players": [[p, int(n)] for p, n in zip(players.player, players.graded, strict=True)],
         "types": types,
-        "games": [[r.game_id, r.game_date, r.home, r.away, int(r.home_score), int(r.away_score), int(r.playoff), int(r.graded),
-                   crew_of.get(r.game_id, [])] for r in games.itertuples()],
-        "calls": [[game_at[r.game_id], int(r.period[1:]), round(float(r.clock_s), 1), type_at[r.call_type], int(r.decision == "INC"),
-                   idx(player_at, r.committing), idx(player_at, r.disadvantaged),
-                   r.committing_team if isinstance(r.committing_team, str) else None,
-                   r.disadvantaged_team if isinstance(r.disadvantaged_team, str) else None,
-                   r.benefit_team, r.comment] for r in calls.itertuples()],
+        "games": [
+            [
+                r.game_id,
+                r.game_date,
+                r.home,
+                r.away,
+                int(r.home_score),
+                int(r.away_score),
+                int(r.playoff),
+                int(r.graded),
+                crew_of.get(r.game_id, []),
+            ]
+            for r in games.itertuples()
+        ],
+        "calls": [
+            [
+                game_at[r.game_id],
+                int(r.period[1:]),
+                round(float(r.clock_s), 1),
+                type_at[r.call_type],
+                int(r.decision == "INC"),
+                idx(player_at, r.committing),
+                idx(player_at, r.disadvantaged),
+                r.committing_team if isinstance(r.committing_team, str) else None,
+                r.disadvantaged_team if isinstance(r.disadvantaged_team, str) else None,
+                r.benefit_team,
+                r.comment,
+            ]
+            for r in calls.itertuples()
+        ],
     }
 
 
@@ -681,7 +756,11 @@ def main():
     for name, fn in SECTIONS.items():
         data = _clean(fn(con))
         # the lookup is big and only read by the site: write it compact
-        dump = json.dumps(data, separators=(",", ":")) if name in ("player_lookup", "library") else json.dumps(data, indent=1)
+        dump = (
+            json.dumps(data, separators=(",", ":"))
+            if name in ("player_lookup", "library")
+            else json.dumps(data, indent=1)
+        )
         (SITE_DATA / f"{name}.json").write_text(dump, encoding="utf-8")
         print(f"wrote {name}.json")
     con.close()

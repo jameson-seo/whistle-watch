@@ -1,17 +1,14 @@
-import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { CHANNELS, EXTRAS, ORDER, chOf, pad } from "../channels";
 import "./broadcast.css";
-import { useChannel } from "./ChannelChange";
+import { GlitchCtx, useChannel, useInView, useRoll } from "./hooks";
 
 /** An inner channel: one segment of the Channel 7 show. The top is the segment itself (a
  *  headline that states the finding and an interactive graphic, one screen tall); below it
  *  the page scrolls into the written report: numbers, what they mean, a second graphic and
  *  how it was checked. Segments call useGlitch() to flash a tape glitch when they change
  *  what's on screen. */
-
-const GlitchCtx = createContext<() => void>(() => {});
-export const useGlitch = () => useContext(GlitchCtx);
 
 export function Broadcast({ title, kicker, dek, report, head = true, className = "", children }: {
   /** The headline: the finding, in a few words. Optional: some segments let the graphic speak. */
@@ -102,20 +99,6 @@ function NextUp({ at }: { at: number }) {
 
 /* ------------------------------------------------------------------ report pieces */
 
-/** True once the element has scrolled into view (and stays true). */
-export function useInView<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.15 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return [ref, seen] as const;
-}
-
 /** A block that slides up into place the first time it scrolls into view. */
 export function Reveal({ className = "", children, as = "div" }: { className?: string; children: ReactNode; as?: "div" | "section" }) {
   const [ref, seen] = useInView<HTMLDivElement>();
@@ -201,44 +184,3 @@ export function Bars({ rows, max, format, unit, title }: {
   );
 }
 
-/* ------------------------------------------------------------------ hooks */
-
-/** A number that rolls from where it was to where it's going, like a station graphic.
- *  Reduced motion: it just shows the value. */
-export function useRoll(target: number, ms = 900) {
-  const [v, setV] = useState(target);
-  const from = useRef(target);
-  const first = useRef(true);
-  useEffect(() => {
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const start = first.current ? 0 : from.current;
-    first.current = false;
-    if (calm) { setV(target); from.current = target; return; }
-    const t0 = performance.now();
-    let raf = 0;
-    const tick = (t: number) => {
-      const k = Math.min(1, (t - t0) / ms);
-      const e = 1 - Math.pow(1 - k, 3);
-      const x = start + (target - start) * e;
-      setV(x);
-      from.current = x;
-      if (k < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [target, ms]);
-  return v;
-}
-
-/** The pixel size of a box, so SVG graphics draw at real size instead of stretching. */
-export function useSize<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  const [size, setSize] = useState({ w: 0, h: 0 });
-  useLayoutEffect(() => {
-    if (!ref.current) return;
-    const ro = new ResizeObserver(([e]) => setSize({ w: Math.round(e.contentRect.width), h: Math.round(e.contentRect.height) }));
-    ro.observe(ref.current);
-    return () => ro.disconnect();
-  }, []);
-  return [ref, size] as const;
-}

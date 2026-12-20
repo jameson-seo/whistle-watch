@@ -1,8 +1,9 @@
 import { useMemo, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
-import { Broadcast, Story, useGlitch, useInView, useRoll, useSize } from "../components/Broadcast";
-import { useD } from "../components/Shell";
+import { Broadcast, Story } from "../components/Broadcast";
+
 import { num, pct, seasonLabel, type AllData, type SeasonRow } from "../data";
 import "./accuracy.css";
+import { useD, useGlitch, useInView, useRoll, useSize } from "../components/hooks";
 
 /** CH 01, Market watch: the share of late-game calls graded wrong, traded like a stock.
  *  Each game day's "price" is the share wrong over the trailing 30 game days. Range tabs
@@ -338,11 +339,23 @@ function Report({ d }: { d: AllData }) {
   const last = done[done.length - 1];
   const low = done.reduce((a, b) => (b.rate < a.rate ? b : a));
   const third = done[Math.min(3, done.length - 1)];
+  // every claim below is checked against the data, so the wording holds as seasons are added
+  const fast = first.rate - third.rate >= 0.5 * (first.rate - low.rate);
+  const mid = done.slice(done.indexOf(third) + 1, done.indexOf(low));
+  const band = mid.length >= 2 ? [Math.min(...mid.map((r) => r.rate)), Math.max(...mid.map((r) => r.rate))] : null;
+  const shown = Number(last.errors_per_game.toFixed(1)); // the title agrees with the figure printed below
   return (
-    <Story kicker="The trend" title="Fewer than one blown call a game"
+    <Story kicker="The trend" title={shown < 1 ? "Fewer than one blown call a game" : shown === 1 ? "About one blown call a game" : `${shown.toFixed(1)} blown calls a game`}
       figure={<Whistles rows={done} />}>
       <p>After every close game the league publishes a Last Two Minute report: each notable call in the final two minutes, graded right or wrong by its own officiating office.</p>
-      <p>In {seasonLabel(first.season)} refs got <b>{pct(first.rate)}</b> of those calls wrong. Most of the improvement came fast: by {seasonLabel(third.season)} it was {pct(third.rate)}. It then sat between about 6% and 8% for years before dropping again, to an all-time low of <b>{pct(low.rate)}</b> in {seasonLabel(low.season)}.</p>
+      <p>
+        In {seasonLabel(first.season)} refs got <b>{pct(first.rate)}</b> of those calls wrong. {fast ? "Most of the improvement came fast" : "The improvement came slowly"}: by {seasonLabel(third.season)} it was {pct(third.rate)}.{" "}
+        {low === third || done.indexOf(low) < done.indexOf(third)
+          ? <>That is still the low.</>
+          : band
+            ? <>It then sat between {pct(band[0], 0)} and {pct(band[1], 0)} for {mid.length} seasons before dropping again, to an all-time low of <b>{pct(low.rate)}</b> in {seasonLabel(low.season)}.</>
+            : <>The all-time low came in {seasonLabel(low.season)}: <b>{pct(low.rate)}</b>.</>}
+      </p>
       <p>Counted per game, a close game went from {first.errors_per_game.toFixed(1)} blown calls to {last.errors_per_game.toFixed(1)}.</p>
     </Story>
   );

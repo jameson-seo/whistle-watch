@@ -1,9 +1,10 @@
 import { useState, type CSSProperties } from "react";
-import { Broadcast, Reveal, useGlitch, useInView, useRoll } from "../components/Broadcast";
-import { useD } from "../components/Shell";
-import { seasonLabel, type AllData, type TeamTotal } from "../data";
+import { Broadcast, Reveal } from "../components/Broadcast";
+
+import { luckPairs, seasonLabel, type AllData, type TeamTotal } from "../data";
 import { TEAM_COLORS } from "../teamColors";
 import "./teams.css";
+import { useD, useGlitch, useInView, useRoll } from "../components/hooks";
 
 const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : "0");
 const EAST = new Set(["ATL", "BKN", "BOS", "CHA", "CHI", "CLE", "DET", "IND", "MIA", "MIL", "NYK", "ORL", "PHI", "TOR", "WAS"]);
@@ -125,17 +126,7 @@ function Bug({ r, rank, seasons, season }: {
 
 /** One focused section: each season's luckiest team, and what happened to it next year. */
 function Streaks({ d }: { d: AllData }) {
-  const t = d.teams;
-  const last = Math.max(...t.by_season.map((r) => r.season));
-  const net = new Map(t.by_season.map((r) => [`${r.team}${r.season}`, r.net]));
-  const seasons = [...new Set(t.by_season.map((r) => r.season))].filter((s) => s < last).sort((a, b) => a - b);
-  const pairs = seasons.map((s) => {
-    const top = t.by_season.filter((r) => r.season === s).reduce((a, b) => (b.net > a.net ? b : a));
-    return { season: s, team: top.team, now: top.net, next: net.get(`${top.team}${s + 1}`) ?? 0 };
-  });
-  const kept = pairs.filter((p) => p.next >= p.now).length;
-  const avgNow = pairs.reduce((a, p) => a + p.now, 0) / pairs.length;
-  const avgNext = pairs.reduce((a, p) => a + p.next, 0) / pairs.length;
+  const { pairs, kept, avgNow, avgNext } = luckPairs(d.teams);
   const [ref, seen] = useInView<HTMLDivElement>();
   return (
     <Reveal as="section" className="ds-streak">

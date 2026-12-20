@@ -43,7 +43,7 @@ def test_split_call():
 def test_name_normalisation():
     assert norm_name("Nikola Jokić") == norm_name("Nikola Jokic")
     assert norm_name("Jaren Jackson Jr.") == "jaren jackson"
-    assert norm_name("Ömer Aşık") == "omer asik"
+    assert norm_name("Ömer Aşık") == "omer asik"  # noqa: RUF001 -- a real Turkish name
     assert resolve_garbled(norm_name("Jakob P?ltl"), {"jakob poltl", "jakob smith"}) == "jakob poltl"
 
 
@@ -94,7 +94,9 @@ def test_player_match_rate(con):
 
 def test_crews_have_two_to_four_refs(con):
     # 3 is normal; 2 happens when a ref leaves injured; 4 = playoff alternate listed.
-    odd = one(con, "select count(*) from (select game_id from officials group by 1 having count(*) not between 2 and 4)")
+    odd = one(
+        con, "select count(*) from (select game_id from officials group by 1 having count(*) not between 2 and 4)"
+    )
     assert odd == 0
 
 

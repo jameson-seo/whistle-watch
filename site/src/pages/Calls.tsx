@@ -1,11 +1,12 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { Broadcast, useGlitch, useInView } from "../components/Broadcast";
-import { useD } from "../components/Shell";
+import { Broadcast } from "../components/Broadcast";
+
 import { num, pct, type AllData, type CallTypeRow } from "../data";
 import "./calls.css";
+import { useD, useGlitch, useInView } from "../components/hooks";
 
 /** "Shooting foul", "Traveling", "Lane violation": what a call type is called out loud. */
-export const callName = (r: { family: string; subtype: string }) =>
+const callName = (r: { family: string; subtype: string }) =>
   r.family === "Foul" ? `${r.subtype} foul` : r.family === "Violation" ? `${r.subtype} violation` : r.subtype;
 
 type Mode = "rate" | "count";

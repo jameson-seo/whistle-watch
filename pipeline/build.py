@@ -244,7 +244,7 @@ def build():
     for col in ("committing", "disadvantaged"):
         keys = plays[col].map(norm_name)
         plays[f"{col}_key"] = [
-            resolve_garbled(k, names_by_season.get(s, set())) for k, s in zip(keys, season_of)
+            resolve_garbled(k, names_by_season.get(s, set())) for k, s in zip(keys, season_of, strict=True)
         ]
 
     con = duckdb.connect(str(WAREHOUSE))

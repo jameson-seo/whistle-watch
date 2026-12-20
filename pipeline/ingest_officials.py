@@ -31,7 +31,7 @@ def main():
     con.close()
     print(f"{len(todo)} games need a referee crew", flush=True)
     missing = 0
-    for i, (gid, date, home) in enumerate(todo, 1):
+    for i, (_gid, date, home) in enumerate(todo, 1):
         if not box_score_officials(date, home):
             missing += 1
         if i % 50 == 0:

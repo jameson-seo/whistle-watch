@@ -24,7 +24,8 @@ ALIASES = {
 def norm_name(name: str | None) -> str | None:
     if not isinstance(name, str) or not name or name == "NA":
         return None
-    name = name.replace("ı", "i").replace("?", "_").replace("\ufffd", "_")  # dotless i; '?' = garbled accent in the archive
+    # the dotless i (Turkish names) is meant; '?' and U+FFFD are garbled accents in the archive
+    name = name.replace("ı", "i").replace("?", "_").replace("\ufffd", "_")  # noqa: RUF001
     s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
     s = s.replace(".", "").replace("'", "").replace("-", " ")
     s = _SUFFIX.sub("", s)

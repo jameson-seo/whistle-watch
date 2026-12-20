@@ -1,9 +1,10 @@
 import { PlayerLookup } from "../components/PlayerLookup";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Broadcast, useGlitch, useRoll, useSize } from "../components/Broadcast";
-import { useD } from "../components/Shell";
+import { Broadcast } from "../components/Broadcast";
+
 import { num, seasonLabel, type Ref } from "../data";
 import "./refs.css";
+import { useD, useGlitch, useRoll, useSize } from "../components/hooks";
 
 const LO = 0.9, HI = 1.1;
 const BALLS = 15;

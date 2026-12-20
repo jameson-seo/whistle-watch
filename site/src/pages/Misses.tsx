@@ -1,9 +1,10 @@
 import { useEffect, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
-import { Broadcast, Reveal, useGlitch, useInView, useSize } from "../components/Broadcast";
-import { useD } from "../components/Shell";
+import { Broadcast, Reveal } from "../components/Broadcast";
+
 import { type AllData, type Miss } from "../data";
 import { TEAM_COLORS } from "../teamColors";
 import "./misses.css";
+import { useD, useGlitch, useInView, useSize } from "../components/hooks";
 
 const clock = (s: number) => (s >= 60 ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : `0:${s.toFixed(1).padStart(4, "0")}`);
 const md = (iso: string) => { const [y, m, d] = iso.split("-"); return `${+m}/${+d}/${y.slice(2)}`; };
@@ -47,7 +48,6 @@ export function Misses() {
     if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1); }
   };
   const pickKind = (k: Kind) => { if (k !== kind) { setKind(k); setAt(0); glitch(); } };
-
 
   const first = d.worst_misses[d.worst_misses.length - 1]?.game_date;
 
@@ -121,12 +121,15 @@ const chip = (t: string): CSSProperties | undefined => {
 function Clip({ m, quick }: { m: Miss; quick?: boolean }) {
   const [away, home] = m.matchup.split(" @ ");
   const [n, setN] = useState(0);
+  const [calm] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const whole = quick || calm; // no typing: the caption is shown in full
   useEffect(() => {
-    if (quick || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setN(m.comment.length); return; }
+    if (whole) return;
     let i = 0;
     const id = window.setInterval(() => { i += 2; setN(Math.min(i, m.comment.length)); if (i >= m.comment.length) clearInterval(id); }, 28);
     return () => clearInterval(id);
-  }, [m.comment]);
+  }, [m.comment, whole]);
+  const typed = whole ? m.comment.length : n;
   const [fam, sub] = m.call_type.includes(": ") ? m.call_type.split(": ") : ["", m.call_type];
   const helped = m.benefit_side === "home" ? home : m.benefit_side === "away" ? away : null;
   return (
@@ -147,7 +150,7 @@ function Clip({ m, quick }: { m: Miss; quick?: boolean }) {
         </p>
       </div>
       <p className="tp-cc" aria-label={m.comment}>
-        <span aria-hidden>{m.comment.slice(0, n)}{n < m.comment.length && <i>▌</i>}</span>
+        <span aria-hidden>{m.comment.slice(0, typed)}{typed < m.comment.length && <i>▌</i>}</span>
       </p>
     </div>
   );
@@ -167,16 +170,15 @@ function Countdown({ d, onPick }: { d: AllData; onPick: (i: number) => void }) {
   // the clock runs down when it comes into view, holds at the buzzer, then resets and
   // runs again, so the section keeps moving
   const [run, setRun] = useState(0);
+  const [calm] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   useEffect(() => {
-    if (!seen) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setT(0); return; }
+    if (!seen || calm) return; // reduced motion: the clock just shows the buzzer (below)
     let raf = 0; const t0 = performance.now(); const RUN = 4200;
-    setT(30);
     const tick = (now: number) => { const f = Math.min(1, (now - t0) / RUN); setT(30 * (1 - f)); if (f < 1) raf = requestAnimationFrame(tick); };
     const start = window.setTimeout(() => { raf = requestAnimationFrame(tick); }, 500);
-    const again = window.setTimeout(() => setRun((r) => r + 1), 500 + RUN + 6500);
+    const again = window.setTimeout(() => { setT(30); setRun((r) => r + 1); }, 500 + RUN + 6500); // reset to 0:30 and run again
     return () => { cancelAnimationFrame(raf); clearTimeout(start); clearTimeout(again); };
-  }, [seen, run]);
+  }, [seen, run, calm]);
 
   const SLOT = 2, NS = 15, H = 250, B = 34, R = 7, GAP = 16;
   const L = 16, Rt = 16;
@@ -189,7 +191,8 @@ function Countdown({ d, onPick }: { d: AllData; onPick: (i: number) => void }) {
     return { i, m, cx: x(sl * SLOT + SLOT / 2), cy: H - B - R - 4 - k * GAP };
   });
   const tm = tip === null ? null : dots[tip];
-  const secs = Math.ceil(t);
+  const left = calm ? 0 : t; // seconds on the clock; reduced motion parks it at the buzzer
+  const secs = Math.ceil(left);
   return (
     <Reveal as="section" className="vh-cd">
       <div className="vh-cd-h">
@@ -198,7 +201,7 @@ function Countdown({ d, onPick }: { d: AllData; onPick: (i: number) => void }) {
         <p>Every clip on the tape, placed at the moment it happened. <b>{late} of {n}</b> came with ten seconds or less on the clock, when there's barely time to answer back.</p>
         <p className="vh-cd-hint">Point at a dot for the play.<br />Click it to watch it on the TV.</p>
       </div>
-      <div ref={ref} className={`vh-cd-panel bc-panel${t <= 10 && t > 0 ? " late" : ""}${t === 0 ? " buzz" : ""}`}>
+      <div ref={ref} className={`vh-cd-panel bc-panel${left <= 10 && left > 0 ? " late" : ""}${left === 0 ? " buzz" : ""}`}>
         <div className="bc-strip vh-cd-strip">
           <b>Game clock</b><span>each dot = one blown call</span>
           <p className={`vh-cd-clock${secs <= 10 ? " late" : ""}`} key={secs <= 10 ? "late" : "early"} aria-hidden>0:{String(secs).padStart(2, "0")}</p>
@@ -212,9 +215,9 @@ function Countdown({ d, onPick }: { d: AllData; onPick: (i: number) => void }) {
               {[30, 25, 20, 15, 10, 5, 0].map((v) => (
                 <text key={v} className="lo-tx" x={x(v)} y={H - 12} textAnchor="middle">0:{String(v).padStart(2, "0")}</text>
               ))}
-              <line className="vh-cd-hand" x1={x(t)} x2={x(t)} y1={6} y2={H - B} />
+              <line className="vh-cd-hand" x1={x(left)} x2={x(left)} y1={6} y2={H - B} />
               {dots.map((p) => (
-                <circle key={p.i} className={`vh-cd-dot ${p.m.decision}${p.m.clock_s >= t ? " in" : ""}${tip === p.i ? " on" : ""}`}
+                <circle key={p.i} className={`vh-cd-dot ${p.m.decision}${p.m.clock_s >= left ? " in" : ""}${tip === p.i ? " on" : ""}`}
                   cx={p.cx} cy={p.cy} r={Math.min(R, slotW / 2 - 2)} tabIndex={0} role="button"
                   aria-label={`${p.m.matchup}, ${p.m.call_type}, ${clock(p.m.clock_s)} left. Play it.`}
                   onMouseEnter={() => setTip(p.i)} onMouseLeave={() => setTip(null)} onFocus={() => setTip(p.i)} onBlur={() => setTip(null)}

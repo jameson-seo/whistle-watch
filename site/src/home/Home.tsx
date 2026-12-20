@@ -4,12 +4,13 @@
 // and every blown call. The open day lives in the URL (?day=2026-11-29), so Back closes it.
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { useChannel } from "../components/ChannelChange";
+
 import { Nav } from "../components/Shell";
 import { ORDER } from "../channels";
 import { clock, num, useData, type Day } from "../data";
 import { blown, callName, dow, gameSky, graded, md, SKY_NAME, tickerLines, weekSkies, type Sky } from "./forecastData";
 import "./home.css";
+import { useChannel } from "../components/hooks";
 
 /** Clip-art weather: a smiling sun, puffy clouds, fat raindrops, a cartoon bolt. */
 function ClipArt({ sky, small = false }: { sky: Sky; small?: boolean }) {
@@ -53,17 +54,18 @@ export function Home() {
   const open = params.get("day");
   // a short tape glitch whenever the picture changes
   const [glitch, setGlitch] = useState(0);
+  const [tape] = useState(() => String(new Date().getMinutes()).padStart(2, "0")); // the VCR's tape counter, set when the page opens
   const was = useRef(open);
   const pushed = useRef(false); // true when the open day was opened from the week on this visit
-  const shown = useRef<string | null>(null); // the day still on screen while it slides away
+  const [shown, setShown] = useState<string | null>(null); // the day still on screen while it slides away
+  if (open && open !== shown) setShown(open);
   useEffect(() => {
-    if (open) shown.current = open;
     if (was.current === open) return;
     was.current = open;
     setGlitch((g) => g + 1);
     // closed: hand focus back to the day that was open
-    if (!open && shown.current) document.querySelector<HTMLElement>(`.rt-day[data-date="${shown.current}"]`)?.focus({ preventScroll: true });
-  }, [open]);
+    if (!open && shown) document.querySelector<HTMLElement>(`.rt-day[data-date="${shown}"]`)?.focus({ preventScroll: true });
+  }, [open, shown]);
   const close = () => {
     if (pushed.current) { pushed.current = false; go(-1); }
     else setParams({}, { replace: true });
@@ -94,7 +96,7 @@ export function Home() {
   const last = days[days.length - 1];
   const skies = weekSkies(days);
   const at = days.findIndex((x) => x.date === open);
-  const on = at >= 0 ? at : days.findIndex((x) => x.date === shown.current); // keeps the day drawn while it slides out
+  const on = at >= 0 ? at : days.findIndex((x) => x.date === shown); // keeps the day drawn while it slides out
   const show = (date: string | null) => {
     if (date === null) return close();
     if (at < 0) pushed.current = true;
@@ -155,12 +157,11 @@ export function Home() {
           </div>
         </div>
 
-        <div className="rt-bug" aria-hidden><b>7</b><span>Whistle<br />Watch</span></div>
-        <p className="rt-osd" aria-hidden>PLAY ►<br /><span>SP 0:{String(new Date().getMinutes()).padStart(2, "0")}:14</span></p>
+        <Nav home />
+        <p className="rt-osd" aria-hidden>PLAY ►<br /><span>SP 0:{tape}:14</span></p>
         <p className="rt-legal">DATA: NBA LAST TWO MINUTE REPORTS · CH 7 IS FICTIONAL · NOT NBA-AFFILIATED</p>
         <div className="rt-fx" aria-hidden><i className="track" />{glitch > 0 && <i key={glitch} className="switch" />}</div>
       </div>
-      <Nav home />
     </div>
   );
 }

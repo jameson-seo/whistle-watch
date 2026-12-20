@@ -1,6 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { CHANNELS as NAV, EXTRAS } from "../channels";
+import { ChannelCtx } from "./hooks";
 
 /** Changing pages is a quick VHS flicker, kept short because it plays on every page: a few
  *  frames of tape static and tracking lines, a hard cut, a few frames of static off the new
@@ -12,8 +13,6 @@ const OUT_MS = 140;
 const IN_MS = 700; // static clears in 160ms; the corner number blinks off by 700ms
 
 type Phase = "idle" | "out" | "in";
-const Ctx = createContext<(to: string) => void>(() => {});
-export const useChannel = () => useContext(Ctx);
 
 const pad = (n: number) => String(n).padStart(2, "0");
 function channelOf(path: string) {
@@ -59,6 +58,7 @@ export function ChannelChange({ children }: { children: ReactNode }) {
     window.scrollTo(0, 0);
     if (!ours.current) {
       if (calm()) return;
+      // oxlint-disable-next-line react/set-state-in-effect -- the URL changed outside React (back / forward): start the channel-number animation
       setTag(channelOf(pathname));
     }
     ours.current = false;
@@ -87,7 +87,7 @@ export function ChannelChange({ children }: { children: ReactNode }) {
   }, [change]);
 
   return (
-    <Ctx.Provider value={change}>
+    <ChannelCtx.Provider value={change}>
       {children}
       {phase !== "idle" && (
         <div className={`ch ch-${phase}`} aria-hidden>
@@ -96,6 +96,6 @@ export function ChannelChange({ children }: { children: ReactNode }) {
           {tag.n !== "00" && <p className="ch-osd">{tag.n === "INFO" ? "INFO" : `CH ${tag.n}`}</p>}{/* the homepage has its own PLAY ► there */}
         </div>
       )}
-    </Ctx.Provider>
+    </ChannelCtx.Provider>
   );
 }

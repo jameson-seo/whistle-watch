@@ -1,9 +1,9 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Broadcast, Reveal, useGlitch } from "../components/Broadcast";
-import { useChannel } from "../components/ChannelChange";
-import { useD } from "../components/Shell";
-import { num, pct, seasonLabel, type AllData } from "../data";
+import { Broadcast, Reveal } from "../components/Broadcast";
+
+import { familyRates, luckPairs, num, pct, seasonLabel, type AllData } from "../data";
 import "./method.css";
+import { useChannel, useD, useGlitch } from "../components/hooks";
 
 const DWELL = 4500; // how long the switcher holds each monitor before cutting to the next
 
@@ -187,15 +187,24 @@ function Report({ d }: { d: AllData }) {
   const reg = d.seasons.filter((r) => !r.playoff);
   const h = d.home_bias;
   const odd = d.referees.credibly_better + d.referees.credibly_worse;
+  // fixed-sounding claims, each worked out from the data
+  const fam = familyRates(d.call_types), foul = fam.get("Foul") ?? 0;
+  const [topFam, topRate] = [...fam].filter(([f]) => f !== "Foul").reduce((a, b) => (b[1] > a[1] ? b : a));
+  const times = topRate / foul;
+  const worst = times >= 1.5 ? `${topFam}s are blown about ${Math.round(times)}× as often as fouls.` : "Fouls and other calls are blown at similar rates.";
+  // a lean only when the 95% range for the home share clears an even split
+  const side = (r: { rate: number; lo: number; hi: number }, when: string) =>
+    r.lo > 0.5 ? `A lean to the home team in ${when} (${pct(r.rate)}).` : r.hi < 0.5 ? `A lean to the visitors in ${when} (${pct(r.rate)} home).` : `Not in ${when} (${pct(r.rate)}).`;
+  const luck = luckPairs(d.teams);
   // the latest season with most of its games played, so a season just begun doesn't stand in for "now"
   const most = Math.max(...reg.map((r) => r.n));
   const full = [...reg].reverse().find((r) => r.n >= 0.6 * most) ?? reg[reg.length - 1];
   const answers: { ch: string; path: string; q: string; a: string; test: string }[] = [
     { ch: "01", path: "accuracy", q: "Are refs getting worse?", a: `No. Wrong calls fell from ${pct(reg[0].rate)} in ${seasonLabel(reg[0].season)} to ${pct(full.rate)} in ${seasonLabel(full.season)}.`, test: "Season rates, Wilson intervals" },
-    { ch: "02", path: "calls", q: "Which calls get away?", a: `No-calls: ${pct(o.missed_call_share, 0)} of mistakes. Turnovers are blown far more than fouls.`, test: "Rates by call type and time left" },
-    { ch: "03", path: "home-court", q: "Do home teams get the calls?", a: `Not in the regular season (${pct(h.regular_season.rate)}). A lean in the playoffs (${pct(h.playoffs.rate)}).`, test: "Binomial tests, logistic regression" },
+    { ch: "02", path: "calls", q: "Which calls get away?", a: `No-calls: ${pct(o.missed_call_share, 0)} of mistakes. ${worst}`, test: "Rates by call type and time left" },
+    { ch: "03", path: "home-court", q: "Do home teams get the calls?", a: `${side(h.regular_season, "the regular season")} ${side(h.playoffs, "the playoffs")}`, test: "Binomial tests, logistic regression" },
     { ch: "04", path: "refs", q: "Does your ref matter?", a: odd === 0 ? `No. None of the ${d.referees.refs.length} regular refs stand out once luck is taken out.` : `Barely. ${odd} of ${d.referees.refs.length} regular refs stand out once luck is taken out.`, test: "Observed vs expected, empirical Bayes" },
-    { ch: "05", path: "teams", q: "Do refs have it out for a team?", a: `${d.teams.beyond_2sd} teams sit past luck (about ${d.teams.expected_beyond_2sd_by_chance.toFixed(1)} expected), but luck doesn't carry over.`, test: "Z-scores against a coin-flip model" },
+    { ch: "05", path: "teams", q: "Do refs have it out for a team?", a: `${d.teams.beyond_2sd} teams sit past luck (about ${d.teams.expected_beyond_2sd_by_chance.toFixed(1)} expected), ${luck.avgNext <= luck.avgNow / 3 ? "but luck doesn't carry over" : "and some of it carries over"}.`, test: "Z-scores against a coin-flip model" },
     { ch: "06", path: "misses", q: "What gets missed at the buzzer?", a: `The ${d.worst_misses.length} latest blown calls in the final 30 seconds of one-possession games, in the league's words.`, test: "Filtered on time left and margin" },
     { ch: "07", path: "library", q: "Can I check one call myself?", a: `Yes. All ${num(o.errors)} blown calls are on file by player, team, ref and game.`, test: "Every row straight from the reports" },
   ];

@@ -54,10 +54,14 @@ def test_2018_layout(orl_lal):
 
 
 def test_reconciliation_logic():
-    pdf = [_row("Q4", "01:46", "Foul: Shooting", "Glenn Robinson III", "Joe Harris", "CNC*", None),
-           _row("Q4", "00:30.0", "Foul: Personal", "Ish Smith", None, "CC", None)]
-    arc = [_row("Q4", "01:46.0", "Foul: Shooting", "Glenn Robinson", "Joe Harris", "CNC", None),
-           _row("Q4", "00:31.0", "Foul: Personal", "Ish Smith", "NA", "CC", None)]
+    pdf = [
+        _row("Q4", "01:46", "Foul: Shooting", "Glenn Robinson III", "Joe Harris", "CNC*", None),
+        _row("Q4", "00:30.0", "Foul: Personal", "Ish Smith", None, "CC", None),
+    ]
+    arc = [
+        _row("Q4", "01:46.0", "Foul: Shooting", "Glenn Robinson", "Joe Harris", "CNC", None),
+        _row("Q4", "00:31.0", "Foul: Personal", "Ish Smith", "NA", "CC", None),
+    ]
     pairs, pdf_only, arc_only = align(pdf, arc)
     assert len(pairs) == 2 and not pdf_only and not arc_only  # a wrong clock still pairs the play
     (p0, a0), (p1, a1) = pairs
@@ -66,8 +70,11 @@ def test_reconciliation_logic():
     assert _same_meaning("decision", p0, a0)
     assert categorise("clock", p1["clock"], a1["clock"]) == "clock: different time"
     assert categorise("committing", "Ishmael Smith", "Ish Smith").startswith("player: same surname")
-    assert not _same_meaning("decision", _row("Q4", "1:00.0", None, None, None, "IC", None),
-                             _row("Q4", "1:00.0", None, None, None, "CC", None))
+    assert not _same_meaning(
+        "decision",
+        _row("Q4", "1:00.0", None, None, None, "IC", None),
+        _row("Q4", "1:00.0", None, None, None, "CC", None),
+    )
 
 
 def test_period_printed_below_the_clock():

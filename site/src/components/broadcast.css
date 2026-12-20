@@ -1930,3 +1930,4 @@ button.pp-name:hover, button.pp-name:focus-visible { color: #ffe100; text-decora
 .vt-track { position: absolute; z-index: 2; left: 0; right: 0; height: 34px; pointer-events: none; background-image: var(--grain); opacity: 0.35; mix-blend-mode: screen; animation: vt-track 6s linear infinite; }
 @keyframes vt-track { from { top: -40px; } to { top: 100%; } }
 @media (prefers-reduced-motion: reduce) { .vt-track { display: none; } }
+.vt-track { mix-blend-mode: normal; opacity: 0.7; height: 38px; background-image: var(--grain), linear-gradient(transparent, rgba(0, 0, 0, 0.28) 30%, rgba(0, 0, 0, 0.28) 70%, transparent); }

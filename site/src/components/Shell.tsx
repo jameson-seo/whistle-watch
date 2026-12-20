@@ -28,7 +28,8 @@ function Nav() {
   const extra = EXTRAS.find((x) => x.path === here);
   const i = ORDER.indexOf(here);
   const prev = extra ? `/${extra.back}` : i > 0 ? `/${ORDER[i - 1]}` : "/";
-  const next = extra ? null : i < ORDER.length - 1 ? `/${ORDER[i + 1]}` : null;
+  // off-schedule pages aren't in the 00-07 loop, but the arrows still leave them: back to their channel, on to the forecast
+  const next = extra ? "/" : i < ORDER.length - 1 ? `/${ORDER[i + 1]}` : null;
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
 

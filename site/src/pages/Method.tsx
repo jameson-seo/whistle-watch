@@ -1,140 +1,174 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Broadcast, Checked, Reveal, Stats, Story, useGlitch } from "../components/Broadcast";
+import { Broadcast, Checked, Reveal, Story, useGlitch } from "../components/Broadcast";
 import { useChannel } from "../components/ChannelChange";
 import { useD } from "../components/Shell";
 import { num, pct, type AllData } from "../data";
 import "./method.css";
 
-const ROTATE = 12000;
+const DWELL = 4500; // how long the switcher holds each monitor before cutting to the next
 
-type Page = { n: number; key: string; name: string; body: (d: AllData) => ReactNode };
+/** The next nightly run, 11:00 UTC. */
+function untilRun(now: Date) {
+  const t = new Date(now); t.setUTCHours(11, 0, 0, 0);
+  if (t <= now) t.setUTCDate(t.getUTCDate() + 1);
+  const s = Math.floor((t.getTime() - now.getTime()) / 1000);
+  return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((v) => String(v).padStart(2, "0")).join(":");
+}
+const mdy = (iso: string) => { const [y, m, dd] = iso.split("-"); return `${+m}/${+dd}/${y.slice(2)}`; };
 
-const PAGES: Page[] = [
+type Step = { name: string; tag: string; line: string; tools: string[]; pic: (d: AllData, now: Date) => ReactNode };
+
+const STEPS: Step[] = [
   {
-    n: 801, key: "red", name: "Sources",
-    body: (d) => (
-      <>
-        <div className="tt-stats">
-          <p><b>{num(d.overview.games)}</b>reports</p>
-          <p><b>{num(d.overview.graded_plays)}</b>graded calls</p>
-          <p><b>{d.overview.refs}</b>referees</p>
-        </div>
-        <ul className="tt-list">
-          <li><b>{d.overview.first_season}–25</b> Public archive of every Last Two Minute report, PDF and web</li>
-          <li><b>NOW</b> New reports pulled from the league each night</li>
-          <li><b>CREWS</b> Who reffed each game, from box scores</li>
-          <li><b>STARS</b> Top 25 scorers each season</li>
-        </ul>
-      </>
+    name: "Collect", tag: "Reports in",
+    line: "Every Last Two Minute report since 2015 from a public archive, plus each new one from the league overnight, and who reffed each game.",
+    tools: ["Python", "requests", "PDF parsing"],
+    pic: (d) => (
+      <div className="mp mp-collect">
+        <i /><i /><i />
+        <p><b>{num(d.overview.games)}</b>reports · last {mdy(d.overview.last_game_date)}</p>
+      </div>
     ),
   },
   {
-    n: 802, key: "yellow", name: "Grades",
-    body: () => (
-      <>
-        <div className="tt-grades">
-          <p className="ok"><b>CC</b>Correct call</p>
-          <p className="ok"><b>CNC</b>Correct non-call</p>
-          <p className="bad"><b>IC</b>Incorrect call</p>
-          <p className="bad"><b>INC</b>Incorrect non-call</p>
-        </div>
-        <p className="tt-text">A blown call is an IC or INC. It helps whoever gained: for a missed call, the team that did it; for a wrong call, the other team.</p>
-      </>
-    ),
-  },
-  {
-    n: 803, key: "blue", name: "Pipeline",
-    body: () => (
-      <>
-        <ol className="tt-pipe">
-          <li>Reports</li><li>Parse</li><li>Join crews</li><li>Test</li><li>Ch 7</li>
-        </ol>
-        <p className="tt-text">Runs every night at 11:00 UTC. Python reads the reports, joins referee crews and players, fits the models, and writes the numbers this site shows.</p>
-      </>
-    ),
-  },
-  {
-    n: 804, key: "white", name: "Models",
-    body: () => (
-      <ul className="tt-list">
-        <li><b>RANGES</b> Every rate carries a 95% range (Wilson)</li>
-        <li><b>BIAS</b> Logistic regression, holding call type and season fixed</li>
-        <li><b>REFS</b> Blown vs expected calls, with luck shrunk out (gamma-Poisson)</li>
-        <li><b>TEAMS</b> Net calls against what chance alone would give</li>
+    name: "Clean", tag: "Names matched",
+    line: "The same player or ref is spelled differently across sources (accents, initials). Every name is matched to one person.",
+    tools: ["pandas", "name matching"],
+    pic: () => (
+      <ul className="mp mp-clean">
+        <li>Nikola Jokić <em>►</em> JOKIC <b>✓</b></li>
+        <li>Luka Dončić <em>►</em> DONCIC <b>✓</b></li>
+        <li>S. Foster <em>►</em> SCOTT FOSTER <b>✓</b></li>
       </ul>
     ),
   },
   {
-    n: 805, key: "red", name: "Limits",
-    body: () => (
-      <ul className="tt-list warn">
-        <li><b>!</b> Only the last two minutes of close games</li>
-        <li><b>!</b> Only plays the league thinks are notable</li>
-        <li><b>!</b> The league grades itself</li>
-        <li><b>!</b> Reports don't say which ref made the call</li>
-        <li><b>!</b> Many questions tested: treat one borderline result with care</li>
+    name: "Store", tag: "Warehouse",
+    line: "Plays, games and officials go into one DuckDB file, a small database built for exactly this kind of counting and grouping.",
+    tools: ["DuckDB", "SQL"],
+    pic: (d) => (
+      <div className="mp mp-store">
+        <p><span>PLAYS</span><i style={{ "--w": "100%" } as React.CSSProperties} /><b>{num(d.overview.graded_plays)}</b></p>
+        <p><span>GAMES</span><i style={{ "--w": "46%" } as React.CSSProperties} /><b>{num(d.overview.games)}</b></p>
+        <p><span>REFS</span><i style={{ "--w": "14%" } as React.CSSProperties} /><b>{d.overview.refs}</b></p>
+      </div>
+    ),
+  },
+  {
+    name: "Test", tag: "Checks",
+    line: "Before any number reaches this site, tests check the data: no repeated plays, only real grades, two to four refs a game. One failure stops the update.",
+    tools: ["pytest"],
+    pic: () => (
+      <ul className="mp mp-test">
+        <li>No repeat plays<b>✓</b></li>
+        <li>Known grades only<b>✓</b></li>
+        <li>2–4 refs a game<b>✓</b></li>
+        <li className="pass">All passed</li>
       </ul>
+    ),
+  },
+  {
+    name: "Analyse", tag: "The maths",
+    line: "Rates with a range on every one, comparisons that hold the season and kind of call fixed, and ref and team numbers with luck taken out.",
+    tools: ["statsmodels", "scipy"],
+    pic: (d) => {
+      const reg = d.seasons.filter((r) => !r.playoff);
+      const top = Math.max(...reg.map((r) => r.rate));
+      return (
+        <div className="mp mp-bars">
+          {reg.map((r, i) => <i key={r.season} style={{ "--h": `${(r.rate / top) * 100}%`, animationDelay: `${i * 0.08}s` } as React.CSSProperties} />)}
+        </div>
+      );
+    },
+  },
+  {
+    name: "Publish", tag: "On air",
+    line: "The results are written as small data files this site reads. A scheduled job reruns the whole chain every night at 11:00 UTC.",
+    tools: ["React", "GitHub Actions"],
+    pic: (d, now) => (
+      <div className="mp mp-air">
+        <p className="mp-onair">● On air</p>
+        <p><span>Next update</span><b>{untilRun(now)}</b></p>
+        <p><span>Last built</span>{mdy(d.overview.built)}</p>
+      </div>
     ),
   },
 ];
 
-/** CH 07, Teletext: the station's text service. Five pages on how the numbers were made;
- *  it flips through them on its own like the real thing, or press 1–5 or a coloured key. */
+/** INFO · Station info: how the numbers are made, as the station's master control room. Six
+ *  monitors, one per step of the nightly pipeline; the switcher cuts between them on its own,
+ *  or pick one (or press 1–6). */
 export function Method() {
   const d = useD();
   const glitch = useGlitch();
   const [at, setAt] = useState(0);
   const [auto, setAuto] = useState(true);
   const [now, setNow] = useState(() => new Date());
-  const go = (i: number) => { setAuto(false); setAt(i); glitch(); };
+  const pick = (i: number) => { setAuto(false); setAt(i); glitch(); };
 
   useEffect(() => { const id = window.setInterval(() => setNow(new Date()), 1000); return () => clearInterval(id); }, []);
   useEffect(() => {
     if (!auto || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setTimeout(() => setAt((i) => (i + 1) % PAGES.length), ROTATE);
+    const id = window.setTimeout(() => setAt((i) => (i + 1) % STEPS.length), DWELL);
     return () => clearTimeout(id);
   }, [auto, at]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       const k = Number(e.key);
-      if (k >= 1 && k <= PAGES.length) go(k - 1);
+      if (k >= 1 && k <= STEPS.length) pick(k - 1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const p = PAGES[at];
-  const t = now.toTimeString().slice(0, 8);
-  const day = now.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short" });
+  const s = STEPS[at];
+  const pvw = (at + 1) % STEPS.length;
 
   return (
     <Broadcast
+      className="mc-page"
       report={<Report d={d} />}
-      title="How we checked"
-      kicker="Teletext · Station info"
-      dek={`${num(d.overview.graded_plays)} graded calls from ${num(d.overview.games)} reports. Press 1–5 to change page.`}
+      kicker="Station info · Master control"
+      dek={<>How <b>{num(d.overview.graded_plays)}</b> graded calls from <b>{num(d.overview.games)}</b> reports become this site, every night. Pick a monitor, or press 1–6.</>}
     >
-      <section className="tt" aria-label={`Teletext page ${p.n}: ${p.name}`}>
-        <header className="tt-head vcr">
-          <span>P{p.n}</span>
-          <span className="tt-brand">WHISTLE TEXT</span>
-          <span>{day}</span>
-          <span className="tt-time">{t}</span>
-        </header>
-        <div className="tt-page" key={p.n}>
-          <h2><span>{p.name}</span><em className="vcr">{at + 1}/{PAGES.length}</em></h2>
-          <div className="tt-body">{p.body(d)}</div>
-        </div>
-        {auto && <i className="tt-timer" key={at} style={{ animationDuration: `${ROTATE}ms` }} />}
-        <nav className="tt-keys" aria-label="Teletext pages">
-          {PAGES.map((x, i) => (
-            <button key={x.n} className={`tt-key ${x.key}${i === at ? " on" : ""}`} onClick={() => go(i)} aria-current={i === at ? "page" : undefined}>
-              <b>{i + 1}</b>{x.name}
+      <section className="mc" aria-label="Master control: the nightly pipeline">
+        <div className="mc-wall">
+          {STEPS.map((x, i) => (
+            <button key={x.name} className={`mc-mon${i === at ? " pgm" : ""}${i === pvw && auto ? " pvw" : ""}`} onClick={() => pick(i)}
+              aria-pressed={i === at} aria-label={`Step ${i + 1}: ${x.name}`}>
+              <span className="mc-tally vcr">{i === at ? "PGM" : i === pvw && auto ? "PVW" : ""}</span>
+              <span className="mc-screen">{x.pic(d, now)}<em className="mc-tag vcr">{x.tag}</em></span>
+              <span className="mc-plate"><b>{i + 1}</b>{x.name}</span>
             </button>
           ))}
-        </nav>
+        </div>
+
+        <div className="mc-pgm">
+          <p className="mc-pgm-head vcr"><span>Program</span><span>{now.toTimeString().slice(0, 8)}</span></p>
+          <ol className="mc-chain vcr" aria-hidden>
+            {STEPS.map((x, i) => <li key={x.name} className={i === at ? "on" : i < at ? "done" : ""}>{x.name}</li>)}
+          </ol>
+          <div className="mc-pgm-pic" key={at}>{s.pic(d, now)}</div>
+          <div className="mc-lower" key={`l${at}`}>
+            <p className="mc-live"><b>● Live</b><span className="vcr">Step {at + 1} of {STEPS.length} · {s.tag}</span></p>
+            <h2>{s.name}</h2>
+            <p className="mc-line">{s.line}</p>
+            <p className="mc-tools">{s.tools.map((t) => <span key={t} className="vcr">{t}</span>)}</p>
+          </div>
+        </div>
+
+        <div className="mc-strip">
+          <span className="vcr">Switcher</span>
+          <div className="mc-bus">
+            {STEPS.map((x, i) => (
+              <button key={x.name} className={`${i === at ? "pgm" : ""}${i === pvw && auto ? " pvw" : ""}`} onClick={() => pick(i)} aria-label={x.name}>{i + 1}</button>
+            ))}
+          </div>
+          <button className={`mc-auto${auto ? " on" : ""}`} onClick={() => { setAuto(!auto); glitch(); }}>{auto ? "■ Auto" : "► Auto"}</button>
+          {auto && <i className="mc-timer" key={at} style={{ animationDuration: `${DWELL}ms` }} />}
+        </div>
       </section>
     </Broadcast>
   );
@@ -145,24 +179,20 @@ function Report({ d }: { d: AllData }) {
   const o = d.overview;
   const reg = d.seasons.filter((r) => !r.playoff);
   const h = d.home_bias;
+  const odd = d.referees.credibly_better + d.referees.credibly_worse;
   const answers: { ch: string; path: string; q: string; a: string; test: string }[] = [
     { ch: "01", path: "accuracy", q: "Are refs getting worse?", a: `No. Wrong calls fell from ${pct(reg[0].rate)} to about 5%.`, test: "Season rates, Wilson intervals" },
     { ch: "02", path: "calls", q: "Which calls get away?", a: `No-calls: ${pct(o.missed_call_share, 0)} of mistakes. Turnovers are blown far more than fouls.`, test: "Rates by call type and time left" },
     { ch: "03", path: "home-court", q: "Do home teams get the calls?", a: `Not in the regular season (${pct(h.regular_season.rate)}). A lean in the playoffs (${pct(h.playoffs.rate)}).`, test: "Binomial tests, logistic regression" },
-    { ch: "04", path: "refs", q: "Does your ref matter?", a: `Barely. ${d.referees.credibly_better + d.referees.credibly_worse} of ${d.referees.refs.length} refs stand out.`, test: "Observed vs expected, empirical Bayes" },
+    { ch: "04", path: "refs", q: "Does your ref matter?", a: odd === 0 ? `No. None of the ${d.referees.refs.length} regular refs stand out once luck is taken out.` : `Barely. ${odd} of ${d.referees.refs.length} regular refs stand out once luck is taken out.`, test: "Observed vs expected, empirical Bayes" },
     { ch: "05", path: "teams", q: "Do refs have it out for a team?", a: `${d.teams.beyond_2sd} teams sit past luck (about ${d.teams.expected_beyond_2sd_by_chance.toFixed(1)} expected), but luck doesn't carry over.`, test: "Z-scores against a coin-flip model" },
+    { ch: "06", path: "misses", q: "What gets missed at the buzzer?", a: `The ${d.worst_misses.length} latest blown calls in the final 30 seconds of one-possession games, in the league's words.`, test: "Filtered on time left and margin" },
+    { ch: "07", path: "library", q: "Can I check one call myself?", a: `Yes. All ${num(o.errors)} blown calls are on file by player, team, ref and game.`, test: "Every row straight from the reports" },
   ];
   return (
     <>
-      <Stats items={[
-        { value: o.games, format: (v) => num(Math.round(v)), label: "Reports read", note: "Every Last Two Minute report since March 2015." },
-        { value: o.graded_plays, format: (v) => num(Math.round(v)), label: "Graded calls", note: "Each one marked right or wrong by the league." },
-        { value: o.refs, format: (v) => `${Math.round(v)}`, label: "Referees matched", note: "From box-score crews, with backups when missing." },
-        { value: o.last_season - o.first_season + 1, format: (v) => `${Math.round(v)}`, label: "Seasons", note: `Through ${o.last_game_date}, refreshed nightly.` },
-      ]} />
-
       <Reveal as="section" className="tt-answers bc-panel">
-        <p className="bc-strip"><b>Five questions, answered</b><span>tap one to watch the segment</span></p>
+        <p className="bc-strip"><b>Seven questions, answered</b><span>tap one to watch the segment</span></p>
         <table>
           <thead><tr><th>CH</th><th>The question</th><th>What the data says</th><th>How it was tested</th></tr></thead>
           <tbody>

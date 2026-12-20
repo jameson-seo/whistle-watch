@@ -5,6 +5,8 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useChannel } from "../components/ChannelChange";
+import { Nav } from "../components/Shell";
+import { ORDER } from "../channels";
 import { clock, num, useData, type Day } from "../data";
 import { blown, callName, dow, gameSky, graded, md, SKY_NAME, tickerLines, weekSkies, type Sky } from "./forecastData";
 import "./home.css";
@@ -68,12 +70,14 @@ export function Home() {
   };
   useEffect(() => {
     // Escape closes a day; the arrows flip days when one is open, else change channel like
-    // every other page (right goes to CH 01)
+    // every other page (right goes to CH 01, left wraps round to CH 07)
     const onKey = (e: globalThis.KeyboardEvent) => {
       if (e.key === "Escape" && open) return close();
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+      if ((e.target as HTMLElement).closest?.("input, textarea, select") || document.getElementById("guide")) return; // the guide has the keys while it's open
       if (!open) {
-        if (e.key === "ArrowRight") channel("/accuracy");
+        if (e.key === "ArrowRight") channel(`/${ORDER[0]}`);
+        else channel(`/${ORDER[ORDER.length - 1]}`); // the run loops: left from the forecast is the last channel
         return;
       }
       const list = d?.recent_days ?? [];
@@ -156,6 +160,7 @@ export function Home() {
         <p className="rt-legal">DATA: NBA LAST TWO MINUTE REPORTS · CH 7 IS FICTIONAL · NOT NBA-AFFILIATED</p>
         <div className="rt-fx" aria-hidden><i className="track" />{glitch > 0 && <i key={glitch} className="switch" />}</div>
       </div>
+      <Nav home />
     </div>
   );
 }

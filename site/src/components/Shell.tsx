@@ -19,9 +19,14 @@ export function Shell() {
   );
 }
 
-/** One "Guide" button where the station bug sits. It opens a full-screen TV guide; the
- *  arrow keys flip channels. */
-function Nav() {
+/** Keys that are someone else's: typing in a field, or a widget that uses arrows itself. */
+const busy = (e: KeyboardEvent) =>
+  e.altKey || e.ctrlKey || e.metaKey || !!(e.target as HTMLElement).closest?.("input, textarea, select, [role=slider], [role=tab]");
+
+/** The remote control, on every page: G or M opens the guide, 0-7 tunes straight to a
+ *  channel. On channel pages it also draws the Guide button and flips channels with the
+ *  arrows (the homepage has its own arrows, for its days). */
+export function Nav({ home = false }: { home?: boolean }) {
   const { pathname } = useLocation();
   const go = useChannel();
   const here = pathname.replace(/^\//, "");
@@ -29,7 +34,8 @@ function Nav() {
   const i = ORDER.indexOf(here);
   const prev = extra ? `/${extra.back}` : i > 0 ? `/${ORDER[i - 1]}` : "/";
   // off-schedule pages aren't in the 00-07 loop, but the arrows still leave them: back to their channel, on to the forecast
-  const next = extra ? "/" : i < ORDER.length - 1 ? `/${ORDER[i + 1]}` : null;
+  // and the last channel wraps round to the forecast
+  const next = extra || i === ORDER.length - 1 ? "/" : `/${ORDER[i + 1]}`;
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
 
@@ -41,21 +47,32 @@ function Nav() {
         button.current?.focus();
         return;
       }
-      const t = e.target as HTMLElement;
-      if (open || e.altKey || e.ctrlKey || e.metaKey || t.closest?.("input, textarea, select, [role=slider], [role=tab]")) return;
-      if (e.key === "ArrowRight" && next) go(next);
+      if (busy(e)) return;
+      const k = e.key.toLowerCase();
+      if (k === "g" || k === "m") { e.preventDefault(); setOpen((o) => !o); return; }
+      // 0-7 tunes in; the info page keeps its own 1-6 for the monitors
+      if (/^[0-7]$/.test(e.key) && !(extra && !open)) {
+        const to = e.key === "0" ? "/" : `/${ORDER[Number(e.key) - 1]}`;
+        setOpen(false);
+        if (to !== pathname) go(to);
+        return;
+      }
+      if (open || home) return;
+      if (e.key === "ArrowRight") go(next);
       if (e.key === "ArrowLeft") go(prev);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, next, prev, go]);
+  }, [open, next, prev, go, extra, home, pathname]);
 
   return (
     <>
-      <button ref={button} className="guide-btn" aria-expanded={open} aria-controls="guide" onClick={() => setOpen((o) => !o)}>
-        <b aria-hidden>7</b>
-        <span>{open ? "Close" : "Guide"}</span>
-      </button>
+      {!home && (
+        <button ref={button} className="guide-btn" aria-expanded={open} aria-controls="guide" aria-keyshortcuts="G" title="Channel guide (G)" onClick={() => setOpen((o) => !o)}>
+          <b aria-hidden>7</b>
+          <span>{open ? "Close" : "Guide"}</span>
+        </button>
+      )}
       {open && <Guide here={here} close={() => setOpen(false)} />}
     </>
   );
@@ -71,9 +88,17 @@ function Guide({ here, close }: { here: string; close: () => void }) {
     { path: "", n: "00", name: "Extended forecast", what: "This week's blown calls, day by day." },
     ...CHANNELS.map((c, j) => ({ path: c.path, n: pad(j + 1), name: c.show, what: c.what })),
   ];
+  // ↑ ↓ (and Home / End) walk the entries, wrapping; Enter or Space tunes to the one lit
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    const all = [...(box.current?.querySelectorAll<HTMLElement>(".gd-row, .gd-info") ?? [])];
+    const at = all.indexOf(document.activeElement as HTMLElement);
+    const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: all.length - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); all[(to + all.length) % all.length]?.focus(); }
+    else if (e.key === " " && at >= 0) { e.preventDefault(); all[at].click(); }
+  };
   return (
     <div className="gd-backdrop" onPointerDown={(e) => e.target === e.currentTarget && close()}>
-      <div className="gd" id="guide" role="dialog" aria-modal="true" aria-label="Channel guide" ref={box}>
+      <div className="gd" id="guide" role="dialog" aria-modal="true" aria-label="Channel guide" ref={box} onKeyDown={onKeyDown}>
         <header className="gd-head">
           <p><b>7</b> Whistle Watch</p>
           <h2>Channel guide</h2>
@@ -95,7 +120,7 @@ function Guide({ here, close }: { here: string; close: () => void }) {
               <b>i</b>{x.nav}
             </Link>
           ))}
-          <span>◄ ► flips channels · Esc closes</span>
+          <span className="gd-keys"><kbd>↑</kbd><kbd>↓</kbd> pick <kbd>Enter</kbd> tune <kbd>0</kbd>–<kbd>7</kbd> jump <kbd>◄</kbd><kbd>►</kbd> flip <kbd>G</kbd> guide <kbd>Esc</kbd> close</span>
         </footer>
       </div>
     </div>

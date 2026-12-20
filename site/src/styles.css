@@ -82,7 +82,14 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 .gd-n { font: 400 22px/1 var(--vcr); color: var(--text-2); }
 .gd-name { font: italic 900 18px/1.1 var(--head); text-transform: uppercase; text-shadow: 2px 2px 0 #000; }
 .gd-what { font: 400 15px/1.35 var(--body); color: var(--text-2); }
-.gd-row:hover, .gd-row:focus-visible { outline: none; background: rgba(255, 225, 0, 0.14); }
+.gd-row:hover { background: rgba(255, 225, 0, 0.14); }
+/* the keyboard cursor: a yellow edge and a blinking ► by the channel number */
+.gd-row:focus-visible { outline: none; background: #1a45b8; box-shadow: inset 6px 0 0 var(--yellow); }
+.gd-row:focus-visible .gd-n::before { content: "►"; margin-right: 4px; color: var(--yellow); animation: gd-blink 1s steps(1) infinite; }
+@keyframes gd-blink { 50% { opacity: 0.15; } }
+.gd-row.on:focus-visible { box-shadow: inset 6px 0 0 #d0001c; }
+.gd-row.on:focus-visible .gd-n::before { color: #d0001c; }
+.gd-info:focus-visible { box-shadow: 0 0 0 3px var(--yellow); }
 .gd-row.on { background: var(--yellow); color: #001a66; }
 .gd-row.on .gd-n, .gd-row.on .gd-what { color: #001a66; }
 .gd-row.on .gd-name { text-shadow: none; }
@@ -94,6 +101,11 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 .gd-info:hover, .gd-info:focus-visible { outline: none; background: var(--yellow); }
 .gd-info:active { border-color: #6b7590 #fff #fff #6b7590; }
 .gd-info.on { background: var(--yellow); }
+/* the remote's keys, as little plastic caps */
+.gd-keys { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px; font-size: 16px; }
+.gd-keys kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px; margin-left: 4px; background: #c7d8ff; color: #001a66;
+  border: 2px solid; border-color: #fff #6b7590 #6b7590 #fff; font: 400 15px/1 var(--vcr); }
+.gd-keys kbd + kbd { margin-left: 0; }
 @media (max-width: 640px) {
   .gd-row { grid-template-columns: 62px 1fr; gap: 4px 10px; }
   .gd-what { grid-column: 2; }

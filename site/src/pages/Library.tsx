@@ -32,6 +32,14 @@ export function Library() {
   const [stack, setStack] = useState<Open[]>([]);
   const query = useDeferredValue(q);
   const input = useRef<HTMLInputElement>(null);
+  // the search and drawers stick to the top once the page scrolls past them
+  const pin = useRef<HTMLElement>(null), bar = useRef<HTMLDivElement>(null), body = useRef<HTMLDivElement>(null);
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const el = pin.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < 0));
+    io.observe(el); return () => io.disconnect();
+  }, []);
 
   const hits = useMemo(() => (lib ? search(lib, query) : []), [lib, query]);
   const counts = useMemo(() => {
@@ -52,6 +60,12 @@ export function Library() {
   const find = (text: string) => { setQ(text); setStack([]); input.current?.focus(); };
 
   useEffect(() => { setStack([]); }, [query, drawer]);
+  // a new file or a new set of cards starts at its top, just under the stuck bar
+  useEffect(() => {
+    const b = body.current, h = bar.current; if (!b || !h || open?.call !== undefined) return; // a picked call scrolls itself into view
+    const top = b.getBoundingClientRect().top, under = h.offsetHeight;
+    if (top < under) window.scrollBy({ top: top - under - 8 });
+  }, [stack.length, open?.key, query, drawer]);
 
   const shown = useMemo(() => {
     if (drawer !== "all") return hits.filter((h) => inDrawer(h.kind, drawer)).slice(0, PAGE);
@@ -62,9 +76,11 @@ export function Library() {
   return (
     <Broadcast
       className="lb-page"
-      dek={<>Every blown call since 2015 is on file: <b>{lib ? num(lib.calls.length) : "6,700+"}</b> of them, in the league's own words. Look up a player, team, ref, date or kind of call.</>}
+      dek={<>Every blown call since 2015, in the league's own words: <b>{lib ? num(lib.calls.length) : "6,700+"}</b> on file.</>}
     >
       <section className="lb" aria-label="The archive">
+        <i ref={pin} className="lb-pin" aria-hidden />
+        <div className={`lb-bar${stuck ? " stuck" : ""}`} ref={bar}>
         <form className="lb-search" role="search" onSubmit={(e) => { e.preventDefault(); if (shown[0]) show(shown[0]); }}>
           <label htmlFor="lb-q" className="lb-find">Find ►</label>
           <input id="lb-q" ref={input} value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" spellCheck={false}
@@ -83,8 +99,9 @@ export function Library() {
             </button>
           ))}
         </nav>
+        </div>
 
-        <div className="lb-body">
+        <div className="lb-body" ref={body}>
           {!lib ? <p className="lb-wait vcr">Opening the archive…</p>
             : open ? <OpenCard lib={lib} d={d} o={open} show={show} back={back} />
             : query.trim() ? <Results lib={lib} example={mdy(lib.games[Math.min(400, lib.games.length - 1)].date)} hits={shown} total={drawer === "all" ? counts.all : counts[drawer]} drawer={drawer} show={show} />
@@ -253,9 +270,9 @@ function OpenCard({ lib, d, o, show, back }: { lib: Lib; d: AllData; o: Open; sh
       <header className="lb-open-head">
         <button className="bb" onClick={back}>◄ Back</button>
         <span className="lb-stamp">{KIND_NAME[o.kind]}</span>
+        <div className="lb-open-title">{head}</div>
         <span className="lb-no vcr">No. {no}</span>
       </header>
-      <div className="lb-open-title">{head}</div>
       <dl className="lb-facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <div className="lb-open-list">{list}</div>
     </article>
@@ -270,7 +287,7 @@ function Calls({ lib, ids, label, show, focus, here }: { lib: Lib; ids: number[]
     const el = mark.current; const box = el?.closest<HTMLElement>(".lb-open-list");
     if (!el || !box) return;
     if (box.scrollHeight > box.clientHeight + 4) box.scrollTop = el.offsetTop - box.clientHeight / 2 + el.offsetHeight / 2;
-    else { const r = el.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight) el.scrollIntoView({ block: "center" }); }
+    else { const r = el.getBoundingClientRect(); if (r.top < 140 || r.bottom > window.innerHeight) el.scrollIntoView({ block: "center" }); }
   }, [focus]);
   const person = (name: string | null) => {
     if (!name) return null;

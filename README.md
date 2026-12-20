@@ -19,7 +19,7 @@
 After every close game the NBA publishes a **Last Two Minute (L2M) report**: each notable call and
 non-call in the final two minutes, graded right or wrong by the league's own officiating office.
 
-Whistle Watch collects **every one of those reports since 2015** (98,595 graded plays from 5,025 games),
+Whistle Watch collects **every one of those reports since 2015** (about 100,000 graded plays from over 5,000 games),
 joins them to referee crews and player data, and tests the arguments fans have every night:
 
 > *Are refs getting worse? Do home teams get the calls? Does it matter which ref you get? Is my team cursed?*
@@ -30,15 +30,15 @@ every night** when the league posts new reports.
 
 ## 🔎 What the data says
 
-<sub>As of games through Dec 18, 2026. The live site recalculates these every night.</sub>
+<sub>Rounded. The live site recalculates the exact numbers every night.</sub>
 
 | | Question | Answer |
 |---|---|---|
-| 📉 | **Are refs getting worse?** | **No.** Wrong calls fell from **13.7%** in 2014–15 to **5.1%** in 2025–26, with an all-time low of **4.6%** in 2024–25. A close game went from 1.8 blown calls to about 1. |
-| 🙈 | **What do they miss?** | **No-calls are 87% of all mistakes.** Turnovers (travels, three seconds) are blown about **4× as often as fouls** (22.7% vs 5.7%). Lane violations are missed more often than not. |
-| 🏠 | **Is there home cooking?** | **Not in the regular season** (50.3% of mistakes help the home team, a coin flip). **In the playoffs, a lean:** 56.4% (p ≈ 0.01). |
-| 🎱 | **Does the ref matter?** | **No.** Once season and call mix are accounted for, **none of the 85 regular refs** is credibly better or worse than average. |
-| 🍀 | **Is my team cursed?** | **4 teams** sit beyond what luck explains (about 1.4 would by chance alone), **but it doesn't carry over** from one season to the next. |
+| 📉 | **Are refs getting worse?** | **No.** Wrong calls fell from **13.7%** in 2014–15 to **around 5%** today (**4.6%** in 2024–25). A close game went from almost 2 blown calls to about 1. |
+| 🙈 | **What do they miss?** | **Nearly 9 in 10 mistakes are no-calls.** Turnovers (travels, three seconds) are blown roughly **4× as often as fouls**. Lane violations are missed more often than not. |
+| 🏠 | **Is there home cooking?** | **Not in the regular season** (about 50% of mistakes help the home team, a coin flip). **In the playoffs, a lean:** about 56%. |
+| 🎱 | **Does the ref matter?** | **No.** Once season and call mix are accounted for, **none of the regular refs** is credibly better or worse than average. |
+| 🍀 | **Is my team cursed?** | **A few teams** look cursed or blessed beyond what luck explains, **but it doesn't carry over** from one season to the next. |
 
 ## 📡 The channels
 
@@ -50,10 +50,10 @@ Each page answers one question, with an interactive graphic up top and a written
 | **CH 01** · Market Watch | The league's error rate traded like a stock, daily since 2015. Lower is better. |
 | **CH 02** · Crime Watch | A police lineup of the calls most likely to get away. |
 | **CH 03** · Decision Desk | Election night: every blown call is a vote for the team it helped. |
-| **CH 04** · Tonight's Draw | A lottery drum of 85 refs. Draw one and compare them with an average ref. |
+| **CH 04** · Tonight's Draw | A lottery drum of every regular ref. Draw one and compare them with an average ref. |
 | **CH 05** · Sports Desk | Luck standings: calls that went each team's way, minus calls that hurt them. |
 | **CH 06** · Caught on Tape | The 60 latest blown calls in the final 30 seconds of one-possession games. |
-| **CH 07** · The Archive | All 6,752 blown calls, searchable by player, team, ref, call type or date. |
+| **CH 07** · The Archive | Every blown call since 2015, searchable by player, team, ref, call type or date. |
 | **Station Info** · Master Control | How it's built, shown as a TV control room with one monitor per pipeline step. |
 
 <table>

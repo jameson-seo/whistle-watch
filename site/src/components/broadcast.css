@@ -1926,3 +1926,7 @@ button.pp-name:hover, button.pp-name:focus-visible { color: #ffe100; text-decora
 .vt-cd-panel.late .vt-cd-zone { animation-duration: 0.8s; }
 .vt-cd-dot:not(.in) { transition-duration: 0.25s, 0.25s; }
 @media (prefers-reduced-motion: reduce) { .vt-cd-panel.late, .vt-cd-panel.late .vt-cd-clock, .vt-cd-panel.buzz .vt-cd-clock { animation: none; } }
+/* CH 06: the homepage's rolling tracking bar, inside the TV screen only */
+.vt-track { position: absolute; z-index: 2; left: 0; right: 0; height: 34px; pointer-events: none; background-image: var(--grain); opacity: 0.35; mix-blend-mode: screen; animation: vt-track 6s linear infinite; }
+@keyframes vt-track { from { top: -40px; } to { top: 100%; } }
+@media (prefers-reduced-motion: reduce) { .vt-track { display: none; } }

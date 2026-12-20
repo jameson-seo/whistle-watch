@@ -59,6 +59,7 @@ export function Misses() {
       <div className="vt">
         <section className="vt-tv" aria-live="polite" aria-label="Now playing">
           <div className="vt-glass">
+            <i className="vt-track" aria-hidden />
             {m && <Clip key={kind + at} m={m} quick={scrub} />}
             <p className="vt-osd vcr" aria-hidden><span className={playing ? "play" : ""}>{playing ? "► PLAY" : "❚❚ PAUSE"}</span><Counter key={kind + at} run={playing} /></p>
             <p className="vt-date vcr" aria-hidden>{m ? md(m.game_date) : ""}</p>

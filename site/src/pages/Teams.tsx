@@ -37,7 +37,8 @@ export function Teams() {
   const conf = (name: string, list: TeamTotal[]) => (
     <section className="ds-conf" aria-label={`${name} standings`}>
       <h3 className="ds-conf-h"><span>{name}</span><em>Net</em></h3>
-      <ol>
+      {/* keyed by season so every row re-enters together; keyed by team alone, React only moves the rows whose rank changed and the rest skip the flash */}
+      <ol key={season}>
         {list.map((r, i) => {
           const flag = Math.abs(r.z) > 2;
           return (

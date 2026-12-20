@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Broadcast, Checked, Reveal, Story, useGlitch } from "../components/Broadcast";
+import { Broadcast, Reveal, useGlitch } from "../components/Broadcast";
 import { useChannel } from "../components/ChannelChange";
 import { useD } from "../components/Shell";
 import { num, pct, type AllData } from "../data";
@@ -174,6 +174,13 @@ export function Method() {
   );
 }
 
+const LIMITS: [string, string][] = [
+  ["Close games, final two minutes", "Reports only cover the last two minutes and overtime of close games, and only the plays the league picks out."],
+  ["The league grades itself", "Every right or wrong comes from the NBA's own review. Nobody outside checks the grader."],
+  ["Crews, not refs", "Reports don't say which official made a call, so each mistake counts against the whole crew."],
+  ["Lots of questions", "Many things are tested here, so one borderline result on its own could just be luck."],
+];
+
 function Report({ d }: { d: AllData }) {
   const go = useChannel();
   const o = d.overview;
@@ -208,33 +215,14 @@ function Report({ d }: { d: AllData }) {
         </table>
       </Reveal>
 
-      <Story kicker="Under the hood" title="From PDF to finding, every night"
-        figure={
-          <ol className="tt-flow">
-            <li><b>Collect</b>League report feed (new games) · public archive of every older report · referee crews from box scores, Basketball-Reference as backup</li>
-            <li><b>Clean</b>Parse old PDF reports, match player and referee names across sources (accents and spellings differ)</li>
-            <li><b>Store</b>One DuckDB warehouse: plays, games, officials, with derived fields built in SQL</li>
-            <li><b>Test</b>pytest checks on the built data: no duplicate plays, only known grades, crews of two to four refs, enough players matched</li>
-            <li><b>Analyse</b>statsmodels and scipy: rates, regressions, shrinkage. Results written as JSON</li>
-            <li><b>Publish</b>This React site reads the JSON. A GitHub Action reruns it all at 11:00 UTC</li>
-          </ol>
-        }>
-        <p>The whole project is a Python pipeline. It pulls each new report from the league, combines it with an archive of every older report, works out which referees and players were involved, and loads everything into a small database.</p>
-        <p>Data tests run before any number reaches this site. If a check fails, the nightly update stops and the site keeps the last good numbers.</p>
-        <p>The analysis is built to answer fan arguments fairly: compare like with like (same season, same kind of call), put a range on every number, and say plainly when something could be luck.</p>
-      </Story>
-
-      <Checked
-        how={<>
-          <p><b>Ranges:</b> 95% Wilson intervals on every rate. <b>Bias questions:</b> logistic regression with call type and season held fixed. <b>Referees:</b> observed over expected mistakes, shrunk with a gamma-Poisson prior fitted across all refs. <b>Teams:</b> net calls against a coin-flip model.</p>
-        </>}
-        limits={[
-          "Reports cover only the last two minutes and overtime of close games, and only plays the league thinks are notable.",
-          "The league grades itself.",
-          "Reports don't say which official made a call, so mistakes are charged to the whole crew.",
-          "Many questions are tested here, so treat any single borderline result with care.",
-        ]}
-      />
+      <Reveal as="section" className="mc-advise">
+        <p className="bc-strip"><b>Keep in mind</b><span>before you quote a number</span></p>
+        <ul>
+          {LIMITS.map(([t, line], i) => (
+            <li key={t} style={{ "--i": i } as React.CSSProperties}><b aria-hidden>!</b><h3>{t}</h3><p>{line}</p></li>
+          ))}
+        </ul>
+      </Reveal>
     </>
   );
 }

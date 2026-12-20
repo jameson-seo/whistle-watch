@@ -43,9 +43,6 @@ body {
 ::selection { background: var(--yellow); color: #001a66; }
 a { color: inherit; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip { position: absolute; left: -999px; top: 8px; z-index: 60; }
-.skip:focus { left: 12px; background: var(--yellow); color: #001a66; padding: 6px 12px; }
 
 
 h1, h2, h3 { margin: 0; text-wrap: balance; }
@@ -98,20 +95,10 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
    a hard cut, a few frames of static fading off the new page. The channel number sits in
    the corner in the same white VCR type as the homepage's "PLAY ►" and blinks away. */
 .ch { position: fixed; inset: 0; z-index: 9999; pointer-events: all; overflow: hidden; }
-.ch-in { pointer-events: none; }
 .ch-snow { position: absolute; inset: -60px; background-color: rgba(4, 10, 40, 0.35); mix-blend-mode: hard-light;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .8 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .ch-track { position: absolute; left: 0; right: 0; height: 9vh; background: linear-gradient(transparent, rgba(255, 255, 255, 0.55) 45%, rgba(255, 255, 255, 0.15) 60%, transparent); }
 .ch-osd { position: absolute; right: 4vw; top: 5vh; margin: 0; font: 400 clamp(34px, 3.4vw, 46px)/1 var(--vcr); color: #fff; text-shadow: 2px 2px 0 #000; }
-
-.ch-out .ch-snow { animation: ch-snow 0.14s steps(3) both; }
-.ch-out .ch-track { animation: ch-track 0.14s steps(3) both; }
-.ch-out .ch-osd { opacity: 0; }
-.ch-in .ch-snow { animation: ch-snow 0.16s steps(3) both, ch-off 0.16s steps(3) forwards; }
-.ch-in .ch-track { animation: ch-track 0.16s steps(3) reverse both, ch-off 0.16s steps(3) forwards; }
-.ch-in .ch-osd { animation: ch-blink 0.7s steps(1) both; }
 @keyframes ch-snow { 0% { transform: translate(0, 0); } 33% { transform: translate(-40px, 22px); } 66% { transform: translate(26px, -30px); } 100% { transform: translate(-12px, 40px); } }
 @keyframes ch-track { from { top: 12%; } to { top: 78%; } }
-@keyframes ch-off { to { opacity: 0; } }
-@keyframes ch-blink { 0%, 60% { opacity: 1; } 70% { opacity: 0; } 80% { opacity: 1; } 90%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ch { display: none; } }

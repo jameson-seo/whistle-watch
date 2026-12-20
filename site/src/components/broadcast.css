@@ -1878,3 +1878,10 @@ button.pp-name:hover, button.pp-name:focus-visible { color: #ffe100; text-decora
 /* the picked row's white frame sits on top of the team chip */
 .ds-row.on { box-shadow: none; }
 .ds-row.on::before { content: ""; position: absolute; inset: 0; z-index: 2; border: 2px solid #fff; pointer-events: none; }
+/* CH 05 streaks: the two averages breathe in turn, the lucky year swelling, the next shrinking */
+.ds-avg > div b { display: inline-block; transform-origin: center; }
+.ds-avg > div:first-child b { animation: ds-swell 3.2s ease-in-out infinite; }
+.ds-avg > div.next b { animation: ds-shrink 3.2s ease-in-out infinite; }
+@keyframes ds-swell { 0%, 100% { transform: scale(1); } 25% { transform: scale(1.16); text-shadow: 0 0 16px rgba(255, 225, 0, 0.8); } 50% { transform: scale(1); } }
+@keyframes ds-shrink { 0%, 50%, 100% { transform: scale(1); } 75% { transform: scale(0.82); opacity: 0.7; } }
+@media (prefers-reduced-motion: reduce) { .ds-avg > div b { animation: none !important; } }

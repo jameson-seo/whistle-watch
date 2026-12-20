@@ -27,7 +27,7 @@ export const TEAM_COLORS: Record<string, { bg: string; accent: string; ink: stri
   PHX: { bg: "#1d1160", accent: "#e56020", ink: "#fff" },
   POR: { bg: "#e03a3e", accent: "#111111", ink: "#fff" },
   SAC: { bg: "#5a2d81", accent: "#63727a", ink: "#fff" },
-  SAS: { bg: "#c4ced4", accent: "#111111", ink: "#111" },
+  SAS: { bg: "#2b2b2b", accent: "#c4ced4", ink: "#fff" },
   TOR: { bg: "#ce1141", accent: "#111111", ink: "#fff" },
   UTA: { bg: "#002b5c", accent: "#f9a01b", ink: "#fff" },
   WAS: { bg: "#002b5c", accent: "#e31837", ink: "#fff" },

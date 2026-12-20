@@ -2,6 +2,7 @@ import { useState, type CSSProperties } from "react";
 import { Broadcast, Reveal, useGlitch, useInView, useRoll } from "../components/Broadcast";
 import { useD } from "../components/Shell";
 import { seasonLabel, type AllData, type TeamTotal } from "../data";
+import { TEAM_COLORS } from "../teamColors";
 
 const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : "0");
 const EAST = new Set(["ATL", "BKN", "BOS", "CHA", "CHI", "CLE", "DET", "IND", "MIA", "MIL", "NYK", "ORL", "PHI", "TOR", "WAS"]);
@@ -43,7 +44,7 @@ export function Teams() {
               <button className={`ds-row${r.team === team ? " on" : ""}`} aria-pressed={r.team === team} onClick={() => pick(r.team)}
                 aria-label={`${r.team}: net ${signed(r.net)}${flag ? ", beyond luck" : ""}`}>
                 <span className="ds-rk">{i + 1}</span>
-                <span className="ds-tm">{r.team}{flag && <b aria-hidden>★</b>}</span>
+                <span className="ds-tm" style={chip(r.team)}>{r.team}{flag && <b aria-hidden>★</b>}</span>
                 <span className="ds-bar"><i className={r.net >= 0 ? "up" : "dn"} style={{ width: `${(Math.abs(r.net) / maxNet) * 50}%` }} /></span>
                 <span className="ds-net">{signed(r.net)}</span>
               </button>
@@ -81,6 +82,11 @@ export function Teams() {
     </Broadcast>
   );
 }
+
+const chip = (t: string): CSSProperties | undefined => {
+  const c = TEAM_COLORS[t];
+  return c ? ({ "--tc-bg": c.bg, "--tc-ac": c.accent, "--tc-ink": c.ink } as CSSProperties) : undefined;
+};
 
 /** The score bug: one wide strip across the top, like the scores bar on a 90s sportscast. */
 function Bug({ r, rank, seasons, season }: {
@@ -125,7 +131,6 @@ function Streaks({ d }: { d: AllData }) {
     const top = t.by_season.filter((r) => r.season === s).reduce((a, b) => (b.net > a.net ? b : a));
     return { season: s, team: top.team, now: top.net, next: net.get(`${top.team}${s + 1}`) ?? 0 };
   });
-  const max = Math.max(...pairs.flatMap((p) => [Math.abs(p.now), Math.abs(p.next)]));
   const kept = pairs.filter((p) => p.next >= p.now).length;
   const avgNow = pairs.reduce((a, p) => a + p.now, 0) / pairs.length;
   const avgNext = pairs.reduce((a, p) => a + p.next, 0) / pairs.length;
@@ -137,20 +142,21 @@ function Streaks({ d }: { d: AllData }) {
         <h2>Lucky one year, back to earth the next</h2>
         <p>Each season's luckiest team, and how it did the following year. On average they went from <b>{signed(Math.round(avgNow))}</b> to <b>{signed(Math.round(avgNext))}</b>. {kept === 0 ? "Not one stayed as lucky." : `Only ${kept} of ${pairs.length} stayed as lucky.`} If refs were picking favourites, the same teams would keep showing up.</p>
       </div>
-      <div ref={ref} className={`ds-pairs bc-panel${seen ? " in" : ""}`}>
-        <p className="bc-strip"><b>Luckiest team</b><span>that season ► the next · left of the line = went against them</span></p>
-        <ol>
+      <div ref={ref} className={`ds-after bc-panel${seen ? " in" : ""}`}>
+        <p className="bc-strip"><b>Luckiest team</b><span>that season ► the next</span></p>
+        <div className="ds-avg">
+          <div><p>That season</p><b>{signed(Math.round(avgNow))}</b><em>average</em></div>
+          <span className="ds-avg-arrow" aria-hidden>►</span>
+          <div className="next"><p>Next season</p><b>{signed(Math.round(avgNext))}</b><em>average</em></div>
+        </div>
+        <ol className="ds-res">
           {pairs.map((p, i) => (
             <li key={p.season} style={{ "--i": i } as CSSProperties}>
-              <span className="ds-ps">{seasonLabel(p.season)}</span>
-              <span className="ds-pt">{p.team}</span>
-              <span className="ds-pb"><i className="now" style={{ width: `${(p.now / max) * 100}%` }} /><b>{signed(p.now)}</b></span>
-              <span className="ds-arrow" aria-hidden>►</span>
-              {/* next year: zero in the middle, so a bad next year shows as a bar going left */}
-              <span className={`ds-pd${p.next < 0 ? " neg" : ""}`}>
-                <i style={{ width: `${(Math.abs(p.next) / max) * 50}%` }} />
-                <b style={p.next < 0 ? { right: `calc(50% + ${(Math.abs(p.next) / max) * 50}% + 6px)` } : { left: `calc(50% + ${(p.next / max) * 50}% + 6px)` }}>{signed(p.next)}</b>
-              </span>
+              <span className="ds-ps">'{String(p.season).slice(2)}</span>
+              <span className="ds-tm" style={chip(p.team)}>{p.team}</span>
+              <span className="ds-now">{signed(p.now)}</span>
+              <span className="ds-to" aria-hidden>►</span>
+              <span className={`ds-nx${p.next >= p.now ? " held" : p.next < 0 ? " neg" : ""}`}>{signed(p.next)}</span>
             </li>
           ))}
         </ol>

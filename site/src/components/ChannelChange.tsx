@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { CHANNELS as NAV, SUBS } from "../channels";
+import { CHANNELS as NAV, EXTRAS } from "../channels";
 
 /** Changing pages is a quick VHS flicker, kept short because it plays on every page: a few
  *  frames of tape static and tracking lines, a hard cut, a few frames of static off the new
@@ -18,8 +18,8 @@ export const useChannel = () => useContext(Ctx);
 const pad = (n: number) => String(n).padStart(2, "0");
 function channelOf(path: string) {
   const p = path.replace(/^\//, "");
-  const s = SUBS.find((x) => x.path === p);
-  if (s) return { n: s.n, name: s.nav };
+  const x = EXTRAS.find((e) => e.path === p);
+  if (x) return { n: "INFO", name: x.nav };
   const i = NAV.findIndex((n) => n.path === p);
   return i < 0 ? { n: "00", name: "Extended forecast" } : { n: pad(i + 1), name: NAV[i].nav };
 }
@@ -93,7 +93,7 @@ export function ChannelChange({ children }: { children: ReactNode }) {
         <div className={`ch ch-${phase}`} aria-hidden>
           <i className="ch-snow" />
           <i className="ch-track" />
-          {tag.n !== "00" && <p className="ch-osd">CH {tag.n}</p>}{/* the homepage has its own PLAY ► there */}
+          {tag.n !== "00" && <p className="ch-osd">{tag.n === "INFO" ? "INFO" : `CH ${tag.n}`}</p>}{/* the homepage has its own PLAY ► there */}
         </div>
       )}
     </Ctx.Provider>

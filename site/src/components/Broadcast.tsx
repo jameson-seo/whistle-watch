@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
-import { CHANNELS, ORDER, SUBS, chNum, pad } from "../channels";
+import { CHANNELS, EXTRAS, ORDER, chOf, pad } from "../channels";
 import "./broadcast.css";
 import { useChannel } from "./ChannelChange";
 
@@ -30,9 +30,9 @@ export function Broadcast({ title, kicker, dek, report, head = true, className =
 }) {
   const { pathname } = useLocation();
   const path = pathname.replace(/^\//, "");
-  const sub = SUBS.find((s) => s.path === path);
-  const i = sub ? ORDER.length : ORDER.indexOf(path); // a sub-channel ends the run, after its parent
-  const here = sub ?? CHANNELS[i];
+  const extra = EXTRAS.find((x) => x.path === path);
+  const i = extra ? ORDER.length : ORDER.indexOf(path); // an off-schedule page sits after the last channel
+  const here = extra ?? CHANNELS[i];
   const [glitch, setGlitch] = useState(0);
   const glitchNow = useCallback(() => setGlitch((g) => g + 1), []);
   const reportRef = useRef<HTMLDivElement>(null);
@@ -46,7 +46,7 @@ export function Broadcast({ title, kicker, dek, report, head = true, className =
         <section className={`bc-hero${title ? "" : " no-h1"}${head ? "" : " no-head"}`}>
           {head && (
             <header className="bc-title">
-              <p className="bc-kicker"><b>CH {chNum(path)}</b>{kicker ?? here?.show}</p>
+              <p className="bc-kicker"><b>{chOf(path)}</b>{kicker ?? here?.show}</p>
               {title && <h1>{title}</h1>}
               {dek && <p className="bc-dek">{dek}</p>}
             </header>
@@ -71,10 +71,8 @@ export function Broadcast({ title, kicker, dek, report, head = true, className =
 /** The end of every page: the next segment, like a "coming up next" card, and the small print. */
 function NextUp({ at }: { at: number }) {
   const go = useChannel();
-  // a channel with a sub-channel hands over to it (CH 07 -> 07.2) before the run loops home
-  const child = SUBS.find((s) => s.parent === CHANNELS[at]?.path);
-  const next = child ?? CHANNELS[at + 1];
-  const nextN = child ? child.n : pad(at + 2);
+  const next = CHANNELS[at + 1];
+  const nextN = pad(at + 2);
   const prev = at > 0 ? CHANNELS[at - 1] : null;
   return (
     <footer className="bc-next">

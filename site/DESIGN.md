@@ -89,7 +89,7 @@ yellow-ruled title bar, like the forecast's day boxes.
   | 05 | Sports desk | Luck standings by conference, season stepper, team bug | Lucky one year, back to earth the next (scoreboard + list) |
   | 06 | Caught on tape | TV on a VCR: the 60 latest late blown calls, draggable tape | The final 30 seconds: a countdown clock dropping each call in |
   | 07 | The archive | Card catalogue: search, drawers, index cards, open file | (none: the search is the page) |
-  | 07.2 | Teletext | Station text pages P801-805, auto-flipping, keys 1-5 | Questions answered (table); the pipeline, step by step |
+  | INFO | Teletext (a button in the guide, not a channel) | Station text pages P801-805, auto-flipping, keys 1-5 | Questions answered (table); the pipeline, step by step |
 
   Every number in the copy comes from the data at render time, so the nightly refresh keeps
   the words true. Phones (under 760px) stack everything.

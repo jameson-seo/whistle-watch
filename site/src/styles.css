@@ -59,6 +59,8 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 .guide-btn b { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 2px solid #fff; background: var(--red); font: italic 900 24px/1 var(--head); text-shadow: 2px 2px 0 #000; }
 .guide-btn span { font: italic 900 17px/1 var(--head); text-transform: uppercase; letter-spacing: 0.02em; text-shadow: 2px 2px 0 #000; }
 .guide-btn:hover { background: var(--red); }
+.guide-btn.small { padding: 6px; gap: 0; }
+.guide-btn.small span { display: none; }
 .guide-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .guide-btn[aria-expanded="true"] { z-index: 56; }
 

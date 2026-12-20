@@ -38,6 +38,16 @@ export function Nav({ home = false }: { home?: boolean }) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
 
+  // once the page scrolls, the Guide button folds down to its 7 so it covers less of what's underneath;
+  // the archive's lists reach that corner straight away, so there it starts folded
+  const [small, setSmall] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setSmall(window.scrollY > 40 || pathname === "/library");
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
+
   // tuning to another page closes the guide
   const [openOn, setOpenOn] = useState(pathname);
   if (openOn !== pathname) { setOpenOn(pathname); setOpen(false); }
@@ -75,7 +85,7 @@ export function Nav({ home = false }: { home?: boolean }) {
           <span>Whistle<br />Watch</span>
         </button>
       ) : (
-        <button ref={button} className="guide-btn" aria-expanded={open} aria-controls="guide" aria-keyshortcuts="G" title="Channel guide (G)" onClick={() => setOpen((o) => !o)}>
+        <button ref={button} className={`guide-btn${small && !open ? " small" : ""}`} aria-label={open ? "Close channel guide" : "Channel guide"} aria-expanded={open} aria-controls="guide" aria-keyshortcuts="G" title="Channel guide (G)" onClick={() => setOpen((o) => !o)}>
           <b aria-hidden>7</b>
           <span>{open ? "Close" : "Guide"}</span>
         </button>

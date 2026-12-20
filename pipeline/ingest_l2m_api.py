@@ -17,6 +17,10 @@ URL = "https://official.nba.com/l2m/json/{}.json"
 MAX_REGULAR_GAMES = 1230
 STOP_AFTER_MISSES = 60  # this many missing reports in a row = we passed today's games
 RECHECK_RECENT = 40  # reports appear a day late: re-ask for the newest misses
+# The league holds back the last game numbers for games it schedules late (the December
+# NBA Cup week): 2026-27's games of 12/4-12/11 are 1201-1230. They are played mid-season,
+# so the in-order walk above, which stops at today's games, would not reach them until spring.
+HELD_BACK = range(1201, MAX_REGULAR_GAMES + 1)
 
 
 def regular_ids(season: int):
@@ -50,13 +54,23 @@ def _forget_recent_misses(ids: list[str]):
         m.unlink(missing_ok=True)
 
 
+def _held_back(ids: list[str]) -> list[str]:
+    """The season in progress's held-back game numbers, with their 'missing' markers dropped:
+    those games are spread over weeks, so a number with no report yet is asked again nightly."""
+    held = [ids[n - 1] for n in HELD_BACK]
+    for g in held:
+        _path(g).with_suffix(".json.missing").unlink(missing_ok=True)
+    return held
+
+
 def fetch_season(season: int, in_progress: bool) -> int:
     got = 0
     ids = regular_ids(season)
     if in_progress:
         _forget_recent_misses(ids)
-    misses = 0
+    misses, walked = 0, 0
     for gid in ids:
+        walked += 1
         body = cached_fetch(URL.format(gid), _path(gid), NBA_OFFICIAL_DELAY_S)
         if body is None:
             misses += 1
@@ -66,6 +80,12 @@ def fetch_season(season: int, in_progress: bool) -> int:
         misses = 0
         json.loads(body)  # fail loudly on a malformed file
         got += 1
+    if in_progress:
+        for gid in _held_back(ids)[max(0, walked - HELD_BACK[0] + 1):]:  # skip any the walk already reached
+            body = cached_fetch(URL.format(gid), _path(gid), NBA_OFFICIAL_DELAY_S)
+            if body is not None:
+                json.loads(body)
+                got += 1
     if not in_progress:
         for gid in playoff_ids(season):
             if cached_fetch(URL.format(gid), _path(gid), NBA_OFFICIAL_DELAY_S) is not None:

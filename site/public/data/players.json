@@ -2,15 +2,15 @@
  "got_away_with": [
   {
    "player": "Draymond Green",
-   "involved": 731,
+   "involved": 733,
    "missed": 59,
-   "rate": 0.08071
+   "rate": 0.08049
   },
   {
    "player": "Rudy Gobert",
-   "involved": 776,
+   "involved": 780,
    "missed": 58,
-   "rate": 0.07474
+   "rate": 0.07436
   },
   {
    "player": "James Harden",
@@ -20,9 +20,9 @@
   },
   {
    "player": "Karl-Anthony Towns",
-   "involved": 723,
-   "missed": 54,
-   "rate": 0.07469
+   "involved": 729,
+   "missed": 55,
+   "rate": 0.07545
   },
   {
    "player": "Nikola Jokic",
@@ -56,9 +56,9 @@
   },
   {
    "player": "Brook Lopez",
-   "involved": 506,
-   "missed": 37,
-   "rate": 0.07312
+   "involved": 507,
+   "missed": 38,
+   "rate": 0.07495
   },
   {
    "player": "Andre Drummond",
@@ -68,9 +68,9 @@
   },
   {
    "player": "Domantas Sabonis",
-   "involved": 616,
+   "involved": 620,
    "missed": 35,
-   "rate": 0.05682
+   "rate": 0.05645
   },
   {
    "player": "Steven Adams",
@@ -86,9 +86,9 @@
   },
   {
    "player": "Julius Randle",
-   "involved": 645,
+   "involved": 650,
    "missed": 33,
-   "rate": 0.05116
+   "rate": 0.05077
   },
   {
    "player": "Myles Turner",
@@ -134,15 +134,15 @@
   },
   {
    "player": "Jusuf Nurkic",
-   "involved": 428,
+   "involved": 430,
    "missed": 27,
-   "rate": 0.06308
+   "rate": 0.06279
   },
   {
    "player": "Wendell Carter Jr.",
-   "involved": 442,
+   "involved": 445,
    "missed": 27,
-   "rate": 0.06109
+   "rate": 0.06067
   },
   {
    "player": "Cody Zeller",
@@ -159,16 +159,16 @@
    "rate": 0.05436
   },
   {
+   "player": "Anthony Davis",
+   "involved": 629,
+   "missed": 40,
+   "rate": 0.06359
+  },
+  {
    "player": "James Harden",
    "involved": 904,
    "missed": 40,
    "rate": 0.04425
-  },
-  {
-   "player": "Anthony Davis",
-   "involved": 622,
-   "missed": 39,
-   "rate": 0.0627
   },
   {
    "player": "LeBron James",
@@ -190,9 +190,9 @@
   },
   {
    "player": "Rudy Gobert",
-   "involved": 454,
+   "involved": 455,
    "missed": 36,
-   "rate": 0.0793
+   "rate": 0.07912
   },
   {
    "player": "Giannis Antetokounmpo",
@@ -244,9 +244,9 @@
   },
   {
    "player": "Julius Randle",
-   "involved": 673,
+   "involved": 684,
    "missed": 28,
-   "rate": 0.0416
+   "rate": 0.04094
   },
   {
    "player": "Kevin Durant",

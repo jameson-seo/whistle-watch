@@ -120,7 +120,7 @@ function Guide({ here, close }: { here: string; close: () => void }) {
               <b>i</b>{x.nav}
             </Link>
           ))}
-          <span className="gd-keys"><kbd>↑</kbd><kbd>↓</kbd> pick <kbd>Enter</kbd> tune <kbd>0</kbd>–<kbd>7</kbd> jump <kbd>◄</kbd><kbd>►</kbd> flip <kbd>G</kbd> guide <kbd>Esc</kbd> close</span>
+          <span className="gd-keys"><kbd>G</kbd> guide <kbd>◄</kbd><kbd>►</kbd> flip</span>
         </footer>
       </div>
     </div>

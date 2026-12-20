@@ -1,401 +1,331 @@
 [
  {
-  "date": "2026-11-27",
+  "date": "2026-12-12",
   "games": [
    {
-    "away": "MIA",
-    "home": "NYK",
-    "away_score": 108,
-    "home_score": 105,
-    "graded": 15,
-    "errors": 2,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 17.5,
-      "call_type": "Turnover: 3 Second Violation",
-      "decision": "INC",
-      "committing": "Giannis Antetokounmpo"
-     },
-     {
-      "period": "Q4",
-      "clock_s": 16.3,
-      "call_type": "Turnover: Traveling",
-      "decision": "INC",
-      "committing": "Giannis Antetokounmpo"
-     }
-    ]
-   },
-   {
-    "away": "NOP",
-    "home": "LAC",
-    "away_score": 105,
-    "home_score": 104,
-    "graded": 11,
-    "errors": 1,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 22.3,
-      "call_type": "Foul: Offensive",
-      "decision": "INC",
-      "committing": "Zion Williamson"
-     }
-    ]
-   },
-   {
-    "away": "DAL",
-    "home": "PHX",
-    "away_score": 113,
-    "home_score": 109,
-    "graded": 22,
-    "errors": 1,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 57.5,
-      "call_type": "Foul: Shooting",
-      "decision": "INC",
-      "committing": "Devin Booker"
-     }
-    ]
-   },
-   {
-    "away": "LAL",
-    "home": "SAS",
+    "away": "CHA",
+    "home": "WAS",
     "away_score": 96,
-    "home_score": 99,
-    "graded": 16,
+    "home_score": 90,
+    "graded": 15,
     "errors": 1,
     "calls": [
      {
       "period": "Q4",
-      "clock_s": 65.0,
-      "call_type": "Foul: Defense 3 Second",
+      "clock_s": 29.2,
+      "call_type": "Violation: Kicked Ball",
       "decision": "INC",
-      "committing": "Luka Doncic"
+      "committing": "Coby White"
      }
     ]
-   },
-   {
-    "away": "ATL",
-    "home": "BOS",
-    "away_score": 87,
-    "home_score": 86,
-    "graded": 19,
-    "errors": 0,
-    "calls": []
    }
   ]
  },
  {
-  "date": "2026-11-28",
+  "date": "2026-12-13",
   "games": [
    {
-    "away": "BKN",
-    "home": "CHA",
-    "away_score": 118,
-    "home_score": 116,
-    "graded": 13,
+    "away": "LAC",
+    "home": "SAS",
+    "away_score": 106,
+    "home_score": 111,
+    "graded": 33,
     "errors": 1,
     "calls": [
      {
       "period": "Q4",
-      "clock_s": 1.0,
+      "clock_s": 52.2,
+      "call_type": "Foul: Personal",
+      "decision": "IC",
+      "committing": "Stephon Castle"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "date": "2026-12-14",
+  "games": [
+   {
+    "away": "BKN",
+    "home": "DET",
+    "away_score": 108,
+    "home_score": 106,
+    "graded": 14,
+    "errors": 2,
+    "calls": [
+     {
+      "period": "Q4",
+      "clock_s": 33.9,
       "call_type": "Foul: Personal",
       "decision": "INC",
+      "committing": "John Collins"
+     },
+     {
+      "period": "Q4",
+      "clock_s": 4.2,
+      "call_type": "Foul: Away from Play",
+      "decision": "IC",
       "committing": "Day'Ron Sharpe"
      }
     ]
    },
    {
-    "away": "IND",
-    "home": "CHI",
-    "away_score": 107,
-    "home_score": 108,
-    "graded": 14,
-    "errors": 1,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 57.2,
-      "call_type": "Foul: Defense 3 Second",
-      "decision": "INC",
-      "committing": "Pascal Siakam"
-     }
-    ]
-   }
-  ]
- },
- {
-  "date": "2026-11-29",
-  "games": [
-   {
-    "away": "NOP",
-    "home": "POR",
-    "away_score": 109,
-    "home_score": 112,
-    "graded": 24,
-    "errors": 2,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 34.1,
-      "call_type": "Foul: Shooting",
-      "decision": "INC",
-      "committing": "Jrue Holiday"
-     },
-     {
-      "period": "Q4",
-      "clock_s": 7.7,
-      "call_type": "Foul: Defense 3 Second",
-      "decision": "INC",
-      "committing": "Donovan Clingan"
-     }
-    ]
-   },
-   {
-    "away": "PHX",
-    "home": "UTA",
-    "away_score": 105,
-    "home_score": 112,
-    "graded": 22,
-    "errors": 2,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 110.0,
-      "call_type": "Foul: Defense 3 Second",
-      "decision": "INC",
-      "committing": "Jusuf Nurkic"
-     },
-     {
-      "period": "Q4",
-      "clock_s": 40.6,
-      "call_type": "Turnover: 3 Second Violation",
-      "decision": "INC",
-      "committing": "Jusuf Nurkic"
-     }
-    ]
-   },
-   {
-    "away": "ORL",
-    "home": "DET",
-    "away_score": 108,
-    "home_score": 101,
-    "graded": 23,
-    "errors": 1,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 16.6,
-      "call_type": "Turnover: 3 Second Violation",
-      "decision": "INC",
-      "committing": "Wendell Carter Jr."
-     }
-    ]
-   },
-   {
-    "away": "LAC",
-    "home": "GSW",
-    "away_score": 103,
-    "home_score": 105,
-    "graded": 20,
-    "errors": 1,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 111.6,
-      "call_type": "Foul: Loose Ball",
-      "decision": "IC",
-      "committing": "Derrick Jones Jr."
-     }
-    ]
-   },
-   {
     "away": "MIA",
-    "home": "CLE",
-    "away_score": 124,
-    "home_score": 119,
-    "graded": 17,
-    "errors": 0,
-    "calls": []
-   }
-  ]
- },
- {
-  "date": "2026-11-30",
-  "games": [
-   {
-    "away": "NOP",
-    "home": "SAC",
-    "away_score": 113,
-    "home_score": 105,
-    "graded": 17,
-    "errors": 0,
-    "calls": []
-   }
-  ]
- },
- {
-  "date": "2026-12-01",
-  "games": [
-   {
-    "away": "NYK",
     "home": "CHI",
-    "away_score": 117,
-    "home_score": 123,
-    "graded": 24,
-    "errors": 2,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 101.5,
-      "call_type": "Turnover: 3 Second Violation",
-      "decision": "INC",
-      "committing": "Landry Shamet"
-     },
-     {
-      "period": "Q4",
-      "clock_s": 93.7,
-      "call_type": "Foul: Offensive",
-      "decision": "INC",
-      "committing": "Karl-Anthony Towns"
-     }
-    ]
-   },
-   {
-    "away": "ATL",
-    "home": "MIA",
-    "away_score": 100,
-    "home_score": 105,
-    "graded": 21,
-    "errors": 2,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 116.6,
-      "call_type": "Foul: Personal",
-      "decision": "INC",
-      "committing": "Jalen Johnson"
-     },
-     {
-      "period": "Q4",
-      "clock_s": 39.5,
-      "call_type": "Foul: Defense 3 Second",
-      "decision": "INC",
-      "committing": "Bam Adebayo"
-     }
-    ]
-   },
-   {
-    "away": "TOR",
-    "home": "HOU",
-    "away_score": 114,
-    "home_score": 119,
-    "graded": 17,
+    "away_score": 125,
+    "home_score": 120,
+    "graded": 18,
     "errors": 1,
     "calls": [
      {
       "period": "Q4",
       "clock_s": 60.0,
-      "call_type": "Turnover: Traveling",
+      "call_type": "Foul: Personal",
       "decision": "INC",
-      "committing": "Scottie Barnes"
+      "committing": "Klay Thompson"
      }
     ]
    },
    {
-    "away": "MEM",
-    "home": "PHI",
-    "away_score": 97,
-    "home_score": 103,
-    "graded": 25,
+    "away": "MIN",
+    "home": "UTA",
+    "away_score": 119,
+    "home_score": 115,
+    "graded": 17,
+    "errors": 1,
+    "calls": [
+     {
+      "period": "Q4",
+      "clock_s": 86.2,
+      "call_type": "Turnover: Traveling",
+      "decision": "INC",
+      "committing": "Keyonte George"
+     }
+    ]
+   },
+   {
+    "away": "NOP",
+    "home": "LAL",
+    "away_score": 103,
+    "home_score": 111,
+    "graded": 16,
     "errors": 0,
     "calls": []
    }
   ]
  },
  {
-  "date": "2026-12-02",
+  "date": "2026-12-15",
   "games": [
    {
-    "away": "CHA",
-    "home": "BOS",
-    "away_score": 99,
-    "home_score": 105,
-    "graded": 21,
+    "away": "SAS",
+    "home": "CLE",
+    "away_score": 117,
+    "home_score": 113,
+    "graded": 18,
+    "errors": 0,
+    "calls": []
+   }
+  ]
+ },
+ {
+  "date": "2026-12-16",
+  "games": [
+   {
+    "away": "NYK",
+    "home": "NOP",
+    "away_score": 114,
+    "home_score": 113,
+    "graded": 19,
+    "errors": 3,
+    "calls": [
+     {
+      "period": "Q4",
+      "clock_s": 84.8,
+      "call_type": "Turnover: Traveling",
+      "decision": "INC",
+      "committing": "Jalen Green"
+     },
+     {
+      "period": "Q4",
+      "clock_s": 7.2,
+      "call_type": "Foul: Shooting",
+      "decision": "INC",
+      "committing": "Zion Williamson"
+     },
+     {
+      "period": "Q4",
+      "clock_s": 6.1,
+      "call_type": "Stoppage: Out-of-Bounds",
+      "decision": "IC",
+      "committing": "Pelicans"
+     }
+    ]
+   },
+   {
+    "away": "MIA",
+    "home": "MEM",
+    "away_score": 106,
+    "home_score": 113,
+    "graded": 17,
     "errors": 2,
     "calls": [
      {
       "period": "Q4",
-      "clock_s": 12.9,
-      "call_type": "Foul: Loose Ball",
+      "clock_s": 118.8,
+      "call_type": "Turnover: Traveling",
       "decision": "INC",
-      "committing": "Moussa Diabate"
+      "committing": "Zach Edey"
      },
      {
       "period": "Q4",
-      "clock_s": 10.2,
-      "call_type": "Turnover: 5 Second Inbound",
-      "decision": "INC",
-      "committing": "Sion James"
-     }
-    ]
-   },
-   {
-    "away": "ORL",
-    "home": "DAL",
-    "away_score": 104,
-    "home_score": 96,
-    "graded": 13,
-    "errors": 1,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 104.0,
+      "clock_s": 70.0,
       "call_type": "Turnover: 3 Second Violation",
       "decision": "INC",
-      "committing": "Daniel Gafford"
+      "committing": "Giannis Antetokounmpo"
      }
     ]
    },
    {
-    "away": "MIN",
-    "home": "LAC",
-    "away_score": 124,
-    "home_score": 122,
-    "graded": 12,
+    "away": "LAL",
+    "home": "MIN",
+    "away_score": 121,
+    "home_score": 118,
+    "graded": 18,
     "errors": 1,
     "calls": [
      {
       "period": "Q4",
-      "clock_s": 68.6,
+      "clock_s": 25.7,
+      "call_type": "Foul: Loose Ball",
+      "decision": "INC",
+      "committing": "LaMelo Ball"
+     }
+    ]
+   },
+   {
+    "away": "WAS",
+    "home": "BOS",
+    "away_score": 114,
+    "home_score": 119,
+    "graded": 24,
+    "errors": 0,
+    "calls": []
+   }
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "games": [
+   {
+    "away": "DAL",
+    "home": "PHI",
+    "away_score": 108,
+    "home_score": 111,
+    "graded": 20,
+    "errors": 1,
+    "calls": [
+     {
+      "period": "Q4",
+      "clock_s": 59.6,
       "call_type": "Foul: Shooting",
       "decision": "INC",
-      "committing": "Brook Lopez"
+      "committing": "Daniel Gafford"
      }
     ]
    }
   ]
  },
  {
-  "date": "2026-12-03",
+  "date": "2026-12-18",
   "games": [
    {
-    "away": "WAS",
-    "home": "MIA",
-    "away_score": 121,
-    "home_score": 125,
-    "graded": 20,
+    "away": "ORL",
+    "home": "BKN",
+    "away_score": 101,
+    "home_score": 97,
+    "graded": 19,
+    "errors": 2,
+    "calls": [
+     {
+      "period": "Q4",
+      "clock_s": 102.9,
+      "call_type": "Foul: Shooting",
+      "decision": "INC",
+      "committing": "Noah Clowney"
+     },
+     {
+      "period": "Q4",
+      "clock_s": 70.5,
+      "call_type": "Stoppage: Out-of-Bounds",
+      "decision": "INC",
+      "committing": "Mikel Brown Jr."
+     }
+    ]
+   },
+   {
+    "away": "GSW",
+    "home": "TOR",
+    "away_score": 112,
+    "home_score": 115,
+    "graded": 23,
+    "errors": 2,
+    "calls": [
+     {
+      "period": "Q4",
+      "clock_s": 70.5,
+      "call_type": "Turnover: Traveling",
+      "decision": "INC",
+      "committing": "Brandin Podziemski"
+     },
+     {
+      "period": "Q4",
+      "clock_s": 8.5,
+      "call_type": "Turnover: Stepped out of Bounds",
+      "decision": "INC",
+      "committing": "Collin Murray-Boyles"
+     }
+    ]
+   },
+   {
+    "away": "NYK",
+    "home": "WAS",
+    "away_score": 105,
+    "home_score": 108,
+    "graded": 26,
+    "errors": 2,
+    "calls": [
+     {
+      "period": "Q4",
+      "clock_s": 95.9,
+      "call_type": "Foul: Personal",
+      "decision": "IC",
+      "committing": "Jalen Brunson"
+     },
+     {
+      "period": "Q4",
+      "clock_s": 44.5,
+      "call_type": "Foul: Defense 3 Second",
+      "decision": "INC",
+      "committing": "OG Anunoby"
+     }
+    ]
+   },
+   {
+    "away": "CHI",
+    "home": "SAS",
+    "away_score": 111,
+    "home_score": 107,
+    "graded": 25,
     "errors": 1,
     "calls": [
      {
       "period": "Q4",
-      "clock_s": 48.0,
-      "call_type": "Stoppage: Out-of-Bounds",
-      "decision": "IC",
-      "committing": "Bam Adebayo"
+      "clock_s": 29.3,
+      "call_type": "Foul: Personal",
+      "decision": "INC",
+      "committing": "Josh Giddey"
      }
     ]
    }

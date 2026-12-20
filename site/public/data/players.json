@@ -20,9 +20,9 @@
   },
   {
    "player": "Karl-Anthony Towns",
-   "involved": 721,
+   "involved": 723,
    "missed": 54,
-   "rate": 0.0749
+   "rate": 0.07469
   },
   {
    "player": "Nikola Jokic",
@@ -32,9 +32,9 @@
   },
   {
    "player": "Al Horford",
-   "involved": 561,
+   "involved": 562,
    "missed": 43,
-   "rate": 0.07665
+   "rate": 0.07651
   },
   {
    "player": "Marcin Gortat",
@@ -86,9 +86,9 @@
   },
   {
    "player": "Julius Randle",
-   "involved": 641,
+   "involved": 645,
    "missed": 33,
-   "rate": 0.05148
+   "rate": 0.05116
   },
   {
    "player": "Myles Turner",
@@ -98,9 +98,9 @@
   },
   {
    "player": "Nikola Vucevic",
-   "involved": 668,
+   "involved": 670,
    "missed": 32,
-   "rate": 0.0479
+   "rate": 0.04776
   },
   {
    "player": "Kyle Lowry",
@@ -244,9 +244,9 @@
   },
   {
    "player": "Julius Randle",
-   "involved": 672,
+   "involved": 673,
    "missed": 28,
-   "rate": 0.04167
+   "rate": 0.0416
   },
   {
    "player": "Kevin Durant",

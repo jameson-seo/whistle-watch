@@ -1,5 +1,21 @@
 [
  {
+  "game_date": "2026-12-18",
+  "matchup": "GSW @ TOR",
+  "home_score": 115,
+  "away_score": 112,
+  "period": "Q4",
+  "clock_s": 8.5,
+  "call_type": "Turnover: Stepped out of Bounds",
+  "decision": "INC",
+  "committing": "Collin Murray-Boyles",
+  "disadvantaged": "Warriors",
+  "committing_team": "TOR",
+  "benefit_side": "home",
+  "comment": "Murray-Boyles (TOR) steps out of bounds while in possession of the ball. ",
+  "season": 2027
+ },
+ {
   "game_date": "2026-12-16",
   "matchup": "NYK @ NOP",
   "home_score": 113,
@@ -941,22 +957,6 @@
   "committing_team": null,
   "benefit_side": null,
   "comment": "Barett (TOR) establishes his left foot as his pivot foot, which he moves after his gather.",
-  "season": 2026
- },
- {
-  "game_date": "2026-01-05",
-  "matchup": "DEN @ PHI",
-  "home_score": 124,
-  "away_score": 125,
-  "period": "Q5",
-  "clock_s": 5.3,
-  "call_type": "Foul: Offensive",
-  "decision": "INC",
-  "committing": "Joel Embiid",
-  "disadvantaged": "Peyton Watson",
-  "committing_team": "PHI",
-  "benefit_side": "home",
-  "comment": "Embiid (PHI) establishes a wide screening position in Watson's (DEN) path and the contact occurs to his leg.",
   "season": 2026
  }
 ]

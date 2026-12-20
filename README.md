@@ -6,7 +6,7 @@
 
 [![Live site](https://img.shields.io/badge/▶_watch_live-whistlewatchtv.vercel.app-d0001c?style=for-the-badge)](https://whistlewatchtv.vercel.app)
 
-[![Nightly refresh](https://github.com/jameson-seo/whistle-watch/actions/workflows/refresh.yml/badge.svg)](https://github.com/jameson-seo/whistle-watch/actions/workflows/refresh.yml) ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white) ![DuckDB](https://img.shields.io/badge/DuckDB-warehouse-FFF000?logo=duckdb&logoColor=black) ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black) ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white) ![Tests](https://img.shields.io/badge/data_tests-23_passing-2aa3dd)
+[![Nightly refresh](https://github.com/jameson-seo/whistle-watch/actions/workflows/refresh.yml/badge.svg)](https://github.com/jameson-seo/whistle-watch/actions/workflows/refresh.yml) ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white) ![DuckDB](https://img.shields.io/badge/DuckDB-warehouse-FFF000?logo=duckdb&logoColor=black) ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black) ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white) ![Tests](https://img.shields.io/badge/data_tests-23_passing-2aa3dd) [![License: MIT](https://img.shields.io/badge/license-MIT-ffe100)](LICENSE)
 
 <img src="docs/img/channel-surf.gif" alt="Flipping through the seven channels of Whistle Watch" width="860">
 
@@ -162,6 +162,11 @@ whistle-watch/
 - 2015–2025 parsed reports: [atlhawksfanatic/L2M](https://github.com/atlhawksfanatic/L2M) (MIT)
 - Newer reports: [official.nba.com](https://official.nba.com/)
 - Player data and some referee crews: [Basketball-Reference](https://www.basketball-reference.com/), fetched within its `robots.txt` crawl delay
+
+## 📄 License
+
+The code is [MIT licensed](LICENSE). The data is not: L2M reports belong to the NBA, player data to
+Basketball-Reference, and the 2015–2025 archive keeps its own MIT license.
 
 <div align="center">
 <sub>Channel 7 is fictional. Not affiliated with or endorsed by the NBA.</sub>

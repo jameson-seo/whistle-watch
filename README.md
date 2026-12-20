@@ -22,7 +22,7 @@ non-call in the final two minutes, graded right or wrong by the league's own off
 Whistle Watch collects **every one of those reports since 2015** (about 100,000 graded plays from over 5,000 games),
 joins them to referee crews and player data, and tests the arguments fans have every night:
 
-> *Are refs getting worse? Do home teams get the calls? Does it matter which ref you get? Is my team cursed?*
+> *Are refs getting worse? Do home teams get the calls? Does it matter which ref you get? Are some teams unluckier than others?*
 
 The answers are presented as **Channel 7 Whistle Watch**, a fictional 90s local station. The homepage is the
 weather forecast, every page after it is another segment of the show, and the whole thing **rebuilds itself
@@ -35,10 +35,10 @@ every night** when the league posts new reports.
 | | Question | Answer |
 |---|---|---|
 | 📉 | **Are refs getting worse?** | **No.** Wrong calls fell from **13.7%** in 2014–15 to **around 5%** today (**4.6%** in 2024–25). A close game went from almost 2 blown calls to about 1. |
-| 🙈 | **What do they miss?** | **Nearly 9 in 10 mistakes are no-calls.** Turnovers (travels, three seconds) are blown roughly **4× as often as fouls**. Lane violations are missed more often than not. |
-| 🏠 | **Is there home cooking?** | **Not in the regular season** (about 50% of mistakes help the home team, a coin flip). **In the playoffs, a lean:** about 56%. |
-| 🎱 | **Does the ref matter?** | **No.** Once season and call mix are accounted for, **none of the regular refs** is credibly better or worse than average. |
-| 🍀 | **Is my team cursed?** | **A few teams** look cursed or blessed beyond what luck explains, **but it doesn't carry over** from one season to the next. |
+| 🙈 | **What do refs miss most?** | **Nearly 9 in 10 mistakes are no-calls.** Turnovers (travels, three seconds) are blown roughly **4× as often as fouls**. Lane violations are missed more often than not. |
+| 🏠 | **Do home teams get the calls?** | **Not in the regular season** (about 50% of mistakes help the home team, a coin flip). **In the playoffs, a lean:** about 56%. |
+| 🎱 | **Are some refs worse than others?** | **No.** Once season and call mix are accounted for, **none of the regular refs** is credibly better or worse than average. |
+| 🍀 | **Are some teams unluckier than others?** | **A few teams** have had more calls go for or against them than chance explains, **but it doesn't carry over** from one season to the next. |
 
 ## 📡 The channels
 
@@ -122,13 +122,11 @@ whistle-watch/
 ├── analysis/         # statistics → site/public/data/*.json
 ├── tests/            # data-quality checks on the warehouse
 ├── site/             # the React site (one folder per page, shared broadcast components)
-├── docs/             # study guide, archive audit, screenshots
+├── docs/             # archive audit, screenshots
 └── .github/workflows # the nightly refresh
 ```
 
 </details>
-
-**New here?** [`docs/GUIDE.md`](docs/GUIDE.md) walks through every step and every statistical choice.
 
 ## ⚠️ Limits
 

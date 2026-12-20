@@ -109,11 +109,3 @@ yellow-ruled title bar, like the forecast's day boxes.
 - Everything respects `prefers-reduced-motion` so it turns off cleanly.
 - With reduced motion on, every animation is removed and the final state shows
   immediately.
-
-## Coming up (not built yet)
-- **About / how we did it, for non-fans.** The method page covers this for now. It should become a plain-language explainer:
-  what a Last Two Minute report is, what "incorrect non-call" means, and how the
-  data was gathered and checked, without assuming the reader follows basketball.
-- **Stats explorer.** Once a visitor has been through the six myths there is little
-  reason to stay. A self-serve bank of metrics fixes that: look up a referee, team,
-  player, season or call type, and browse standout numbers from the warehouse.

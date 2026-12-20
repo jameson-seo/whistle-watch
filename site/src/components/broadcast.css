@@ -1931,3 +1931,4 @@ button.pp-name:hover, button.pp-name:focus-visible { color: #ffe100; text-decora
 @keyframes vt-track { from { top: -40px; } to { top: 100%; } }
 @media (prefers-reduced-motion: reduce) { .vt-track { display: none; } }
 .vt-track { mix-blend-mode: normal; opacity: 0.7; height: 38px; background-image: var(--grain), linear-gradient(transparent, rgba(0, 0, 0, 0.28) 30%, rgba(0, 0, 0, 0.28) 70%, transparent); }
+.vt-track { height: 20px; }

@@ -76,7 +76,8 @@ def load_archive() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
             "disadvantaged_side": raw["disadvantaged_side"].map(_na),
             "decision": raw["decision"].map(_na),
             "difficulty": raw["Difficulty"].map(_na),
-            "comment": raw["comments"].map(_na),
+            # the archive keeps the web pages' HTML escapes (Kuzma&apos;s); the live feed is decoded the same way below
+            "comment": raw["comments"].map(lambda v: html.unescape(v) if _na(v) else None),
             "source": "archive",
         }
     )

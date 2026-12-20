@@ -82,14 +82,14 @@ yellow-ruled title bar, like the forecast's day boxes.
 
   | CH | Segment | The graphic you play with | The report's second graphic |
   |---|---|---|---|
-  | 01 | Market watch | "Whistle Index" stock chart; trades season by season, drag to pick | Blown calls per game by season; regular vs playoffs |
+  | 01 | Market watch | "Whistle Index" stock chart; flips to a by-season view | Six stats for the season picked |
   | 02 | Crime watch | Call types in a police lineup; rank two ways, pick a suspect | Error rate by kind of call; by time left in the 4th |
   | 03 | Decision desk | Election board HOME vs AWAY; switch regular season / playoffs | Home share split by who won; odds a home foul goes uncalled |
-  | 04 | Replay center | Stars vs everyone, raw; "go to the replay" closes the gap | Raw vs like-for-like for both sides; players with most missed fouls |
-  | 05 | Tonight's draw | Lottery drum of refs; draw or pick, card rolls out | Every ref raw vs adjusted: a funnel collapsing to average |
-  | 06 | Sports desk | Luck standings of 30 teams; pick one for its scoreboard | All teams by distance from luck, luck band shaded |
-  | 07 | Caught on tape | VHS tape of the latest late blown calls, captions typed out | What the clips were; who they helped |
-  | 08 | Teletext | Station text pages P801-805, auto-flipping, keys 1-5 | Six questions answered (table); the pipeline, step by step |
+  | 04 | Tonight's draw | Lottery drum of refs; draw one, card shows blown vs an average ref | Player lookup: the leaderboard and each player's calls |
+  | 05 | Sports desk | Luck standings by conference, season stepper, team bug | Lucky one year, back to earth the next (scoreboard + list) |
+  | 06 | Caught on tape | TV on a VCR: the 60 latest late blown calls, draggable tape | The final 30 seconds: a countdown clock dropping each call in |
+  | 07 | The archive | Card catalogue: search, drawers, index cards, open file | (none: the search is the page) |
+  | 07.2 | Teletext | Station text pages P801-805, auto-flipping, keys 1-5 | Questions answered (table); the pipeline, step by step |
 
   Every number in the copy comes from the data at render time, so the nightly refresh keeps
   the words true. Phones (under 760px) stack everything.

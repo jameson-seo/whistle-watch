@@ -590,6 +590,57 @@ def recent_days(con, days: int = 7):
 # ---------------------------------------------------------------- main
 
 
+def library(con):
+    """CH 07's archive: every game, every blown call (with the league's caption), and the
+    referees, players and call types they point to. Rows are arrays, not objects, and
+    names are stored once and referred to by position, to keep the file small."""
+    games = con.execute("""
+        select g.game_id, g.game_date, g.home, g.away, g.home_score, g.away_score, g.playoff,
+               count(p.play_id) filter (where p.is_graded) as graded
+        from games g left join plays p using (game_id)
+        group by all order by g.game_date desc, g.game_id desc""").df()
+    crews = con.execute("select game_id, official from officials order by game_id, slot").df()
+    calls = con.execute("""
+        select game_id, period, clock_s, coalesce(call_type, 'Unlisted') as call_type, decision, committing, disadvantaged,
+               committing_team, disadvantaged_team,
+               case benefit_side when 'home' then home when 'away' then away end as benefit_team,
+               coalesce(comment, '') as comment
+        from plays where is_error
+        order by game_date desc, game_id desc, period desc, clock_s asc""").df()
+    involved = con.execute("""
+        select player, count(*) as graded from (
+            select committing as player from plays where is_graded and committing is not null
+            union all
+            select disadvantaged from plays where is_graded and disadvantaged is not null)
+        group by 1""").df()
+
+    refs = sorted(crews.official.unique())
+    ref_at = {r: i for i, r in enumerate(refs)}
+    in_calls = set(calls.committing.dropna()) | set(calls.disadvantaged.dropna())
+    players = involved[involved.player.isin(in_calls)].sort_values("player")
+    player_at = {p: i for i, p in enumerate(players.player)}
+    types = sorted(calls.call_type.unique())
+    type_at = {t: i for i, t in enumerate(types)}
+    game_at = {g: i for i, g in enumerate(games.game_id)}
+    crew_of = crews.groupby("game_id").official.apply(lambda s: [ref_at[r] for r in s]).to_dict()
+
+    def idx(m, v):
+        return m.get(v, -1) if isinstance(v, str) else -1
+
+    return {
+        "refs": refs,
+        "players": [[p, int(n)] for p, n in zip(players.player, players.graded)],
+        "types": types,
+        "games": [[r.game_id, r.game_date, r.home, r.away, int(r.home_score), int(r.away_score), int(r.playoff), int(r.graded),
+                   crew_of.get(r.game_id, [])] for r in games.itertuples()],
+        "calls": [[game_at[r.game_id], int(r.period[1:]), round(float(r.clock_s), 1), type_at[r.call_type], int(r.decision == "INC"),
+                   idx(player_at, r.committing), idx(player_at, r.disadvantaged),
+                   r.committing_team if isinstance(r.committing_team, str) else None,
+                   r.disadvantaged_team if isinstance(r.disadvantaged_team, str) else None,
+                   r.benefit_team, r.comment] for r in calls.itertuples()],
+    }
+
+
 SECTIONS = {
     "overview": overview,
     "seasons": by_season,
@@ -606,6 +657,7 @@ SECTIONS = {
     "worst_misses": worst_misses,
     "report_sheets": report_sheets,
     "recent_days": recent_days,
+    "library": library,
 }
 
 
@@ -629,7 +681,7 @@ def main():
     for name, fn in SECTIONS.items():
         data = _clean(fn(con))
         # the lookup is big and only read by the site: write it compact
-        dump = json.dumps(data, separators=(",", ":")) if name == "player_lookup" else json.dumps(data, indent=1)
+        dump = json.dumps(data, separators=(",", ":")) if name in ("player_lookup", "library") else json.dumps(data, indent=1)
         (SITE_DATA / f"{name}.json").write_text(dump, encoding="utf-8")
         print(f"wrote {name}.json")
     con.close()

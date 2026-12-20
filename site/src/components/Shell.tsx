@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { CHANNELS, ORDER, pad } from "../channels";
+import { CHANNELS, ORDER, SUBS, pad } from "../channels";
 import { useData, type AllData } from "../data";
 import { useChannel } from "./ChannelChange";
 
@@ -25,9 +25,10 @@ function Nav() {
   const { pathname } = useLocation();
   const go = useChannel();
   const here = pathname.replace(/^\//, "");
+  const sub = SUBS.find((s) => s.path === here);
   const i = ORDER.indexOf(here);
-  const prev = i > 0 ? `/${ORDER[i - 1]}` : "/";
-  const next = i < ORDER.length - 1 ? `/${ORDER[i + 1]}` : null;
+  const prev = sub ? `/${sub.parent}` : i > 0 ? `/${ORDER[i - 1]}` : "/";
+  const next = sub ? null : i < ORDER.length - 1 ? `/${ORDER[i + 1]}` : null;
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
 
@@ -67,7 +68,10 @@ function Guide({ here, close }: { here: string; close: () => void }) {
   }, []);
   const rows = [
     { path: "", n: "00", name: "Extended forecast", what: "This week's blown calls, day by day." },
-    ...CHANNELS.map((c, j) => ({ path: c.path, n: pad(j + 1), name: c.show, what: c.what })),
+    ...CHANNELS.flatMap((c, j) => [
+      { path: c.path, n: pad(j + 1), name: c.show, what: c.what },
+      ...SUBS.filter((s) => s.parent === c.path).map((s) => ({ path: s.path, n: s.n, name: s.show, what: s.what })),
+    ]),
   ];
   return (
     <div className="gd-backdrop" onPointerDown={(e) => e.target === e.currentTarget && close()}>

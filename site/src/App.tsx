@@ -8,6 +8,7 @@ import { Misses } from "./pages/Misses";
 import { Refs } from "./pages/Refs";
 import { Teams } from "./pages/Teams";
 import { Home } from "./home/Home";
+import { Library } from "./pages/Library";
 import { ChannelChange } from "./components/ChannelChange";
 
 // HashRouter so deep links work on GitHub Pages without server rewrites.
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="refs" element={<Refs />} />
           <Route path="teams" element={<Teams />} />
           <Route path="misses" element={<Misses />} />
+          <Route path="library" element={<Library />} />
           <Route path="method" element={<Method />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

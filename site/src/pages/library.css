@@ -1,0 +1,183 @@
+/* CH 07 The archive: the station's card catalogue. A search line, a row of drawers, and
+   white index cards with the red top rule of a real library card. */
+
+.lb-page .bc-hero.no-h1 { grid-template-rows: auto minmax(420px, 1fr) 56px; }
+/* exactly one screen on desktop, so the drawers' contents scroll inside instead of stretching the page */
+@media (min-width: 761px) { .lb-page .bc-hero.no-h1 { height: 100vh; height: 100svh; } }
+/* the station's CRT scanlines, lighter here: this page is for reading small print on white cards */
+.lb-page .bc-fx { background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.06) 0 1px, transparent 1px 3px); }
+.lb { height: 100%; min-height: 0; display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 12px; }
+
+/* ---- the search line */
+.lb-search { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 6px 12px 6px 6px; background: #000814;
+  border: 4px solid; border-color: #06195a #a9c8ff #a9c8ff #06195a; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5); }
+.lb-find { padding: 6px 12px 4px; background: #ffe100; color: #001a66; font: 400 28px/1 "VT323", monospace; text-transform: uppercase; }
+.lb-search input { min-width: 0; padding: 4px 2px; border: 0; outline: 0; background: transparent; color: #fff; caret-color: #ffe100;
+  font: 400 clamp(24px, 2.2vw, 32px)/1 "VT323", monospace; }
+.lb-search input::placeholder { color: #5d7bc9; }
+.lb-clear { all: unset; cursor: pointer; padding: 2px 8px; font: 400 26px/1 "VT323", monospace; color: #c7d8ff; }
+.lb-clear:hover, .lb-clear:focus-visible { color: #ffe100; outline: 2px dashed #ffe100; }
+.lb-onfile { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 22px; color: #ffe100; text-transform: uppercase; white-space: nowrap; }
+.lb-onfile i { width: 10px; height: 10px; background: #d0001c; animation: lb-blink 1.4s steps(1) infinite; }
+
+/* ---- the drawers: a label plate, how many cards are inside, a handle; the open one slides out */
+.lb-drawers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; padding-top: 10px; }
+.lb-drawer { all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: grid; justify-items: center; gap: 4px; padding: 9px 8px 20px;
+  background: #12297a; border: 3px solid; border-color: #a9c8ff #06195a #06195a #a9c8ff; box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5); transition: transform 0.15s steps(2), box-shadow 0.15s steps(2); }
+.lb-plate { padding: 3px 8px 2px; background: #ffe100; color: #001a66; border: 2px solid #001a66; font: italic 900 13px/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.04em; }
+.lb-drawer b { display: block; font-weight: 400; font-size: 30px; line-height: 1; color: #fff; animation: lb-roll 0.3s steps(3) both; }
+.lb-pull { position: absolute; left: 32%; right: 32%; bottom: 7px; height: 6px; background: #c7d8ff; border: 1px solid #06195a; box-shadow: inset 0 -2px 0 #8fb0f0; }
+.lb-drawer:hover { background: #1a45b8; }
+.lb-drawer:focus-visible { outline: 3px dashed #ffe100; outline-offset: 3px; }
+.lb-drawer.on { background: #1a45b8; transform: translateY(7px); box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5); }
+/* the tops of the cards peek out of an open drawer */
+.lb-drawer.on::before { content: ""; position: absolute; left: 12%; right: 12%; top: -11px; height: 9px; background: repeating-linear-gradient(90deg, #fff 0 9px, #a9c8ff 9px 11px);
+  animation: lb-peek 0.3s steps(3) both; }
+
+.lb-body { position: relative; min-height: 0; }
+.lb-wait { margin: 0; padding: 30px; font-size: 30px; color: #fff; animation: lb-blink 1s steps(1) infinite; }
+.lb-none { margin: 0; padding: 18px 4px; font: bold 16px/1.4 Arial, sans-serif; color: #fff; text-shadow: 2px 2px 0 #000; }
+.lb-k { margin: 0 0 6px; font-size: 18px; color: #c7d8ff; text-transform: uppercase; letter-spacing: 0.04em; }
+.lb-more { margin: 6px 0 0; font-size: 18px; color: #c7d8ff; }
+
+/* ---- results: index cards with a coloured tab for what they are */
+.lb-cards { list-style: none; margin: 0; height: 100%; overflow: auto; padding: 16px 8px 10px 2px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px 12px; align-content: start; }
+.lb-card { all: unset; box-sizing: border-box; cursor: pointer; position: relative; width: 100%; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; row-gap: 2px; align-content: start;
+  padding: 14px 12px 10px; background: #fff linear-gradient(#d0001c, #d0001c) 0 40px / 100% 2px no-repeat; color: #001a66; box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+  transform-origin: 50% 100%; animation: lb-riffle 0.4s steps(4) both; animation-delay: calc(var(--i, 0) * 35ms); }
+.lb-card:hover { transform: translateY(-3px); box-shadow: 4px 7px 0 rgba(0, 0, 0, 0.45); }
+.lb-card:focus-visible { outline: 3px dashed #ffe100; outline-offset: 3px; }
+.lb-card b { grid-column: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: bold 16px/1.4 Arial, sans-serif; }
+.lb-card span:not(.lb-tab):not(.lb-tc) { grid-column: 1; margin-top: 4px; font: 400 18px/1 "VT323", monospace; color: #4a5d99; }
+.lb-card em { grid-column: 2; grid-row: 1 / 3; align-self: center; font: 400 20px/1 "VT323", monospace; font-style: normal; color: #d0001c; text-transform: uppercase; }
+.lb-card em.cap { grid-column: 1 / -1; grid-row: auto; margin-top: 6px; font: 13px/1.35 Arial, sans-serif; color: #33417a; text-transform: none;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lb-tab { position: absolute; top: -13px; left: 10px; padding: 2px 8px 1px; font: 400 16px/1 "VT323", monospace; text-transform: uppercase; color: #fff; background: #d0001c; }
+.k-team .lb-tab { background: #1a45b8; }
+.k-ref .lb-tab { background: #ffe100; color: #001a66; }
+.k-game .lb-tab { background: #2aa3dd; }
+.k-type .lb-tab, .k-call .lb-tab { background: #001a66; }
+
+.lb-tc { display: inline-block; padding: 1px 7px 1px 6px; font: 400 18px/1 "VT323", monospace; vertical-align: 1px; color: var(--tc-ink, #fff); background: var(--tc-bg, #12297a); box-shadow: inset -4px 0 0 var(--tc-ac, transparent); }
+button.lb-tc { all: unset; display: inline-block; padding: 1px 7px 1px 6px; font: 400 18px/1 "VT323", monospace; color: var(--tc-ink, #fff); background: var(--tc-bg, #12297a); box-shadow: inset -4px 0 0 var(--tc-ac, transparent); cursor: pointer; }
+button.lb-tc:hover, button.lb-tc:focus-visible { outline: 2px solid #ffe100; }
+.lb-tc.none { background: #8fb0f0; }
+
+/* ---- nothing typed: a card pulled from the archive, and where to start */
+.lb-idle { height: 100%; overflow: auto; display: grid; grid-template-rows: auto auto; align-content: start; gap: 16px; padding-right: 4px; }
+.lb-pulled { position: relative; }
+.lb-pulled-k { display: flex; justify-content: space-between; margin: 0 0 6px; font-size: 18px; color: #ffe100; text-transform: uppercase; }
+.lb-pulled-card { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; gap: 6px; padding: 12px 18px 14px; color: #001a66;
+  background: #fff linear-gradient(#d0001c, #d0001c) 0 50px / 100% 2px no-repeat; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5); animation: lb-pull-up 0.5s steps(5) both; }
+.lb-pulled-card:focus-visible { outline: 3px dashed #ffe100; outline-offset: 3px; }
+.lb-pulled-h { display: flex; align-items: center; gap: 12px; min-height: 30px; }
+.lb-pulled-h b { font: italic 900 clamp(20px, 2vw, 26px)/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; }
+.lb-pulled-g { margin-top: 6px; font-size: 20px; color: #4a5d99; }
+.lb-pulled-cap { font: 16px/1.45 Arial, sans-serif; color: #1c2b66; }
+.lb-pulled-go { justify-self: end; font-size: 18px; color: #d0001c; text-transform: uppercase; }
+.lb-pulled-card:hover .lb-pulled-go { text-decoration: underline; }
+.lb-timer { position: absolute; left: 0; right: 6px; bottom: 0; height: 4px; background: #d0001c; transform-origin: left; animation: lb-grow linear both; }
+em.inc, em.ic { padding: 2px 6px 1px; font: 400 16px/1 "VT323", monospace; font-style: normal; text-transform: uppercase; }
+em.inc { background: #ffe100; color: #001a66; }
+em.ic { background: #d0001c; color: #fff; }
+
+.lb-tries { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.lb-tops { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.lb-tops ol { list-style: none; margin: 0; padding: 4px; background: rgba(0, 10, 60, 0.6); border: 3px solid; border-color: #06195a #a9c8ff #a9c8ff #06195a; }
+.lb-tops button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 6px 10px; }
+.lb-tops button:hover, .lb-tops button:focus-visible { background: #12297a; outline: 0; }
+.lb-tops b { font: bold 15px/1.3 Arial, sans-serif; color: #fff; }
+.lb-tops small { font: 400 16px/1 "VT323", monospace; color: #8fb0f0; }
+.lb-tops em { font: 400 22px/1 "VT323", monospace; font-style: normal; color: #ffe100; }
+
+/* ---- the open file: one big index card */
+.lb-open { height: 100%; min-height: 0; display: grid; grid-template-rows: auto auto auto minmax(0, 1fr); padding: 10px 18px 0; color: #001a66; background: #fff;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5); animation: lb-pull-up 0.45s steps(5) both; }
+.lb-open-head { display: flex; align-items: center; gap: 14px; }
+.lb-open-head .bb { padding: 6px 12px; font-size: 15px; }
+.lb-stamp { padding: 3px 9px 2px; border: 3px solid #d0001c; color: #d0001c; font: italic 900 15px/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.05em;
+  transform: rotate(-4deg); animation: lb-stamp 0.3s steps(3) 0.35s both; }
+.lb-no { margin-left: auto; font-size: 20px; color: #4a5d99; }
+.lb-open-title h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 8px; padding-bottom: 8px; border-bottom: 3px solid #d0001c;
+  font: italic 900 clamp(24px, 2.6vw, 36px)/1.05 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; }
+.lb-open-title h3 small { font-size: 0.6em; color: #4a5d99; }
+.lb-open-title .lb-tc { font-size: 0.75em; font-style: normal; padding: 3px 9px 2px 8px; }
+.lb-facts { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 0 0 10px; }
+.lb-facts dt { font: 400 16px/1 "VT323", monospace; color: #4a5d99; text-transform: uppercase; }
+.lb-facts dd { margin: 2px 0 0; font: bold 18px/1.3 Arial, sans-serif; }
+.lb-facts .up { color: #1a45b8; }
+.lb-facts .down { color: #d0001c; }
+.lb-teams, .lb-crew { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.lb-crew .lb-link { font: bold 16px/1.3 Arial, sans-serif; }
+.lb-open-list { position: relative; min-height: 0; overflow: auto; padding: 8px 4px 14px 0; border-top: 2px dashed #a9c8ff; }
+.lb-open .lb-k { color: #4a5d99; }
+.lb-open .lb-none { color: #001a66; text-shadow: none; }
+.lb-link { all: unset; cursor: pointer; color: #1a45b8; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.lb-link:hover, .lb-link:focus-visible { color: #d0001c; }
+.lb-show { margin: 10px 0 0; }
+
+.lb-calls, .lb-games { list-style: none; margin: 0; padding: 0; }
+.lb-calls li { padding: 9px 6px 10px; border-bottom: 1px solid #dfe7ff; }
+.lb-calls li.focus { background: #fff6b0; animation: lb-flash 0.5s steps(1) 3; }
+.lb-call-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; }
+.lb-call-top .vcr { font-size: 18px; color: #4a5d99; }
+.lb-call-top .lb-link.vcr { color: #1a45b8; }
+.lb-call-top b { font: bold 15px/1.3 Arial, sans-serif; }
+.lb-helped { font: 400 16px/1 "VT323", monospace; color: #4a5d99; text-transform: uppercase; }
+.lb-helped .lb-tc { font-size: 16px; }
+.lb-call-cap { margin: 5px 0 0; max-width: 95ch; font: 14.5px/1.45 Arial, sans-serif; color: #1c2b66; }
+.lb-call-who { margin: 4px 0 0; font: 13px/1.3 Arial, sans-serif; color: #4a5d99; }
+
+.lb-games button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 74px minmax(0, 1fr) auto auto; align-items: center; gap: 12px;
+  padding: 7px 6px; border-bottom: 1px solid #dfe7ff; }
+.lb-games button:hover, .lb-games button:focus-visible { background: #eef3ff; outline: 0; }
+.lb-games .vcr { font-size: 18px; color: #4a5d99; }
+.lb-games b { font: bold 15px/1.3 Arial, sans-serif; }
+.lb-games em { font: 400 18px/1 "VT323", monospace; font-style: normal; color: #d0001c; text-transform: uppercase; }
+.lb-games em.zero { color: #8fb0f0; }
+.lb-po { padding: 1px 5px; background: #ffe100; color: #001a66 !important; font-size: 15px !important; text-transform: uppercase; }
+
+/* net calls by season: up for the team, down against, from a centre line */
+.lb-seasons { position: relative; display: flex; gap: 4px; height: 76px; margin: 4px 0 26px; }
+.lb-seasons::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid #a9c8ff; }
+.lb-seasons span { position: relative; flex: 1; }
+.lb-seasons i { position: absolute; left: 18%; right: 18%; bottom: 50%; height: calc(var(--h) * 50%); background: #1a45b8; transform-origin: bottom; animation: lb-rise 0.5s steps(4) both; }
+.lb-seasons .neg i { top: 50%; bottom: auto; background: #d0001c; transform-origin: top; }
+.lb-seasons em { position: absolute; left: 0; right: 0; bottom: -20px; text-align: center; font: 400 15px/1 "VT323", monospace; font-style: normal; color: #4a5d99; }
+
+@keyframes lb-blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.15; } }
+@keyframes lb-roll { from { transform: translateY(-40%); opacity: 0; } }
+@keyframes lb-peek { from { transform: translateY(9px); } }
+@keyframes lb-riffle { from { transform: perspective(700px) rotateX(-75deg); opacity: 0; } }
+@keyframes lb-pull-up { from { transform: translateY(26px) rotate(-1.2deg); opacity: 0; } }
+@keyframes lb-stamp { from { transform: scale(2.2) rotate(-14deg); opacity: 0; } }
+@keyframes lb-flash { 50% { background: #ffe100; } }
+@keyframes lb-grow { from { transform: scaleX(0); } }
+@keyframes lb-rise { from { transform: scaleY(0); } }
+
+@media (max-height: 760px) and (min-width: 761px) {
+  .lb-page .bc-hero.no-h1 { grid-template-rows: auto minmax(380px, 1fr) 56px; }
+  .lb { gap: 8px; }
+  .lb-search { padding: 3px 10px 3px 3px; } .lb-find { font-size: 22px; padding: 4px 10px 3px; } .lb-search input { font-size: 24px; }
+  .lb-drawers { padding-top: 8px; gap: 8px; }
+  .lb-drawer { grid-template-columns: auto auto; align-items: center; justify-content: center; gap: 10px; padding: 6px 8px 14px; } .lb-drawer b { font-size: 24px; }
+  .lb-pull { bottom: 4px; height: 5px; }
+  .lb-open { padding-top: 6px; }
+  .lb-open-title h3 { margin: 6px 0 6px; padding-bottom: 6px; font-size: 24px; }
+  .lb-facts { gap: 4px 22px; margin-bottom: 6px; } .lb-facts dd { font-size: 16px; }
+}
+@media (max-width: 760px) {
+  .lb { height: auto; }
+  .lb-search { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .lb-onfile { display: none; }
+  .lb-drawers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 8px; }
+  .lb-cards, .lb-idle { height: auto; overflow: visible; }
+  .lb-tops { grid-template-columns: 1fr; }
+  .lb-open { height: auto; padding: 10px 12px 0; }
+  .lb-open-list { max-height: 72vh; }
+  .lb-games button { grid-template-columns: 62px minmax(0, 1fr) auto; }
+  .lb-games .lb-po { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-onfile i, .lb-drawer b, .lb-drawer.on::before, .lb-card, .lb-pulled-card, .lb-timer, .lb-open, .lb-stamp, .lb-calls li.focus, .lb-seasons i, .lb-wait { animation: none; }
+}

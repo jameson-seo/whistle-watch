@@ -1787,3 +1787,9 @@ button.pp-name:hover, button.pp-name:focus-visible { color: #ffe100; text-decora
 .vt { grid-template-rows: minmax(0, 1fr) auto; gap: 12px; }
 .vt > * { width: min(100%, 1060px); }
 .vt-glass .tp-clip { padding: 20px 30px 20px; }
+/* CH 06: the VCR's on-screen time and date blink like a real deck */
+.vt-osd .play { animation: none; }
+.vt-osd > span:last-child, .vt-date { animation: vt-blink 1.4s steps(1) infinite; }
+.vt-date { animation-delay: -0.7s; }
+@keyframes vt-blink { 0%, 64% { opacity: 1; } 65%, 100% { opacity: 0.15; } }
+@media (prefers-reduced-motion: reduce) { .vt-osd > span:last-child, .vt-date { animation: none; } }

@@ -81,8 +81,10 @@ function Row({ who, share, votes, pos, won, k }: { who: "Home" | "Away"; share: 
     <li className={`vt-row ${who.toLowerCase()}${won ? " won" : ""}`} style={{ "--pos": pos } as CSSProperties}>
       <span className="vt-pin" aria-hidden><Pin who={who} /></span>
       <div className="vt-row-name">
-        <p>{who} team</p>
-        {pos === 0 && <span className="vt-lead">◄ Leading</span>}
+        <div className="vt-row-title">
+          <p>{who} team</p>
+          {pos === 0 && <span className="vt-lead">◄ Leading</span>}
+        </div>
         <span className="vt-row-bar"><i style={{ width: `${share}%` }} /></span>
       </div>
       <p className="vt-row-votes">{num(Math.round(votes))}<small>calls</small></p>

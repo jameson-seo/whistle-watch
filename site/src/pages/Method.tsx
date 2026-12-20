@@ -3,6 +3,7 @@ import { Broadcast, Checked, Reveal, Stats, Story, useGlitch } from "../componen
 import { useChannel } from "../components/ChannelChange";
 import { useD } from "../components/Shell";
 import { num, pct, type AllData } from "../data";
+import "./method.css";
 
 const ROTATE = 12000;
 

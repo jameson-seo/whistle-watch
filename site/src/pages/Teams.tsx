@@ -3,6 +3,7 @@ import { Broadcast, Reveal, useGlitch, useInView, useRoll } from "../components/
 import { useD } from "../components/Shell";
 import { seasonLabel, type AllData, type TeamTotal } from "../data";
 import { TEAM_COLORS } from "../teamColors";
+import "./teams.css";
 
 const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : "0");
 const EAST = new Set(["ATL", "BKN", "BOS", "CHA", "CHI", "CLE", "DET", "IND", "MIA", "MIL", "NYK", "ORL", "PHI", "TOR", "WAS"]);

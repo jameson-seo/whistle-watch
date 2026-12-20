@@ -1,0 +1,89 @@
+/* CH 04 player lookup: the leaderboard and a player's card. */
+
+/* ===== CH 04 below: pound-for-pound rankings ===== */
+.pp { padding: 6vh 5vw 2vh; max-width: 1100px; margin: 0 auto; box-sizing: content-box; }
+.pp-words .bc-story-k { display: table; }
+.pp-words p:not(.bc-story-k) { margin: 0; max-width: 64ch; }
+.pp-words b { color: #ffe100; }
+.pp-card { margin-top: 3vh; background: #0a1d5e; border: 3px solid #a9c8ff; border-right-color: #06195a; border-bottom-color: #06195a; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5); }
+.pp-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 12px 14px; background: #001a66; border-bottom: 3px solid #ffe100; }
+.pp-seg { display: flex; border: 2px solid #000; box-shadow: 2px 2px 0 #000; }
+.pp-seg button { all: unset; cursor: pointer; padding: 7px 12px 6px; font: 400 19px/1 "VT323", monospace; text-transform: uppercase; color: #c7d8ff; background: #12297a; }
+.pp-seg button + button { border-left: 2px solid #000; }
+.pp-seg button:hover { color: #fff; }
+.pp-seg button[aria-checked="true"] { background: #ffe100; color: #001a66; }
+.pp-seg button:focus-visible, .pp-chan button:focus-visible { outline: 2px solid #fff; }
+.pp-chan { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.pp-chan p { margin: 0; min-width: 8.5em; text-align: center; font: italic 900 20px/1 "Archivo Variable", Arial, sans-serif; color: #fff; text-transform: uppercase; }
+.pp-chan small { display: block; font: 400 14px/1 "VT323", monospace; font-style: normal; color: #8fb0f0; letter-spacing: 0.1em; }
+.pp-chan button { all: unset; cursor: pointer; width: 34px; height: 34px; display: grid; place-items: center; background: #d0001c; color: #fff; border: 2px solid #fff; box-shadow: 2px 2px 0 #000; font-size: 15px; }
+.pp-chan button:active { transform: translate(2px, 2px); box-shadow: none; }
+.pp-explain { margin: 0; padding: 10px 16px 4px; font: 400 17px/1.2 "VT323", monospace; color: #8fb0f0; text-transform: uppercase; }
+.pp-list { list-style: none; margin: 0; padding: 6px 10px 12px; display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(5, auto); column-gap: 18px; }
+.pp-list li { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center; column-gap: 12px; padding: 9px 10px; border-bottom: 2px solid rgba(169, 200, 255, 0.18); animation: pp-in 0.45s steps(4) both; animation-delay: calc(var(--i) * 0.05s); transition: background 0.25s; }
+@keyframes pp-in { from { transform: translateX(30px); opacity: 0; } }
+.pp-list li.on { background: rgba(255, 225, 0, 0.12); }
+.pp-list li.on::before { content: "►"; position: absolute; left: -10px; top: 50%; margin-top: -9px; color: #ffe100; font-size: 14px; }
+.pp-rank { grid-row: 1 / 3; font: italic 900 30px/1 "Archivo Variable", Arial, sans-serif; color: #a9c8ff; text-shadow: 2px 2px 0 #000; }
+.pp-list li.champ .pp-rank { color: #ffe100; }
+.pp-name { display: flex; align-items: center; gap: 8px; min-width: 0; font: bold 17px/1.2 Arial, sans-serif; color: #fff; text-shadow: 1px 1px 0 #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-name b { color: #ffe100; font-size: 15px; }
+.pp-val { grid-row: 1 / 3; grid-column: 3; font: 900 28px/1 "Archivo Variable", Arial, sans-serif; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 2px 2px 0 #000; }
+.pp-of { grid-column: 2; font: 400 16px/1 "VT323", monospace; color: #8fb0f0; text-transform: uppercase; }
+.pp-none { grid-column: 1 / -1; padding: 20px; font: 400 20px/1 "VT323", monospace; color: #c7d8ff; }
+
+@media (max-width: 760px) {
+  .pp-list { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
+  .pp-chan { margin-left: 0; }
+}
+
+/* ===== Player lookup (under the referee draw) ===== */
+button.pp-name { all: unset; cursor: pointer; display: flex; align-items: center; gap: 8px; min-width: 0; font: bold 17px/1.2 Arial, sans-serif; color: #fff; text-shadow: 1px 1px 0 #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+button.pp-name:hover, button.pp-name:focus-visible { color: #ffe100; text-decoration: underline; }
+.pp-search { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 14px; background: #12297a; border-bottom: 2px solid #06195a; }
+.pp-search label { font: italic 900 18px/1 "Archivo Variable", Arial, sans-serif; color: #ffe100; text-transform: uppercase; text-shadow: 2px 2px 0 #000; }
+.pp-search input { flex: 1; min-width: 180px; max-width: 360px; padding: 7px 10px 5px; font: 400 21px/1 "VT323", monospace; color: #fff; background: #000814; border: 2px solid #a9c8ff; border-right-color: #06195a; border-bottom-color: #06195a; outline: none; text-transform: uppercase; }
+.pp-search input:focus { border-color: #ffe100; }
+.pp-search input::placeholder { color: #8fb0f0; }
+.pp-hits { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }
+.pp-hits button { all: unset; cursor: pointer; padding: 5px 10px 4px; font: bold 15px/1 Arial, sans-serif; color: #001a66; background: #ffe100; border: 2px solid #000; box-shadow: 2px 2px 0 #000; }
+.pp-hits button:hover, .pp-hits button:focus-visible { background: #fff; }
+.pp-nohit { margin: 0; flex-basis: 100%; font: 400 18px/1 "VT323", monospace; color: #c7d8ff; text-transform: uppercase; }
+.pp-player { animation: pp-in 0.4s steps(4) both; }
+.pp-player-h { display: flex; align-items: center; gap: 14px; padding: 12px 14px; background: #001a66; border-bottom: 3px solid #ffe100; }
+.pp-player-h p { margin: 0; font: italic 900 26px/1 "Archivo Variable", Arial, sans-serif; color: #fff; text-transform: uppercase; text-shadow: 2px 2px 0 #000; }
+.pp-player-h button { all: unset; cursor: pointer; margin-left: auto; padding: 6px 10px 5px; font: 400 18px/1 "VT323", monospace; text-transform: uppercase; color: #fff; background: #d0001c; border: 2px solid #fff; box-shadow: 2px 2px 0 #000; }
+.pp-table { width: 100%; border-collapse: collapse; font: 16px/1.2 Arial, sans-serif; color: #e6eeff; }
+.pp-table th { padding: 10px 14px 6px; text-align: left; font: italic 900 15px/1.1 "Archivo Variable", Arial, sans-serif; color: #fff; text-transform: uppercase; border-bottom: 2px solid rgba(169, 200, 255, 0.3); }
+.pp-table th small { display: block; margin-top: 2px; font: 400 15px/1 "VT323", monospace; color: #8fb0f0; font-style: normal; }
+.pp-table td { border-bottom: 1px solid rgba(169, 200, 255, 0.15); }
+.pp-table tbody tr { animation: pp-in 0.35s steps(4) both; animation-delay: calc(var(--i) * 0.04s); }
+.pp-table tbody tr:hover { background: rgba(255, 225, 0, 0.08); }
+.pp-table td:first-child { font: 400 20px/1 "VT323", monospace; color: #c7d8ff; white-space: nowrap; }
+.pp-table td b { font: 900 18px/1 "Archivo Variable", Arial, sans-serif; color: #fff; }
+.pp-table td em { margin-left: 10px; font: 400 18px/1 "VT323", monospace; font-style: normal; color: #ffe100; }
+.pp-st { margin-left: 6px; color: #ffe100; }
+.pp-dash { color: #8fb0f0; }
+.pp-table tfoot td { padding: 10px 14px; background: #06195a; border-top: 3px solid #a9c8ff; font-weight: bold; }
+.pp-table tfoot td:first-child { color: #ffe100; text-transform: uppercase; }
+@media (max-width: 760px) {
+  .pp-table th, .pp-table td { padding: 6px 8px; }
+  .pp-table td em { display: block; margin: 2px 0 0; }
+  .pp-player-h { flex-wrap: wrap; } .pp-player-h button { margin-left: 0; }
+}
+
+/* lookup: the player card sits exactly over the leaderboard so nothing on the page moves */
+.pp-search { z-index: 3; }
+.pp-hits, .pp-nohit { position: absolute; left: 14px; right: 14px; top: 100%; z-index: 4; padding: 8px 10px; background: #001a66; border: 2px solid #a9c8ff; box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5); }
+.pp-body { position: relative; }
+.pp-player { position: absolute; inset: 0; display: flex; flex-direction: column; background: #0a1d5e; }
+.pp-player table { min-height: 0; }
+.pp-table th { position: sticky; top: 0; background: #0a1d5e; z-index: 1; }
+.pp-table td { padding: 5px 14px; }
+.pp-table tfoot td { position: sticky; bottom: 0; }
+/* stars twinkle beside the names */
+.pp-name b, .pp-st { display: inline-block; animation: pp-twinkle 2.8s ease-in-out infinite; }
+.pp-list li:nth-child(2n) .pp-name b { animation-delay: -0.9s; }
+.pp-list li:nth-child(3n) .pp-name b { animation-delay: -1.7s; }
+@media (prefers-reduced-motion: reduce) { .pp-name b, .pp-st { animation: none; } }
+.pp-scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-color: #a9c8ff #06195a; overflow-x: hidden; } .pp-table { table-layout: fixed; } .pp-table th:first-child, .pp-table td:first-child { width: 22%; }

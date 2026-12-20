@@ -2,6 +2,7 @@ import { useMemo, useState, type CSSProperties, type KeyboardEvent, type Pointer
 import { Broadcast, Story, useGlitch, useInView, useRoll, useSize } from "../components/Broadcast";
 import { useD } from "../components/Shell";
 import { num, pct, seasonLabel, type AllData, type SeasonRow } from "../data";
+import "./accuracy.css";
 
 /** CH 01, Market watch: the share of late-game calls graded wrong, traded like a stock.
  *  Each game day's "price" is the share wrong over the trailing 30 game days. Range tabs

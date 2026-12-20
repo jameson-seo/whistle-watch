@@ -1,0 +1,139 @@
+/* CH 06 Caught on tape: the TV, the VCR and the countdown. */
+
+/* ---------------------------------------------------------------- CH 07 caught on tape */
+.tp-clip { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 18px 12px; animation: tp-in 0.4s steps(4) both; }
+@keyframes tp-in { 0% { opacity: 0; transform: translateY(-6%) skewX(-6deg); filter: brightness(2); } 60% { opacity: 1; } }
+/* the game's score bug, top left like a real broadcast */
+.tp-bug { align-self: flex-start; display: flex; border: 3px solid #000; box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.55); font: italic 900 22px/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; }
+.tp-bug span { padding: 8px 12px 7px; background: #001a66; }
+.tp-bug span + span { border-left: 2px solid #000; }
+.tp-bug span.won { background: #1a45b8; }
+.tp-bug b { margin-left: 6px; color: #ffe100; }
+.tp-bug .tp-clock { background: #d0001c; font: 400 26px/1 "VT323", monospace; font-style: normal; padding-top: 6px; }
+.tp-call { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+.tp-call p, .tp-call h2 { margin: 0; }
+.tp-kind { align-self: flex-start; padding: 5px 10px 4px; font: italic 900 18px/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; border: 2px solid #fff; }
+.tp-kind.INC { background: #ffe100; color: #001a66; text-shadow: none; border-color: #000; }
+.tp-kind.IC { background: #d0001c; }
+.tp-call h2 { margin-top: 10px; font: italic 900 clamp(38px, 4.4vw, 74px)/0.95 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; color: #fff;
+  text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 6px 6px 0 #000; }
+.tp-who { margin-top: 12px !important; font: bold 20px/1.3 Arial, sans-serif; text-transform: uppercase; }
+.tp-who i { font-style: normal; color: #c7d8ff; }
+.tp-who em { margin-left: 14px; padding: 3px 8px 2px; background: #001a66; border: 2px solid #ffe100; font: 400 20px/1 "VT323", monospace; font-style: normal; color: #ffe100; white-space: nowrap; }
+/* closed captions: white text on black boxes */
+.tp-cc { margin: 0; min-height: 3.9em; font: bold clamp(15px, 1.3vw, 20px)/1.45 Arial, sans-serif; text-transform: uppercase; text-shadow: none; }
+.tp-cc span { background: #000; color: #fff; padding: 2px 8px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.tp-cc i { font-style: normal; animation: bc-blink 0.6s steps(2) infinite; }
+.tp-btns { display: flex; gap: 8px; }
+.tp-btns .bb { min-width: 56px; padding: 8px 12px; font-size: 18px; }
+.tp-reel { position: relative; flex: 1; height: 14px; background: #000814; border: 2px solid; border-color: #06195a #a9c8ff #a9c8ff #06195a; }
+.tp-reel span { position: absolute; left: 0; top: 0; bottom: 0; background: #ffe100; transition: width 0.3s; }
+.tp-reel i { position: absolute; left: 0; right: 0; bottom: -6px; height: 3px; background: #d0001c; transform-origin: left; animation: lu-grow linear both; }
+.tp-kinds { display: flex; gap: 6px; }
+.tp-kinds .bb { flex: 1; padding: 7px 4px; font-size: 12px; box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.6); white-space: normal; text-align: center; }
+@media (max-width: 760px) {
+  .tp-bug { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .tp-clip, .tp-cc i, .tp-reel i { animation: none; } }
+
+/* CH 06 Caught on tape: a TV set sitting on a VCR, the next tapes lined up beneath */
+.vh { height: 100%; min-height: 0; display: grid; justify-items: center; }
+.vh-tv { min-height: 0; display: flex; padding: 14px 16px; background: #12297a; border: 3px solid; border-color: #a9c8ff #06195a #06195a #a9c8ff; border-radius: 18px; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55), inset 0 0 0 3px #06195a; }
+.vh-glass { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 26px / 34px; border: 3px solid #000; background: radial-gradient(ellipse at 50% 40%, #1a45b8, #0a1d5e 70%, #06195a); box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.65); }
+.vh-glass::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px), radial-gradient(ellipse at 30% 12%, rgba(255, 255, 255, 0.16), transparent 45%); }
+.vh-osd { position: absolute; z-index: 3; top: 14px; right: 22px; margin: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; color: #fff; font-size: 24px; text-shadow: 2px 2px 0 #000; }
+.vh-date { position: absolute; z-index: 3; right: 22px; bottom: 12px; margin: 0; color: #fff; font-size: 22px; text-shadow: 2px 2px 0 #000; }
+.vh-glass .tp-cc { padding-right: 110px; }
+
+.vh-vcr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 10px 14px; }
+.vh-lcd { display: flex; align-items: center; gap: 12px; padding: 6px 12px; background: #000814; border: 2px solid; border-color: #06195a #a9c8ff #a9c8ff #06195a; }
+.vh-lcd-mid { flex: 1; min-width: 0; }
+.vh-lcd-mid p { margin: 0 0 4px; color: #ffe100; font-size: 22px; text-shadow: 0 0 6px rgba(255, 225, 0, 0.5); }
+.vh-reel { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 3px solid #a9c8ff; background: conic-gradient(#a9c8ff 0 12%, transparent 12% 33%, #a9c8ff 33% 45%, transparent 45% 66%, #a9c8ff 66% 78%, transparent 78%); }
+.vh-reel.on { animation: vh-spin 1.6s linear infinite; }
+@keyframes vh-spin { to { transform: rotate(360deg); } }
+.vh-vcr .tp-kinds .bb { flex: none; padding: 7px 10px; font-size: 13px; white-space: nowrap; }
+
+/* lower section: the tape's label */
+
+.vh-page .bc-hero.no-h1 { grid-template-rows: auto minmax(360px, 1fr) 56px; }
+@media (max-height: 760px) and (min-width: 761px) { .vh-glass .tp-call h2 { font-size: 40px; } .vh-tv { padding: 10px 12px; } }
+@media (max-width: 760px) {
+  .vh { height: auto; }
+  .vh-tv { min-height: 420px; padding: 8px; }
+  .vh-glass .tp-cc { padding-right: 0; }
+  .vh-date { display: none; }
+  .vh-vcr { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .vh-reel.on, .vh-osd .play { animation: none !important; } }
+/* CH 06 without the up-next row: TV + VCR fill the stage */
+.vh { grid-template-rows: minmax(0, 1fr) auto; gap: 12px; }
+.vh > * { width: min(100%, 1060px); }
+.vh-glass .tp-clip { padding: 20px 30px 20px; }
+/* CH 06: the VCR's on-screen time and date blink like a real deck */
+.vh-osd .play { animation: none; }
+.vh-osd > span:last-child, .vh-date { animation: vh-blink 1.4s steps(1) infinite; }
+.vh-date { animation-delay: -0.7s; }
+@keyframes vh-blink { 0%, 64% { opacity: 1; } 65%, 100% { opacity: 0.15; } }
+@media (prefers-reduced-motion: reduce) { .vh-osd > span:last-child, .vh-date { animation: none; } }
+
+/* CH 06: team colours on the TV's score bug (colour chips only, no logos) */
+.tp-bug span.tc { background: var(--tc-bg, #001a66); color: var(--tc-ink, #fff); box-shadow: inset 0 -5px 0 var(--tc-ac, #001a66); padding-bottom: 10px; }
+.tp-bug span.tc b { color: inherit; }
+.tp-bug span.tc[style*="#fff"] { text-shadow: 2px 2px 0 #000; }
+.tp-bug span.tc.won { outline: 3px solid #ffe100; outline-offset: -3px; }
+
+/* CH 06: drag the tape bar to search through clips */
+.vh-scrub { cursor: ew-resize; touch-action: none; height: 16px; }
+.vh-scrub:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.vh-scrub span { transition: none; }
+.vh-thumb { position: absolute; right: -6px; top: -5px; bottom: -5px; width: 12px; background: #fff; border: 2px solid #000; box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6); }
+.vh-scrub:hover .vh-thumb, .vh-scrub.on .vh-thumb { background: #ffe100; }
+.vh-reel.fast { animation-duration: 0.25s; }
+.tp-clip.quick { animation: tp-quick 0.12s steps(2) both; }
+@keyframes tp-quick { from { transform: translateX(-2%) skewX(-4deg); filter: brightness(1.6); } }
+
+/* CH 06 lower section: the final-30-seconds countdown */
+.vh-cd { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: 32px; align-items: center; }
+.vh-cd-h h2 { margin: 0 0 12px; font: italic 900 clamp(28px, 3vw, 44px)/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; color: #fff; text-shadow: 3px 3px 0 #000; }
+.vh-cd-h > p:not(.bc-story-k) { font: 17px/1.5 Arial, sans-serif; color: #e6eeff; text-shadow: 1px 1px 0 #000; max-width: 32em; }
+.vh-cd-h b { color: #ffe100; }
+.vh-cd-h .vh-cd-hint { font: 400 18px/1.2 "VT323", monospace; color: #ffe100; text-transform: uppercase; }
+.vh-cd-strip { align-items: center; }
+.vh-cd-strip > span { flex: 1; }
+.vh-cd-clock { margin: 0 0 0 auto; padding: 3px 10px 1px; background: #000814; border: 2px solid #a9c8ff; font: 400 30px/1 "VT323", monospace; font-style: normal; color: #ffe100; text-shadow: 0 0 8px rgba(255, 225, 0, 0.5); }
+.vh-cd-clock.late { color: #ff5a6e; text-shadow: 0 0 8px rgba(255, 90, 110, 0.6); }
+.vh-cd-plot { position: relative; padding: 4px 6px 0; }
+.vh-cd-plot svg { display: block; overflow: visible; }
+.vh-cd-zone { fill: rgba(208, 0, 28, 0.18); stroke: rgba(255, 90, 110, 0.55); stroke-dasharray: 4 4; animation: vh-zone 3s ease-in-out infinite; }
+@keyframes vh-zone { 50% { fill: rgba(208, 0, 28, 0.3); } }
+.vh-cd-zl { font: 400 16px/1 "VT323", monospace; fill: #ff9aa6; }
+.vh-cd-hand { stroke: #ffe100; stroke-width: 2; }
+.vh-cd-dot { stroke: #06195a; stroke-width: 2; cursor: pointer; opacity: 0; transform-box: fill-box; transform-origin: center; transform: translateY(-40px); transition: opacity 0.2s, transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); outline: none; }
+.vh-cd-dot.in { opacity: 1; transform: none; }
+.vh-cd-dot.INC { fill: #ffe100; }
+.vh-cd-dot.IC { fill: #d0001c; stroke: #fff; }
+.vh-cd-dot.on, .vh-cd-dot:focus-visible { stroke: #fff; stroke-width: 3; transform: scale(1.35); }
+.vh-cd-tip { position: absolute; z-index: 3; margin: 0; transform: translate(-50%, -100%); padding: 5px 9px; white-space: nowrap; pointer-events: none; background: #000814; border: 2px solid #ffe100; box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.6); font: italic 900 14px/1.2 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; color: #fff; }
+.vh-cd-tip b { color: #ffe100; font: 400 18px/1 "VT323", monospace; margin-right: 4px; }
+.vh-cd-tip em { display: block; font: bold 12px/1.3 Arial, sans-serif; font-style: normal; color: #c7d8ff; }
+.vh-cd-key { margin: 0; padding: 4px 14px 12px; display: flex; align-items: center; gap: 8px; font: 400 17px/1 "VT323", monospace; text-transform: uppercase; color: #c7d8ff; }
+.vh-cd-key i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #06195a; }
+.vh-cd-key i.INC { background: #ffe100; } .vh-cd-key i.IC { background: #d0001c; border-color: #fff; margin-left: 12px; }
+@media (max-width: 760px) { .vh-cd { grid-template-columns: 1fr; gap: 16px; } }
+@media (prefers-reduced-motion: reduce) { .vh-cd-zone { animation: none; } .vh-cd-dot { transition: none; } }
+.vh-cd-h > p.vh-cd-hint { font: 400 19px/1.2 "VT323", monospace; color: #ffe100; text-transform: uppercase; }
+/* countdown: flash + shake once the clock hits the last ten seconds, buzzer at 0:00 */
+.vh-cd-h h2, .vh-cd-h > p { text-wrap: balance; }
+.vh-cd-panel.late { animation: vh-shake 0.5s steps(6) both; }
+@keyframes vh-shake { 0%, 100% { transform: none; } 20% { transform: translate(-5px, 2px); } 40% { transform: translate(5px, -2px); } 60% { transform: translate(-4px, 1px); } 80% { transform: translate(3px, -1px); } }
+.vh-cd-panel.late .vh-cd-clock { animation: vh-flash 0.5s steps(1) infinite; }
+@keyframes vh-flash { 50% { background: #d0001c; color: #fff; border-color: #fff; } }
+.vh-cd-panel.buzz .vh-cd-clock { animation: vh-flash 0.35s steps(1) 4; color: #ff5a6e; }
+.vh-cd-panel.late .vh-cd-zone { animation-duration: 0.8s; }
+.vh-cd-dot:not(.in) { transition-duration: 0.25s, 0.25s; }
+@media (prefers-reduced-motion: reduce) { .vh-cd-panel.late, .vh-cd-panel.late .vh-cd-clock, .vh-cd-panel.buzz .vh-cd-clock { animation: none; } }
+/* CH 06: the homepage's rolling tracking bar, inside the TV screen only */
+@keyframes vh-track { from { top: -40px; } to { top: 100%; } }
+@media (prefers-reduced-motion: reduce) { .vh-track { display: none; } }
+.vh-track { position: absolute; z-index: 2; left: 0; right: 0; pointer-events: none; animation: vh-track 6s linear infinite; mix-blend-mode: normal; opacity: 0.7; background-image: var(--grain), linear-gradient(transparent, rgba(0, 0, 0, 0.28) 30%, rgba(0, 0, 0, 0.28) 70%, transparent); height: 20px; }

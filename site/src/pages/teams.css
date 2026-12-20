@@ -1,0 +1,164 @@
+/* CH 05 Sports desk: the luck standings and the streaks scoreboard. */
+
+/* ---------------------------------------------------------------- CH 06 sports desk: luck standings */
+@keyframes sd-in { from { opacity: 0; transform: translateX(-10px); } }
+/* shared animations other segments use */
+@keyframes lu-rise { from { transform: scaleY(0); } }
+
+/* CH 05 Sports desk: score bug across the top, conference standings below */
+.ds { height: 100%; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
+.ds-bug { position: relative; display: grid; grid-template-columns: auto auto auto auto minmax(0, 1fr); align-items: stretch; background: #0a1d5e; border: 3px solid; border-color: #a9c8ff #06195a #06195a #a9c8ff; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5); overflow: hidden; animation: ds-wipe 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+@keyframes ds-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.ds-bug > * { padding: 10px 16px 18px; border-right: 2px solid #06195a; min-width: 0; }
+.ds-plate { background: #ffe100; color: #001a66; text-shadow: none; display: flex; flex-direction: column; justify-content: center; }
+.ds-plate h2 { margin: 0; font: italic 900 clamp(46px, 4.6vw, 72px)/0.9 "Archivo Variable", Arial, sans-serif; color: #001a66; }
+.ds-plate .vcr { margin: 0 0 4px; color: #d0001c; font-size: 20px; }
+.ds-led { display: flex; flex-direction: column; justify-content: center; background: #000814; }
+.ds-led p { margin: 0 0 4px; font: bold 12px/1 Arial, sans-serif; text-transform: uppercase; color: #c7d8ff; }
+.ds-led b { font: 400 clamp(46px, 4.4vw, 70px)/0.85 "VT323", monospace; color: #ffe100; text-shadow: 0 0 8px rgba(255, 225, 0, 0.45); }
+.ds-verdict { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 6px; }
+.ds-verdict .big-num { margin: 0; font-size: clamp(40px, 4vw, 64px); line-height: 0.9; }
+.ds-verdict span { padding: 4px 8px 3px; background: #001a66; border: 2px solid #a9c8ff; font: 400 18px/1 "VT323", monospace; text-transform: uppercase; white-space: nowrap; }
+.ds-verdict.flag span { background: #d0001c; border-color: #fff; }
+.ds-spark { display: flex; gap: 3px; border-right: 0; padding-bottom: 22px; }
+.ds-spark span { position: relative; flex: 1; min-width: 0; }
+.ds-spark span::before { content: ""; position: absolute; left: 0; right: 0; border-top: 1px solid rgba(169, 200, 255, 0.35); }
+.ds-spark i { position: absolute; left: 12%; right: 12%; border: 2px solid #000; animation: lu-rise 0.4s ease-out both; animation-delay: calc(0.3s + var(--i) * 0.04s); }
+.ds-spark i.up { background: #ffe100; transform-origin: bottom; }
+.ds-spark i.dn { background: #2aa3dd; transform-origin: top; }
+.ds-spark em { position: absolute; left: 0; right: 0; font: 400 14px/1 "VT323", monospace; font-style: normal; color: #c7d8ff; text-align: center; }
+
+.ds-board { display: flex; flex-direction: column; min-height: 0; }
+.ds-confs { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; padding: 8px 12px 10px; }
+.ds-conf { display: flex; flex-direction: column; min-height: 0; }
+.ds-conf-h { display: flex; justify-content: space-between; margin: 0 0 4px; padding: 4px 8px 3px; background: #d0001c; border: 2px solid #fff; font: italic 900 15px/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; color: #fff; }
+.ds-conf-h em { font: 400 17px/1 "VT323", monospace; }
+.ds-conf ol { flex: 1; min-height: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: minmax(0, 1fr); }
+.ds-conf li { min-height: 0; border-bottom: 1px solid rgba(169, 200, 255, 0.16); animation: sd-in 0.3s steps(3) both; animation-delay: calc(0.2s + var(--i) * 0.03s); }
+.ds-row { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; height: 100%; display: grid; align-items: center; gap: 10px; padding: 0 8px; transition: background 0.25s; }
+.ds-row:hover { background: rgba(255, 225, 0, 0.14); }
+.ds-row:focus-visible { outline: 3px solid #ffe100; outline-offset: -3px; }
+.ds-rk { font: 400 19px/1 "VT323", monospace; color: #c7d8ff; text-align: right; }
+.ds-tm { font: italic 900 16px/1 "Archivo Variable", Arial, sans-serif; white-space: nowrap; }
+.ds-tm b { margin-left: 4px; color: #ffe100; font-style: normal; display: inline-block; animation: pp-twinkle 2.8s ease-in-out infinite; }
+.ds-bar { position: relative; height: 55%; max-height: 14px; }
+.ds-bar::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 2px solid rgba(255, 255, 255, 0.4); }
+.ds-bar i { position: absolute; top: 0; bottom: 0; border: 2px solid #000; transform-origin: left; animation: lu-grow 0.5s ease-out both; animation-delay: calc(0.3s + var(--i) * 0.03s); }
+.ds-bar i.up { left: 50%; background: #ffe100; }
+.ds-bar i.dn { right: 50%; background: #2aa3dd; transform-origin: right; }
+.ds-net { text-align: right; font: 400 20px/1 "VT323", monospace; }
+
+/* lower section: does luck stick */
+.ds-streak { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 32px; align-items: start; }
+.ds-streak-h h2 { margin: 0 0 12px; font: italic 900 clamp(28px, 3vw, 44px)/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; color: #fff; text-shadow: 3px 3px 0 #000; }
+.ds-streak-h > p:not(.bc-story-k) { font: 17px/1.5 Arial, sans-serif; color: #e6eeff; text-shadow: 1px 1px 0 #000; max-width: 34em; }
+.ds-streak-h b { color: #ffe100; }
+.ds-ps { font: 400 18px/1 "VT323", monospace; color: #c7d8ff; }
+@keyframes ds-nudge { 50% { transform: translateX(4px); } }
+
+@media (max-height: 760px) and (min-width: 761px) { .ds-bug > * { padding-top: 6px; } .ds-plate h2 { font-size: 44px; } .ds-led b { font-size: 46px; } }
+@media (max-width: 760px) {
+  .ds { height: auto; }
+  .ds-bug { grid-template-columns: auto 1fr 1fr; }
+  .ds-verdict { grid-column: 1 / -1; flex-direction: row; align-items: center; border-top: 2px solid #06195a; }
+  .ds-spark { grid-column: 1 / -1; height: 90px; border-top: 2px solid #06195a; margin-bottom: 16px; }
+  .ds-confs { grid-template-columns: 1fr; gap: 14px; }
+  .ds-conf li { height: 30px; }
+  .ds-streak { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .ds-bug, .ds-tm b { animation: none !important; } }
+.ds-spark { position: relative; padding-top: 26px !important; }
+.ds-spark::after { content: "Net by season"; position: absolute; top: 7px; left: 16px; font: bold 12px/1 Arial, sans-serif; text-transform: uppercase; color: #c7d8ff; }
+
+/* CH 05: season stepper in the standings strip, more life in the score bug */
+.ds-strip { align-items: center; }
+.ds-strip > span { flex: 1; min-width: 0; white-space: nowrap; }
+.ds-season { margin-left: auto; display: flex; align-items: stretch; border: 2px solid #06195a; box-shadow: 0 0 0 1px #a9c8ff; font-style: normal; }
+.ds-season button { all: unset; cursor: pointer; padding: 3px 8px 2px; font: 400 16px/1 "VT323", monospace; color: #ffe100; background: #0a1d5e; }
+.ds-season button:hover, .ds-season button:focus-visible { background: #12297a; color: #fff; }
+.ds-season output { min-width: 7.5em; padding: 4px 8px 2px; text-align: center; font: 400 19px/1 "VT323", monospace; text-transform: uppercase; color: #001a66; background: #ffe100; text-shadow: none; animation: sd-in 0.3s steps(3) both; }
+.ds-spark span.on::after { position: absolute; inset: -4px 0 -20px; border: 2px solid #fff; animation: mk-breathe 2s ease-in-out infinite; pointer-events: none; }
+.ds-glint { position: absolute; top: 0; left: -30%; width: 18%; padding: 0 !important; border: 0 !important; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent); transform: skewX(-18deg); pointer-events: none; animation: ds-glint 5s ease-in-out 1s infinite; }
+@keyframes ds-glint { 0%, 55% { left: -30%; } 100% { left: 120%; } }
+.ds-led b { animation: ds-hum 3s ease-in-out infinite; }
+.ds-led + .ds-led b { animation-delay: -1.5s; }
+@keyframes ds-hum { 50% { text-shadow: 0 0 14px rgba(255, 225, 0, 0.8); } }
+.ds-row.on { position: relative; overflow: hidden; }
+.ds-row.on::after { content: ""; position: absolute; top: 0; bottom: 0; width: 30%; left: -30%; animation: ds-shine 2.2s ease-in-out infinite; }
+@keyframes ds-shine { to { left: 120%; } }
+@media (max-width: 760px) { .ds-strip { flex-wrap: wrap; } .ds-season { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .ds-glint, .ds-row.on::after, .ds-led b, .ds-verdict .big-num, .ds-spark span.on::after { animation: none !important; } }
+.ds-plate .vcr::after { content: "▮"; margin-left: 4px; color: #d0001c; animation: bc-blink 1.1s steps(2) infinite; }
+@keyframes ds-glow { 50% { color: #ffe100; } }
+/* fit: let the standings rows shrink on shorter screens */
+.ds-row { min-height: 0; }
+.ds-conf ol { overflow: hidden; }
+@media (max-height: 820px) and (min-width: 761px) {
+  .ds { gap: 10px; }
+  .ds-bug > * { padding: 6px 14px 18px; }
+  .ds-plate h2 { font-size: 46px; } .ds-led b { font-size: 46px; } .ds-verdict .big-num { font-size: 44px; }
+  .ds-confs { padding: 6px 12px 6px; }
+  .ds-conf-h { margin-bottom: 2px; padding: 3px 8px 2px; }
+  .ds-tm, .ds-rk, .ds-net { font-size: 15px; } .ds-rk, .ds-net { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .ds-plate .vcr::after { animation: none !important; } }
+.ds-page .bc-hero.no-h1 { grid-template-rows: auto minmax(330px, 1fr) 56px; }
+.ds-page .bc-hero.no-h1 .bc-dek { max-width: 70em; }
+@media (max-height: 700px) and (min-width: 761px) { .ds-bug > * { padding-top: 4px; } .ds-plate h2, .ds-led b { font-size: 38px; } .ds-verdict .big-num { font-size: 36px; } .ds-spark { padding-top: 22px !important; } }
+/* CH 05 tidy: no bob, no bottom strip, spark centred, picked season = white bar + star */
+.ds-verdict .big-num { animation: ds-glow 2.6s ease-in-out infinite; }
+.ds-bug > * { padding-bottom: 10px; }
+.ds-glint { bottom: 0; }
+.ds-spark { padding: 24px 16px 24px !important; }
+.ds-spark span::before { top: 50%; }
+.ds-spark i { max-height: 50%; }
+.ds-spark i.up { bottom: 50%; } .ds-spark i.dn { top: 50%; }
+.ds-spark em { bottom: -20px; }
+.ds-spark span.on::after { content: none; }
+.ds-spark span.on i { background: #fff; }
+@media (max-height: 820px) and (min-width: 761px) { .ds-bug > * { padding-bottom: 8px; } }
+@media (max-height: 700px) and (min-width: 761px) { .ds-bug > * { padding-bottom: 6px; } .ds-spark { padding: 22px 14px 22px !important; } }
+.ds-spark span.on em { left: -4px; right: -4px; padding: 1px 0; background: #ffe100; color: #001a66; text-shadow: none; }
+
+/* CH 05: team-colour chips in the standings, like the CH 06 score bug */
+.ds-tm { justify-self: start; padding: 3px 6px 4px; background: var(--tc-bg, transparent); color: var(--tc-ink, inherit); box-shadow: inset 0 -3px 0 var(--tc-ac, transparent); text-shadow: 1px 1px 0 #000; }
+.ds-row { grid-template-columns: 24px 74px minmax(0, 1fr) 44px; }
+
+/* CH 05 streaks: average scoreboard + result list */
+.ds-avg { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 14px 14px 10px; }
+.ds-avg > div { min-width: 130px; padding: 8px 12px 6px; text-align: center; background: #000814; border: 3px solid; border-color: #06195a #a9c8ff #a9c8ff #06195a; }
+.ds-avg p { margin: 0 0 4px; font: bold 12px/1 Arial, sans-serif; text-transform: uppercase; color: #c7d8ff; }
+.ds-avg b { display: block; font: 400 56px/0.9 "VT323", monospace; color: #ffe100; text-shadow: 0 0 8px rgba(255, 225, 0, 0.45); }
+.ds-avg .next b { color: #7fd0f5; text-shadow: 0 0 8px rgba(127, 208, 245, 0.45); }
+.ds-avg em { font: 400 15px/1 "VT323", monospace; font-style: normal; color: #8fb0f0; text-transform: uppercase; }
+.ds-avg-arrow { color: #ffe100; font-size: 22px; animation: ds-nudge 1.6s ease-in-out infinite; }
+.ds-res { list-style: none; margin: 0; padding: 4px 16px 14px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 26px; }
+.ds-res li { display: grid; grid-template-columns: 30px 56px 1fr 16px 1fr; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid rgba(169, 200, 255, 0.16); opacity: 0; transform: translateY(6px); transition: opacity 0.3s, transform 0.3s; }
+.ds-after.in .ds-res li { opacity: 1; transform: none; transition-delay: calc(0.3s + var(--i) * 0.06s); }
+.ds-res .ds-tm { font-size: 14px; }
+.ds-now, .ds-nx { font: 400 21px/1 "VT323", monospace; text-align: right; }
+.ds-now { color: #ffe100; }
+.ds-nx { color: #fff; }
+.ds-nx.neg { color: #7fd0f5; }
+.ds-nx.held { color: #ffe100; }
+.ds-to { color: #8fb0f0; font-size: 11px; text-align: center; }
+@media (max-width: 760px) { .ds-res { grid-template-columns: 1fr; } }
+
+/* CH 05: picked standings row, no yellow fill now that teams have colours */
+.ds-row.on { background: #12297a; color: #fff; text-shadow: 1px 1px 0 #000; }
+.ds-row.on .ds-rk { color: #fff; }
+.ds-row.on .ds-rk::before { content: "►"; margin-right: 2px; color: #ffe100; font-size: 13px; animation: ds-nudge 1.6s ease-in-out infinite; display: inline-block; }
+.ds-row.on .ds-tm { outline: none; }
+.ds-row.on .ds-tm b { color: #ffe100; }
+.ds-row.on .ds-bar i.up { background: #ffe100; }
+.ds-row.on::after { background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent); }
+/* the picked row's white frame sits on top of the team chip */
+.ds-row.on { box-shadow: none; }
+.ds-row.on::before { content: ""; position: absolute; inset: 0; z-index: 2; border: 2px solid #fff; pointer-events: none; }
+/* CH 05 streaks: the two averages breathe in turn, the lucky year swelling, the next shrinking */
+.ds-avg > div b { display: inline-block; transform-origin: center; }
+.ds-avg > div:first-child b { animation: ds-swell 3.2s ease-in-out infinite; }
+.ds-avg > div.next b { animation: ds-shrink 3.2s ease-in-out infinite; }
+@keyframes ds-swell { 0%, 100% { transform: scale(1); } 25% { transform: scale(1.16); text-shadow: 0 0 16px rgba(255, 225, 0, 0.8); } 50% { transform: scale(1); } }
+@keyframes ds-shrink { 0%, 50%, 100% { transform: scale(1); } 75% { transform: scale(0.82); opacity: 0.7; } }
+@media (prefers-reduced-motion: reduce) { .ds-avg > div b { animation: none !important; } }

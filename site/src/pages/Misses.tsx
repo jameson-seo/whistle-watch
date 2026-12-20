@@ -3,6 +3,7 @@ import { Broadcast, Reveal, useGlitch, useInView, useSize } from "../components/
 import { useD } from "../components/Shell";
 import { type AllData, type Miss } from "../data";
 import { TEAM_COLORS } from "../teamColors";
+import "./misses.css";
 
 const clock = (s: number) => (s >= 60 ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : `0:${s.toFixed(1).padStart(4, "0")}`);
 const md = (iso: string) => { const [y, m, d] = iso.split("-"); return `${+m}/${+d}/${y.slice(2)}`; };

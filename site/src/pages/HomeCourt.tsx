@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Broadcast, Reveal, useGlitch, useInView, useRoll } from "../components/Broadcast";
 import { useD } from "../components/Shell";
 import { num, pct, seasonLabel, type AllData } from "../data";
+import "./home-court.css";
 
 type Pick = "regular" | "playoffs" | number;
 

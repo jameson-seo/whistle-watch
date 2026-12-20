@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Broadcast, useGlitch, useRoll, useSize } from "../components/Broadcast";
 import { useD } from "../components/Shell";
 import { num, seasonLabel, type Ref } from "../data";
+import "./refs.css";
 
 const LO = 0.9, HI = 1.1;
 const BALLS = 15;

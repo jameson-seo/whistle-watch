@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { Broadcast, useGlitch, useInView } from "../components/Broadcast";
 import { useD } from "../components/Shell";
 import { num, pct, type AllData, type CallTypeRow } from "../data";
+import "./calls.css";
 
 /** "Shooting foul", "Traveling", "Lane violation": what a call type is called out loud. */
 export const callName = (r: { family: string; subtype: string }) =>

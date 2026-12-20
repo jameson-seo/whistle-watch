@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Reveal } from "./Broadcast";
+import "./player-lookup.css";
 import { num, pct, seasonLabel, type PlayerLookup as Lookup } from "../data";
 
 type Who = "committing" | "disadvantaged";

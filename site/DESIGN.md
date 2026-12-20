@@ -68,7 +68,8 @@ yellow-ruled title bar, like the forecast's day boxes.
   "Coming up" card, and the arrow keys still flip channels.
   The arrow keys work on the homepage too: right goes to CH 01 from the week; with a
   day open they flip between days.
-- Inner channels (`components/Broadcast.tsx`, `broadcast.css`) are the same station as the
+- Inner channels (`components/Broadcast.tsx` with the shared `broadcast.css`; each page keeps
+  its own stylesheet beside it, e.g. `pages/teams.css`) are the same station as the
   homepage (blue sky with swooshes, yellow outlined headlines, glass boxes, grey buttons,
   VT323) but not a copy of it: no crawl, no bottom bar, no VCR display. Each page scrolls:
   - **The segment** (first screen): CH number and segment name, a headline that states the

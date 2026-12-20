@@ -1885,3 +1885,34 @@ button.pp-name:hover, button.pp-name:focus-visible { color: #ffe100; text-decora
 @keyframes ds-swell { 0%, 100% { transform: scale(1); } 25% { transform: scale(1.16); text-shadow: 0 0 16px rgba(255, 225, 0, 0.8); } 50% { transform: scale(1); } }
 @keyframes ds-shrink { 0%, 50%, 100% { transform: scale(1); } 75% { transform: scale(0.82); opacity: 0.7; } }
 @media (prefers-reduced-motion: reduce) { .ds-avg > div b { animation: none !important; } }
+
+/* CH 06 lower section: the final-30-seconds countdown */
+.vt-cd { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: 32px; align-items: center; }
+.vt-cd-h h2 { margin: 0 0 12px; font: italic 900 clamp(28px, 3vw, 44px)/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; color: #fff; text-shadow: 3px 3px 0 #000; }
+.vt-cd-h > p:not(.bc-story-k) { font: 17px/1.5 Arial, sans-serif; color: #e6eeff; text-shadow: 1px 1px 0 #000; max-width: 32em; }
+.vt-cd-h b { color: #ffe100; }
+.vt-cd-h .vt-cd-hint { font: 400 18px/1.2 "VT323", monospace; color: #ffe100; text-transform: uppercase; }
+.vt-cd-strip { align-items: center; }
+.vt-cd-strip > span { flex: 1; }
+.vt-cd-clock { margin: 0 0 0 auto; padding: 3px 10px 1px; background: #000814; border: 2px solid #a9c8ff; font: 400 30px/1 "VT323", monospace; font-style: normal; color: #ffe100; text-shadow: 0 0 8px rgba(255, 225, 0, 0.5); }
+.vt-cd-clock.late { color: #ff5a6e; text-shadow: 0 0 8px rgba(255, 90, 110, 0.6); }
+.vt-cd-plot { position: relative; padding: 4px 6px 0; }
+.vt-cd-plot svg { display: block; overflow: visible; }
+.vt-cd-zone { fill: rgba(208, 0, 28, 0.18); stroke: rgba(255, 90, 110, 0.55); stroke-dasharray: 4 4; animation: vt-zone 3s ease-in-out infinite; }
+@keyframes vt-zone { 50% { fill: rgba(208, 0, 28, 0.3); } }
+.vt-cd-zl { font: 400 16px/1 "VT323", monospace; fill: #ff9aa6; }
+.vt-cd-hand { stroke: #ffe100; stroke-width: 2; }
+.vt-cd-dot { stroke: #06195a; stroke-width: 2; cursor: pointer; opacity: 0; transform-box: fill-box; transform-origin: center; transform: translateY(-40px); transition: opacity 0.2s, transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); outline: none; }
+.vt-cd-dot.in { opacity: 1; transform: none; }
+.vt-cd-dot.INC { fill: #ffe100; }
+.vt-cd-dot.IC { fill: #d0001c; stroke: #fff; }
+.vt-cd-dot.on, .vt-cd-dot:focus-visible { stroke: #fff; stroke-width: 3; transform: scale(1.35); }
+.vt-cd-tip { position: absolute; z-index: 3; margin: 0; transform: translate(-50%, -100%); padding: 5px 9px; white-space: nowrap; pointer-events: none; background: #000814; border: 2px solid #ffe100; box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.6); font: italic 900 14px/1.2 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; color: #fff; }
+.vt-cd-tip b { color: #ffe100; font: 400 18px/1 "VT323", monospace; margin-right: 4px; }
+.vt-cd-tip em { display: block; font: bold 12px/1.3 Arial, sans-serif; font-style: normal; color: #c7d8ff; }
+.vt-cd-key { margin: 0; padding: 4px 14px 12px; display: flex; align-items: center; gap: 8px; font: 400 17px/1 "VT323", monospace; text-transform: uppercase; color: #c7d8ff; }
+.vt-cd-key i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #06195a; }
+.vt-cd-key i.INC { background: #ffe100; } .vt-cd-key i.IC { background: #d0001c; border-color: #fff; margin-left: 12px; }
+@media (max-width: 760px) { .vt-cd { grid-template-columns: 1fr; gap: 16px; } }
+@media (prefers-reduced-motion: reduce) { .vt-cd-zone { animation: none; } .vt-cd-dot { transition: none; } }
+.vt-cd-h > p.vt-cd-hint { font: 400 19px/1.2 "VT323", monospace; color: #ffe100; text-transform: uppercase; }

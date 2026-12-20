@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
-import { Broadcast, Reveal, useGlitch } from "../components/Broadcast";
+import { Broadcast, Reveal, useGlitch, useInView, useSize } from "../components/Broadcast";
 import { useD } from "../components/Shell";
 import { type AllData, type Miss } from "../data";
 import { TEAM_COLORS } from "../teamColors";
@@ -53,7 +53,7 @@ export function Misses() {
   return (
     <Broadcast
       className="vt-page"
-      report={<Tally d={d} />}
+      report={<Countdown d={d} onPick={(i) => { setKind("all"); setAt(i); setPlaying(true); glitch(); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
       dek={<>Rolling tape: the <b>{d.worst_misses.length} latest blown calls</b> from the final 30 seconds of games decided by three points or fewer, newest first, back to {first ? md(first) : ""}. The captions are the league's own words.</>}
     >
       <div className="vt">
@@ -151,39 +151,77 @@ function Clip({ m, quick }: { m: Miss; quick?: boolean }) {
   );
 }
 
-/** One focused section: what the tape is made of, counted in tally marks like a
- *  hand-written VHS label. */
-function Tally({ d }: { d: AllData }) {
+/** The lower section: the final 30 seconds as a game clock. When it scrolls into view
+ *  the clock runs down 0:30 to 0:00 and each blown call drops onto the timeline at the
+ *  moment it happened, stacked in two-second slots. Click one to play it on the TV. */
+function Countdown({ d, onPick }: { d: AllData; onPick: (i: number) => void }) {
   const all = d.worst_misses;
   const n = all.length;
-  const missed = all.filter((m) => m.decision === "INC").length;
-  const name = (t: string) => { const [f, s] = t.split(": "); return s ? (f === "Foul" ? `${s} foul` : s) : t; };
-  const kinds = Object.entries(all.reduce<Record<string, number>>((a, m) => { a[m.call_type] = (a[m.call_type] ?? 0) + 1; return a; }, {}))
-    .sort((a, b) => b[1] - a[1]);
-  const top = kinds.slice(0, 5);
-  const rest = n - top.reduce((a, [, v]) => a + v, 0);
-  const rows: [string, number][] = [...top.map(([k, v]) => [name(k), v] as [string, number]), ...(rest > 0 ? [["Everything else", rest] as [string, number]] : [])];
-  // tally marks: groups of four sticks struck through, then the leftovers
-  const tally = (v: number) => <>{Array.from({ length: Math.floor(v / 5) }, (_, g) => <s key={g}>||||</s>)}{v % 5 ? <span>{"|".repeat(v % 5)}</span> : null}</>;
+  const late = all.filter((m) => m.clock_s <= 10).length;
+  const [ref, seen] = useInView<HTMLDivElement>();
+  const [box, { w }] = useSize<HTMLDivElement>();
+  const [t, setT] = useState(30);
+  const [tip, setTip] = useState<number | null>(null);
+  useEffect(() => {
+    if (!seen) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setT(0); return; }
+    let raf = 0; const t0 = performance.now(); const RUN = 4200;
+    const tick = (now: number) => { const f = Math.min(1, (now - t0) / RUN); setT(30 * (1 - f)); if (f < 1) raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [seen]);
+
+  const SLOT = 2, NS = 15, H = 250, B = 34, R = 7, GAP = 16;
+  const L = 16, Rt = 16;
+  const x = (sec: number) => L + ((30 - sec) / 30) * (w - L - Rt);
+  const slotW = (w - L - Rt) / NS;
+  const stacks: number[] = Array(NS).fill(0);
+  const dots = all.map((m, i) => {
+    const sl = Math.min(NS - 1, Math.floor(m.clock_s / SLOT));
+    const k = stacks[sl]++;
+    return { i, m, cx: x(sl * SLOT + SLOT / 2), cy: H - B - R - 4 - k * GAP };
+  });
+  const tm = tip === null ? null : dots[tip];
+  const secs = Math.ceil(t);
   return (
-    <Reveal as="section" className="vt-tally">
-      <div className="vt-tally-h">
-        <p className="bc-story-k">What's on the tape</p>
-        <h2>Mostly whistles that never came</h2>
-        <p><b>{missed} of {n}</b> clips are calls the refs should have made and didn't: a foul nobody called, a step nobody saw. The other {n - missed} are whistles that shouldn't have blown.</p>
-        <p>Each one came with the game within three points and 30 seconds or less to play.</p>
+    <Reveal as="section" className="vt-cd">
+      <div className="vt-cd-h">
+        <p className="bc-story-k">The final 30 seconds</p>
+        <h2>Nearly half came in the last ten seconds</h2>
+        <p>Every clip on the tape, placed at the moment it happened. <b>{late} of {n}</b> came with ten seconds or less on the clock, when there's barely time to answer back.</p>
+        <p className="vt-cd-hint">Point at a dot for the play · click it to watch it on the TV.</p>
       </div>
-      <div className="vt-label">
-        <p className="vt-label-h"><span>Tape contents</span><em>{n} clips</em></p>
-        <ol>
-          {rows.map(([k, v], i) => (
-            <li key={k} style={{ "--i": i } as CSSProperties}>
-              <span className="vt-k">{k}</span>
-              <span className="vt-marks" aria-hidden>{tally(v)}</span>
-              <b>{v}</b>
-            </li>
-          ))}
-        </ol>
+      <div ref={ref} className="vt-cd-panel bc-panel">
+        <div className="bc-strip vt-cd-strip">
+          <b>Game clock</b><span>each dot = one blown call</span>
+          <p className={`vt-cd-clock${secs <= 10 ? " late" : ""}`} aria-hidden>0:{String(secs).padStart(2, "0")}</p>
+        </div>
+        <div ref={box} className="vt-cd-plot">
+          {w > 0 && (
+            <svg width={w} height={H} role="img" aria-label={`${n} blown calls by time left; ${late} in the last ten seconds`}>
+              <rect className="vt-cd-zone" x={x(10)} y={6} width={x(0) - x(10)} height={H - B - 6} />
+              <text className="vt-cd-zl" x={(x(10) + x(0)) / 2} y={22} textAnchor="middle">LAST 10 SECONDS</text>
+              <line className="mk-base" x1={L} x2={w - Rt} y1={H - B} y2={H - B} />
+              {[30, 25, 20, 15, 10, 5, 0].map((v) => (
+                <text key={v} className="lo-tx" x={x(v)} y={H - 12} textAnchor="middle">0:{String(v).padStart(2, "0")}</text>
+              ))}
+              <line className="vt-cd-hand" x1={x(t)} x2={x(t)} y1={6} y2={H - B} />
+              {dots.map((p) => (
+                <circle key={p.i} className={`vt-cd-dot ${p.m.decision}${p.m.clock_s >= t ? " in" : ""}${tip === p.i ? " on" : ""}`}
+                  cx={p.cx} cy={p.cy} r={Math.min(R, slotW / 2 - 2)} tabIndex={0} role="button"
+                  aria-label={`${p.m.matchup}, ${p.m.call_type}, ${clock(p.m.clock_s)} left. Play it.`}
+                  onMouseEnter={() => setTip(p.i)} onMouseLeave={() => setTip(null)} onFocus={() => setTip(p.i)} onBlur={() => setTip(null)}
+                  onClick={() => onPick(p.i)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(p.i); } }} />
+              ))}
+            </svg>
+          )}
+          {tm && (
+            <p className="vt-cd-tip" style={{ left: Math.min(Math.max(tm.cx, 90), w - 90), top: tm.cy - 14 }}>
+              <b>{clock(tm.m.clock_s)}</b> {tm.m.matchup}<em>{tm.m.decision === "INC" ? "Missed" : "Wrong"}: {tm.m.call_type.split(": ")[1] ?? tm.m.call_type}</em>
+            </p>
+          )}
+        </div>
+        <p className="vt-cd-key"><i className="INC" /> Missed call <i className="IC" /> Wrong call</p>
       </div>
     </Reveal>
   );

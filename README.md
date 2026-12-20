@@ -44,44 +44,24 @@ every night** when the league posts new reports.
 
 Each page answers one question, with an interactive graphic up top and a written report below.
 
+| Channel | What it shows |
+|---|---|
+| **Homepage** · Extended Whistle Forecast | The last week of games as a 7-day forecast: blown calls become the weather. Open any day for every game and call. |
+| **CH 01** · Market Watch | The league's error rate traded like a stock, daily since 2015. Lower is better. |
+| **CH 02** · Crime Watch | A police lineup of the calls most likely to get away. |
+| **CH 03** · Decision Desk | Election night: every blown call is a vote for the team it helped. |
+| **CH 04** · Tonight's Draw | A lottery drum of 85 refs. Draw one and compare them with an average ref. |
+| **CH 05** · Sports Desk | Luck standings: calls that went each team's way, minus calls that hurt them. |
+| **CH 06** · Caught on Tape | The 60 latest blown calls in the final 30 seconds of one-possession games. |
+| **CH 07** · The Archive | All 6,752 blown calls, searchable by player, team, ref, call type or date. |
+| **Station Info** · Master Control | How it's built, shown as a TV control room with one monitor per pipeline step. |
+
 <table>
 <tr>
-<td width="50%"><img src="docs/img/home.jpg" alt="Homepage: the extended whistle forecast"><br><b>Homepage · The Extended Whistle Forecast</b><br>The last week of games as a 7-day forecast: blown calls become the weather.</td>
-<td width="50%"><img src="docs/img/day.jpg" alt="One day opened up as a local forecast"><br><b>Homepage · Local forecast</b><br>Open any day to see every game and every blown call, in the league's words.</td>
-</tr>
-<tr>
-<td><img src="docs/img/accuracy.jpg" alt="CH 01 Market Watch: the error rate as a stock ticker"><br><b>CH 01 · Market Watch</b><br>The league's error rate traded like a stock, daily since 2015. Lower is better.</td>
-<td><img src="docs/img/calls.jpg" alt="CH 02 Crime Watch: a police lineup of the most-missed calls"><br><b>CH 02 · Crime Watch</b><br>A police lineup of the calls most likely to get away.</td>
-</tr>
-<tr>
-<td><img src="docs/img/home-court.jpg" alt="CH 03 Decision Desk: home vs away as an election night"><br><b>CH 03 · Decision Desk</b><br>Election night: every blown call is a vote for the team it helped.</td>
-<td><img src="docs/img/refs.jpg" alt="CH 04 Tonight's Draw: a lottery drum of referees"><br><b>CH 04 · Tonight's Draw</b><br>A lottery drum of 85 refs. Draw one and compare them with an average ref.</td>
-</tr>
-<tr>
-<td><img src="docs/img/teams.jpg" alt="CH 05 Sports Desk: luck standings for all 30 teams"><br><b>CH 05 · Sports Desk</b><br>Luck standings: calls that went each team's way, minus calls that hurt them.</td>
-<td><img src="docs/img/misses.jpg" alt="CH 06 Caught on Tape: the latest blown calls in crunch time"><br><b>CH 06 · Caught on Tape</b><br>The 60 latest blown calls in the final 30 seconds of one-possession games.</td>
-</tr>
-<tr>
-<td><img src="docs/img/library.jpg" alt="CH 07 The Archive: every blown call searchable"><br><b>CH 07 · The Archive</b><br>All 6,752 blown calls, searchable by player, team, ref, call type or date.</td>
-<td><img src="docs/img/method.jpg" alt="Station info: the nightly pipeline as a TV master control room"><br><b>Station Info · Master Control</b><br>How it's built, shown as a TV control room with one monitor per pipeline step.</td>
+<td width="50%"><img src="docs/img/day.jpg" alt="One day opened up as a local forecast"><br><b>Open any day</b> to see every game and every blown call, in the league's words.</td>
+<td width="50%"><img src="docs/img/report.jpg" alt="The written report under CH 01"><br><b>Every channel has a written report</b> underneath the graphic.</td>
 </tr>
 </table>
-
-<details>
-<summary><b>📖 Every channel also has a written report underneath</b></summary>
-<br>
-<img src="docs/img/report.jpg" alt="The written report under CH 01" width="860">
-</details>
-
-<details>
-<summary><b>📱 It works on phones too</b></summary>
-<br>
-<p align="center">
-<img src="docs/img/phone-home.jpg" alt="Homepage on a phone" width="260">
-<img src="docs/img/phone-refs.jpg" alt="CH 04 on a phone" width="260">
-<img src="docs/img/phone-misses.jpg" alt="CH 06 on a phone" width="260">
-</p>
-</details>
 
 ## ⚙️ How it works
 

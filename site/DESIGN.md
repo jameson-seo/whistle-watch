@@ -1,4 +1,4 @@
-# Whistle Audit design notes
+# Whistle Watch design notes
 
 ## Concept: Channel 7 Whistle Watch
 A late-90s local-news broadcast on a worn tape. The homepage is the weather segment

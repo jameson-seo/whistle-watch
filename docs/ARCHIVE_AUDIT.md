@@ -79,7 +79,7 @@ By season (share of matched plays that agree on every field; rows that could not
 4. **Pairing rows.** Within a game, rows are aligned on (period, clock) in report order. Where clocks disagree, rows that agree on at least two of call type, players and decision are still paired, so a wrong clock counts as a clock mismatch rather than a missing play.
 5. **Comparing.** Text is compared exactly after collapsing whitespace (so `Glenn Robinson III` vs `Glenn Robinson` counts as a disagreement, then is labelled as a suffix difference). Clocks are compared as seconds, so `01:46` and `01:46.0` agree.
 
-## What it means for Whistle Audit
+## What it means for Whistle Watch
 
 **What the disagreements turned out to be** (each was checked against the PDF text):
 

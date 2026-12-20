@@ -59,7 +59,7 @@ jobs:
 
       - name: Save the new numbers
         run: |
-          git config user.name "whistle-audit-bot"
+          git config user.name "whistle-watch-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/public/data
           if git diff --cached --quiet; then

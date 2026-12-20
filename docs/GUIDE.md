@@ -1,4 +1,4 @@
-# Study guide: how Whistle Audit works
+# Study guide: how Whistle Watch works
 
 Read this top to bottom once, then run each step yourself. By the end you should be able
 to explain every number on the site, and defend every choice in an interview.

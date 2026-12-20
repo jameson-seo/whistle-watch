@@ -19,7 +19,7 @@ SITE_DATA = ROOT / "site" / "public" / "data"  # JSON the front end reads
 ARCHIVE_LAST_SEASON = 2025
 API_SEASONS = [2026, 2027]
 
-USER_AGENT = "ref-audit-research/0.1 (student analytics project)"
+USER_AGENT = "whistle-watch-research/0.1 (student analytics project)"
 
 # Basketball-Reference asks for a 3 second crawl delay (robots.txt).
 BBREF_DELAY_S = 3.5

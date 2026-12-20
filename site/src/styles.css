@@ -1,4 +1,4 @@
-/* Whistle Audit: Channel 7 Whistle Watch, a late-90s local-news broadcast on a worn tape.
+/* Whistle Watch: Channel 7, a late-90s local-news broadcast on a worn tape.
    The homepage (src/home) is the forecast; every inner page is a segment of the same show
    (components/Broadcast.tsx + broadcast.css). See DESIGN.md. */
 :root {

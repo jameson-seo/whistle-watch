@@ -456,7 +456,7 @@ def write_report(res: dict) -> None:
         for g in failed:
             L.append(f"* `{g['file']}`: {g['status']}")
         L.append("")
-    L.append("## What it means for Whistle Audit\n")
+    L.append("## What it means for Whistle Watch\n")
     L.append(CONCLUSION)
     REPORT.write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"wrote {REPORT} and {DISAGREEMENTS}")

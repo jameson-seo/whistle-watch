@@ -230,13 +230,19 @@ const FILES: (keyof AllData)[] = [
   "index_daily",
 ];
 
-export function useData(): AllData | null {
-  const [data, setData] = useState<AllData | null>(null);
+/** Loads every data file once. null while loading; "failed" if any file is missing or broken
+ *  (a bad deploy or a dropped connection), so the page can say so instead of waiting forever. */
+export function useData(): AllData | null | "failed" {
+  const [data, setData] = useState<AllData | null | "failed">(null);
   useEffect(() => {
     const base = import.meta.env.BASE_URL;
-    Promise.all(FILES.map((f) => fetch(`${base}data/${f}.json`).then((r) => r.json()))).then((parts) =>
-      setData(Object.fromEntries(FILES.map((f, i) => [f, parts[i]])) as unknown as AllData),
-    );
+    const get = (f: string) => fetch(`${base}data/${f}.json`).then((r) => {
+      if (!r.ok) throw new Error(`${f}.json: ${r.status}`);
+      return r.json();
+    });
+    Promise.all(FILES.map(get))
+      .then((parts) => setData(Object.fromEntries(FILES.map((f, i) => [f, parts[i]])) as unknown as AllData))
+      .catch((e) => { console.error(e); setData("failed"); });
   }, []);
   return data;
 }

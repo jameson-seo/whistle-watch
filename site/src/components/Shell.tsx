@@ -4,15 +4,16 @@ import { Link, Outlet, useLocation } from "react-router-dom";
 import { CHANNELS, EXTRAS, ORDER, pad } from "../channels";
 import { useData } from "../data";
 import { DataCtx, useChannel } from "./hooks";
+import { NoSignal } from "./NoSignal";
 
 /** Every inner page is a full-screen Broadcast segment; the shell only supplies the data
  *  and the channel guide. */
 export function Shell() {
   const data = useData();
   return (
-    <DataCtx.Provider value={data}>
-      {data ? <Outlet /> : <div className="bc"><p className="bc-loading">Tuning in…</p></div>}
-      {data && <Nav />}
+    <DataCtx.Provider value={data === "failed" ? null : data}>
+      {data === "failed" ? <NoSignal /> : data ? <Outlet /> : <div className="bc"><p className="bc-loading">Tuning in…</p></div>}
+      {data && data !== "failed" && <Nav />}
     </DataCtx.Provider>
   );
 }

@@ -11,6 +11,7 @@ import { clock, num, useData, type Day } from "../data";
 import { blown, callName, dow, gameSky, graded, md, SKY_NAME, tickerLines, weekSkies, type Sky } from "./forecastData";
 import "./home.css";
 import { useChannel } from "../components/hooks";
+import { NoSignal } from "../components/NoSignal";
 
 /** Clip-art weather: a smiling sun, puffy clouds, fat raindrops, a cartoon bolt. */
 function ClipArt({ sky, small = false }: { sky: Sky; small?: boolean }) {
@@ -46,7 +47,9 @@ function ClipArt({ sky, small = false }: { sky: Sky; small?: boolean }) {
 }
 
 export function Home() {
-  const d = useData();
+  const loaded = useData();
+  const failed = loaded === "failed";
+  const d = failed ? null : loaded;
   const go = useNavigate();
   const channel = useChannel();
   const [params, setParams] = useSearchParams();
@@ -90,6 +93,7 @@ export function Home() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });
+  if (failed) return <NoSignal />;
   if (!d) return <div className="rt" />;
   const days = d.recent_days;
   const o = d.overview;

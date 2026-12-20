@@ -219,3 +219,22 @@ body:has(.bc-hero.no-head) .guide-btn { bottom: 10px; }
 @keyframes mk-breathe { 50% { opacity: 0.78; } }
 @keyframes ds-bob { 50% { transform: translateY(-3px); } }
 @keyframes vh-osd { 50% { opacity: 0.55; } }
+
+/* ------------------------------------------------------------------ no signal (data failed to load) */
+.nosig { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #06195a; overflow: hidden; }
+.nosig-bars { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7, 1fr); opacity: 0.7; }
+.nosig-bars i:nth-child(1) { background: #c7d8ff; } .nosig-bars i:nth-child(2) { background: #ffe100; } .nosig-bars i:nth-child(3) { background: #7fd0f5; }
+.nosig-bars i:nth-child(4) { background: #2aa3dd; } .nosig-bars i:nth-child(5) { background: #a9c8ff; } .nosig-bars i:nth-child(6) { background: #d0001c; }
+.nosig-bars i:nth-child(7) { background: #1a45b8; }
+.nosig-bars::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.25) 0 2px, transparent 2px 4px); animation: nosig-roll 6s linear infinite; }
+@keyframes nosig-roll { to { background-position: 0 120px; } }
+.nosig-card { position: relative; width: min(520px, 88vw); padding: 28px 30px 30px; background: #001a66; border: 4px solid; border-color: #a9c8ff #06195a #06195a #a9c8ff; box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.6); color: #c7d8ff; text-align: center; }
+.nosig-ch { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font: italic 900 15px/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; color: #fff; }
+.nosig-ch b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; background: #d0001c; font-size: 22px; }
+.nosig h1 { margin: 0 0 8px; font: italic 900 clamp(36px, 8vw, 60px)/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; color: #ffe100; text-shadow: 3px 3px 0 #000; animation: nosig-blink 1.6s steps(1) infinite; }
+@keyframes nosig-blink { 50% { opacity: 0.55; } }
+.nosig-card p { margin: 0 0 18px; font: 400 22px/1.15 "VT323", monospace; }
+.nosig-card button { padding: 10px 20px; border: 4px solid; border-color: #fff #555 #555 #fff; background: #c8c8c8; color: #001a80; font: bold 16px/1 Arial, sans-serif; text-transform: uppercase; cursor: pointer; box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.6); }
+.nosig-card button:hover, .nosig-card button:focus-visible { background: #ffe100; }
+.nosig-card button:focus-visible { outline: 3px dashed #ffe100; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .nosig-bars::after, .nosig h1 { animation: none; } }

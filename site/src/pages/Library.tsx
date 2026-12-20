@@ -76,7 +76,7 @@ export function Library() {
   return (
     <Broadcast
       className="lb-page"
-      dek={<>Every blown call since 2015, in the league's own words: <b>{lib ? num(lib.calls.length) : "6,700+"}</b> on file.</>}
+      dek={<>Every blown call since 2015, in the league's own words: <b>{num(lib ? lib.calls.length : d.overview.errors)}</b> on file.</>}
     >
       <section className="lb" aria-label="The archive">
         <i ref={pin} className="lb-pin" aria-hidden />

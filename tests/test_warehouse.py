@@ -106,3 +106,29 @@ def test_crew_coverage(con):
 def test_stars_per_season(con):
     bad = one(con, "select count(*) from (select season, sum(is_star::int) n from players group by 1 having n <> 25)")
     assert bad == 0
+
+
+def test_no_missing_days(con):
+    """Close games happen almost every night, so a run of days with no report means the
+    fetch missed games, not that the league went quiet. (In 2026-27 the league numbered
+    the 12/4-12/11 games 1201-1230; the fetch never reached them and nine days went
+    missing until this test existed.) Normal gaps are at most 4 days, apart from:
+    the All-Star break (one gap of up to 10 days in February or March), the stretch
+    between a season's preseason reports and opening night, and the 2020 COVID pause."""
+    gaps = con.execute(
+        """with d as (select distinct season, game_date::date dt from games g
+                      where not playoff and exists (select 1 from plays p where p.game_id = g.game_id and p.is_graded)),
+               l as (select season, dt, lag(dt) over (partition by season order by dt) prev,
+                            min(dt) over (partition by season) opener from d)
+           select season, prev, dt, dt - prev as gap, prev = opener as after_first from l where dt - prev > 4 order by prev"""
+    ).fetchall()
+    allstar: dict[int, int] = {}
+    bad = []
+    for season, prev, dt, days, after_first in gaps:
+        if after_first or (season == 2020 and prev.month == 3):  # preseason; the COVID pause
+            continue
+        if prev.month in (2, 3) and days <= 10 and season not in allstar:
+            allstar[season] = days
+            continue
+        bad.append(f"{season}: no reports from {prev} to {dt} ({days} days)")
+    assert not bad, "days missing from the reports:\n" + "\n".join(bad)

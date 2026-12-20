@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Broadcast, Reveal, useGlitch } from "../components/Broadcast";
 import { useChannel } from "../components/ChannelChange";
 import { useD } from "../components/Shell";
-import { num, pct, type AllData } from "../data";
+import { num, pct, seasonLabel, type AllData } from "../data";
 import "./method.css";
 
 const DWELL = 4500; // how long the switcher holds each monitor before cutting to the next
@@ -187,8 +187,11 @@ function Report({ d }: { d: AllData }) {
   const reg = d.seasons.filter((r) => !r.playoff);
   const h = d.home_bias;
   const odd = d.referees.credibly_better + d.referees.credibly_worse;
+  // the latest season with most of its games played, so a season just begun doesn't stand in for "now"
+  const most = Math.max(...reg.map((r) => r.n));
+  const full = [...reg].reverse().find((r) => r.n >= 0.6 * most) ?? reg[reg.length - 1];
   const answers: { ch: string; path: string; q: string; a: string; test: string }[] = [
-    { ch: "01", path: "accuracy", q: "Are refs getting worse?", a: `No. Wrong calls fell from ${pct(reg[0].rate)} to about 5%.`, test: "Season rates, Wilson intervals" },
+    { ch: "01", path: "accuracy", q: "Are refs getting worse?", a: `No. Wrong calls fell from ${pct(reg[0].rate)} in ${seasonLabel(reg[0].season)} to ${pct(full.rate)} in ${seasonLabel(full.season)}.`, test: "Season rates, Wilson intervals" },
     { ch: "02", path: "calls", q: "Which calls get away?", a: `No-calls: ${pct(o.missed_call_share, 0)} of mistakes. Turnovers are blown far more than fouls.`, test: "Rates by call type and time left" },
     { ch: "03", path: "home-court", q: "Do home teams get the calls?", a: `Not in the regular season (${pct(h.regular_season.rate)}). A lean in the playoffs (${pct(h.playoffs.rate)}).`, test: "Binomial tests, logistic regression" },
     { ch: "04", path: "refs", q: "Does your ref matter?", a: odd === 0 ? `No. None of the ${d.referees.refs.length} regular refs stand out once luck is taken out.` : `Barely. ${odd} of ${d.referees.refs.length} regular refs stand out once luck is taken out.`, test: "Observed vs expected, empirical Bayes" },

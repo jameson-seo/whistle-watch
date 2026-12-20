@@ -1203,76 +1203,6 @@
    ]
   },
   {
-   "official": "Karl Lane",
-   "games": 224,
-   "chief_games": 14,
-   "graded": 4391,
-   "errors": 290,
-   "expected": 295.81711,
-   "raw_rate": 0.06604,
-   "ratio": 0.99557,
-   "lo": 0.94996,
-   "hi": 1.04208,
-   "home_raw": 0.56597,
-   "home_share": 0.50751,
-   "home_lo": 0.50745,
-   "home_hi": 0.50758,
-   "home_n": 288,
-   "seasons": [
-    2015,
-    2027
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     72
-    ],
-    [
-     "personal fouls",
-     46
-    ],
-    [
-     "offensive fouls",
-     36
-    ]
-   ]
-  },
-  {
-   "official": "Eric Lewis",
-   "games": 213,
-   "chief_games": 3,
-   "graded": 4162,
-   "errors": 316,
-   "expected": 321.74511,
-   "raw_rate": 0.07593,
-   "ratio": 0.99571,
-   "lo": 0.95055,
-   "hi": 1.04175,
-   "home_raw": 0.5,
-   "home_share": 0.50751,
-   "home_lo": 0.50745,
-   "home_hi": 0.50758,
-   "home_n": 314,
-   "seasons": [
-    2015,
-    2027
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     77
-    ],
-    [
-     "personal fouls",
-     60
-    ],
-    [
-     "offensive fouls",
-     48
-    ]
-   ]
-  },
-  {
    "official": "Evan Scott",
    "games": 106,
    "chief_games": 41,
@@ -1479,76 +1409,6 @@
     [
      "offensive fouls",
      41
-    ]
-   ]
-  },
-  {
-   "official": "Dedric Taylor",
-   "games": 219,
-   "chief_games": 7,
-   "graded": 4214,
-   "errors": 275,
-   "expected": 276.20937,
-   "raw_rate": 0.06526,
-   "ratio": 0.99919,
-   "lo": 0.95314,
-   "hi": 1.04614,
-   "home_raw": 0.5073,
-   "home_share": 0.50751,
-   "home_lo": 0.50745,
-   "home_hi": 0.50758,
-   "home_n": 274,
-   "seasons": [
-    2015,
-    2027
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     76
-    ],
-    [
-     "personal fouls",
-     49
-    ],
-    [
-     "traveling",
-     36
-    ]
-   ]
-  },
-  {
-   "official": "Jenna Schroeder",
-   "games": 106,
-   "chief_games": 36,
-   "graded": 2075,
-   "errors": 118,
-   "expected": 119.01383,
-   "raw_rate": 0.05687,
-   "ratio": 0.99925,
-   "lo": 0.95003,
-   "hi": 1.0495,
-   "home_raw": 0.50435,
-   "home_share": 0.50751,
-   "home_lo": 0.50745,
-   "home_hi": 0.50758,
-   "home_n": 115,
-   "seasons": [
-    2020,
-    2027
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     27
-    ],
-    [
-     "personal fouls",
-     23
-    ],
-    [
-     "offensive fouls",
-     17
     ]
    ]
   },
@@ -2039,41 +1899,6 @@
     [
      "offensive fouls",
      39
-    ]
-   ]
-  },
-  {
-   "official": "Tony Brown",
-   "games": 134,
-   "chief_games": 0,
-   "graded": 2451,
-   "errors": 193,
-   "expected": 188.33189,
-   "raw_rate": 0.07874,
-   "ratio": 1.00418,
-   "lo": 0.95632,
-   "hi": 1.05302,
-   "home_raw": 0.51295,
-   "home_share": 0.50751,
-   "home_lo": 0.50745,
-   "home_hi": 0.50758,
-   "home_n": 193,
-   "seasons": [
-    2015,
-    2021
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     42
-    ],
-    [
-     "personal fouls",
-     38
-    ],
-    [
-     "offensive fouls",
-     29
     ]
    ]
   },
@@ -2844,41 +2669,6 @@
     [
      "offensive fouls",
      41
-    ]
-   ]
-  },
-  {
-   "official": "Tom Washington",
-   "games": 180,
-   "chief_games": 121,
-   "graded": 3236,
-   "errors": 265,
-   "expected": 243.42362,
-   "raw_rate": 0.08189,
-   "ratio": 1.01789,
-   "lo": 0.97079,
-   "hi": 1.06592,
-   "home_raw": 0.48855,
-   "home_share": 0.50751,
-   "home_lo": 0.50745,
-   "home_hi": 0.50758,
-   "home_n": 262,
-   "seasons": [
-    2015,
-    2025
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     65
-    ],
-    [
-     "personal fouls",
-     56
-    ],
-    [
-     "offensive fouls",
-     43
     ]
    ]
   },

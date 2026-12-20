@@ -6,12 +6,7 @@
 
 [![Live site](https://img.shields.io/badge/▶_watch_live-whistlewatchtv.vercel.app-d0001c?style=for-the-badge)](https://whistlewatchtv.vercel.app)
 
-[![Nightly refresh](https://github.com/jameson-seo/whistle-watch/actions/workflows/refresh.yml/badge.svg)](https://github.com/jameson-seo/whistle-watch/actions/workflows/refresh.yml)
-![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
-![DuckDB](https://img.shields.io/badge/DuckDB-warehouse-FFF000?logo=duckdb&logoColor=black)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
-![Tests](https://img.shields.io/badge/data_tests-23_passing-2aa3dd)
+[![Nightly refresh](https://github.com/jameson-seo/whistle-watch/actions/workflows/refresh.yml/badge.svg)](https://github.com/jameson-seo/whistle-watch/actions/workflows/refresh.yml) ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white) ![DuckDB](https://img.shields.io/badge/DuckDB-warehouse-FFF000?logo=duckdb&logoColor=black) ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black) ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white) ![Tests](https://img.shields.io/badge/data_tests-23_passing-2aa3dd)
 
 <img src="docs/img/channel-surf.gif" alt="Flipping through the seven channels of Whistle Watch" width="860">
 

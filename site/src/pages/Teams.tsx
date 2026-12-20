@@ -138,7 +138,7 @@ function Streaks({ d }: { d: AllData }) {
         <p>Each season's luckiest team, and how it did the following year. On average they went from <b>{signed(Math.round(avgNow))}</b> to <b>{signed(Math.round(avgNext))}</b>. {kept === 0 ? "Not one stayed as lucky." : `Only ${kept} of ${pairs.length} stayed as lucky.`} If refs were picking favourites, the same teams would keep showing up.</p>
       </div>
       <div ref={ref} className={`ds-pairs bc-panel${seen ? " in" : ""}`}>
-        <p className="bc-strip"><b>Luckiest team</b><span>that season ► the next</span></p>
+        <p className="bc-strip"><b>Luckiest team</b><span>that season ► the next · left of the line = went against them</span></p>
         <ol>
           {pairs.map((p, i) => (
             <li key={p.season} style={{ "--i": i } as CSSProperties}>
@@ -146,7 +146,11 @@ function Streaks({ d }: { d: AllData }) {
               <span className="ds-pt">{p.team}</span>
               <span className="ds-pb"><i className="now" style={{ width: `${(p.now / max) * 100}%` }} /><b>{signed(p.now)}</b></span>
               <span className="ds-arrow" aria-hidden>►</span>
-              <span className="ds-pb"><i className={p.next >= 0 ? "next" : "neg"} style={{ width: `${(Math.max(0, p.next) / max) * 100}%` }} /><b>{signed(p.next)}</b></span>
+              {/* next year: zero in the middle, so a bad next year shows as a bar going left */}
+              <span className={`ds-pd${p.next < 0 ? " neg" : ""}`}>
+                <i style={{ width: `${(Math.abs(p.next) / max) * 50}%` }} />
+                <b style={p.next < 0 ? { right: `calc(50% + ${(Math.abs(p.next) / max) * 50}% + 6px)` } : { left: `calc(50% + ${(p.next / max) * 50}% + 6px)` }}>{signed(p.next)}</b>
+              </span>
             </li>
           ))}
         </ol>

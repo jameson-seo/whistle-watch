@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { Broadcast, Reveal, useGlitch } from "../components/Broadcast";
 import { useD } from "../components/Shell";
 import { type AllData, type Miss } from "../data";
+import { TEAM_COLORS } from "../teamColors";
 
 const clock = (s: number) => (s >= 60 ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : `0:${s.toFixed(1).padStart(4, "0")}`);
 const md = (iso: string) => { const [y, m, d] = iso.split("-"); return `${+m}/${+d}/${y.slice(2)}`; };
@@ -90,6 +91,11 @@ function Counter({ run }: { run: boolean }) {
   return <span>0:00:{String(t).padStart(2, "0")}</span>;
 }
 
+const chip = (t: string): CSSProperties | undefined => {
+  const c = TEAM_COLORS[t];
+  return c ? ({ "--tc-bg": c.bg, "--tc-ac": c.accent, "--tc-ink": c.ink } as CSSProperties) : undefined;
+};
+
 /** One clip: the game's score bug, the call, who was involved, and the league's comment as captions typed out. */
 function Clip({ m }: { m: Miss }) {
   const [away, home] = m.matchup.split(" @ ");
@@ -105,8 +111,8 @@ function Clip({ m }: { m: Miss }) {
   return (
     <div className="tp-clip">
       <div className="tp-bug">
-        <span className={m.benefit_side === "away" ? "won" : ""}>{away} <b>{m.away_score}</b></span>
-        <span className={m.benefit_side === "home" ? "won" : ""}>{home} <b>{m.home_score}</b></span>
+        <span className={`tc${m.benefit_side === "away" ? " won" : ""}`} style={chip(away)}>{away} <b>{m.away_score}</b></span>
+        <span className={`tc${m.benefit_side === "home" ? " won" : ""}`} style={chip(home)}>{home} <b>{m.home_score}</b></span>
         <span className="tp-clock">{m.period} {clock(m.clock_s)}</span>
       </div>
       <div className="tp-call">

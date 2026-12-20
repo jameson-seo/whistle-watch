@@ -52,41 +52,41 @@ export function Misses() {
 
   return (
     <Broadcast
-      className="vt-page"
+      className="vh-page"
       report={<Countdown d={d} onPick={(i) => { setKind("all"); setAt(i); setPlaying(true); glitch(); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
       dek={<>Rolling tape: the <b>{d.worst_misses.length} latest blown calls</b> from the final 30 seconds of games decided by three points or fewer, newest first, back to {first ? md(first) : ""}. The captions are the league's own words.</>}
     >
-      <div className="vt">
-        <section className="vt-tv" aria-live="polite" aria-label="Now playing">
-          <div className="vt-glass">
-            <i className="vt-track" aria-hidden />
+      <div className="vh">
+        <section className="vh-tv" aria-live="polite" aria-label="Now playing">
+          <div className="vh-glass">
+            <i className="vh-track" aria-hidden />
             {m && <Clip key={kind + at} m={m} quick={scrub} />}
-            <p className="vt-osd vcr" aria-hidden><span className={playing ? "play" : ""}>{playing ? "► PLAY" : "❚❚ PAUSE"}</span><Counter key={kind + at} run={playing} /></p>
-            <p className="vt-date vcr" aria-hidden>{m ? md(m.game_date) : ""}</p>
+            <p className="vh-osd vcr" aria-hidden><span className={playing ? "play" : ""}>{playing ? "► PLAY" : "❚❚ PAUSE"}</span><Counter key={kind + at} run={playing} /></p>
+            <p className="vh-date vcr" aria-hidden>{m ? md(m.game_date) : ""}</p>
           </div>
         </section>
 
-        <div className="vt-vcr bc-panel">
+        <div className="vh-vcr bc-panel">
           <div className="tp-btns">
             <button className="bb" onClick={() => go(at - 1)} aria-label="Previous clip">◄◄</button>
             <button className="bb red" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause" : "Play"}>{playing ? "❚❚" : "►"}</button>
             <button className="bb" onClick={() => go(at + 1)} aria-label="Next clip">►►</button>
           </div>
-          <div className="vt-lcd">
-            <i className={`vt-reel${playing || scrub ? " on" : ""}${scrub ? " fast" : ""}`} aria-hidden />
-            <div className="vt-lcd-mid">
+          <div className="vh-lcd">
+            <i className={`vh-reel${playing || scrub ? " on" : ""}${scrub ? " fast" : ""}`} aria-hidden />
+            <div className="vh-lcd-mid">
               <p className="vcr" aria-hidden>{scrub ? "►► SEARCH" : "CLIP"} {String(at + 1).padStart(2, "0")}/{String(tape.length).padStart(2, "0")}</p>
-              <div className={`tp-reel vt-scrub${scrub ? " on" : ""}`} role="slider" tabIndex={0} aria-label="Clip" aria-valuemin={1} aria-valuemax={tape.length} aria-valuenow={at + 1}
+              <div className={`tp-reel vh-scrub${scrub ? " on" : ""}`} role="slider" tabIndex={0} aria-label="Clip" aria-valuemin={1} aria-valuemax={tape.length} aria-valuenow={at + 1}
                 onKeyDown={scrubKey}
                 onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setScrub(true); scrubTo(e); }}
                 onPointerMove={(e) => { if (scrub) scrubTo(e); }}
                 onPointerUp={() => { setScrub(false); glitch(); }}
                 onPointerCancel={() => setScrub(false)}>
-                <span style={{ width: `${((at + 1) / tape.length) * 100}%` }}><b className="vt-thumb" /></span>
+                <span style={{ width: `${((at + 1) / tape.length) * 100}%` }}><b className="vh-thumb" /></span>
                 {playing && !scrub && <i key={kind + at} style={{ animationDuration: `${HOLD}ms` }} />}
               </div>
             </div>
-            <i className={`vt-reel${playing || scrub ? " on" : ""}${scrub ? " fast" : ""}`} aria-hidden />
+            <i className={`vh-reel${playing || scrub ? " on" : ""}${scrub ? " fast" : ""}`} aria-hidden />
           </div>
           <div className="tp-kinds" role="radiogroup" aria-label="Which mistakes">
             {KINDS.map((k) => (
@@ -190,30 +190,30 @@ function Countdown({ d, onPick }: { d: AllData; onPick: (i: number) => void }) {
   const tm = tip === null ? null : dots[tip];
   const secs = Math.ceil(t);
   return (
-    <Reveal as="section" className="vt-cd">
-      <div className="vt-cd-h">
+    <Reveal as="section" className="vh-cd">
+      <div className="vh-cd-h">
         <p className="bc-story-k">The final 30 seconds</p>
         <h2>Nearly half came in the last ten seconds</h2>
         <p>Every clip on the tape, placed at the moment it happened. <b>{late} of {n}</b> came with ten seconds or less on the clock, when there's barely time to answer back.</p>
-        <p className="vt-cd-hint">Point at a dot for the play.<br />Click it to watch it on the TV.</p>
+        <p className="vh-cd-hint">Point at a dot for the play.<br />Click it to watch it on the TV.</p>
       </div>
-      <div ref={ref} className={`vt-cd-panel bc-panel${t <= 10 && t > 0 ? " late" : ""}${t === 0 ? " buzz" : ""}`}>
-        <div className="bc-strip vt-cd-strip">
+      <div ref={ref} className={`vh-cd-panel bc-panel${t <= 10 && t > 0 ? " late" : ""}${t === 0 ? " buzz" : ""}`}>
+        <div className="bc-strip vh-cd-strip">
           <b>Game clock</b><span>each dot = one blown call</span>
-          <p className={`vt-cd-clock${secs <= 10 ? " late" : ""}`} key={secs <= 10 ? "late" : "early"} aria-hidden>0:{String(secs).padStart(2, "0")}</p>
+          <p className={`vh-cd-clock${secs <= 10 ? " late" : ""}`} key={secs <= 10 ? "late" : "early"} aria-hidden>0:{String(secs).padStart(2, "0")}</p>
         </div>
-        <div ref={box} className="vt-cd-plot">
+        <div ref={box} className="vh-cd-plot">
           {w > 0 && (
             <svg width={w} height={H} role="img" aria-label={`${n} blown calls by time left; ${late} in the last ten seconds`}>
-              <rect className="vt-cd-zone" x={x(10)} y={6} width={x(0) - x(10)} height={H - B - 6} />
-              <text className="vt-cd-zl" x={(x(10) + x(0)) / 2} y={22} textAnchor="middle">LAST 10 SECONDS</text>
+              <rect className="vh-cd-zone" x={x(10)} y={6} width={x(0) - x(10)} height={H - B - 6} />
+              <text className="vh-cd-zl" x={(x(10) + x(0)) / 2} y={22} textAnchor="middle">LAST 10 SECONDS</text>
               <line className="mk-base" x1={L} x2={w - Rt} y1={H - B} y2={H - B} />
               {[30, 25, 20, 15, 10, 5, 0].map((v) => (
                 <text key={v} className="lo-tx" x={x(v)} y={H - 12} textAnchor="middle">0:{String(v).padStart(2, "0")}</text>
               ))}
-              <line className="vt-cd-hand" x1={x(t)} x2={x(t)} y1={6} y2={H - B} />
+              <line className="vh-cd-hand" x1={x(t)} x2={x(t)} y1={6} y2={H - B} />
               {dots.map((p) => (
-                <circle key={p.i} className={`vt-cd-dot ${p.m.decision}${p.m.clock_s >= t ? " in" : ""}${tip === p.i ? " on" : ""}`}
+                <circle key={p.i} className={`vh-cd-dot ${p.m.decision}${p.m.clock_s >= t ? " in" : ""}${tip === p.i ? " on" : ""}`}
                   cx={p.cx} cy={p.cy} r={Math.min(R, slotW / 2 - 2)} tabIndex={0} role="button"
                   aria-label={`${p.m.matchup}, ${p.m.call_type}, ${clock(p.m.clock_s)} left. Play it.`}
                   onMouseEnter={() => setTip(p.i)} onMouseLeave={() => setTip(null)} onFocus={() => setTip(p.i)} onBlur={() => setTip(null)}
@@ -222,12 +222,12 @@ function Countdown({ d, onPick }: { d: AllData; onPick: (i: number) => void }) {
             </svg>
           )}
           {tm && (
-            <p className="vt-cd-tip" style={{ left: Math.min(Math.max(tm.cx, 90), w - 90), top: tm.cy - 14 }}>
+            <p className="vh-cd-tip" style={{ left: Math.min(Math.max(tm.cx, 90), w - 90), top: tm.cy - 14 }}>
               <b>{clock(tm.m.clock_s)}</b> {tm.m.matchup}<em>{tm.m.decision === "INC" ? "Missed" : "Wrong"}: {tm.m.call_type.split(": ")[1] ?? tm.m.call_type}</em>
             </p>
           )}
         </div>
-        <p className="vt-cd-key"><i className="INC" /> Missed call <i className="IC" /> Wrong call</p>
+        <p className="vh-cd-key"><i className="INC" /> Missed call <i className="IC" /> Wrong call</p>
       </div>
     </Reveal>
   );

@@ -69,9 +69,9 @@ export function Nav({ home = false }: { home?: boolean }) {
     <>
       {home ? (
         // on the homepage the station logo is the way in: same corner as the Guide button elsewhere
-        <button ref={button} className="rt-bug" aria-expanded={open} aria-controls="guide" aria-keyshortcuts="G" onClick={() => setOpen((o) => !o)}>
+        <button ref={button} className="rt-bug" aria-label="Channel guide" aria-expanded={open} aria-controls="guide" aria-keyshortcuts="G" onClick={() => setOpen((o) => !o)}>
           <b aria-hidden>7</b>
-          <span>Whistle<br />Watch<small>{open ? "Close" : "Guide · G"}</small></span>
+          <span>Whistle<br />Watch</span>
         </button>
       ) : (
         <button ref={button} className="guide-btn" aria-expanded={open} aria-controls="guide" aria-keyshortcuts="G" title="Channel guide (G)" onClick={() => setOpen((o) => !o)}>

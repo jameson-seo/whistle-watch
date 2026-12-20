@@ -127,8 +127,6 @@ body:has(.rt) { padding: 0; background: #0a1e6e; }
 .rt-bug:hover, .rt-bug:focus-visible, .rt-bug[aria-expanded="true"] { opacity: 1; }
 .rt-bug:focus-visible { outline: 3px dashed #ffe100; outline-offset: 6px; }
 /* the pointer: a small yellow line under the station name */
-.rt-bug small { display: block; margin-top: 5px; padding: 2px 6px 1px; background: #ffe100; color: #001a66; font: 400 16px/1 "VT323", monospace; text-shadow: none; letter-spacing: 0.04em; }
-.rt-bug:hover small, .rt-bug:focus-visible small { background: #fff; }
 .rt-bug b { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; border: 3px solid #fff; background: #d0001c; font: italic 900 36px/1 "Archivo Variable", Arial, sans-serif; text-shadow: 2px 2px 0 #000; }
 .rt-bug span { font: italic 900 16px/1 "Archivo Variable", Arial, sans-serif; text-transform: uppercase; text-shadow: 2px 2px 0 #000; }
 .rt-osd { position: absolute; z-index: 4; right: 4vw; top: 5vh; margin: 0; text-align: right; font: 400 30px/1 "VT323", monospace; text-shadow: 2px 2px 0 #000; animation: rt-osd 1s steps(2) infinite; }
@@ -170,7 +168,7 @@ body:has(.rt) { padding: 0; background: #0a1e6e; }
   .rt-days { left: 14px; right: 14px; top: 46vh; bottom: 190px; display: flex; overflow-x: auto; }
   .rt-day { flex: 0 0 140px; }
   /* phones: a compact logo on the Full report row, still the way into the guide */
-  .rt-bug { right: 14px; bottom: 105px; gap: 6px; } .rt-bug b { width: 42px; height: 42px; font-size: 27px; } .rt-bug span { font-size: 12px; } .rt-bug small { font-size: 14px; }
+  .rt-bug { right: 14px; bottom: 105px; gap: 6px; } .rt-bug b { width: 42px; height: 42px; font-size: 27px; } .rt-bug span { font-size: 12px; }
   .rt .rt-go { left: 14px; }
   .rt-bottom { bottom: 5vh; }
   .rt-osd { top: 2vh; font-size: 22px; }

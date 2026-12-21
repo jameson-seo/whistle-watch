@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📺 Whistle Watch
+# 📺 WhistleWatch
 
 **Every NBA Last Two Minute report since 2015, scraped, tested and analysed,<br>then broadcast as a late-90s local news show.**
 

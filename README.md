@@ -87,7 +87,7 @@ and redeploys. If a test fails, nothing ships.
 | 🧹 **Clean** | Matches player and referee names across three sources, including garbled accents (`P?ltl` → `Pöltl`). | `pipeline/names.py` |
 | 🦆 **Store** | One DuckDB file. Derived fields (who benefited, missed vs wrong call) are computed in SQL. | `pipeline/build.py` |
 | ✅ **Test** | 23 pytest checks on the built warehouse: no repeated plays, only known grades, 2–4 refs a game, no missing days in a season. | `tests/` |
-| 📐 **Analyse** | Wilson intervals, logistic regression with fixed effects, an expected-error model and empirical-Bayes shrinkage for refs. | `analysis/findings.py` |
+| 📐 **Analyse** | Error rates with confidence ranges, a regression to test for home-team bias, and an adjustment so refs with only a few graded calls aren't ranked on luck. | `analysis/findings.py` |
 | 📺 **Publish** | React 19 + TypeScript + Vite, with hand-built SVG charts and no chart library. | `site/` |
 
 ## 🔬 Can the data be trusted?

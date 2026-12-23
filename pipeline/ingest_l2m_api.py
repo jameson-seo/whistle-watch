@@ -44,8 +44,9 @@ def _path(game_id: str):
 
 def _forget_recent_misses(ids: list[str]):
     """For the season in progress, drop 'missing' markers near the frontier so
-    reports published since the last run get picked up."""
-    found = [i for i, g in enumerate(ids) if _path(g).exists()]
+    reports published since the last run get picked up. The held-back numbers are left out
+    of the search: they are played early, so counting them would put the frontier at ~1230."""
+    found = [i for i, g in enumerate(ids[: HELD_BACK[0] - 1]) if _path(g).exists()]
     if not found:
         return
     last = found[-1]

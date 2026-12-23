@@ -5,27 +5,27 @@
    "for": 230,
    "against": 162,
    "net": 68,
-   "games": 291,
-   "net_per_100": 23.3677,
+   "games": 292,
+   "net_per_100": 23.28767,
    "z": 3.43452
   },
   {
    "team": "MIN",
    "for": 272,
-   "against": 224,
-   "net": 48,
-   "games": 324,
-   "net_per_100": 14.81481,
-   "z": 2.15526
+   "against": 225,
+   "net": 47,
+   "games": 325,
+   "net_per_100": 14.46154,
+   "z": 2.10824
   },
   {
    "team": "MIA",
-   "for": 259,
-   "against": 218,
+   "for": 260,
+   "against": 219,
    "net": 41,
-   "games": 346,
-   "net_per_100": 11.84971,
-   "z": 1.87726
+   "games": 347,
+   "net_per_100": 11.81556,
+   "z": 1.87334
   },
   {
    "team": "MEM",
@@ -38,12 +38,12 @@
   },
   {
    "team": "IND",
-   "for": 238,
-   "against": 207,
-   "net": 31,
-   "games": 343,
-   "net_per_100": 9.0379,
-   "z": 1.46954
+   "for": 239,
+   "against": 209,
+   "net": 30,
+   "games": 344,
+   "net_per_100": 8.72093,
+   "z": 1.41737
   },
   {
    "team": "OKC",
@@ -65,39 +65,39 @@
   },
   {
    "team": "HOU",
-   "for": 221,
-   "against": 210,
+   "for": 223,
+   "against": 212,
    "net": 11,
-   "games": 307,
-   "net_per_100": 3.58306,
-   "z": 0.52985
+   "games": 308,
+   "net_per_100": 3.57143,
+   "z": 0.52741
   },
   {
    "team": "TOR",
-   "for": 218,
-   "against": 211,
+   "for": 220,
+   "against": 213,
    "net": 7,
-   "games": 331,
-   "net_per_100": 2.1148,
-   "z": 0.33796
+   "games": 332,
+   "net_per_100": 2.10843,
+   "z": 0.3364
   },
   {
    "team": "BKN",
-   "for": 207,
+   "for": 208,
    "against": 202,
-   "net": 5,
-   "games": 327,
-   "net_per_100": 1.52905,
-   "z": 0.24723
+   "net": 6,
+   "games": 328,
+   "net_per_100": 1.82927,
+   "z": 0.29632
   },
   {
    "team": "WAS",
    "for": 214,
-   "against": 211,
-   "net": 3,
-   "games": 293,
-   "net_per_100": 1.02389,
-   "z": 0.14552
+   "against": 212,
+   "net": 2,
+   "games": 294,
+   "net_per_100": 0.68027,
+   "z": 0.0969
   },
   {
    "team": "NOP",
@@ -119,12 +119,12 @@
   },
   {
    "team": "PHX",
-   "for": 196,
+   "for": 197,
    "against": 197,
-   "net": -1,
-   "games": 304,
-   "net_per_100": -0.32895,
-   "z": -0.05044
+   "net": 0,
+   "games": 305,
+   "net_per_100": 0.0,
+   "z": 0.0
   },
   {
    "team": "ATL",
@@ -140,8 +140,8 @@
    "for": 195,
    "against": 200,
    "net": -5,
-   "games": 321,
-   "net_per_100": -1.55763,
+   "games": 322,
+   "net_per_100": -1.5528,
    "z": -0.25158
   },
   {
@@ -155,21 +155,21 @@
   },
   {
    "team": "CHA",
-   "for": 195,
+   "for": 197,
    "against": 205,
-   "net": -10,
-   "games": 314,
-   "net_per_100": -3.18471,
-   "z": -0.5
+   "net": -8,
+   "games": 315,
+   "net_per_100": -2.53968,
+   "z": -0.399
   },
   {
    "team": "CLE",
-   "for": 192,
+   "for": 194,
    "against": 202,
-   "net": -10,
-   "games": 290,
-   "net_per_100": -3.44828,
-   "z": -0.50379
+   "net": -8,
+   "games": 291,
+   "net_per_100": -2.74914,
+   "z": -0.40202
   },
   {
    "team": "LAC",
@@ -182,21 +182,12 @@
   },
   {
    "team": "LAL",
-   "for": 183,
-   "against": 193,
+   "for": 185,
+   "against": 195,
    "net": -10,
-   "games": 300,
-   "net_per_100": -3.33333,
-   "z": -0.51571
-  },
-  {
-   "team": "POR",
-   "for": 189,
-   "against": 199,
-   "net": -10,
-   "games": 316,
-   "net_per_100": -3.16456,
-   "z": -0.50767
+   "games": 302,
+   "net_per_100": -3.31126,
+   "z": -0.51299
   },
   {
    "team": "DAL",
@@ -206,6 +197,15 @@
    "games": 335,
    "net_per_100": -3.58209,
    "z": -0.54659
+  },
+  {
+   "team": "POR",
+   "for": 189,
+   "against": 201,
+   "net": -12,
+   "games": 317,
+   "net_per_100": -3.78549,
+   "z": -0.60764
   },
   {
    "team": "NYK",
@@ -218,12 +218,12 @@
   },
   {
    "team": "CHI",
-   "for": 211,
-   "against": 226,
+   "for": 212,
+   "against": 227,
    "net": -15,
-   "games": 338,
-   "net_per_100": -4.43787,
-   "z": -0.71755
+   "games": 339,
+   "net_per_100": -4.42478,
+   "z": -0.71591
   },
   {
    "team": "SAS",
@@ -246,20 +246,20 @@
   {
    "team": "UTA",
    "for": 172,
-   "against": 211,
-   "net": -39,
-   "games": 295,
-   "net_per_100": -13.22034,
-   "z": -1.99281
+   "against": 213,
+   "net": -41,
+   "games": 296,
+   "net_per_100": -13.85135,
+   "z": -2.08955
   },
   {
    "team": "DEN",
-   "for": 208,
+   "for": 209,
    "against": 253,
-   "net": -45,
-   "games": 337,
-   "net_per_100": -13.35312,
-   "z": -2.09586
+   "net": -44,
+   "games": 338,
+   "net_per_100": -13.01775,
+   "z": -2.04707
   },
   {
    "team": "MIL",
@@ -3163,10 +3163,10 @@
   {
    "team": "BKN",
    "season": 2027,
-   "for": 8,
+   "for": 9,
    "against": 6,
-   "net": 2,
-   "games": 8
+   "net": 3,
+   "games": 9
   },
   {
    "team": "BOS",
@@ -3174,31 +3174,31 @@
    "for": 6,
    "against": 5,
    "net": 1,
-   "games": 9
+   "games": 10
   },
   {
    "team": "CHA",
    "season": 2027,
-   "for": 8,
+   "for": 10,
    "against": 5,
-   "net": 3,
-   "games": 10
+   "net": 5,
+   "games": 11
   },
   {
    "team": "CHI",
    "season": 2027,
-   "for": 7,
-   "against": 5,
+   "for": 8,
+   "against": 6,
    "net": 2,
-   "games": 13
+   "games": 14
   },
   {
    "team": "CLE",
    "season": 2027,
-   "for": 5,
+   "for": 7,
    "against": 3,
-   "net": 2,
-   "games": 7
+   "net": 4,
+   "games": 8
   },
   {
    "team": "DAL",
@@ -3211,10 +3211,10 @@
   {
    "team": "DEN",
    "season": 2027,
-   "for": 1,
+   "for": 2,
    "against": 2,
-   "net": -1,
-   "games": 5
+   "net": 0,
+   "games": 6
   },
   {
    "team": "DET",
@@ -3222,7 +3222,7 @@
    "for": 7,
    "against": 3,
    "net": 4,
-   "games": 5
+   "games": 6
   },
   {
    "team": "GSW",
@@ -3235,18 +3235,18 @@
   {
    "team": "HOU",
    "season": 2027,
-   "for": 2,
-   "against": 2,
+   "for": 4,
+   "against": 4,
    "net": 0,
-   "games": 5
+   "games": 6
   },
   {
    "team": "IND",
    "season": 2027,
-   "for": 2,
-   "against": 6,
-   "net": -4,
-   "games": 9
+   "for": 3,
+   "against": 8,
+   "net": -5,
+   "games": 10
   },
   {
    "team": "LAC",
@@ -3259,10 +3259,10 @@
   {
    "team": "LAL",
    "season": 2027,
-   "for": 5,
-   "against": 5,
+   "for": 7,
+   "against": 7,
    "net": 0,
-   "games": 10
+   "games": 12
   },
   {
    "team": "MEM",
@@ -3275,10 +3275,10 @@
   {
    "team": "MIA",
    "season": 2027,
-   "for": 10,
-   "against": 4,
+   "for": 11,
+   "against": 5,
    "net": 6,
-   "games": 9
+   "games": 10
   },
   {
    "team": "MIL",
@@ -3292,9 +3292,9 @@
    "team": "MIN",
    "season": 2027,
    "for": 10,
-   "against": 9,
-   "net": 1,
-   "games": 10
+   "against": 10,
+   "net": 0,
+   "games": 11
   },
   {
    "team": "NOP",
@@ -3339,18 +3339,18 @@
   {
    "team": "PHX",
    "season": 2027,
-   "for": 3,
+   "for": 4,
    "against": 5,
-   "net": -2,
-   "games": 6
+   "net": -1,
+   "games": 7
   },
   {
    "team": "POR",
    "season": 2027,
    "for": 4,
-   "against": 2,
-   "net": 2,
-   "games": 6
+   "against": 4,
+   "net": 0,
+   "games": 7
   },
   {
    "team": "SAC",
@@ -3371,28 +3371,28 @@
   {
    "team": "TOR",
    "season": 2027,
-   "for": 8,
-   "against": 5,
+   "for": 10,
+   "against": 7,
    "net": 3,
-   "games": 9
+   "games": 10
   },
   {
    "team": "UTA",
    "season": 2027,
    "for": 9,
-   "against": 4,
-   "net": 5,
-   "games": 11
+   "against": 6,
+   "net": 3,
+   "games": 12
   },
   {
    "team": "WAS",
    "season": 2027,
    "for": 7,
-   "against": 9,
-   "net": -2,
-   "games": 12
+   "against": 10,
+   "net": -3,
+   "games": 13
   }
  ],
- "beyond_2sd": 4,
+ "beyond_2sd": 5,
  "expected_beyond_2sd_by_chance": 1.4
 }

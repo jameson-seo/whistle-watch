@@ -8,15 +8,15 @@
   },
   {
    "player": "Rudy Gobert",
-   "involved": 780,
+   "involved": 782,
    "missed": 58,
-   "rate": 0.07436
+   "rate": 0.07417
   },
   {
    "player": "James Harden",
-   "involved": 648,
+   "involved": 651,
    "missed": 55,
-   "rate": 0.08488
+   "rate": 0.08449
   },
   {
    "player": "Karl-Anthony Towns",
@@ -26,9 +26,9 @@
   },
   {
    "player": "Nikola Jokic",
-   "involved": 871,
-   "missed": 49,
-   "rate": 0.05626
+   "involved": 875,
+   "missed": 50,
+   "rate": 0.05714
   },
   {
    "player": "Al Horford",
@@ -50,9 +50,9 @@
   },
   {
    "player": "Bam Adebayo",
-   "involved": 690,
+   "involved": 691,
    "missed": 40,
-   "rate": 0.05797
+   "rate": 0.05789
   },
   {
    "player": "Brook Lopez",
@@ -80,9 +80,9 @@
   },
   {
    "player": "Giannis Antetokounmpo",
-   "involved": 625,
+   "involved": 628,
    "missed": 33,
-   "rate": 0.0528
+   "rate": 0.05255
   },
   {
    "player": "Julius Randle",
@@ -110,9 +110,9 @@
   },
   {
    "player": "Paul George",
-   "involved": 478,
+   "involved": 479,
    "missed": 28,
-   "rate": 0.05858
+   "rate": 0.05846
   },
   {
    "player": "Serge Ibaka",
@@ -154,9 +154,9 @@
  "didnt_get_the_call": [
   {
    "player": "Nikola Jokic",
-   "involved": 975,
+   "involved": 976,
    "missed": 53,
-   "rate": 0.05436
+   "rate": 0.0543
   },
   {
    "player": "Anthony Davis",
@@ -190,15 +190,15 @@
   },
   {
    "player": "Rudy Gobert",
-   "involved": 455,
+   "involved": 458,
    "missed": 36,
-   "rate": 0.07912
+   "rate": 0.0786
   },
   {
    "player": "Giannis Antetokounmpo",
-   "involved": 679,
+   "involved": 681,
    "missed": 35,
-   "rate": 0.05155
+   "rate": 0.0514
   },
   {
    "player": "Paul George",
@@ -225,16 +225,22 @@
    "rate": 0.05164
   },
   {
+   "player": "Jrue Holiday",
+   "involved": 592,
+   "missed": 30,
+   "rate": 0.05068
+  },
+  {
    "player": "Jarrett Allen",
    "involved": 308,
    "missed": 29,
    "rate": 0.09416
   },
   {
-   "player": "Jrue Holiday",
-   "involved": 591,
+   "player": "Kevin Durant",
+   "involved": 669,
    "missed": 29,
-   "rate": 0.04907
+   "rate": 0.04335
   },
   {
    "player": "Andrew Wiggins",
@@ -244,27 +250,21 @@
   },
   {
    "player": "Julius Randle",
-   "involved": 684,
+   "involved": 687,
    "missed": 28,
-   "rate": 0.04094
-  },
-  {
-   "player": "Kevin Durant",
-   "involved": 667,
-   "missed": 27,
-   "rate": 0.04048
+   "rate": 0.04076
   },
   {
    "player": "Devin Booker",
-   "involved": 683,
+   "involved": 686,
    "missed": 27,
-   "rate": 0.03953
+   "rate": 0.03936
   },
   {
    "player": "Donovan Mitchell",
-   "involved": 688,
+   "involved": 689,
    "missed": 27,
-   "rate": 0.03924
+   "rate": 0.03919
   },
   {
    "player": "Spencer Dinwiddie",
@@ -292,9 +292,9 @@
   },
   {
    "player": "Jamal Murray",
-   "involved": 570,
+   "involved": 573,
    "missed": 24,
-   "rate": 0.04211
+   "rate": 0.04188
   },
   {
    "player": "Bradley Beal",

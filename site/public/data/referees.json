@@ -1,15 +1,15 @@
 {
  "min_games": 50,
- "league_rate": 0.06848,
+ "league_rate": 0.06852,
  "prior": {
-  "a": 1039.29222,
-  "b": 1038.99845,
-  "sd_of_true_ratios": 0.03103
+  "a": 1033.70584,
+  "b": 1033.3655,
+  "sd_of_true_ratios": 0.03111
  },
  "credibly_better": 0,
  "credibly_worse": 0,
- "league_home_share": 0.50741,
- "home_prior_strength": 33083207.55824,
+ "league_home_share": 0.50768,
+ "home_prior_strength": 217859756.12942,
  "home_outliers": 0,
  "refs": [
   {
@@ -18,15 +18,15 @@
    "chief_games": 12,
    "graded": 4737,
    "errors": 267,
-   "expected": 310.18602,
+   "expected": 310.42681,
    "raw_rate": 0.05636,
-   "ratio": 0.96821,
-   "lo": 0.92457,
-   "hi": 1.01269,
+   "ratio": 0.96794,
+   "lo": 0.92422,
+   "hi": 1.0125,
    "home_raw": 0.5,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 260,
    "seasons": [
     2016,
@@ -53,15 +53,15 @@
    "chief_games": 36,
    "graded": 4969,
    "errors": 302,
-   "expected": 343.86991,
+   "expected": 344.20716,
    "raw_rate": 0.06078,
-   "ratio": 0.96993,
-   "lo": 0.92679,
-   "hi": 1.0139,
+   "ratio": 0.96961,
+   "lo": 0.92639,
+   "hi": 1.01366,
    "home_raw": 0.50338,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 296,
    "seasons": [
     2015,
@@ -88,15 +88,15 @@
    "chief_games": 231,
    "graded": 5444,
    "errors": 337,
-   "expected": 368.34474,
+   "expected": 368.78635,
    "raw_rate": 0.0619,
-   "ratio": 0.97794,
-   "lo": 0.93498,
-   "hi": 1.0217,
+   "ratio": 0.97757,
+   "lo": 0.93455,
+   "hi": 1.02141,
    "home_raw": 0.50453,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 331,
    "seasons": [
     2015,
@@ -123,15 +123,15 @@
    "chief_games": 63,
    "graded": 3809,
    "errors": 237,
-   "expected": 266.05853,
+   "expected": 266.36303,
    "raw_rate": 0.06222,
-   "ratio": 0.97796,
-   "lo": 0.93337,
-   "hi": 1.02342,
+   "ratio": 0.97767,
+   "lo": 0.933,
+   "hi": 1.02322,
    "home_raw": 0.55411,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 231,
    "seasons": [
     2015,
@@ -158,15 +158,15 @@
    "chief_games": 4,
    "graded": 5177,
    "errors": 318,
-   "expected": 346.71268,
+   "expected": 346.89229,
    "raw_rate": 0.06143,
-   "ratio": 0.97949,
-   "lo": 0.93617,
-   "hi": 1.02363,
+   "ratio": 0.97931,
+   "lo": 0.93592,
+   "hi": 1.02354,
    "home_raw": 0.5414,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 314,
    "seasons": [
     2016,
@@ -193,15 +193,15 @@
    "chief_games": 58,
    "graded": 1265,
    "errors": 108,
-   "expected": 131.27282,
+   "expected": 131.27347,
    "raw_rate": 0.08538,
-   "ratio": 0.98036,
-   "lo": 0.93325,
-   "hi": 1.02845,
+   "ratio": 0.98031,
+   "lo": 0.93308,
+   "hi": 1.02851,
    "home_raw": 0.50476,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 105,
    "seasons": [
     2015,
@@ -224,20 +224,20 @@
   },
   {
    "official": "Jason Goldenberg",
-   "games": 167,
+   "games": 168,
    "chief_games": 79,
-   "graded": 3313,
-   "errors": 176,
-   "expected": 200.325,
-   "raw_rate": 0.05312,
-   "ratio": 0.98061,
-   "lo": 0.9348,
-   "hi": 1.02733,
-   "home_raw": 0.46286,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 175,
+   "graded": 3339,
+   "errors": 179,
+   "expected": 202.4886,
+   "raw_rate": 0.05361,
+   "ratio": 0.98127,
+   "lo": 0.93539,
+   "hi": 1.02807,
+   "home_raw": 0.46629,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 178,
    "seasons": [
     2018,
     2027
@@ -263,15 +263,15 @@
    "chief_games": 170,
    "graded": 4024,
    "errors": 249,
-   "expected": 271.86744,
+   "expected": 272.0164,
    "raw_rate": 0.06188,
-   "ratio": 0.98278,
-   "lo": 0.93818,
-   "hi": 1.02825,
+   "ratio": 0.98263,
+   "lo": 0.93794,
+   "hi": 1.02819,
    "home_raw": 0.56327,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 245,
    "seasons": [
     2015,
@@ -298,15 +298,15 @@
    "chief_games": 75,
    "graded": 3442,
    "errors": 230,
-   "expected": 250.94461,
+   "expected": 251.01017,
    "raw_rate": 0.06682,
-   "ratio": 0.98399,
-   "lo": 0.93901,
-   "hi": 1.02986,
+   "ratio": 0.98391,
+   "lo": 0.93883,
+   "hi": 1.02987,
    "home_raw": 0.5022,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 227,
    "seasons": [
     2015,
@@ -329,20 +329,20 @@
   },
   {
    "official": "Phenizee Ransom",
-   "games": 130,
+   "games": 131,
    "chief_games": 46,
-   "graded": 2602,
-   "errors": 141,
-   "expected": 158.79227,
-   "raw_rate": 0.05419,
-   "ratio": 0.98539,
-   "lo": 0.93869,
-   "hi": 1.03304,
-   "home_raw": 0.53237,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 139,
+   "graded": 2623,
+   "errors": 143,
+   "expected": 160.01213,
+   "raw_rate": 0.05452,
+   "ratio": 0.98603,
+   "lo": 0.93923,
+   "hi": 1.03378,
+   "home_raw": 0.53191,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 141,
    "seasons": [
     2017,
     2027
@@ -350,50 +350,15 @@
    "most_missed": [
     [
      "shooting fouls",
-     43
+     44
     ],
     [
      "personal fouls",
-     21
+     22
     ],
     [
      "offensive fouls",
      17
-    ]
-   ]
-  },
-  {
-   "official": "J.T. Orr",
-   "games": 201,
-   "chief_games": 15,
-   "graded": 3702,
-   "errors": 233,
-   "expected": 250.76287,
-   "raw_rate": 0.06294,
-   "ratio": 0.98646,
-   "lo": 0.94141,
-   "hi": 1.03238,
-   "home_raw": 0.45494,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 233,
-   "seasons": [
-    2015,
-    2027
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     61
-    ],
-    [
-     "offensive fouls",
-     36
-    ],
-    [
-     "personal fouls",
-     34
     ]
    ]
   },
@@ -403,15 +368,15 @@
    "chief_games": 1,
    "graded": 5790,
    "errors": 380,
-   "expected": 399.76557,
+   "expected": 400.11463,
    "raw_rate": 0.06563,
-   "ratio": 0.98647,
-   "lo": 0.9438,
-   "hi": 1.02993,
+   "ratio": 0.98621,
+   "lo": 0.94346,
+   "hi": 1.02974,
    "home_raw": 0.49866,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 373,
    "seasons": [
     2015,
@@ -433,20 +398,55 @@
    ]
   },
   {
+   "official": "J.T. Orr",
+   "games": 201,
+   "chief_games": 15,
+   "graded": 3702,
+   "errors": 233,
+   "expected": 251.01454,
+   "raw_rate": 0.06294,
+   "ratio": 0.98624,
+   "lo": 0.94111,
+   "hi": 1.03226,
+   "home_raw": 0.45494,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 233,
+   "seasons": [
+    2015,
+    2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     61
+    ],
+    [
+     "offensive fouls",
+     36
+    ],
+    [
+     "personal fouls",
+     34
+    ]
+   ]
+  },
+  {
    "official": "Scott Foster",
    "games": 271,
    "chief_games": 223,
    "graded": 5306,
    "errors": 365,
-   "expected": 382.0334,
+   "expected": 382.2615,
    "raw_rate": 0.06879,
-   "ratio": 0.98822,
-   "lo": 0.94525,
-   "hi": 1.03199,
+   "ratio": 0.98805,
+   "lo": 0.945,
+   "hi": 1.0319,
    "home_raw": 0.54571,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 361,
    "seasons": [
     2015,
@@ -473,15 +473,15 @@
    "chief_games": 7,
    "graded": 4468,
    "errors": 299,
-   "expected": 314.44968,
+   "expected": 314.69597,
    "raw_rate": 0.06692,
-   "ratio": 0.9888,
-   "lo": 0.94477,
-   "hi": 1.03368,
+   "ratio": 0.98861,
+   "lo": 0.94449,
+   "hi": 1.03357,
    "home_raw": 0.47959,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 294,
    "seasons": [
     2015,
@@ -508,15 +508,15 @@
    "chief_games": 87,
    "graded": 3427,
    "errors": 222,
-   "expected": 236.38051,
+   "expected": 236.3842,
    "raw_rate": 0.06478,
-   "ratio": 0.98895,
-   "lo": 0.9436,
-   "hi": 1.0352,
+   "ratio": 0.98894,
+   "lo": 0.94349,
+   "hi": 1.03529,
    "home_raw": 0.50455,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 220,
    "seasons": [
     2015,
@@ -543,15 +543,15 @@
    "chief_games": 27,
    "graded": 5490,
    "errors": 344,
-   "expected": 359.56405,
+   "expected": 359.74525,
    "raw_rate": 0.06266,
-   "ratio": 0.98908,
-   "lo": 0.94575,
-   "hi": 1.03323,
+   "ratio": 0.98894,
+   "lo": 0.94553,
+   "hi": 1.03317,
    "home_raw": 0.50445,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 337,
    "seasons": [
     2016,
@@ -578,15 +578,15 @@
    "chief_games": 59,
    "graded": 2729,
    "errors": 157,
-   "expected": 170.47545,
+   "expected": 170.60979,
    "raw_rate": 0.05753,
-   "ratio": 0.9891,
-   "lo": 0.94254,
-   "hi": 1.0366,
+   "ratio": 0.98898,
+   "lo": 0.94231,
+   "hi": 1.03659,
    "home_raw": 0.52564,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 156,
    "seasons": [
     2019,
@@ -613,15 +613,15 @@
    "chief_games": 8,
    "graded": 2650,
    "errors": 158,
-   "expected": 169.83081,
+   "expected": 169.85715,
    "raw_rate": 0.05962,
-   "ratio": 0.99046,
-   "lo": 0.94385,
-   "hi": 1.038,
+   "ratio": 0.99043,
+   "lo": 0.94371,
+   "hi": 1.03809,
    "home_raw": 0.55484,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 155,
    "seasons": [
     2016,
@@ -648,15 +648,15 @@
    "chief_games": 21,
    "graded": 3305,
    "errors": 257,
-   "expected": 269.51207,
+   "expected": 269.53625,
    "raw_rate": 0.07776,
-   "ratio": 0.99066,
-   "lo": 0.94584,
-   "hi": 1.03635,
+   "ratio": 0.99064,
+   "lo": 0.94572,
+   "hi": 1.03643,
    "home_raw": 0.52549,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 255,
    "seasons": [
     2015,
@@ -678,55 +678,20 @@
    ]
   },
   {
-   "official": "Brandon Schwab",
-   "games": 78,
-   "chief_games": 27,
-   "graded": 1516,
-   "errors": 80,
-   "expected": 90.23616,
-   "raw_rate": 0.05277,
-   "ratio": 0.9912,
-   "lo": 0.94297,
-   "hi": 1.04043,
-   "home_raw": 0.50633,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 79,
-   "seasons": [
-    2021,
-    2027
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     18
-    ],
-    [
-     "personal fouls",
-     13
-    ],
-    [
-     "defensive 3 seconds",
-     9
-    ]
-   ]
-  },
-  {
    "official": "Nick Buchert",
    "games": 259,
    "chief_games": 38,
    "graded": 4945,
    "errors": 322,
-   "expected": 333.45877,
+   "expected": 333.66075,
    "raw_rate": 0.06512,
-   "ratio": 0.99186,
-   "lo": 0.94806,
-   "hi": 1.03649,
+   "ratio": 0.99172,
+   "lo": 0.94784,
+   "hi": 1.03643,
    "home_raw": 0.49355,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 310,
    "seasons": [
     2015,
@@ -748,37 +713,37 @@
    ]
   },
   {
-   "official": "Jason Phillips",
-   "games": 98,
-   "chief_games": 40,
-   "graded": 1915,
-   "errors": 156,
-   "expected": 164.78553,
-   "raw_rate": 0.08146,
-   "ratio": 0.99295,
-   "lo": 0.94618,
-   "hi": 1.04065,
-   "home_raw": 0.5098,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 153,
+   "official": "Brandon Schwab",
+   "games": 79,
+   "chief_games": 27,
+   "graded": 1540,
+   "errors": 82,
+   "expected": 91.58446,
+   "raw_rate": 0.05325,
+   "ratio": 0.99178,
+   "lo": 0.94345,
+   "hi": 1.04112,
+   "home_raw": 0.51852,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 81,
    "seasons": [
-    2015,
-    2019
+    2021,
+    2027
    ],
    "most_missed": [
     [
      "shooting fouls",
-     36
+     19
     ],
     [
      "personal fouls",
-     30
+     14
     ],
     [
-     "offensive fouls",
-     24
+     "defensive 3 seconds",
+     9
     ]
    ]
   },
@@ -788,15 +753,15 @@
    "chief_games": 4,
    "graded": 4157,
    "errors": 263,
-   "expected": 272.40285,
+   "expected": 272.61363,
    "raw_rate": 0.06327,
-   "ratio": 0.99305,
-   "lo": 0.94823,
-   "hi": 1.03875,
+   "ratio": 0.9929,
+   "lo": 0.94799,
+   "hi": 1.03868,
    "home_raw": 0.54264,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 258,
    "seasons": [
     2015,
@@ -818,72 +783,37 @@
    ]
   },
   {
-   "official": "Tony Brothers",
-   "games": 289,
-   "chief_games": 271,
-   "graded": 6042,
-   "errors": 399,
-   "expected": 409.29397,
-   "raw_rate": 0.06604,
-   "ratio": 0.9931,
-   "lo": 0.95042,
-   "hi": 1.03656,
-   "home_raw": 0.49492,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 394,
+   "official": "Jason Phillips",
+   "games": 98,
+   "chief_games": 40,
+   "graded": 1915,
+   "errors": 156,
+   "expected": 164.79344,
+   "raw_rate": 0.08146,
+   "ratio": 0.99294,
+   "lo": 0.94607,
+   "hi": 1.04077,
+   "home_raw": 0.5098,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 153,
    "seasons": [
     2015,
-    2027
-   ],
-   "most_missed": [
-    [
-     "personal fouls",
-     105
-    ],
-    [
-     "shooting fouls",
-     89
-    ],
-    [
-     "traveling",
-     60
-    ]
-   ]
-  },
-  {
-   "official": "Lauren Holtkamp",
-   "games": 111,
-   "chief_games": 5,
-   "graded": 2223,
-   "errors": 160,
-   "expected": 168.16971,
-   "raw_rate": 0.07197,
-   "ratio": 0.99348,
-   "lo": 0.94676,
-   "hi": 1.04113,
-   "home_raw": 0.50943,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 159,
-   "seasons": [
-    2015,
-    2024
+    2019
    ],
    "most_missed": [
     [
      "shooting fouls",
-     33
+     36
     ],
     [
      "personal fouls",
-     29
+     30
     ],
     [
-     "traveling",
-     27
+     "offensive fouls",
+     24
     ]
    ]
   },
@@ -893,15 +823,15 @@
    "chief_games": 17,
    "graded": 1095,
    "errors": 53,
-   "expected": 60.36735,
+   "expected": 60.61642,
    "raw_rate": 0.0484,
-   "ratio": 0.99357,
-   "lo": 0.94464,
-   "hi": 1.04353,
+   "ratio": 0.99335,
+   "lo": 0.94431,
+   "hi": 1.04343,
    "home_raw": 0.59615,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 52,
    "seasons": [
     2020,
@@ -923,20 +853,55 @@
    ]
   },
   {
+   "official": "Lauren Holtkamp",
+   "games": 111,
+   "chief_games": 5,
+   "graded": 2223,
+   "errors": 160,
+   "expected": 168.15571,
+   "raw_rate": 0.07197,
+   "ratio": 0.9935,
+   "lo": 0.94668,
+   "hi": 1.04126,
+   "home_raw": 0.50943,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 159,
+   "seasons": [
+    2015,
+    2024
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     33
+    ],
+    [
+     "personal fouls",
+     29
+    ],
+    [
+     "traveling",
+     27
+    ]
+   ]
+  },
+  {
    "official": "John Butler",
    "games": 122,
    "chief_games": 56,
    "graded": 2478,
    "errors": 149,
-   "expected": 156.42336,
+   "expected": 156.7657,
    "raw_rate": 0.06013,
-   "ratio": 0.99404,
-   "lo": 0.94708,
-   "hi": 1.04194,
+   "ratio": 0.99376,
+   "lo": 0.94671,
+   "hi": 1.04176,
    "home_raw": 0.48966,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 145,
    "seasons": [
     2019,
@@ -963,15 +928,15 @@
    "chief_games": 208,
    "graded": 4304,
    "errors": 305,
-   "expected": 312.95717,
+   "expected": 312.94543,
    "raw_rate": 0.07086,
-   "ratio": 0.99433,
-   "lo": 0.95015,
-   "hi": 1.03936,
+   "ratio": 0.99435,
+   "lo": 0.95008,
+   "hi": 1.03947,
    "home_raw": 0.51485,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 303,
    "seasons": [
     2015,
@@ -998,15 +963,15 @@
    "chief_games": 57,
    "graded": 786,
    "errors": 77,
-   "expected": 83.38185,
+   "expected": 83.38444,
    "raw_rate": 0.09796,
-   "ratio": 0.99458,
-   "lo": 0.94612,
-   "hi": 1.04404,
+   "ratio": 0.99459,
+   "lo": 0.94601,
+   "hi": 1.04418,
    "home_raw": 0.57143,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 77,
    "seasons": [
     2015,
@@ -1029,20 +994,20 @@
   },
   {
    "official": "Karl Lane",
-   "games": 225,
+   "games": 226,
    "chief_games": 14,
-   "graded": 4413,
-   "errors": 290,
-   "expected": 297.37143,
-   "raw_rate": 0.06571,
-   "ratio": 0.9947,
-   "lo": 0.95026,
-   "hi": 1.04,
-   "home_raw": 0.56597,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 288,
+   "graded": 4424,
+   "errors": 291,
+   "expected": 298.37415,
+   "raw_rate": 0.06578,
+   "ratio": 0.99472,
+   "lo": 0.9502,
+   "hi": 1.0401,
+   "home_raw": 0.56747,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 289,
    "seasons": [
     2015,
     2027
@@ -1063,55 +1028,20 @@
    ]
   },
   {
-   "official": "Ben Taylor",
-   "games": 213,
-   "chief_games": 6,
-   "graded": 3993,
-   "errors": 267,
-   "expected": 274.10501,
-   "raw_rate": 0.06687,
-   "ratio": 0.99481,
-   "lo": 0.94998,
-   "hi": 1.04052,
-   "home_raw": 0.50763,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 262,
-   "seasons": [
-    2015,
-    2027
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     57
-    ],
-    [
-     "personal fouls",
-     46
-    ],
-    [
-     "traveling",
-     41
-    ]
-   ]
-  },
-  {
    "official": "James Williams",
    "games": 274,
    "chief_games": 16,
    "graded": 5527,
    "errors": 377,
-   "expected": 384.42962,
+   "expected": 384.64192,
    "raw_rate": 0.06821,
-   "ratio": 0.99499,
-   "lo": 0.9519,
-   "hi": 1.03887,
+   "ratio": 0.99485,
+   "lo": 0.95169,
+   "hi": 1.03882,
    "home_raw": 0.56604,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 371,
    "seasons": [
     2015,
@@ -1133,20 +1063,125 @@
    ]
   },
   {
+   "official": "Brett Nansel",
+   "games": 145,
+   "chief_games": 13,
+   "graded": 2794,
+   "errors": 181,
+   "expected": 187.4136,
+   "raw_rate": 0.06478,
+   "ratio": 0.99503,
+   "lo": 0.94854,
+   "hi": 1.04245,
+   "home_raw": 0.48603,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 179,
+   "seasons": [
+    2016,
+    2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     46
+    ],
+    [
+     "loose-ball fouls",
+     35
+    ],
+    [
+     "personal fouls",
+     31
+    ]
+   ]
+  },
+  {
+   "official": "Ben Taylor",
+   "games": 214,
+   "chief_games": 6,
+   "graded": 4012,
+   "errors": 269,
+   "expected": 275.6544,
+   "raw_rate": 0.06705,
+   "ratio": 0.99518,
+   "lo": 0.95026,
+   "hi": 1.04096,
+   "home_raw": 0.51136,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 264,
+   "seasons": [
+    2015,
+    2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     58
+    ],
+    [
+     "personal fouls",
+     46
+    ],
+    [
+     "traveling",
+     41
+    ]
+   ]
+  },
+  {
+   "official": "Tony Brothers",
+   "games": 290,
+   "chief_games": 271,
+   "graded": 6054,
+   "errors": 403,
+   "expected": 410.24852,
+   "raw_rate": 0.06657,
+   "ratio": 0.99521,
+   "lo": 0.95242,
+   "hi": 1.03879,
+   "home_raw": 0.49497,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 398,
+   "seasons": [
+    2015,
+    2027
+   ],
+   "most_missed": [
+    [
+     "personal fouls",
+     105
+    ],
+    [
+     "shooting fouls",
+     90
+    ],
+    [
+     "traveling",
+     60
+    ]
+   ]
+  },
+  {
    "official": "Eric Lewis",
    "games": 214,
    "chief_games": 3,
    "graded": 4182,
    "errors": 317,
-   "expected": 322.91624,
+   "expected": 323.17688,
    "raw_rate": 0.0758,
-   "ratio": 0.99587,
-   "lo": 0.95181,
-   "hi": 1.04076,
+   "ratio": 0.9957,
+   "lo": 0.95156,
+   "hi": 1.04068,
    "home_raw": 0.49841,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 315,
    "seasons": [
     2015,
@@ -1173,15 +1208,15 @@
    "chief_games": 6,
    "graded": 2652,
    "errors": 153,
-   "expected": 158.21,
+   "expected": 158.42798,
    "raw_rate": 0.05769,
-   "ratio": 0.99589,
-   "lo": 0.94893,
-   "hi": 1.0438,
+   "ratio": 0.99573,
+   "lo": 0.94867,
+   "hi": 1.04375,
    "home_raw": 0.51656,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 151,
    "seasons": [
     2018,
@@ -1208,15 +1243,15 @@
    "chief_games": 41,
    "graded": 1986,
    "errors": 119,
-   "expected": 124.04177,
+   "expected": 124.11381,
    "raw_rate": 0.05992,
-   "ratio": 0.99592,
-   "lo": 0.94828,
-   "hi": 1.04453,
+   "ratio": 0.99588,
+   "lo": 0.94812,
+   "hi": 1.04461,
    "home_raw": 0.52174,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 115,
    "seasons": [
     2019,
@@ -1238,55 +1273,20 @@
    ]
   },
   {
-   "official": "Brett Nansel",
-   "games": 144,
-   "chief_games": 13,
-   "graded": 2776,
-   "errors": 181,
-   "expected": 186.21824,
-   "raw_rate": 0.0652,
-   "ratio": 0.99598,
-   "lo": 0.94955,
-   "hi": 1.04334,
-   "home_raw": 0.48603,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 179,
-   "seasons": [
-    2016,
-    2027
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     46
-    ],
-    [
-     "loose-ball fouls",
-     35
-    ],
-    [
-     "personal fouls",
-     31
-    ]
-   ]
-  },
-  {
    "official": "Danielle Scott",
    "games": 69,
    "chief_games": 21,
    "graded": 1311,
    "errors": 75,
-   "expected": 77.91978,
+   "expected": 77.91836,
    "raw_rate": 0.05721,
-   "ratio": 0.99765,
-   "lo": 0.949,
-   "hi": 1.04731,
+   "ratio": 0.99768,
+   "lo": 0.94891,
+   "hi": 1.04747,
    "home_raw": 0.58108,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 74,
    "seasons": [
     2021,
@@ -1313,15 +1313,15 @@
    "chief_games": 27,
    "graded": 1901,
    "errors": 111,
-   "expected": 113.05517,
+   "expected": 113.414,
    "raw_rate": 0.05839,
-   "ratio": 0.99847,
-   "lo": 0.95055,
-   "hi": 1.04738,
+   "ratio": 0.99819,
+   "lo": 0.95016,
+   "hi": 1.04721,
    "home_raw": 0.46296,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 108,
    "seasons": [
     2019,
@@ -1343,56 +1343,21 @@
    ]
   },
   {
-   "official": "Curtis Blair",
-   "games": 244,
-   "chief_games": 55,
-   "graded": 4719,
-   "errors": 307,
-   "expected": 309.12225,
-   "raw_rate": 0.06506,
-   "ratio": 0.99864,
-   "lo": 0.9543,
-   "hi": 1.04383,
-   "home_raw": 0.48658,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 298,
-   "seasons": [
-    2015,
-    2027
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     81
-    ],
-    [
-     "personal fouls",
-     52
-    ],
-    [
-     "loose-ball fouls",
-     36
-    ]
-   ]
-  },
-  {
    "official": "Brian Forte",
-   "games": 263,
+   "games": 264,
    "chief_games": 254,
-   "graded": 5061,
-   "errors": 339,
-   "expected": 341.02775,
-   "raw_rate": 0.06698,
-   "ratio": 0.99874,
-   "lo": 0.95491,
-   "hi": 1.0434,
-   "home_raw": 0.50599,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 334,
+   "graded": 5072,
+   "errors": 340,
+   "expected": 342.05463,
+   "raw_rate": 0.06703,
+   "ratio": 0.99875,
+   "lo": 0.95485,
+   "hi": 1.04349,
+   "home_raw": 0.50746,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 335,
    "seasons": [
     2015,
     2027
@@ -1407,166 +1372,26 @@
      70
     ],
     [
-     "offensive fouls",
-     41
-    ]
-   ]
-  },
-  {
-   "official": "Marc Davis",
-   "games": 278,
-   "chief_games": 114,
-   "graded": 5562,
-   "errors": 384,
-   "expected": 385.5307,
-   "raw_rate": 0.06904,
-   "ratio": 0.99913,
-   "lo": 0.95597,
-   "hi": 1.04309,
-   "home_raw": 0.51724,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 377,
-   "seasons": [
-    2015,
-    2027
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     93
-    ],
-    [
-     "personal fouls",
-     68
-    ],
-    [
-     "loose-ball fouls",
-     49
-    ]
-   ]
-  },
-  {
-   "official": "Matt Kallio",
-   "games": 57,
-   "chief_games": 31,
-   "graded": 1145,
-   "errors": 68,
-   "expected": 69.17519,
-   "raw_rate": 0.05939,
-   "ratio": 0.9992,
-   "lo": 0.95033,
-   "hi": 1.0491,
-   "home_raw": 0.48485,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 66,
-   "seasons": [
-    2021,
-    2027
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     18
-    ],
-    [
-     "personal fouls",
-     12
-    ],
-    [
      "traveling",
-     12
-    ]
-   ]
-  },
-  {
-   "official": "Dedric Taylor",
-   "games": 219,
-   "chief_games": 7,
-   "graded": 4214,
-   "errors": 275,
-   "expected": 276.20148,
-   "raw_rate": 0.06526,
-   "ratio": 0.99931,
-   "lo": 0.95441,
-   "hi": 1.04508,
-   "home_raw": 0.5073,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 274,
-   "seasons": [
-    2015,
-    2027
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     76
-    ],
-    [
-     "personal fouls",
-     49
-    ],
-    [
-     "traveling",
-     36
-    ]
-   ]
-  },
-  {
-   "official": "Jenna Schroeder",
-   "games": 106,
-   "chief_games": 36,
-   "graded": 2075,
-   "errors": 118,
-   "expected": 118.72464,
-   "raw_rate": 0.05687,
-   "ratio": 0.99963,
-   "lo": 0.95179,
-   "hi": 1.04845,
-   "home_raw": 0.50435,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 115,
-   "seasons": [
-    2020,
-    2027
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     27
-    ],
-    [
-     "personal fouls",
-     23
-    ],
-    [
-     "offensive fouls",
-     17
+     42
     ]
    ]
   },
   {
    "official": "Mousa Dagher",
-   "games": 137,
-   "chief_games": 68,
-   "graded": 2703,
+   "games": 138,
+   "chief_games": 69,
+   "graded": 2721,
    "errors": 167,
-   "expected": 167.48482,
-   "raw_rate": 0.06178,
-   "ratio": 0.99984,
-   "lo": 0.95297,
-   "hi": 1.04766,
+   "expected": 168.74398,
+   "raw_rate": 0.06137,
+   "ratio": 0.99883,
+   "lo": 0.9519,
+   "hi": 1.04671,
    "home_raw": 0.60241,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 166,
    "seasons": [
     2019,
@@ -1588,20 +1413,195 @@
    ]
   },
   {
+   "official": "Matt Kallio",
+   "games": 57,
+   "chief_games": 31,
+   "graded": 1145,
+   "errors": 68,
+   "expected": 69.39498,
+   "raw_rate": 0.05939,
+   "ratio": 0.99904,
+   "lo": 0.95006,
+   "hi": 1.04906,
+   "home_raw": 0.48485,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 66,
+   "seasons": [
+    2021,
+    2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     18
+    ],
+    [
+     "personal fouls",
+     12
+    ],
+    [
+     "traveling",
+     12
+    ]
+   ]
+  },
+  {
+   "official": "Marc Davis",
+   "games": 278,
+   "chief_games": 114,
+   "graded": 5562,
+   "errors": 384,
+   "expected": 385.6749,
+   "raw_rate": 0.06904,
+   "ratio": 0.99906,
+   "lo": 0.95582,
+   "hi": 1.0431,
+   "home_raw": 0.51724,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 377,
+   "seasons": [
+    2015,
+    2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     93
+    ],
+    [
+     "personal fouls",
+     68
+    ],
+    [
+     "loose-ball fouls",
+     49
+    ]
+   ]
+  },
+  {
+   "official": "Curtis Blair",
+   "games": 245,
+   "chief_games": 56,
+   "graded": 4740,
+   "errors": 309,
+   "expected": 310.30877,
+   "raw_rate": 0.06519,
+   "ratio": 0.99928,
+   "lo": 0.95485,
+   "hi": 1.04455,
+   "home_raw": 0.48667,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 300,
+   "seasons": [
+    2015,
+    2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     82
+    ],
+    [
+     "personal fouls",
+     53
+    ],
+    [
+     "loose-ball fouls",
+     36
+    ]
+   ]
+  },
+  {
+   "official": "Jenna Schroeder",
+   "games": 106,
+   "chief_games": 36,
+   "graded": 2075,
+   "errors": 118,
+   "expected": 119.01574,
+   "raw_rate": 0.05687,
+   "ratio": 0.99941,
+   "lo": 0.95147,
+   "hi": 1.04834,
+   "home_raw": 0.50435,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 115,
+   "seasons": [
+    2020,
+    2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     27
+    ],
+    [
+     "personal fouls",
+     23
+    ],
+    [
+     "offensive fouls",
+     17
+    ]
+   ]
+  },
+  {
+   "official": "Dedric Taylor",
+   "games": 220,
+   "chief_games": 7,
+   "graded": 4233,
+   "errors": 277,
+   "expected": 277.50989,
+   "raw_rate": 0.06544,
+   "ratio": 0.99987,
+   "lo": 0.95488,
+   "hi": 1.04573,
+   "home_raw": 0.51087,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 276,
+   "seasons": [
+    2015,
+    2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     77
+    ],
+    [
+     "personal fouls",
+     49
+    ],
+    [
+     "traveling",
+     36
+    ]
+   ]
+  },
+  {
    "official": "Scott Twardoski",
    "games": 214,
    "chief_games": 8,
    "graded": 4286,
    "errors": 298,
-   "expected": 297.87261,
+   "expected": 297.919,
    "raw_rate": 0.06953,
    "ratio": 1.00032,
-   "lo": 0.95575,
-   "hi": 1.04573,
+   "lo": 0.95566,
+   "hi": 1.04583,
    "home_raw": 0.5274,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 292,
    "seasons": [
     2015,
@@ -1623,195 +1623,20 @@
    ]
   },
   {
-   "official": "Jonathan Sterling",
-   "games": 134,
-   "chief_games": 55,
-   "graded": 2885,
-   "errors": 186,
-   "expected": 183.97445,
-   "raw_rate": 0.06447,
-   "ratio": 1.0019,
-   "lo": 0.95529,
-   "hi": 1.04944,
-   "home_raw": 0.4837,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 184,
-   "seasons": [
-    2018,
-    2027
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     43
-    ],
-    [
-     "personal fouls",
-     35
-    ],
-    [
-     "offensive fouls",
-     23
-    ]
-   ]
-  },
-  {
-   "official": "Pat Fraher",
-   "games": 245,
-   "chief_games": 55,
-   "graded": 4580,
-   "errors": 313,
-   "expected": 310.39791,
-   "raw_rate": 0.06834,
-   "ratio": 1.00215,
-   "lo": 0.95775,
-   "hi": 1.04739,
-   "home_raw": 0.49346,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 306,
-   "seasons": [
-    2015,
-    2027
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     73
-    ],
-    [
-     "personal fouls",
-     62
-    ],
-    [
-     "offensive fouls",
-     33
-    ]
-   ]
-  },
-  {
-   "official": "Bill Spooner",
-   "games": 63,
-   "chief_games": 42,
-   "graded": 1007,
-   "errors": 91,
-   "expected": 88.54224,
-   "raw_rate": 0.09037,
-   "ratio": 1.00244,
-   "lo": 0.95391,
-   "hi": 1.05198,
-   "home_raw": 0.48889,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 90,
-   "seasons": [
-    2015,
-    2021
-   ],
-   "most_missed": [
-    [
-     "offensive fouls",
-     18
-    ],
-    [
-     "shooting fouls",
-     16
-    ],
-    [
-     "traveling",
-     13
-    ]
-   ]
-  },
-  {
-   "official": "Ray Acosta",
-   "games": 200,
-   "chief_games": 147,
-   "graded": 4032,
-   "errors": 245,
-   "expected": 242.11307,
-   "raw_rate": 0.06076,
-   "ratio": 1.00248,
-   "lo": 0.95692,
-   "hi": 1.04893,
-   "home_raw": 0.54393,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 239,
-   "seasons": [
-    2018,
-    2027
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     57
-    ],
-    [
-     "personal fouls",
-     42
-    ],
-    [
-     "traveling",
-     35
-    ]
-   ]
-  },
-  {
-   "official": "Aaron Smith",
-   "games": 176,
-   "chief_games": 86,
-   "graded": 3530,
-   "errors": 245,
-   "expected": 241.39853,
-   "raw_rate": 0.06941,
-   "ratio": 1.00304,
-   "lo": 0.95745,
-   "hi": 1.04952,
-   "home_raw": 0.51653,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 242,
-   "seasons": [
-    2016,
-    2027
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     63
-    ],
-    [
-     "personal fouls",
-     39
-    ],
-    [
-     "loose-ball fouls",
-     29
-    ]
-   ]
-  },
-  {
    "official": "Sean Wright",
-   "games": 232,
+   "games": 233,
    "chief_games": 0,
-   "graded": 4762,
+   "graded": 4780,
    "errors": 334,
-   "expected": 330.12046,
-   "raw_rate": 0.07014,
-   "ratio": 1.00305,
-   "lo": 0.95895,
-   "hi": 1.04798,
+   "expected": 331.56955,
+   "raw_rate": 0.06987,
+   "ratio": 1.00203,
+   "lo": 0.95788,
+   "hi": 1.04701,
    "home_raw": 0.4878,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 328,
    "seasons": [
     2015,
@@ -1833,20 +1658,160 @@
    ]
   },
   {
+   "official": "Pat Fraher",
+   "games": 245,
+   "chief_games": 55,
+   "graded": 4580,
+   "errors": 313,
+   "expected": 310.46115,
+   "raw_rate": 0.06834,
+   "ratio": 1.00214,
+   "lo": 0.95765,
+   "hi": 1.04748,
+   "home_raw": 0.49346,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 306,
+   "seasons": [
+    2015,
+    2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     73
+    ],
+    [
+     "personal fouls",
+     62
+    ],
+    [
+     "offensive fouls",
+     33
+    ]
+   ]
+  },
+  {
+   "official": "Ray Acosta",
+   "games": 200,
+   "chief_games": 147,
+   "graded": 4032,
+   "errors": 245,
+   "expected": 242.30139,
+   "raw_rate": 0.06076,
+   "ratio": 1.00238,
+   "lo": 0.95672,
+   "hi": 1.04893,
+   "home_raw": 0.54393,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 239,
+   "seasons": [
+    2018,
+    2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     57
+    ],
+    [
+     "personal fouls",
+     42
+    ],
+    [
+     "traveling",
+     35
+    ]
+   ]
+  },
+  {
+   "official": "Bill Spooner",
+   "games": 63,
+   "chief_games": 42,
+   "graded": 1007,
+   "errors": 91,
+   "expected": 88.55304,
+   "raw_rate": 0.09037,
+   "ratio": 1.00248,
+   "lo": 0.95383,
+   "hi": 1.05215,
+   "home_raw": 0.48889,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 90,
+   "seasons": [
+    2015,
+    2021
+   ],
+   "most_missed": [
+    [
+     "offensive fouls",
+     18
+    ],
+    [
+     "shooting fouls",
+     16
+    ],
+    [
+     "traveling",
+     13
+    ]
+   ]
+  },
+  {
+   "official": "Aaron Smith",
+   "games": 176,
+   "chief_games": 86,
+   "graded": 3530,
+   "errors": 245,
+   "expected": 241.65548,
+   "raw_rate": 0.06941,
+   "ratio": 1.00289,
+   "lo": 0.95721,
+   "hi": 1.04946,
+   "home_raw": 0.51653,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 242,
+   "seasons": [
+    2016,
+    2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     63
+    ],
+    [
+     "personal fouls",
+     39
+    ],
+    [
+     "loose-ball fouls",
+     29
+    ]
+   ]
+  },
+  {
    "official": "Andy Nagy",
    "games": 101,
    "chief_games": 44,
    "graded": 1987,
    "errors": 118,
-   "expected": 113.87972,
+   "expected": 114.04373,
    "raw_rate": 0.05939,
-   "ratio": 1.00383,
-   "lo": 0.95579,
-   "hi": 1.05285,
+   "ratio": 1.00374,
+   "lo": 0.9556,
+   "hi": 1.05288,
    "home_raw": 0.4359,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 117,
    "seasons": [
     2020,
@@ -1868,55 +1833,20 @@
    ]
   },
   {
-   "official": "Kevin Cutler",
-   "games": 218,
-   "chief_games": 48,
-   "graded": 4206,
-   "errors": 287,
-   "expected": 282.17884,
-   "raw_rate": 0.06824,
-   "ratio": 1.00387,
-   "lo": 0.95897,
-   "hi": 1.04964,
-   "home_raw": 0.43929,
-   "home_share": 0.50741,
-   "home_lo": 0.50726,
-   "home_hi": 0.50755,
-   "home_n": 280,
-   "seasons": [
-    2015,
-    2027
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     71
-    ],
-    [
-     "personal fouls",
-     57
-    ],
-    [
-     "offensive fouls",
-     39
-    ]
-   ]
-  },
-  {
    "official": "JB DeRosa",
    "games": 162,
    "chief_games": 120,
    "graded": 3627,
    "errors": 231,
-   "expected": 226.35222,
+   "expected": 226.36237,
    "raw_rate": 0.06369,
-   "ratio": 1.00391,
-   "lo": 0.95803,
-   "hi": 1.05068,
+   "ratio": 1.00395,
+   "lo": 0.95797,
+   "hi": 1.05083,
    "home_raw": 0.53509,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 228,
    "seasons": [
     2018,
@@ -1943,15 +1873,15 @@
    "chief_games": 0,
    "graded": 2451,
    "errors": 193,
-   "expected": 188.31394,
+   "expected": 188.32325,
    "raw_rate": 0.07874,
-   "ratio": 1.00406,
-   "lo": 0.95748,
-   "hi": 1.05156,
+   "ratio": 1.00411,
+   "lo": 0.95742,
+   "hi": 1.05172,
    "home_raw": 0.51295,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 193,
    "seasons": [
     2015,
@@ -1973,21 +1903,21 @@
    ]
   },
   {
-   "official": "Brandon Adair",
-   "games": 136,
-   "chief_games": 73,
-   "graded": 2816,
-   "errors": 174,
-   "expected": 167.9854,
-   "raw_rate": 0.06179,
-   "ratio": 1.00523,
-   "lo": 0.95823,
-   "hi": 1.05316,
-   "home_raw": 0.53448,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 174,
+   "official": "Jonathan Sterling",
+   "games": 135,
+   "chief_games": 55,
+   "graded": 2897,
+   "errors": 190,
+   "expected": 184.72588,
+   "raw_rate": 0.06559,
+   "ratio": 1.00461,
+   "lo": 0.95784,
+   "hi": 1.05231,
+   "home_raw": 0.48404,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 188,
    "seasons": [
     2018,
     2027
@@ -1995,15 +1925,50 @@
    "most_missed": [
     [
      "shooting fouls",
-     45
+     44
     ],
     [
      "personal fouls",
-     32
+     35
     ],
     [
-     "traveling",
-     22
+     "offensive fouls",
+     25
+    ]
+   ]
+  },
+  {
+   "official": "Kevin Cutler",
+   "games": 219,
+   "chief_games": 48,
+   "graded": 4232,
+   "errors": 290,
+   "expected": 284.16301,
+   "raw_rate": 0.06853,
+   "ratio": 1.00469,
+   "lo": 0.9597,
+   "hi": 1.05054,
+   "home_raw": 0.4417,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 283,
+   "seasons": [
+    2015,
+    2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     71
+    ],
+    [
+     "personal fouls",
+     57
+    ],
+    [
+     "offensive fouls",
+     39
     ]
    ]
   },
@@ -2013,15 +1978,15 @@
    "chief_games": 26,
    "graded": 1444,
    "errors": 80,
-   "expected": 74.34176,
+   "expected": 74.70659,
    "raw_rate": 0.0554,
-   "ratio": 1.00535,
-   "lo": 0.95643,
-   "hi": 1.05528,
+   "ratio": 1.00508,
+   "lo": 0.95606,
+   "hi": 1.05513,
    "home_raw": 0.54545,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 77,
    "seasons": [
     2021,
@@ -2048,15 +2013,15 @@
    "chief_games": 45,
    "graded": 1797,
    "errors": 116,
-   "expected": 110.12265,
+   "expected": 110.32768,
    "raw_rate": 0.06455,
-   "ratio": 1.00537,
-   "lo": 0.95722,
+   "ratio": 1.00526,
+   "lo": 0.95699,
    "hi": 1.05451,
    "home_raw": 0.51304,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 115,
    "seasons": [
     2020,
@@ -2083,15 +2048,15 @@
    "chief_games": 0,
    "graded": 2110,
    "errors": 159,
-   "expected": 152.84903,
+   "expected": 152.83575,
    "raw_rate": 0.07536,
-   "ratio": 1.00541,
-   "lo": 0.95812,
-   "hi": 1.05365,
+   "ratio": 1.00548,
+   "lo": 0.95808,
+   "hi": 1.05385,
    "home_raw": 0.46835,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 158,
    "seasons": [
     2015,
@@ -2118,15 +2083,15 @@
    "chief_games": 102,
    "graded": 2180,
    "errors": 176,
-   "expected": 168.54238,
+   "expected": 168.53417,
    "raw_rate": 0.08073,
-   "ratio": 1.00642,
-   "lo": 0.95941,
-   "hi": 1.05437,
+   "ratio": 1.00649,
+   "lo": 0.95937,
+   "hi": 1.05456,
    "home_raw": 0.47159,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 176,
    "seasons": [
     2015,
@@ -2148,20 +2113,55 @@
    ]
   },
   {
+   "official": "Josh Tiven",
+   "games": 286,
+   "chief_games": 28,
+   "graded": 5521,
+   "errors": 403,
+   "expected": 392.50141,
+   "raw_rate": 0.07299,
+   "ratio": 1.0076,
+   "lo": 0.96428,
+   "hi": 1.05172,
+   "home_raw": 0.52163,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 393,
+   "seasons": [
+    2015,
+    2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     89
+    ],
+    [
+     "personal fouls",
+     73
+    ],
+    [
+     "offensive fouls",
+     57
+    ]
+   ]
+  },
+  {
    "official": "Haywoode Workman",
    "games": 106,
    "chief_games": 11,
    "graded": 2004,
    "errors": 162,
-   "expected": 153.23608,
+   "expected": 153.22647,
    "raw_rate": 0.08084,
-   "ratio": 1.0076,
-   "lo": 0.96026,
-   "hi": 1.05589,
+   "ratio": 1.00768,
+   "lo": 0.96023,
+   "hi": 1.05609,
    "home_raw": 0.4717,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 159,
    "seasons": [
     2015,
@@ -2183,20 +2183,55 @@
    ]
   },
   {
+   "official": "Brandon Adair",
+   "games": 137,
+   "chief_games": 74,
+   "graded": 2828,
+   "errors": 178,
+   "expected": 168.72769,
+   "raw_rate": 0.06294,
+   "ratio": 1.008,
+   "lo": 0.96084,
+   "hi": 1.0561,
+   "home_raw": 0.53371,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 178,
+   "seasons": [
+    2018,
+    2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     46
+    ],
+    [
+     "personal fouls",
+     32
+    ],
+    [
+     "offensive fouls",
+     23
+    ]
+   ]
+  },
+  {
    "official": "Rodney Mott",
    "games": 207,
    "chief_games": 155,
    "graded": 4202,
    "errors": 298,
-   "expected": 287.58181,
+   "expected": 287.66761,
    "raw_rate": 0.07092,
-   "ratio": 1.00807,
-   "lo": 0.96316,
-   "hi": 1.05384,
+   "ratio": 1.00808,
+   "lo": 0.96308,
+   "hi": 1.05394,
    "home_raw": 0.47959,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 294,
    "seasons": [
     2016,
@@ -2223,15 +2258,15 @@
    "chief_games": 117,
    "graded": 2542,
    "errors": 213,
-   "expected": 202.96015,
+   "expected": 202.94531,
    "raw_rate": 0.08379,
-   "ratio": 1.00832,
-   "lo": 0.96191,
-   "hi": 1.05564,
+   "ratio": 1.00841,
+   "lo": 0.9619,
+   "hi": 1.05584,
    "home_raw": 0.51659,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 211,
    "seasons": [
     2015,
@@ -2253,55 +2288,20 @@
    ]
   },
   {
-   "official": "Josh Tiven",
-   "games": 284,
-   "chief_games": 28,
-   "graded": 5477,
-   "errors": 401,
-   "expected": 389.18293,
-   "raw_rate": 0.07322,
-   "ratio": 1.00848,
-   "lo": 0.96517,
-   "hi": 1.05258,
-   "home_raw": 0.52174,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 391,
-   "seasons": [
-    2015,
-    2027
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     89
-    ],
-    [
-     "personal fouls",
-     73
-    ],
-    [
-     "offensive fouls",
-     57
-    ]
-   ]
-  },
-  {
    "official": "Nate Green",
    "games": 105,
    "chief_games": 50,
    "graded": 2035,
    "errors": 126,
-   "expected": 115.56533,
+   "expected": 115.68622,
    "raw_rate": 0.06192,
-   "ratio": 1.00929,
-   "lo": 0.96116,
-   "hi": 1.05841,
+   "ratio": 1.00927,
+   "lo": 0.96102,
+   "hi": 1.05851,
    "home_raw": 0.49593,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 123,
    "seasons": [
     2019,
@@ -2328,15 +2328,15 @@
    "chief_games": 12,
    "graded": 4882,
    "errors": 349,
-   "expected": 335.49556,
+   "expected": 335.75056,
    "raw_rate": 0.07149,
-   "ratio": 1.01004,
-   "lo": 0.96587,
-   "hi": 1.05504,
+   "ratio": 1.00993,
+   "lo": 0.96567,
+   "hi": 1.05501,
    "home_raw": 0.5117,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 342,
    "seasons": [
     2015,
@@ -2363,15 +2363,15 @@
    "chief_games": 116,
    "graded": 3879,
    "errors": 284,
-   "expected": 270.07738,
+   "expected": 270.06762,
    "raw_rate": 0.07321,
-   "ratio": 1.01086,
-   "lo": 0.96559,
-   "hi": 1.057,
+   "ratio": 1.01095,
+   "lo": 0.96558,
+   "hi": 1.05719,
    "home_raw": 0.48399,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 281,
    "seasons": [
     2015,
@@ -2398,15 +2398,15 @@
    "chief_games": 2,
    "graded": 4411,
    "errors": 324,
-   "expected": 308.98052,
+   "expected": 308.96908,
    "raw_rate": 0.07345,
-   "ratio": 1.01136,
+   "ratio": 1.01145,
    "lo": 0.96673,
-   "hi": 1.05683,
+   "hi": 1.05702,
    "home_raw": 0.56563,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 320,
    "seasons": [
     2015,
@@ -2428,20 +2428,55 @@
    ]
   },
   {
+   "official": "Eric Dalen",
+   "games": 204,
+   "chief_games": 55,
+   "graded": 3837,
+   "errors": 278,
+   "expected": 262.05654,
+   "raw_rate": 0.07245,
+   "ratio": 1.01257,
+   "lo": 0.96703,
+   "hi": 1.05899,
+   "home_raw": 0.48,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 275,
+   "seasons": [
+    2015,
+    2027
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     55
+    ],
+    [
+     "personal fouls",
+     45
+    ],
+    [
+     "offensive fouls",
+     44
+    ]
+   ]
+  },
+  {
    "official": "Bennie Adams",
    "games": 91,
    "chief_games": 38,
    "graded": 1530,
    "errors": 140,
-   "expected": 125.2766,
+   "expected": 125.26913,
    "raw_rate": 0.0915,
-   "ratio": 1.0129,
-   "lo": 0.96488,
-   "hi": 1.0619,
+   "ratio": 1.01301,
+   "lo": 0.96487,
+   "hi": 1.06213,
    "home_raw": 0.43478,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 138,
    "seasons": [
     2015,
@@ -2468,15 +2503,15 @@
    "chief_games": 49,
    "graded": 4228,
    "errors": 303,
-   "expected": 285.64193,
+   "expected": 285.90854,
    "raw_rate": 0.07167,
-   "ratio": 1.01333,
-   "lo": 0.96827,
-   "hi": 1.05924,
+   "ratio": 1.01321,
+   "lo": 0.96806,
+   "hi": 1.05922,
    "home_raw": 0.51505,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 299,
    "seasons": [
     2015,
@@ -2498,55 +2533,20 @@
    ]
   },
   {
-   "official": "Eric Dalen",
-   "games": 202,
-   "chief_games": 53,
-   "graded": 3793,
-   "errors": 276,
-   "expected": 258.66892,
-   "raw_rate": 0.07277,
-   "ratio": 1.01358,
-   "lo": 0.96805,
-   "hi": 1.05999,
-   "home_raw": 0.47985,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 273,
-   "seasons": [
-    2015,
-    2027
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     55
-    ],
-    [
-     "personal fouls",
-     45
-    ],
-    [
-     "offensive fouls",
-     44
-    ]
-   ]
-  },
-  {
    "official": "Derrick Stafford",
    "games": 80,
    "chief_games": 57,
    "graded": 1397,
    "errors": 145,
-   "expected": 127.82113,
+   "expected": 127.82417,
    "raw_rate": 0.10379,
-   "ratio": 1.01497,
+   "ratio": 1.01508,
    "lo": 0.96695,
-   "hi": 1.06397,
+   "hi": 1.0642,
    "home_raw": 0.55556,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 144,
    "seasons": [
     2015,
@@ -2573,15 +2573,15 @@
    "chief_games": 83,
    "graded": 3752,
    "errors": 249,
-   "expected": 228.77502,
+   "expected": 228.8761,
    "raw_rate": 0.06636,
-   "ratio": 1.01618,
-   "lo": 0.97007,
-   "hi": 1.0632,
+   "ratio": 1.01621,
+   "lo": 0.97,
+   "hi": 1.06333,
    "home_raw": 0.50612,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 245,
    "seasons": [
     2017,
@@ -2603,55 +2603,20 @@
    ]
   },
   {
-   "official": "Ron Garretson",
-   "games": 72,
-   "chief_games": 53,
-   "graded": 1388,
-   "errors": 135,
-   "expected": 115.68561,
-   "raw_rate": 0.09726,
-   "ratio": 1.01698,
-   "lo": 0.96866,
-   "hi": 1.06628,
-   "home_raw": 0.5188,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 133,
-   "seasons": [
-    2015,
-    2019
-   ],
-   "most_missed": [
-    [
-     "shooting fouls",
-     34
-    ],
-    [
-     "offensive fouls",
-     28
-    ],
-    [
-     "personal fouls",
-     19
-    ]
-   ]
-  },
-  {
    "official": "Marat Kogut",
    "games": 223,
    "chief_games": 29,
    "graded": 4191,
    "errors": 314,
-   "expected": 291.53262,
+   "expected": 291.69673,
    "raw_rate": 0.07492,
-   "ratio": 1.01711,
-   "lo": 0.97206,
-   "hi": 1.06301,
+   "ratio": 1.01709,
+   "lo": 0.97195,
+   "hi": 1.06308,
    "home_raw": 0.49675,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 308,
    "seasons": [
     2015,
@@ -2673,20 +2638,55 @@
    ]
   },
   {
+   "official": "Ron Garretson",
+   "games": 72,
+   "chief_games": 53,
+   "graded": 1388,
+   "errors": 135,
+   "expected": 115.67284,
+   "raw_rate": 0.09726,
+   "ratio": 1.01712,
+   "lo": 0.96868,
+   "hi": 1.06654,
+   "home_raw": 0.5188,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 133,
+   "seasons": [
+    2015,
+    2019
+   ],
+   "most_missed": [
+    [
+     "shooting fouls",
+     34
+    ],
+    [
+     "offensive fouls",
+     28
+    ],
+    [
+     "personal fouls",
+     19
+    ]
+   ]
+  },
+  {
    "official": "Matt Boland",
    "games": 179,
    "chief_games": 38,
    "graded": 3801,
    "errors": 293,
-   "expected": 270.80421,
+   "expected": 270.79548,
    "raw_rate": 0.07708,
-   "ratio": 1.01717,
-   "lo": 0.97177,
-   "hi": 1.06344,
+   "ratio": 1.01729,
+   "lo": 0.97179,
+   "hi": 1.06366,
    "home_raw": 0.47241,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 290,
    "seasons": [
     2015,
@@ -2713,15 +2713,15 @@
    "chief_games": 121,
    "graded": 3236,
    "errors": 265,
-   "expected": 242.96638,
+   "expected": 242.96529,
    "raw_rate": 0.08189,
-   "ratio": 1.01742,
-   "lo": 0.97153,
-   "hi": 1.06419,
+   "ratio": 1.01753,
+   "lo": 0.97154,
+   "hi": 1.06441,
    "home_raw": 0.48855,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 262,
    "seasons": [
     2015,
@@ -2748,15 +2748,15 @@
    "chief_games": 37,
    "graded": 1672,
    "errors": 120,
-   "expected": 100.17505,
+   "expected": 100.29883,
    "raw_rate": 0.07177,
-   "ratio": 1.01766,
-   "lo": 0.969,
-   "hi": 1.06732,
+   "ratio": 1.01768,
+   "lo": 0.9689,
+   "hi": 1.06746,
    "home_raw": 0.52991,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 117,
    "seasons": [
     2020,
@@ -2783,15 +2783,15 @@
    "chief_games": 41,
    "graded": 4713,
    "errors": 340,
-   "expected": 313.65989,
+   "expected": 313.79371,
    "raw_rate": 0.07214,
-   "ratio": 1.01969,
-   "lo": 0.97495,
-   "hi": 1.06527,
+   "ratio": 1.01971,
+   "lo": 0.97488,
+   "hi": 1.06538,
    "home_raw": 0.46407,
-   "home_share": 0.50741,
-   "home_lo": 0.50726,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 334,
    "seasons": [
     2015,
@@ -2818,15 +2818,15 @@
    "chief_games": 81,
    "graded": 2740,
    "errors": 234,
-   "expected": 207.89363,
+   "expected": 207.91394,
    "raw_rate": 0.0854,
-   "ratio": 1.02117,
-   "lo": 0.97456,
-   "hi": 1.0687,
+   "ratio": 1.02129,
+   "lo": 0.97457,
+   "hi": 1.06892,
    "home_raw": 0.47414,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 232,
    "seasons": [
     2015,
@@ -2853,15 +2853,15 @@
    "chief_games": 73,
    "graded": 2448,
    "errors": 228,
-   "expected": 196.91479,
+   "expected": 196.90509,
    "raw_rate": 0.09314,
-   "ratio": 1.02539,
-   "lo": 0.97848,
-   "hi": 1.07322,
+   "ratio": 1.02555,
+   "lo": 0.97853,
+   "hi": 1.0735,
    "home_raw": 0.45175,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 228,
    "seasons": [
     2015,
@@ -2884,20 +2884,20 @@
   },
   {
    "official": "Derrick Collins",
-   "games": 209,
-   "chief_games": 40,
-   "graded": 3962,
-   "errors": 319,
-   "expected": 284.47018,
-   "raw_rate": 0.08051,
-   "ratio": 1.02631,
-   "lo": 0.98094,
-   "hi": 1.07254,
-   "home_raw": 0.53312,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
-   "home_n": 317,
+   "games": 210,
+   "chief_games": 41,
+   "graded": 3988,
+   "errors": 322,
+   "expected": 286.37948,
+   "raw_rate": 0.08074,
+   "ratio": 1.02725,
+   "lo": 0.98179,
+   "hi": 1.07357,
+   "home_raw": 0.53438,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
+   "home_n": 320,
    "seasons": [
     2015,
     2027
@@ -2923,15 +2923,15 @@
    "chief_games": 15,
    "graded": 1241,
    "errors": 134,
-   "expected": 103.30214,
+   "expected": 103.29914,
    "raw_rate": 0.10798,
-   "ratio": 1.02713,
-   "lo": 0.97831,
-   "hi": 1.07695,
+   "ratio": 1.02731,
+   "lo": 0.97836,
+   "hi": 1.07725,
    "home_raw": 0.40909,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 132,
    "seasons": [
     2015,
@@ -2958,15 +2958,15 @@
    "chief_games": 20,
    "graded": 4116,
    "errors": 330,
-   "expected": 279.63055,
+   "expected": 279.79636,
    "raw_rate": 0.08017,
-   "ratio": 1.03842,
-   "lo": 0.9927,
-   "hi": 1.08501,
+   "ratio": 1.03849,
+   "lo": 0.99267,
+   "hi": 1.08518,
    "home_raw": 0.49541,
-   "home_share": 0.50741,
-   "home_lo": 0.50727,
-   "home_hi": 0.50755,
+   "home_share": 0.50769,
+   "home_lo": 0.50763,
+   "home_hi": 0.50774,
    "home_n": 327,
    "seasons": [
     2015,

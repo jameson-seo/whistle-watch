@@ -2,11 +2,11 @@
  {
   "family": "Violation",
   "subtype": "Lane",
-  "n": 183,
+  "n": 184,
   "k": 93,
-  "rate": 0.5082,
-  "lo": 0.43634,
-  "hi": 0.57971,
+  "rate": 0.50543,
+  "lo": 0.43383,
+  "hi": 0.57682,
   "missed_calls": 93,
   "bad_calls": 0
  },
@@ -79,11 +79,11 @@
  {
   "family": "Turnover",
   "subtype": "5 Second Violation",
-  "n": 334,
+  "n": 335,
   "k": 55,
-  "rate": 0.16467,
-  "lo": 0.12875,
-  "hi": 0.20822,
+  "rate": 0.16418,
+  "lo": 0.12836,
+  "hi": 0.20761,
   "missed_calls": 54,
   "bad_calls": 1
  },
@@ -123,11 +123,11 @@
  {
   "family": "Foul",
   "subtype": "Away from Play",
-  "n": 714,
+  "n": 715,
   "k": 74,
-  "rate": 0.10364,
-  "lo": 0.08337,
-  "hi": 0.12816,
+  "rate": 0.1035,
+  "lo": 0.08325,
+  "hi": 0.12798,
   "missed_calls": 66,
   "bad_calls": 8
  },
@@ -167,11 +167,11 @@
  {
   "family": "Foul",
   "subtype": "Shooting",
-  "n": 26770,
+  "n": 26779,
   "k": 1597,
-  "rate": 0.05966,
-  "lo": 0.05688,
-  "hi": 0.06256,
+  "rate": 0.05964,
+  "lo": 0.05686,
+  "hi": 0.06254,
   "missed_calls": 1264,
   "bad_calls": 333
  },
@@ -211,10 +211,10 @@
  {
   "family": "Foul",
   "subtype": "Offensive",
-  "n": 18977,
+  "n": 18979,
   "k": 858,
   "rate": 0.04521,
-  "lo": 0.04235,
+  "lo": 0.04234,
   "hi": 0.04826,
   "missed_calls": 812,
   "bad_calls": 46
@@ -222,11 +222,11 @@
  {
   "family": "Foul",
   "subtype": "Personal",
-  "n": 30268,
+  "n": 30275,
   "k": 1275,
-  "rate": 0.04212,
-  "lo": 0.03992,
-  "hi": 0.04445,
+  "rate": 0.04211,
+  "lo": 0.03991,
+  "hi": 0.04444,
   "missed_calls": 1035,
   "bad_calls": 240
  },

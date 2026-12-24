@@ -77,8 +77,8 @@
    "for": 220,
    "against": 213,
    "net": 7,
-   "games": 332,
-   "net_per_100": 2.10843,
+   "games": 333,
+   "net_per_100": 2.1021,
    "z": 0.3364
   },
   {
@@ -95,8 +95,8 @@
    "for": 214,
    "against": 212,
    "net": 2,
-   "games": 294,
-   "net_per_100": 0.68027,
+   "games": 295,
+   "net_per_100": 0.67797,
    "z": 0.0969
   },
   {
@@ -3374,7 +3374,7 @@
    "for": 10,
    "against": 7,
    "net": 3,
-   "games": 10
+   "games": 11
   },
   {
    "team": "UTA",
@@ -3390,7 +3390,7 @@
    "for": 7,
    "against": 10,
    "net": -3,
-   "games": 13
+   "games": 14
   }
  ],
  "beyond_2sd": 5,

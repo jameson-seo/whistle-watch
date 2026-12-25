@@ -4,60 +4,60 @@
   "rates": [
    {
     "star": false,
-    "n": 74788,
-    "k": 3687,
-    "rate": 0.0493,
-    "lo": 0.04777,
-    "hi": 0.05087
+    "n": 74831,
+    "k": 3688,
+    "rate": 0.04928,
+    "lo": 0.04776,
+    "hi": 0.05086
    },
    {
     "star": true,
-    "n": 11919,
+    "n": 11922,
     "k": 612,
-    "rate": 0.05135,
-    "lo": 0.04753,
-    "hi": 0.05546
+    "rate": 0.05133,
+    "lo": 0.04751,
+    "hi": 0.05544
    }
   ],
   "model": {
-   "odds_ratio": 1.0132,
-   "lo": 0.92546,
-   "hi": 1.10926,
-   "p_value": 0.7766,
-   "n": 86707
+   "odds_ratio": 1.01316,
+   "lo": 0.92542,
+   "hi": 1.10921,
+   "p_value": 0.7773,
+   "n": 86753
   },
   "lanes": [
    {
     "lane": "Personal",
-    "n_star": 3945,
-    "rate_star": 0.0398,
-    "n_rest": 25930,
-    "rate_rest": 0.03359,
-    "rate": 0.03441
+    "n_star": 3947,
+    "rate_star": 0.03978,
+    "n_rest": 25941,
+    "rate_rest": 0.03361,
+    "rate": 0.03443
    },
    {
     "lane": "Shooting",
     "n_star": 3284,
     "rate_star": 0.04568,
-    "n_rest": 22997,
-    "rate_rest": 0.04796,
-    "rate": 0.04768
+    "n_rest": 23021,
+    "rate_rest": 0.04791,
+    "rate": 0.04763
    },
    {
     "lane": "Offensive",
     "n_star": 3126,
     "rate_star": 0.04287,
-    "n_rest": 15656,
-    "rate_rest": 0.04299,
-    "rate": 0.04297
+    "n_rest": 15659,
+    "rate_rest": 0.04298,
+    "rate": 0.04296
    },
    {
     "lane": "Loose Ball",
-    "n_star": 1161,
-    "rate_star": 0.07149,
-    "n_rest": 7935,
-    "rate_rest": 0.07322,
-    "rate": 0.073
+    "n_star": 1162,
+    "rate_star": 0.07143,
+    "n_rest": 7940,
+    "rate_rest": 0.07317,
+    "rate": 0.07295
    },
    {
     "lane": "Other",
@@ -73,60 +73,60 @@
   "rates": [
    {
     "star": false,
-    "n": 67078,
-    "k": 3449,
-    "rate": 0.05142,
-    "lo": 0.04977,
-    "hi": 0.05311
+    "n": 67113,
+    "k": 3450,
+    "rate": 0.05141,
+    "lo": 0.04976,
+    "hi": 0.0531
    },
    {
     "star": true,
-    "n": 19629,
+    "n": 19640,
     "k": 850,
-    "rate": 0.0433,
-    "lo": 0.04054,
-    "hi": 0.04624
+    "rate": 0.04328,
+    "lo": 0.04052,
+    "hi": 0.04622
    }
   ],
   "model": {
-   "odds_ratio": 0.99174,
-   "lo": 0.91554,
-   "hi": 1.07428,
-   "p_value": 0.83884,
-   "n": 86707
+   "odds_ratio": 0.99131,
+   "lo": 0.91515,
+   "hi": 1.0738,
+   "p_value": 0.83052,
+   "n": 86753
   },
   "lanes": [
    {
     "lane": "Personal",
-    "n_star": 8447,
-    "rate_star": 0.03409,
-    "n_rest": 21428,
-    "rate_rest": 0.03453,
-    "rate": 0.03441
+    "n_star": 8450,
+    "rate_star": 0.03408,
+    "n_rest": 21438,
+    "rate_rest": 0.03456,
+    "rate": 0.03443
    },
    {
     "lane": "Shooting",
-    "n_star": 7568,
-    "rate_star": 0.04797,
-    "n_rest": 18713,
-    "rate_rest": 0.04756,
-    "rate": 0.04768
+    "n_star": 7576,
+    "rate_star": 0.04791,
+    "n_rest": 18729,
+    "rate_rest": 0.04752,
+    "rate": 0.04763
    },
    {
     "lane": "Offensive",
     "n_star": 2091,
     "rate_star": 0.04639,
-    "n_rest": 16691,
-    "rate_rest": 0.04254,
-    "rate": 0.04297
+    "n_rest": 16694,
+    "rate_rest": 0.04253,
+    "rate": 0.04296
    },
    {
     "lane": "Loose Ball",
     "n_star": 1151,
     "rate_star": 0.07472,
-    "n_rest": 7945,
-    "rate_rest": 0.07275,
-    "rate": 0.073
+    "n_rest": 7951,
+    "rate_rest": 0.0727,
+    "rate": 0.07295
    },
    {
     "lane": "Other",

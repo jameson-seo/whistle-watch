@@ -1,91 +1,5 @@
 [
  {
-  "date": "2026-12-16",
-  "games": [
-   {
-    "away": "NYK",
-    "home": "NOP",
-    "away_score": 114,
-    "home_score": 113,
-    "graded": 19,
-    "errors": 3,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 84.8,
-      "call_type": "Turnover: Traveling",
-      "decision": "INC",
-      "committing": "Jalen Green"
-     },
-     {
-      "period": "Q4",
-      "clock_s": 7.2,
-      "call_type": "Foul: Shooting",
-      "decision": "INC",
-      "committing": "Zion Williamson"
-     },
-     {
-      "period": "Q4",
-      "clock_s": 6.1,
-      "call_type": "Stoppage: Out-of-Bounds",
-      "decision": "IC",
-      "committing": "Pelicans"
-     }
-    ]
-   },
-   {
-    "away": "MIA",
-    "home": "MEM",
-    "away_score": 106,
-    "home_score": 113,
-    "graded": 17,
-    "errors": 2,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 118.8,
-      "call_type": "Turnover: Traveling",
-      "decision": "INC",
-      "committing": "Zach Edey"
-     },
-     {
-      "period": "Q4",
-      "clock_s": 70.0,
-      "call_type": "Turnover: 3 Second Violation",
-      "decision": "INC",
-      "committing": "Giannis Antetokounmpo"
-     }
-    ]
-   },
-   {
-    "away": "LAL",
-    "home": "MIN",
-    "away_score": 121,
-    "home_score": 118,
-    "graded": 18,
-    "errors": 1,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 25.7,
-      "call_type": "Foul: Loose Ball",
-      "decision": "INC",
-      "committing": "LaMelo Ball"
-     }
-    ]
-   },
-   {
-    "away": "WAS",
-    "home": "BOS",
-    "away_score": 114,
-    "home_score": 119,
-    "graded": 24,
-    "errors": 0,
-    "calls": []
-   }
-  ]
- },
- {
   "date": "2026-12-17",
   "games": [
    {
@@ -426,6 +340,69 @@
     "away_score": 102,
     "home_score": 109,
     "graded": 22,
+    "errors": 0,
+    "calls": []
+   }
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "games": [
+   {
+    "away": "DAL",
+    "home": "SAC",
+    "away_score": 117,
+    "home_score": 111,
+    "graded": 12,
+    "errors": 3,
+    "calls": [
+     {
+      "period": "Q4",
+      "clock_s": 79.4,
+      "call_type": "Foul: Personal",
+      "decision": "INC",
+      "committing": "Zach LaVine"
+     },
+     {
+      "period": "Q4",
+      "clock_s": 30.8,
+      "call_type": "Foul: Personal",
+      "decision": "INC",
+      "committing": "Darius Acuff Jr."
+     },
+     {
+      "period": "Q4",
+      "clock_s": 27.6,
+      "call_type": "Turnover: Double Dribble",
+      "decision": "INC",
+      "committing": "Zach LaVine"
+     }
+    ]
+   },
+   {
+    "away": "POR",
+    "home": "BOS",
+    "away_score": 104,
+    "home_score": 107,
+    "graded": 23,
+    "errors": 0,
+    "calls": []
+   },
+   {
+    "away": "GSW",
+    "home": "LAC",
+    "away_score": 109,
+    "home_score": 114,
+    "graded": 11,
+    "errors": 0,
+    "calls": []
+   },
+   {
+    "away": "OKC",
+    "home": "NOP",
+    "away_score": 108,
+    "home_score": 98,
+    "graded": 10,
     "errors": 0,
     "calls": []
    }

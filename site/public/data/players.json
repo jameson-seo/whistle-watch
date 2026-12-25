@@ -56,9 +56,9 @@
   },
   {
    "player": "Brook Lopez",
-   "involved": 507,
+   "involved": 508,
    "missed": 38,
-   "rate": 0.07495
+   "rate": 0.0748
   },
   {
    "player": "Andre Drummond",
@@ -68,9 +68,9 @@
   },
   {
    "player": "Domantas Sabonis",
-   "involved": 620,
+   "involved": 621,
    "missed": 35,
-   "rate": 0.05645
+   "rate": 0.05636
   },
   {
    "player": "Steven Adams",
@@ -110,9 +110,9 @@
   },
   {
    "player": "Paul George",
-   "involved": 479,
+   "involved": 480,
    "missed": 28,
-   "rate": 0.05846
+   "rate": 0.05833
   },
   {
    "player": "Serge Ibaka",
@@ -202,9 +202,9 @@
   },
   {
    "player": "Paul George",
-   "involved": 610,
+   "involved": 613,
    "missed": 34,
-   "rate": 0.05574
+   "rate": 0.05546
   },
   {
    "player": "Kemba Walker",
@@ -226,9 +226,9 @@
   },
   {
    "player": "Jrue Holiday",
-   "involved": 592,
+   "involved": 593,
    "missed": 30,
-   "rate": 0.05068
+   "rate": 0.05059
   },
   {
    "player": "Jarrett Allen",

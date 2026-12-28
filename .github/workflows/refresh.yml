@@ -37,8 +37,16 @@ jobs:
           key: raw-${{ github.run_id }}
           restore-keys: raw-
 
+      # A source site can have a bad few minutes. Downloads are cached, so a second try
+      # only re-asks for what failed.
       - name: Run pipeline
-        run: uv run python -m pipeline.run
+        run: |
+          for try in 1 2 3; do
+            uv run python -m pipeline.run && exit 0
+            echo "Pipeline failed (try $try of 3)"
+            [ "$try" -lt 3 ] && sleep 900
+          done
+          exit 1
 
       # If a check fails the job stops here and the site keeps the last good numbers.
       - name: Data-quality tests
@@ -66,5 +74,6 @@ jobs:
             echo "No new reports."
           else
             git commit -m "Data: refresh through $(jq -r .last_game_date site/public/data/overview.json)"
+            git pull --rebase origin main  # in case main moved during the run
             git push
           fi

@@ -15,9 +15,18 @@ from .http import cached_fetch
 BASE = "https://www.basketball-reference.com"
 
 
+class BadPage(Exception):
+    """The site answered, but not with the page we asked for (an error or busy page)."""
+
+
 def per_game(season: int) -> pd.DataFrame:
     url = f"{BASE}/leagues/NBA_{season}_per_game.html"
-    html = cached_fetch(url, BBREF_DIR / "per_game" / f"{season}.html", BBREF_DELAY_S)
+    path = BBREF_DIR / "per_game" / f"{season}.html"
+    html = cached_fetch(url, path, BBREF_DELAY_S)
+    if html is None or b'id="per_game_stats"' not in html:
+        path.unlink(missing_ok=True)  # never keep a bad page in the cache
+        path.with_suffix(".html.missing").unlink(missing_ok=True)
+        raise BadPage(url)
     df = pd.read_html(StringIO(html.decode("utf-8")), attrs={"id": "per_game_stats"}, flavor="bs4")[0]
     df = df[df["Player"] != "Player"]  # repeated header rows
     team_col = "Team" if "Team" in df.columns else "Tm"

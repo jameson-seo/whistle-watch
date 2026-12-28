@@ -2,10 +2,12 @@
 box scores (for the referee crew) of report games the archive has no crew for.
 Reads the game list from the warehouse, so run build once before this."""
 
+import time
+
 import duckdb
 
 from .config import API_SEASONS, BBREF_DIR, WAREHOUSE
-from .ingest_bbref import box_score_officials, per_game
+from .ingest_bbref import BadPage, box_score_officials, per_game
 
 FIRST_SEASON = 2015
 
@@ -13,11 +15,30 @@ FIRST_SEASON = 2015
 def per_game_pages():
     """Season per-game pages (player stats, for the star list). The build reads them, so
     this runs before the first build; on a fresh machine nothing is cached yet."""
-    # The season in progress changes daily: drop its cached page so the star list stays current.
-    (BBREF_DIR / "per_game" / f"{API_SEASONS[-1]}.html").unlink(missing_ok=True)
+    # The season in progress changes daily: drop its cached page so the star list stays current,
+    # but keep yesterday's copy in case the site is having a bad night.
+    current = BBREF_DIR / "per_game" / f"{API_SEASONS[-1]}.html"
+    yesterday = current.read_bytes() if current.exists() else None
+    current.unlink(missing_ok=True)
     for s in range(FIRST_SEASON, API_SEASONS[-1] + 1):
-        per_game(s)
+        _per_game_with_retries(s, current, yesterday)
     print("per-game pages cached", flush=True)
+
+
+def _per_game_with_retries(season, current, yesterday, tries=3, wait_s=60):
+    for attempt in range(1, tries + 1):
+        try:
+            per_game(season)
+            return
+        except (BadPage, RuntimeError) as e:
+            print(f"  season {season}: bad download ({e}), try {attempt}/{tries}", flush=True)
+            if attempt < tries:
+                time.sleep(wait_s * attempt)
+    if season == API_SEASONS[-1] and yesterday is not None:
+        current.write_bytes(yesterday)  # a day-old star list beats no refresh at all
+        print(f"  season {season}: kept yesterday's page", flush=True)
+        return
+    raise RuntimeError(f"could not download the {season} per-game page")
 
 
 def main():

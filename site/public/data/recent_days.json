@@ -1,27 +1,5 @@
 [
  {
-  "date": "2026-12-17",
-  "games": [
-   {
-    "away": "DAL",
-    "home": "PHI",
-    "away_score": 108,
-    "home_score": 111,
-    "graded": 20,
-    "errors": 1,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 59.6,
-      "call_type": "Foul: Shooting",
-      "decision": "INC",
-      "committing": "Daniel Gafford"
-     }
-    ]
-   }
-  ]
- },
- {
   "date": "2026-12-18",
   "games": [
    {
@@ -403,6 +381,62 @@
     "away_score": 108,
     "home_score": 98,
     "graded": 10,
+    "errors": 0,
+    "calls": []
+   }
+  ]
+ },
+ {
+  "date": "2026-12-26",
+  "games": [
+   {
+    "away": "CHA",
+    "home": "ATL",
+    "away_score": 111,
+    "home_score": 107,
+    "graded": 23,
+    "errors": 2,
+    "calls": [
+     {
+      "period": "Q4",
+      "clock_s": 42.4,
+      "call_type": "Turnover: Traveling",
+      "decision": "INC",
+      "committing": "Dennis Schroder"
+     },
+     {
+      "period": "Q4",
+      "clock_s": 21.1,
+      "call_type": "Foul: Personal",
+      "decision": "INC",
+      "committing": "Dennis Schroder"
+     }
+    ]
+   },
+   {
+    "away": "NOP",
+    "home": "BKN",
+    "away_score": 110,
+    "home_score": 113,
+    "graded": 14,
+    "errors": 0,
+    "calls": []
+   },
+   {
+    "away": "PHX",
+    "home": "DAL",
+    "away_score": 109,
+    "home_score": 117,
+    "graded": 16,
+    "errors": 0,
+    "calls": []
+   },
+   {
+    "away": "IND",
+    "home": "UTA",
+    "away_score": 118,
+    "home_score": 114,
+    "graded": 22,
     "errors": 0,
     "calls": []
    }

@@ -41,8 +41,8 @@
    "for": 239,
    "against": 209,
    "net": 30,
-   "games": 344,
-   "net_per_100": 8.72093,
+   "games": 345,
+   "net_per_100": 8.69565,
    "z": 1.41737
   },
   {
@@ -86,8 +86,8 @@
    "for": 208,
    "against": 202,
    "net": 6,
-   "games": 328,
-   "net_per_100": 1.82927,
+   "games": 329,
+   "net_per_100": 1.82371,
    "z": 0.29632
   },
   {
@@ -104,8 +104,8 @@
    "for": 197,
    "against": 196,
    "net": 1,
-   "games": 327,
-   "net_per_100": 0.30581,
+   "games": 328,
+   "net_per_100": 0.30488,
    "z": 0.05044
   },
   {
@@ -122,18 +122,9 @@
    "for": 197,
    "against": 197,
    "net": 0,
-   "games": 305,
+   "games": 306,
    "net_per_100": 0.0,
    "z": 0.0
-  },
-  {
-   "team": "ATL",
-   "for": 190,
-   "against": 193,
-   "net": -3,
-   "games": 314,
-   "net_per_100": -0.95541,
-   "z": -0.15329
   },
   {
    "team": "SAC",
@@ -143,6 +134,15 @@
    "games": 352,
    "net_per_100": -1.13636,
    "z": -0.1938
+  },
+  {
+   "team": "ATL",
+   "for": 190,
+   "against": 195,
+   "net": -5,
+   "games": 315,
+   "net_per_100": -1.5873,
+   "z": -0.25482
   },
   {
    "team": "BOS",
@@ -155,12 +155,12 @@
   },
   {
    "team": "CHA",
-   "for": 197,
+   "for": 199,
    "against": 205,
-   "net": -8,
-   "games": 315,
-   "net_per_100": -2.53968,
-   "z": -0.399
+   "net": -6,
+   "games": 316,
+   "net_per_100": -1.89873,
+   "z": -0.29851
   },
   {
    "team": "CLE",
@@ -203,8 +203,8 @@
    "for": 235,
    "against": 249,
    "net": -14,
-   "games": 336,
-   "net_per_100": -4.16667,
+   "games": 337,
+   "net_per_100": -4.1543,
    "z": -0.63636
   },
   {
@@ -248,8 +248,8 @@
    "for": 172,
    "against": 213,
    "net": -41,
-   "games": 296,
-   "net_per_100": -13.85135,
+   "games": 297,
+   "net_per_100": -13.80471,
    "z": -2.08955
   },
   {
@@ -3156,9 +3156,9 @@
    "team": "ATL",
    "season": 2027,
    "for": 2,
-   "against": 6,
-   "net": -4,
-   "games": 9
+   "against": 8,
+   "net": -6,
+   "games": 10
   },
   {
    "team": "BKN",
@@ -3166,7 +3166,7 @@
    "for": 9,
    "against": 6,
    "net": 3,
-   "games": 9
+   "games": 10
   },
   {
    "team": "BOS",
@@ -3179,10 +3179,10 @@
   {
    "team": "CHA",
    "season": 2027,
-   "for": 10,
+   "for": 12,
    "against": 5,
-   "net": 5,
-   "games": 11
+   "net": 7,
+   "games": 12
   },
   {
    "team": "CHI",
@@ -3206,7 +3206,7 @@
    "for": 5,
    "against": 7,
    "net": -2,
-   "games": 9
+   "games": 10
   },
   {
    "team": "DEN",
@@ -3246,7 +3246,7 @@
    "for": 3,
    "against": 8,
    "net": -5,
-   "games": 10
+   "games": 11
   },
   {
    "team": "LAC",
@@ -3302,7 +3302,7 @@
    "for": 7,
    "against": 7,
    "net": 0,
-   "games": 15
+   "games": 16
   },
   {
    "team": "NYK",
@@ -3342,7 +3342,7 @@
    "for": 4,
    "against": 5,
    "net": -1,
-   "games": 7
+   "games": 8
   },
   {
    "team": "POR",
@@ -3382,7 +3382,7 @@
    "for": 9,
    "against": 6,
    "net": 3,
-   "games": 12
+   "games": 13
   },
   {
    "team": "WAS",

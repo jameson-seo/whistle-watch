@@ -1,5 +1,5 @@
 // Homepage: a late-90s local-news "extended forecast", played off a worn tape. The seven days
-// are the latest full week (seven days in a row with graded games), so it moves forward with
+// are the latest seven days with graded games (nights off are skipped), so it moves forward with
 // the nightly refresh. Clicking a day slides over to that day's "local forecast": every game
 // and every blown call. The open day lives in the URL (?day=2026-11-29), so Back closes it.
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
@@ -120,7 +120,7 @@ export function Home() {
         <div className="rt-view rt-week" inert={at >= 0}>
         <header className="rt-title">
           <h1><span>The extended</span> Whistle forecast</h1>
-          <p>The NBA grades its refs after every close game. We read all {num(o.graded_plays)} grades. Here's how the latest full week of games went.</p>
+          <p>The NBA grades its refs after every close game. We read all {num(o.graded_plays)} grades. Here's how the latest week of games went.</p>
         </header>
 
         <section className="rt-days" aria-label="Last seven days with graded games">

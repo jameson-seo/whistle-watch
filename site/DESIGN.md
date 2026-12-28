@@ -34,9 +34,9 @@ Every chart, table and note sits in a raised bevelled "monitor" box with a
 yellow-ruled title bar, like the forecast's day boxes.
 - Homepage: a late-90s local-news "extended forecast", played off a worn tape
   (`src/home/`). Full screen, outside the site frame, one button in ("Full report").
-  - The seven days are the latest full week: the most recent seven days in a row that
-    all have graded games (`recent_days.json`), so the days are always consecutive and
-    the board moves forward as the nightly refresh runs. Each day shows its blown-call
+  - The seven days are the most recent seven days with graded games
+    (`recent_days.json`). Nights with no games, like Christmas Eve, are skipped; the seven
+    days must fit inside two weeks, so a longer hole in the reports is not shown. The board moves forward as the nightly refresh runs. Each day shows its blown-call
     count as the "temperature", a condition (Sunny, Partly cloudy, Rain,
     Thunderstorms) and its games.
   - Weather is ranked within the week: the day with the fewest blown calls is Sunny,

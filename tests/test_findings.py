@@ -3,7 +3,7 @@
 from analysis.findings import latest_run
 
 
-def test_latest_run_skips_a_gap_to_find_seven_days_in_a_row():
+def test_latest_run_skips_a_long_hole_in_the_reports():
     dates = (
         ["2026-11-25"]
         + [f"2026-11-{d}" for d in range(27, 31)]
@@ -19,6 +19,12 @@ def test_latest_run_skips_a_gap_to_find_seven_days_in_a_row():
         "2026-12-02",
         "2026-12-03",
     ]
+
+
+def test_latest_run_steps_over_nights_without_games():
+    # No games on Christmas Eve and no close game on Christmas Day: the week still moves on.
+    have = [f"2026-12-{d}" for d in range(17, 24)] + ["2026-12-26"]
+    assert latest_run(have, 7) == [f"2026-12-{d}" for d in range(18, 24)] + ["2026-12-26"]
 
 
 def test_latest_run_falls_back_to_the_last_dates_without_a_full_week():

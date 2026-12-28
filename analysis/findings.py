@@ -582,19 +582,24 @@ def report_sheets(con):
     return out
 
 
+MAX_SPAN_DAYS = 13  # seven game days must fit inside two weeks
+
+
 def latest_run(dates: list[str], days: int) -> list[str]:
-    """The most recent `days` calendar days in a row that all appear in `dates` (ISO strings).
+    """The most recent `days` dates in `dates` (ISO strings) that fit inside two weeks.
+    Nights with no games (Christmas Eve, the All-Star break) are simply skipped, but a
+    longer hole, such as reports the league has not posted yet, is not papered over.
     Falls back to the last `days` dates if there is no such run yet (early in a season)."""
     have = sorted(set(dates))
     for i in range(len(have) - days, -1, -1):
         run = have[i : i + days]
-        if (date.fromisoformat(run[-1]) - date.fromisoformat(run[0])).days == days - 1:
+        if (date.fromisoformat(run[-1]) - date.fromisoformat(run[0])).days <= MAX_SPAN_DAYS:
             return run
     return have[-days:]
 
 
 def recent_days(con, days: int = 7):
-    """The latest full week: the most recent 7 days in a row that all have graded reports,
+    """The latest week of games: the most recent 7 days with graded reports (see latest_run),
     each with its games and their errors. Moves forward as the pipeline runs. Feeds the
     homepage forecast."""
     dates = latest_run(

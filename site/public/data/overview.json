@@ -1,12 +1,12 @@
 {
- "games": 5043,
- "graded_plays": 98923,
+ "games": 5046,
+ "graded_plays": 98985,
  "errors": 6773,
- "error_rate": 0.06847,
+ "error_rate": 0.06842,
  "missed_call_share": 0.86801,
  "first_season": 2015,
  "last_season": 2027,
- "last_game_date": "2026-12-26",
+ "last_game_date": "2026-12-27",
  "refs": 119,
  "built": "2026-12-28"
 }

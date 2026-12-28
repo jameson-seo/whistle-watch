@@ -2,15 +2,15 @@
  "got_away_with": [
   {
    "player": "Draymond Green",
-   "involved": 733,
+   "involved": 734,
    "missed": 59,
-   "rate": 0.08049
+   "rate": 0.08038
   },
   {
    "player": "Rudy Gobert",
-   "involved": 782,
+   "involved": 784,
    "missed": 58,
-   "rate": 0.07417
+   "rate": 0.07398
   },
   {
    "player": "James Harden",
@@ -56,9 +56,9 @@
   },
   {
    "player": "Brook Lopez",
-   "involved": 508,
+   "involved": 509,
    "missed": 38,
-   "rate": 0.0748
+   "rate": 0.07466
   },
   {
    "player": "Andre Drummond",
@@ -68,9 +68,9 @@
   },
   {
    "player": "Domantas Sabonis",
-   "involved": 621,
+   "involved": 622,
    "missed": 35,
-   "rate": 0.05636
+   "rate": 0.05627
   },
   {
    "player": "Steven Adams",
@@ -190,9 +190,9 @@
   },
   {
    "player": "Rudy Gobert",
-   "involved": 458,
+   "involved": 459,
    "missed": 36,
-   "rate": 0.0786
+   "rate": 0.07843
   },
   {
    "player": "Giannis Antetokounmpo",
@@ -220,9 +220,9 @@
   },
   {
    "player": "Joel Embiid",
-   "involved": 581,
+   "involved": 584,
    "missed": 30,
-   "rate": 0.05164
+   "rate": 0.05137
   },
   {
    "player": "Jrue Holiday",
@@ -286,9 +286,9 @@
   },
   {
    "player": "Tyrese Maxey",
-   "involved": 336,
+   "involved": 338,
    "missed": 24,
-   "rate": 0.07143
+   "rate": 0.07101
   },
   {
    "player": "Jamal Murray",

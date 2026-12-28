@@ -1,99 +1,5 @@
 [
  {
-  "date": "2026-12-18",
-  "games": [
-   {
-    "away": "ORL",
-    "home": "BKN",
-    "away_score": 101,
-    "home_score": 97,
-    "graded": 19,
-    "errors": 2,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 102.9,
-      "call_type": "Foul: Shooting",
-      "decision": "INC",
-      "committing": "Noah Clowney"
-     },
-     {
-      "period": "Q4",
-      "clock_s": 70.5,
-      "call_type": "Stoppage: Out-of-Bounds",
-      "decision": "INC",
-      "committing": "Mikel Brown Jr."
-     }
-    ]
-   },
-   {
-    "away": "GSW",
-    "home": "TOR",
-    "away_score": 112,
-    "home_score": 115,
-    "graded": 23,
-    "errors": 2,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 70.5,
-      "call_type": "Turnover: Traveling",
-      "decision": "INC",
-      "committing": "Brandin Podziemski"
-     },
-     {
-      "period": "Q4",
-      "clock_s": 8.5,
-      "call_type": "Turnover: Stepped out of Bounds",
-      "decision": "INC",
-      "committing": "Collin Murray-Boyles"
-     }
-    ]
-   },
-   {
-    "away": "NYK",
-    "home": "WAS",
-    "away_score": 105,
-    "home_score": 108,
-    "graded": 26,
-    "errors": 2,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 95.9,
-      "call_type": "Foul: Personal",
-      "decision": "IC",
-      "committing": "Jalen Brunson"
-     },
-     {
-      "period": "Q4",
-      "clock_s": 44.5,
-      "call_type": "Foul: Defense 3 Second",
-      "decision": "INC",
-      "committing": "OG Anunoby"
-     }
-    ]
-   },
-   {
-    "away": "CHI",
-    "home": "SAS",
-    "away_score": 111,
-    "home_score": 107,
-    "graded": 25,
-    "errors": 1,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 29.3,
-      "call_type": "Foul: Personal",
-      "decision": "INC",
-      "committing": "Josh Giddey"
-     }
-    ]
-   }
-  ]
- },
- {
   "date": "2026-12-19",
   "games": [
    {
@@ -437,6 +343,38 @@
     "away_score": 118,
     "home_score": 114,
     "graded": 22,
+    "errors": 0,
+    "calls": []
+   }
+  ]
+ },
+ {
+  "date": "2026-12-27",
+  "games": [
+   {
+    "away": "MIN",
+    "home": "GSW",
+    "away_score": 104,
+    "home_score": 105,
+    "graded": 18,
+    "errors": 0,
+    "calls": []
+   },
+   {
+    "away": "PHI",
+    "home": "LAC",
+    "away_score": 119,
+    "home_score": 117,
+    "graded": 19,
+    "errors": 0,
+    "calls": []
+   },
+   {
+    "away": "UTA",
+    "home": "SAC",
+    "away_score": 122,
+    "home_score": 117,
+    "graded": 25,
     "errors": 0,
     "calls": []
    }

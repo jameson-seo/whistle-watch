@@ -56,12 +56,12 @@
   },
   {
    "team": "GSW",
-   "for": 177,
+   "for": 179,
    "against": 160,
-   "net": 17,
-   "games": 286,
-   "net_per_100": 5.94406,
-   "z": 0.92605
+   "net": 19,
+   "games": 287,
+   "net_per_100": 6.62021,
+   "z": 1.03194
   },
   {
    "team": "HOU",
@@ -120,11 +120,11 @@
   {
    "team": "PHX",
    "for": 197,
-   "against": 197,
-   "net": 0,
-   "games": 306,
-   "net_per_100": 0.0,
-   "z": 0.0
+   "against": 199,
+   "net": -2,
+   "games": 307,
+   "net_per_100": -0.65147,
+   "z": -0.1005
   },
   {
    "team": "SAC",
@@ -3227,10 +3227,10 @@
   {
    "team": "GSW",
    "season": 2027,
-   "for": 2,
+   "for": 4,
    "against": 2,
-   "net": 0,
-   "games": 10
+   "net": 2,
+   "games": 11
   },
   {
    "team": "HOU",
@@ -3340,9 +3340,9 @@
    "team": "PHX",
    "season": 2027,
    "for": 4,
-   "against": 5,
-   "net": -1,
-   "games": 8
+   "against": 7,
+   "net": -3,
+   "games": 9
   },
   {
    "team": "POR",

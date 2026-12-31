@@ -1,5 +1,122 @@
 [
  {
+  "game_date": "2026-12-29",
+  "away": "LAC",
+  "home": "IND",
+  "away_score": 118,
+  "home_score": 120,
+  "rows": [
+   {
+    "period": "Q4",
+    "clock_s": 109.3,
+    "call_type": "Foul: Shooting",
+    "committing": "Pascal Siakam",
+    "disadvantaged": "Brandon Ingram",
+    "decision": "IC",
+    "comment": "Siakam (IND) moves alongside Ingram's (LAC) path as he defends the shot attempt.  However, Slawson (IND) initiates contact with Ingram's arm that affects his shot attempt.  While a foul is correctly called on this play, the foul should have been assessed to Slawson instead of Siakam."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 105.0,
+    "call_type": "Foul: Personal",
+    "committing": "Kobe Sanders",
+    "disadvantaged": "Pascal Siakam",
+    "decision": "CNC",
+    "comment": "Sanders (LAC) is moving alongside Siakam's (IND) path as he defends the drive."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 94.0,
+    "call_type": "Foul: Shooting",
+    "committing": "Brandon Ingram",
+    "disadvantaged": "Aaron Nesmith",
+    "decision": "CNC",
+    "comment": "Ingram (LAC) avoids making contact with Nesmith (IND) as he contests the shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 67.5,
+    "call_type": "Turnover: 24 Second Violation",
+    "committing": "Brandon Ingram",
+    "disadvantaged": "Clippers",
+    "decision": "CC",
+    "comment": "The Replay Center communicated with the courtside administrator and overturned the ruling on the court (successful 3-pt. basket) to a shot clock violation.  Ingram (LAC) does not release his shot attempt prior to the expiration of the shot clock."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 60.2,
+    "call_type": "Stoppage: Out-of-Bounds",
+    "committing": "Obi Toppin",
+    "disadvantaged": "Max Strus",
+    "decision": "CC",
+    "comment": "Toppin (IND) is the last player to touch the ball before the ball goes out of bounds.  Possession is correctly awarded to the Clippers.\n"
+   },
+   {
+    "period": "Q4",
+    "clock_s": 60.2,
+    "call_type": "Foul: Personal",
+    "committing": "Aaron Nesmith",
+    "disadvantaged": "Brandon Ingram",
+    "decision": "CNC",
+    "comment": "Nesmith (IND) immediately removes his hand from Ingram's (LAC) hip and he deflects the ball away from Ingram."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 52.9,
+    "call_type": "Foul: Personal",
+    "committing": "Aaron Nesmith",
+    "disadvantaged": "Aaron Gordon",
+    "decision": "CNC",
+    "comment": "Nesmith (IND) dislodges the ball from Gordon (LAC)."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 29.9,
+    "call_type": "Foul: Offensive",
+    "committing": "Brandon Ingram",
+    "disadvantaged": "Obi Toppin",
+    "decision": "CNC",
+    "comment": "Ingram (LAC) and Toppin (IND) engage and disengage off-ball."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 25.4,
+    "call_type": "Foul: Shooting",
+    "committing": "Obi Toppin",
+    "disadvantaged": "Brandon Ingram",
+    "decision": "CNC",
+    "comment": "Toppin (IND) legally contests Ingram's (LAC) jump shot attempt."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 13.0,
+    "call_type": "Foul: Personal",
+    "committing": "Max Strus",
+    "disadvantaged": "Pascal Siakam",
+    "decision": "INC",
+    "comment": "Strus (LAC) moves laterally into Siakam's (IND) path and initiates contact that affects his SQBR."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 3.4,
+    "call_type": "Foul: Personal",
+    "committing": "Pascal Siakam",
+    "disadvantaged": "Brandon Ingram",
+    "decision": "CNC",
+    "comment": "Siakam (IND) moves alongside Ingram's (LAC) path as he defends the drive."
+   },
+   {
+    "period": "Q4",
+    "clock_s": 0.8,
+    "call_type": "Foul: Shooting",
+    "committing": "Pascal Siakam",
+    "disadvantaged": "Brandon Ingram",
+    "decision": "CNC",
+    "comment": "Siakam (IND) maintains a legal guarding position as he contests Ingram's (LAC) jump shot attempt."
+   }
+  ]
+ },
+ {
   "game_date": "2026-12-14",
   "away": "BKN",
   "home": "DET",
@@ -896,141 +1013,6 @@
     "disadvantaged": "Bulls",
     "decision": "CC",
     "comment": "George (WAS) is the last player to touch the ball before it goes out of bounds."
-   }
-  ]
- },
- {
-  "game_date": "2025-10-25",
-  "away": "CHA",
-  "home": "PHI",
-  "away_score": 121,
-  "home_score": 125,
-  "rows": [
-   {
-    "period": "Q4",
-    "clock_s": 112.0,
-    "call_type": "Foul: Offensive",
-    "committing": "Kelly Oubre Jr.",
-    "disadvantaged": "Tre Mann",
-    "decision": "CNC",
-    "comment": "Oubre Jr. (PHI) establishes himself in Mann's (CHA) path and is firming up when contact occurs."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 106.0,
-    "call_type": "Foul: Personal",
-    "committing": "Tre Mann",
-    "disadvantaged": "Tyrese Maxey",
-    "decision": "CNC",
-    "comment": "Mann (CHA) aligns his path to move alongside Maxey's (PHI) path to the basket, and the contact during the drive is marginal."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 105.0,
-    "call_type": "Foul: Shooting",
-    "committing": "Tre Mann",
-    "disadvantaged": "Tyrese Maxey",
-    "decision": "INC",
-    "comment": "Mann (CHA) steps forward into Maxey's (PHI) path and initiates contact with his leg/foot that affects his driving shot attempt."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 93.4,
-    "call_type": "Foul: Personal",
-    "committing": "Andre Drummond",
-    "disadvantaged": "LaMelo Ball",
-    "decision": "INC",
-    "comment": "Drummond (PHI) turns into Ball's (CHA) path and delivers body contact that affects Ball's SQBR at the end of the drive."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 90.2,
-    "call_type": "Stoppage: Out-of-Bounds",
-    "committing": "Kelly Oubre Jr.",
-    "disadvantaged": "LaMelo Ball",
-    "decision": "CC",
-    "comment": "Oubre Jr. (PHI) is the last player to touch the ball before the ball goes out of bounds.  Possession is correctly awarded to the Hornets."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 81.3,
-    "call_type": "Foul: Personal",
-    "committing": "Quentin Grimes",
-    "disadvantaged": "LaMelo Ball",
-    "decision": "CC",
-    "comment": "Grimes (PHI) extends his forearm into Ball's (CHA) front during his drive and the contact affects his SQBR."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 81.0,
-    "call_type": "Foul: Loose Ball",
-    "committing": "Kelly Oubre Jr.",
-    "disadvantaged": "Miles Bridges",
-    "decision": "CNC",
-    "comment": "Oubre Jr. (PHI) briefly grasps Bridges' (CHA) jersey as they pursue the rebound, and the contact is marginal."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 69.4,
-    "call_type": "Foul: Offensive",
-    "committing": "Andre Drummond",
-    "disadvantaged": "Tre Mann",
-    "decision": "CNC",
-    "comment": "Drummond (PHI) is already in Mann's (CHA) path and is firming up when contact occurs."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 64.0,
-    "call_type": "Foul: Personal",
-    "committing": "Tre Mann",
-    "disadvantaged": "Tyrese Maxey",
-    "decision": "CNC",
-    "comment": "Mann (CHA) is moving alongside Maxey's (PHI) path and absorbs the marginal contact that occurs during the drive."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 50.8,
-    "call_type": "Foul: Offensive",
-    "committing": "Tre Mann",
-    "disadvantaged": "Tyrese Maxey",
-    "decision": "CNC",
-    "comment": "Mann (CHA) establishes himself in Maxey's (PHI) path and does not deliver contact."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 13.8,
-    "call_type": "Foul: Offensive",
-    "committing": "Ryan Kalkbrenner",
-    "disadvantaged": "Kelly Oubre Jr.",
-    "decision": "CNC",
-    "comment": "Kalkbrenner (CHA) is already in Oubre Jr.'s (PHI) path when contact occurs, and he absorbs the contact during the screen."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 9.5,
-    "call_type": "Foul: Personal",
-    "committing": "Kon Knueppel",
-    "disadvantaged": "Andre Drummond",
-    "decision": "CC",
-    "comment": "Knueppel (CHA) commits a take foul on Drummond (PHI)."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 4.3,
-    "call_type": "Foul: Shooting",
-    "committing": "Quentin Grimes",
-    "disadvantaged": "Miles Bridges",
-    "decision": "INC",
-    "comment": "Grimes (PHI) contests the jump shot attempt by Bridges (CHA) and the contact to his non-shooting hand is more than marginal."
-   },
-   {
-    "period": "Q4",
-    "clock_s": 1.1,
-    "call_type": "Foul: Personal",
-    "committing": "Collin Sexton",
-    "disadvantaged": "Tyrese Maxey",
-    "decision": "CC",
-    "comment": "Sexton (CHA) commits a take foul on Maxey (PHI)."
    }
   ]
  }

@@ -1,98 +1,5 @@
 [
  {
-  "date": "2026-12-20",
-  "games": [
-   {
-    "away": "HOU",
-    "home": "TOR",
-    "away_score": 106,
-    "home_score": 108,
-    "graded": 12,
-    "errors": 4,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 97.1,
-      "call_type": "Foul: Offensive",
-      "decision": "INC",
-      "committing": "Alperen Sengun"
-     },
-     {
-      "period": "Q4",
-      "clock_s": 54.1,
-      "call_type": "Foul: Offensive",
-      "decision": "INC",
-      "committing": "Alperen Sengun"
-     },
-     {
-      "period": "Q4",
-      "clock_s": 7.1,
-      "call_type": "Foul: Shooting",
-      "decision": "INC",
-      "committing": "Collin Murray-Boyles"
-     },
-     {
-      "period": "Q4",
-      "clock_s": 3.5,
-      "call_type": "Foul: Away from Play",
-      "decision": "INC",
-      "committing": "RJ Barrett"
-     }
-    ]
-   },
-   {
-    "away": "UTA",
-    "home": "CLE",
-    "away_score": 115,
-    "home_score": 119,
-    "graded": 19,
-    "errors": 2,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 77.7,
-      "call_type": "Turnover: Lost Ball Out of Bounds",
-      "decision": "IC",
-      "committing": "Jaxson Hayes"
-     },
-     {
-      "period": "Q4",
-      "clock_s": 39.6,
-      "call_type": "Foul: Shooting",
-      "decision": "INC",
-      "committing": "Evan Mobley"
-     }
-    ]
-   },
-   {
-    "away": "WAS",
-    "home": "BKN",
-    "away_score": 102,
-    "home_score": 105,
-    "graded": 11,
-    "errors": 1,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 88.1,
-      "call_type": "Turnover: Traveling",
-      "decision": "IC",
-      "committing": "AJ Dybantsa"
-     }
-    ]
-   },
-   {
-    "away": "DET",
-    "home": "BOS",
-    "away_score": 115,
-    "home_score": 118,
-    "graded": 18,
-    "errors": 0,
-    "calls": []
-   }
-  ]
- },
- {
   "date": "2026-12-21",
   "games": [
    {
@@ -358,6 +265,59 @@
       "call_type": "Foul: Loose Ball",
       "decision": "INC",
       "committing": "Gui Santos"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "date": "2026-12-29",
+  "games": [
+   {
+    "away": "CHI",
+    "home": "ATL",
+    "away_score": 111,
+    "home_score": 112,
+    "graded": 20,
+    "errors": 2,
+    "calls": [
+     {
+      "period": "Q4",
+      "clock_s": 69.9,
+      "call_type": "Turnover: Traveling",
+      "decision": "INC",
+      "committing": "Nic Claxton"
+     },
+     {
+      "period": "Q4",
+      "clock_s": 0.6,
+      "call_type": "Foul: Personal",
+      "decision": "INC",
+      "committing": "Norman Powell"
+     }
+    ]
+   },
+   {
+    "away": "LAC",
+    "home": "IND",
+    "away_score": 118,
+    "home_score": 120,
+    "graded": 12,
+    "errors": 2,
+    "calls": [
+     {
+      "period": "Q4",
+      "clock_s": 109.3,
+      "call_type": "Foul: Shooting",
+      "decision": "IC",
+      "committing": "Pascal Siakam"
+     },
+     {
+      "period": "Q4",
+      "clock_s": 13.0,
+      "call_type": "Foul: Personal",
+      "decision": "INC",
+      "committing": "Max Strus"
      }
     ]
    }

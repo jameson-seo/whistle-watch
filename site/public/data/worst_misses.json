@@ -1,5 +1,37 @@
 [
  {
+  "game_date": "2026-12-29",
+  "matchup": "CHI @ ATL",
+  "home_score": 112,
+  "away_score": 111,
+  "period": "Q4",
+  "clock_s": 0.6,
+  "call_type": "Foul: Personal",
+  "decision": "INC",
+  "committing": "Norman Powell",
+  "disadvantaged": "Nickeil Alexander-Walker",
+  "committing_team": "CHI",
+  "benefit_side": "away",
+  "comment": "Powell (CHI) attempts to commit a take foul on Alexander-Walker (ATL). ",
+  "season": 2027
+ },
+ {
+  "game_date": "2026-12-29",
+  "matchup": "LAC @ IND",
+  "home_score": 120,
+  "away_score": 118,
+  "period": "Q4",
+  "clock_s": 13.0,
+  "call_type": "Foul: Personal",
+  "decision": "INC",
+  "committing": "Max Strus",
+  "disadvantaged": "Pascal Siakam",
+  "committing_team": "LAC",
+  "benefit_side": "away",
+  "comment": "Strus (LAC) moves laterally into Siakam's (IND) path and initiates contact that affects his SQBR.",
+  "season": 2027
+ },
+ {
   "game_date": "2026-12-21",
   "matchup": "IND @ LAL",
   "home_score": 109,
@@ -925,38 +957,6 @@
   "committing_team": "PHX",
   "benefit_side": "away",
   "comment": "Williams (PHX) clamps and holds Duren's (DET) arm, which affects his ability to pursue the rebound.",
-  "season": 2026
- },
- {
-  "game_date": "2026-01-15",
-  "matchup": "PHX @ DET",
-  "home_score": 108,
-  "away_score": 105,
-  "period": "Q4",
-  "clock_s": 22.2,
-  "call_type": "Turnover: 3 Second Violation",
-  "decision": "INC",
-  "committing": "Oso Ighodaro",
-  "disadvantaged": "Pistons",
-  "committing_team": "PHX",
-  "benefit_side": "away",
-  "comment": "Ighodaro (PHX) is in the lane for longer than three seconds.",
-  "season": 2026
- },
- {
-  "game_date": "2026-01-12",
-  "matchup": "BOS @ IND",
-  "home_score": 98,
-  "away_score": 96,
-  "period": "Q4",
-  "clock_s": 15.0,
-  "call_type": "Foul: Offensive",
-  "decision": "INC",
-  "committing": "Pascal Siakam",
-  "disadvantaged": "Derrick White",
-  "committing_team": "IND",
-  "benefit_side": "home",
-  "comment": "Siakam (IND) is late to establish a screening position in White's (BOS) path and does not give him the time or distance to change direction and avoid the contact during the pick.",
   "season": 2026
  }
 ]

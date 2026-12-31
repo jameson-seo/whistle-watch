@@ -39,11 +39,11 @@
   {
    "team": "IND",
    "for": 239,
-   "against": 209,
-   "net": 30,
-   "games": 345,
-   "net_per_100": 8.69565,
-   "z": 1.41737
+   "against": 211,
+   "net": 28,
+   "games": 346,
+   "net_per_100": 8.09249,
+   "z": 1.31993
   },
   {
    "team": "OKC",
@@ -136,15 +136,6 @@
    "z": -0.1938
   },
   {
-   "team": "ATL",
-   "for": 190,
-   "against": 195,
-   "net": -5,
-   "games": 315,
-   "net_per_100": -1.5873,
-   "z": -0.25482
-  },
-  {
    "team": "BOS",
    "for": 195,
    "against": 200,
@@ -163,6 +154,15 @@
    "z": -0.29851
   },
   {
+   "team": "ATL",
+   "for": 190,
+   "against": 197,
+   "net": -7,
+   "games": 316,
+   "net_per_100": -2.21519,
+   "z": -0.35583
+  },
+  {
    "team": "CLE",
    "for": 194,
    "against": 202,
@@ -173,12 +173,12 @@
   },
   {
    "team": "LAC",
-   "for": 175,
+   "for": 177,
    "against": 185,
-   "net": -10,
-   "games": 288,
-   "net_per_100": -3.47222,
-   "z": -0.52705
+   "net": -8,
+   "games": 289,
+   "net_per_100": -2.76817,
+   "z": -0.42047
   },
   {
    "team": "LAL",
@@ -199,6 +199,15 @@
    "z": -0.60764
   },
   {
+   "team": "CHI",
+   "for": 214,
+   "against": 227,
+   "net": -13,
+   "games": 340,
+   "net_per_100": -3.82353,
+   "z": -0.61905
+  },
+  {
    "team": "DAL",
    "for": 235,
    "against": 249,
@@ -215,15 +224,6 @@
    "games": 307,
    "net_per_100": -4.56026,
    "z": -0.64993
-  },
-  {
-   "team": "CHI",
-   "for": 212,
-   "against": 227,
-   "net": -15,
-   "games": 339,
-   "net_per_100": -4.42478,
-   "z": -0.71591
   },
   {
    "team": "SAS",
@@ -3156,9 +3156,9 @@
    "team": "ATL",
    "season": 2027,
    "for": 2,
-   "against": 8,
-   "net": -6,
-   "games": 10
+   "against": 10,
+   "net": -8,
+   "games": 11
   },
   {
    "team": "BKN",
@@ -3187,10 +3187,10 @@
   {
    "team": "CHI",
    "season": 2027,
-   "for": 8,
+   "for": 10,
    "against": 6,
-   "net": 2,
-   "games": 14
+   "net": 4,
+   "games": 15
   },
   {
    "team": "CLE",
@@ -3244,17 +3244,17 @@
    "team": "IND",
    "season": 2027,
    "for": 3,
-   "against": 8,
-   "net": -5,
-   "games": 11
+   "against": 10,
+   "net": -7,
+   "games": 12
   },
   {
    "team": "LAC",
    "season": 2027,
-   "for": 5,
+   "for": 7,
    "against": 7,
-   "net": -2,
-   "games": 10
+   "net": 0,
+   "games": 11
   },
   {
    "team": "LAL",

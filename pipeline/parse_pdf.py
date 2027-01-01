@@ -1,13 +1,13 @@
-"""Our own parser for the league's original Last Two Minute report PDFs (2015-2019).
+"""A parser for the league's original Last Two Minute report PDFs (2015-2019).
 
 The pipeline does not use this to build the warehouse: the plays still come from the
-atlhawksfanatic/L2M archive. This module exists so we can *check* that archive against
+atlhawksfanatic/L2M archive. This module exists to *check* that archive against
 the league's originals (see `pipeline/audit_archive.py` and `docs/ARCHIVE_AUDIT.md`).
 
 How it works
 ------------
 A report page is a table drawn as loose text, so plain text extraction loses the column
-boundaries: "Foul: Shooting Josh Smith Kevin Love CNC" could split several ways. Instead we
+boundaries: "Foul: Shooting Josh Smith Kevin Love CNC" could split several ways. Instead it
 read every character with its position (pypdfium2), then
 
 1. glue characters into words, and words into lines (same height on the page),

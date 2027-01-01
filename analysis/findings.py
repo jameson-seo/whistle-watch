@@ -233,7 +233,7 @@ def home_bias(con):
         "home_share": k / n,
         "ci": wilson(k, n),
         "p_value": test.pvalue,
-        # smallest home share we could have told apart from 50% (80% power)
+        # smallest home share that could be told apart from 50% (80% power)
         "detectable_share": 0.5 + 2.8 * math.sqrt(0.25 / n),
         "regular_season": rate_row(rs_k, len(rs)),
         "playoffs": {
@@ -303,7 +303,7 @@ def fit_gamma_poisson(o: np.ndarray, e: np.ndarray) -> tuple[float, float]:
 def referees(con):
     """Refs worked different eras (error rates fell by half since 2015) and
     different mixes of plays, so raw error rates are not comparable. For each
-    graded play we predict the chance of an error from season, call type and
+    graded play the model predicts the chance of an error from season, call type and
     playoff status alone; a ref's score is observed errors / expected errors,
     shrunk toward 1.0 with a gamma-Poisson prior.
 

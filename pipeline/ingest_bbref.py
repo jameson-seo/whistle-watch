@@ -1,7 +1,7 @@
 """Basketball-Reference: season per-game stats (to define 'stars') and the
 referee crew from box scores (for games the archive has no crew for).
 
-Respects robots.txt: these paths are allowed and we wait 3.5 s between hits.
+Respects robots.txt: these paths are allowed, with a 3.5 s wait between hits.
 """
 
 import re
@@ -16,7 +16,7 @@ BASE = "https://www.basketball-reference.com"
 
 
 class BadPage(Exception):
-    """The site answered, but not with the page we asked for (an error or busy page)."""
+    """The site answered, but not with the page that was asked for (an error or busy page)."""
 
 
 def per_game(season: int) -> pd.DataFrame:

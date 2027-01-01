@@ -1,7 +1,7 @@
 """Download Last Two Minute reports for seasons the archive does not cover.
 
 official.nba.com serves one JSON per game at /l2m/json/<gameId>.json. Games
-that were not close have no report (the server answers 403), so we walk every
+that were not close have no report (the server answers 403), so the pipeline walks every
 game id of a season and keep what exists.
 
 Game ids: 002YY##### = regular season, 004YY00RSG = playoffs (round, series, game),
@@ -15,7 +15,7 @@ from .http import cached_fetch
 
 URL = "https://official.nba.com/l2m/json/{}.json"
 MAX_REGULAR_GAMES = 1230
-STOP_AFTER_MISSES = 60  # this many missing reports in a row = we passed today's games
+STOP_AFTER_MISSES = 60  # this many missing reports in a row = past today's games
 RECHECK_RECENT = 40  # reports appear a day late: re-ask for the newest misses
 # The league holds back the last game numbers for games it schedules late (the December
 # NBA Cup week): 2026-27's games of 12/4-12/11 are 1201-1230. They are played mid-season,

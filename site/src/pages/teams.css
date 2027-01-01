@@ -59,7 +59,9 @@
 @media (max-height: 760px) and (min-width: 761px) { .ds-bug > * { padding-top: 6px; } .ds-plate h2 { font-size: 44px; } .ds-led b { font-size: 46px; } }
 @media (max-width: 760px) {
   .ds { height: auto; }
-  .ds-bug { grid-template-columns: auto 1fr 1fr; }
+  .ds-bug { grid-template-columns: 1fr 1fr; }
+  .ds-plate { grid-column: 1 / -1; }
+  .ds-strip > span { white-space: normal; }
   .ds-verdict { grid-column: 1 / -1; flex-direction: row; align-items: center; border-top: 2px solid #06195a; }
   .ds-spark { grid-column: 1 / -1; height: 90px; border-top: 2px solid #06195a; margin-bottom: 16px; }
   .ds-confs { grid-template-columns: 1fr; gap: 14px; }

@@ -9,7 +9,7 @@ export function NoSignal() {
       <div className="nosig-card">
         <p className="nosig-ch"><b>7</b> Whistle Watch</p>
         <h1>No signal</h1>
-        <p>We're having technical difficulties loading the numbers.</p>
+        <p>Technical difficulties: the numbers didn't load.</p>
         <button type="button" onClick={() => window.location.reload()}>Try again ►</button>
       </div>
     </div>

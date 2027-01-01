@@ -142,12 +142,12 @@ export function Story({ kicker, title, figure, children, flip }: { kicker: strin
   );
 }
 
-/** "How we checked" and "Keep in mind", side by side. */
+/** "How it was checked" and "Keep in mind", side by side. */
 export function Checked({ how, limits }: { how: ReactNode; limits: ReactNode[] }) {
   return (
     <Reveal as="section" className="bc-checked">
       <div className="bc-panel bc-how">
-        <p className="bc-strip"><b>How we checked</b></p>
+        <p className="bc-strip"><b>How it was checked</b></p>
         <div className="bc-how-body">{how}</div>
       </div>
       <div className="bc-panel bc-limits">

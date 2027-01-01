@@ -24,7 +24,7 @@ export const CHANNELS: Channel[] = [
 /** Off-schedule pages: not one of the seven channels (the arrow keys skip them, the guide
  *  has a button for them) but they air on the same station. Their badge reads INFO. */
 export const EXTRAS: (Channel & { back: string })[] = [
-  { path: "method", back: "library", nav: "How we built it", show: "Station info", what: "Where the data comes from and how it was tested." },
+  { path: "method", back: "library", nav: "How it was built", show: "Station info", what: "Where the data comes from and how it was tested." },
 ];
 
 export const ORDER = CHANNELS.map((c) => c.path);

@@ -6,7 +6,7 @@
 
 [![Live site](https://img.shields.io/badge/▶_watch_live-whistlewatchtv.vercel.app-d0001c?style=for-the-badge)](https://whistlewatchtv.vercel.app)
 
-[![Nightly refresh](https://github.com/jameson-seo/whistle-watch/actions/workflows/refresh.yml/badge.svg)](https://github.com/jameson-seo/whistle-watch/actions/workflows/refresh.yml) ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white) ![DuckDB](https://img.shields.io/badge/DuckDB-warehouse-FFF000?logo=duckdb&logoColor=black) ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black) ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white) ![Tests](https://img.shields.io/badge/data_tests-23_passing-2aa3dd) [![License: MIT](https://img.shields.io/badge/license-MIT-ffe100)](LICENSE)
+[![Nightly refresh](https://github.com/jameson-seo/whistle-watch/actions/workflows/refresh.yml/badge.svg)](https://github.com/jameson-seo/whistle-watch/actions/workflows/refresh.yml) ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white) ![DuckDB](https://img.shields.io/badge/DuckDB-warehouse-FFF000?logo=duckdb&logoColor=black) ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black) ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white) ![Tests](https://img.shields.io/badge/tests-27_passing-2aa3dd) [![License: MIT](https://img.shields.io/badge/license-MIT-ffe100)](LICENSE)
 
 <img src="docs/img/channel-surf.gif" alt="Flipping through the seven channels of Whistle Watch" width="860">
 
@@ -77,7 +77,7 @@ flowchart LR
     H --> I["📺 React site<br>Vercel"]
 ```
 
-Every night at 11:00 UTC a **GitHub Actions** job lints the code, fetches the new reports, rebuilds the
+Once a day a **GitHub Actions** job lints the code, fetches the new reports, rebuilds the
 warehouse, runs the data tests, recomputes every number and commits the results. **Vercel** sees the commit
 and redeploys. If a test fails, nothing ships.
 
@@ -86,7 +86,7 @@ and redeploys. If a test fails, nothing ships.
 | 📥 **Collect** | Polite scraping with per-host rate limits and an on-disk cache. Pulls the newest reports from the league, including late-numbered games a simple scan would miss. | `pipeline/ingest_*.py` |
 | 🧹 **Clean** | Matches player and referee names across three sources, including garbled accents (`P?ltl` → `Pöltl`). | `pipeline/names.py` |
 | 🦆 **Store** | One DuckDB file. Derived fields (who benefited, missed vs wrong call) are computed in SQL. | `pipeline/build.py` |
-| ✅ **Test** | 23 pytest checks on the built warehouse: no repeated plays, only known grades, 2–4 refs a game, no missing days in a season. | `tests/` |
+| ✅ **Test** | 27 pytest tests: data checks on the built warehouse (no repeated plays, only known grades, 2–4 refs a game, no missing days in a season) and unit tests for the parser and pipeline. | `tests/` |
 | 📐 **Analyse** | Error rates with confidence ranges, a regression to test for home-team bias, and an adjustment so refs with only a few graded calls aren't ranked on luck. | `analysis/findings.py` |
 | 📺 **Publish** | React 19 + TypeScript + Vite, with hand-built SVG charts and no chart library. | `site/` |
 

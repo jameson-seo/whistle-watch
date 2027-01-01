@@ -7,13 +7,6 @@ import { useChannel, useD, useGlitch } from "../components/hooks";
 
 const DWELL = 4500; // how long the switcher holds each monitor before cutting to the next
 
-/** The next nightly run, 11:00 UTC. */
-function untilRun(now: Date) {
-  const t = new Date(now); t.setUTCHours(11, 0, 0, 0);
-  if (t <= now) t.setUTCDate(t.getUTCDate() + 1);
-  const s = Math.floor((t.getTime() - now.getTime()) / 1000);
-  return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((v) => String(v).padStart(2, "0")).join(":");
-}
 const mdy = (iso: string) => { const [y, m, dd] = iso.split("-"); return `${+m}/${+dd}/${y.slice(2)}`; };
 
 type Step = { name: string; tag: string; line: string; tools: string[]; pic: (d: AllData, now: Date) => ReactNode };
@@ -83,12 +76,12 @@ const STEPS: Step[] = [
   },
   {
     name: "Publish", tag: "On air",
-    line: "The results are written as small data files this site reads. A scheduled job reruns the whole chain every night at 11:00 UTC.",
+    line: "The results are written as small data files this site reads. A scheduled job reruns the whole chain once a day.",
     tools: ["React", "GitHub Actions"],
-    pic: (d, now) => (
+    pic: (d) => (
       <div className="mp mp-air">
         <p className="mp-onair">● On air</p>
-        <p><span>Next update</span><b>{untilRun(now)}</b></p>
+        <p><span>Reports through</span><b>{mdy(d.overview.last_game_date)}</b></p>
         <p><span>Last built</span>{mdy(d.overview.built)}</p>
       </div>
     ),

@@ -75,7 +75,7 @@ yellow-ruled title bar, like the forecast's day boxes.
   - **The segment** (first screen): CH number and segment name, a headline that states the
     finding, one sentence, and the interactive graphic. "▼ The full report" at the bottom.
   - **The report**: four stat tiles that roll up, one or two stories (a headline, a few
-    short paragraphs with real numbers, and a second graphic beside them), then "How we
+    short paragraphs with real numbers, and a second graphic beside them), then "How it was
     checked" next to "Keep in mind" (method and caveats). Blocks slide in as they scroll
     into view; bars grow, dots travel.
   - **Coming up**: a card for the next segment with ◄ previous / Watch ► and the small print.

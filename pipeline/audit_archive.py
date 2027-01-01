@@ -4,8 +4,8 @@
     uv run python -m pipeline.audit_archive --per-season 10
 
 For a fixed random sample of games from the PDF era (2014-15 to 2018-19; from 2019-20
-on the archive itself reads the league's JSON, not PDFs), we parse the league's PDF with
-our own parser (`parse_pdf.py`) and compare it row by row with what `ingest_archive.py`
+on the archive itself reads the league's JSON, not PDFs), this parses the league's PDF with
+a separate parser (`parse_pdf.py`) and compares it row by row with what `ingest_archive.py`
 loads from atlhawksfanatic/L2M. Writes:
 
   docs/ARCHIVE_AUDIT.md                   the summary (match rates, mismatch categories, examples)
@@ -368,8 +368,8 @@ def write_report(res: dict) -> None:
     )
     L.append("## Headline\n")
     L.append(
-        f"For **{len(ok)} games** sampled across the PDF-era seasons (March 2015 to early 2019-20), our own "
-        f"parser read the league's original PDF and we compared it row by row with the archive.\n"
+        f"For **{len(ok)} games** sampled across the PDF-era seasons (March 2015 to early 2019-20), a separate "
+        f"parser read the league's original PDF, compared row by row with the archive.\n"
     )
     L.append(
         f"* **{_pct(perfect_loose, n_pairs)}** of matched plays agree on all five fields "
@@ -438,7 +438,7 @@ def write_report(res: dict) -> None:
         f"from the files that appear both in the archive and on the league's page: {len(games)} games."
     )
     L.append(
-        "3. **Our parser** (`pipeline/parse_pdf.py`) reads each character's position on the page, finds the "
+        "3. **The parser** (`pipeline/parse_pdf.py`) reads each character's position on the page, finds the "
         "table header, and assigns text to columns by position. It never looks at the archive."
     )
     L.append(
@@ -479,7 +479,7 @@ MEANING = {
     "call type: different family": "Mostly the PDF's bare `Other` (or `Other: Jump Ball`, `Shot Clock`), which the archive files as `Violation: ...`.",
     "decision: different value": "The grade differs. This is the field the analysis depends on most.",
     "decision: '*' (indirect play) marker not kept": "2015 PDFs write `CNC*` for plays only indirectly related to the outcome; the archive keeps `CNC`. Same grade.",
-    "row: only in PDF": "A play our parser found that has no partner in the archive.",
+    "row: only in PDF": "A play the parser found that has no partner in the archive.",
     "row: only in archive": "An archive row with no partner in the PDF.",
 }
 
@@ -498,7 +498,7 @@ CONCLUSION = """\
 * **No grade was flipped.** In this sample, not one matched play has a different grade (CC/CNC/IC/INC) in the archive
   than in the PDF.
 
-Our own parser was wrong too, at first: it dropped rows where the period sat a few points below the
+The parser was wrong too, at first: it dropped rows where the period sat a few points below the
 clock, and lost a column when the grade legend shared a line with the header. Both were found by
 this comparison, fixed in `parse_pdf.py`, and are now covered by `tests/test_parse_pdf.py`.
 
@@ -508,7 +508,7 @@ and the CSV lists each exception so anyone can open the PDF and see who is right
 differences (suffixes, accents) are expected and are already handled by `pipeline/names.py`.
 
 This check covers the PDF era only. From 2019-20 the league publishes structured data, which the
-archive (and our own `ingest_l2m_api.py` for 2025-26 on) read directly, so there is no PDF to compare.
+archive (and `ingest_l2m_api.py` for 2025-26 on) read directly, so there is no PDF to compare.
 """
 
 

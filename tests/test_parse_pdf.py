@@ -1,4 +1,4 @@
-"""Our PDF parser on two of the league's original reports, kept in tests/fixtures/l2m_pdf/.
+"""The PDF parser on two of the league's original reports, kept in tests/fixtures/l2m_pdf/.
 
 The expected values were read off the PDFs by eye, not taken from the archive, so these
 tests check the parser on its own. They need no network and no warehouse."""

@@ -11,7 +11,7 @@ import { Home } from "./home/Home";
 import { Library } from "./pages/Library";
 import { ChannelChange } from "./components/ChannelChange";
 
-// HashRouter so deep links work on GitHub Pages without server rewrites.
+// HashRouter so deep links work on a static host without server rewrites.
 export default function App() {
   return (
     <HashRouter>

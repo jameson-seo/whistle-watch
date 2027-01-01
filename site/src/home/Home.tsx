@@ -120,7 +120,7 @@ export function Home() {
         <div className="rt-view rt-week" inert={at >= 0}>
         <header className="rt-title">
           <h1><span>The extended</span> Whistle forecast</h1>
-          <p>The NBA grades its refs after every close game. We read all {num(o.graded_plays)} grades. Here's how the latest week of games went.</p>
+          <p>The NBA grades its refs after every close game. All {num(o.graded_plays)} grades, read and counted. Here's how the latest week of games went.</p>
         </header>
 
         <section className="rt-days" aria-label="Last seven days with graded games">

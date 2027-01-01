@@ -20,9 +20,9 @@
   },
   {
    "player": "Karl-Anthony Towns",
-   "involved": 729,
+   "involved": 730,
    "missed": 55,
-   "rate": 0.07545
+   "rate": 0.07534
   },
   {
    "player": "Nikola Jokic",
@@ -256,9 +256,9 @@
   },
   {
    "player": "Devin Booker",
-   "involved": 693,
+   "involved": 695,
    "missed": 28,
-   "rate": 0.0404
+   "rate": 0.04029
   },
   {
    "player": "Donovan Mitchell",
@@ -286,9 +286,9 @@
   },
   {
    "player": "Tyrese Maxey",
-   "involved": 338,
+   "involved": 343,
    "missed": 24,
-   "rate": 0.07101
+   "rate": 0.06997
   },
   {
    "player": "Jamal Murray",

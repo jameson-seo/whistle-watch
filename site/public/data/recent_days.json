@@ -1,82 +1,5 @@
 [
  {
-  "date": "2026-12-21",
-  "games": [
-   {
-    "away": "IND",
-    "home": "LAL",
-    "away_score": 108,
-    "home_score": 109,
-    "graded": 26,
-    "errors": 3,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 43.4,
-      "call_type": "Foul: Loose Ball",
-      "decision": "INC",
-      "committing": "Aaron Nesmith"
-     },
-     {
-      "period": "Q4",
-      "clock_s": 32.4,
-      "call_type": "Foul: Defense 3 Second",
-      "decision": "INC",
-      "committing": "Walker Kessler"
-     },
-     {
-      "period": "Q4",
-      "clock_s": 1.3,
-      "call_type": "Foul: Loose Ball",
-      "decision": "INC",
-      "committing": "Ziaire Williams"
-     }
-    ]
-   },
-   {
-    "away": "CHI",
-    "home": "MIA",
-    "away_score": 122,
-    "home_score": 128,
-    "graded": 21,
-    "errors": 2,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 108.3,
-      "call_type": "Foul: Shooting",
-      "decision": "INC",
-      "committing": "Davion Mitchell"
-     },
-     {
-      "period": "Q4",
-      "clock_s": 20.7,
-      "call_type": "Foul: Personal",
-      "decision": "IC",
-      "committing": "Giannis Antetokounmpo"
-     }
-    ]
-   },
-   {
-    "away": "PHX",
-    "home": "MIN",
-    "away_score": 119,
-    "home_score": 113,
-    "graded": 24,
-    "errors": 1,
-    "calls": [
-     {
-      "period": "Q4",
-      "clock_s": 38.8,
-      "call_type": "Turnover: Traveling",
-      "decision": "INC",
-      "committing": "Devin Booker"
-     }
-    ]
-   }
-  ]
- },
- {
   "date": "2026-12-22",
   "games": [
    {
@@ -318,6 +241,62 @@
       "call_type": "Foul: Personal",
       "decision": "INC",
       "committing": "Max Strus"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "games": [
+   {
+    "away": "HOU",
+    "home": "GSW",
+    "away_score": 105,
+    "home_score": 106,
+    "graded": 19,
+    "errors": 1,
+    "calls": [
+     {
+      "period": "Q4",
+      "clock_s": 34.7,
+      "call_type": "Foul: Shooting",
+      "decision": "INC",
+      "committing": "Charles Bassey"
+     }
+    ]
+   },
+   {
+    "away": "PHI",
+    "home": "PHX",
+    "away_score": 117,
+    "home_score": 123,
+    "graded": 18,
+    "errors": 1,
+    "calls": [
+     {
+      "period": "Q4",
+      "clock_s": 120.0,
+      "call_type": "Foul: Loose Ball",
+      "decision": "INC",
+      "committing": "Kentavious Caldwell-Pope"
+     }
+    ]
+   },
+   {
+    "away": "NYK",
+    "home": "UTA",
+    "away_score": 115,
+    "home_score": 111,
+    "graded": 21,
+    "errors": 1,
+    "calls": [
+     {
+      "period": "Q4",
+      "clock_s": 101.0,
+      "call_type": "Foul: Defense 3 Second",
+      "decision": "INC",
+      "committing": "Keyonte George"
      }
     ]
    }

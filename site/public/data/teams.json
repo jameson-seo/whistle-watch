@@ -56,21 +56,21 @@
   },
   {
    "team": "GSW",
-   "for": 179,
+   "for": 180,
    "against": 160,
-   "net": 19,
-   "games": 287,
-   "net_per_100": 6.62021,
-   "z": 1.03194
+   "net": 20,
+   "games": 288,
+   "net_per_100": 6.94444,
+   "z": 1.08465
   },
   {
    "team": "HOU",
    "for": 223,
-   "against": 212,
-   "net": 11,
-   "games": 308,
-   "net_per_100": 3.57143,
-   "z": 0.52741
+   "against": 213,
+   "net": 10,
+   "games": 309,
+   "net_per_100": 3.23625,
+   "z": 0.47891
   },
   {
    "team": "TOR",
@@ -120,11 +120,11 @@
   {
    "team": "PHX",
    "for": 197,
-   "against": 199,
-   "net": -2,
-   "games": 307,
-   "net_per_100": -0.65147,
-   "z": -0.1005
+   "against": 200,
+   "net": -3,
+   "games": 308,
+   "net_per_100": -0.97403,
+   "z": -0.15057
   },
   {
    "team": "SAC",
@@ -219,11 +219,11 @@
   {
    "team": "NYK",
    "for": 225,
-   "against": 239,
-   "net": -14,
-   "games": 307,
-   "net_per_100": -4.56026,
-   "z": -0.64993
+   "against": 240,
+   "net": -15,
+   "games": 308,
+   "net_per_100": -4.87013,
+   "z": -0.69561
   },
   {
    "team": "SAS",
@@ -236,21 +236,21 @@
   },
   {
    "team": "PHI",
-   "for": 208,
+   "for": 209,
    "against": 243,
-   "net": -35,
-   "games": 315,
-   "net_per_100": -11.11111,
-   "z": -1.64809
+   "net": -34,
+   "games": 316,
+   "net_per_100": -10.75949,
+   "z": -1.59923
   },
   {
    "team": "UTA",
-   "for": 172,
+   "for": 173,
    "against": 213,
-   "net": -41,
-   "games": 298,
-   "net_per_100": -13.75839,
-   "z": -2.08955
+   "net": -40,
+   "games": 299,
+   "net_per_100": -13.37793,
+   "z": -2.03595
   },
   {
    "team": "DEN",
@@ -3227,18 +3227,18 @@
   {
    "team": "GSW",
    "season": 2027,
-   "for": 4,
+   "for": 5,
    "against": 2,
-   "net": 2,
-   "games": 11
+   "net": 3,
+   "games": 12
   },
   {
    "team": "HOU",
    "season": 2027,
    "for": 4,
-   "against": 4,
-   "net": 0,
-   "games": 6
+   "against": 5,
+   "net": -1,
+   "games": 7
   },
   {
    "team": "IND",
@@ -3308,9 +3308,9 @@
    "team": "NYK",
    "season": 2027,
    "for": 7,
-   "against": 11,
-   "net": -4,
-   "games": 13
+   "against": 12,
+   "net": -5,
+   "games": 14
   },
   {
    "team": "OKC",
@@ -3331,18 +3331,18 @@
   {
    "team": "PHI",
    "season": 2027,
-   "for": 3,
+   "for": 4,
    "against": 6,
-   "net": -3,
-   "games": 10
+   "net": -2,
+   "games": 11
   },
   {
    "team": "PHX",
    "season": 2027,
    "for": 4,
-   "against": 7,
-   "net": -3,
-   "games": 9
+   "against": 8,
+   "net": -4,
+   "games": 10
   },
   {
    "team": "POR",
@@ -3379,10 +3379,10 @@
   {
    "team": "UTA",
    "season": 2027,
-   "for": 9,
+   "for": 10,
    "against": 6,
-   "net": 3,
-   "games": 14
+   "net": 4,
+   "games": 15
   },
   {
    "team": "WAS",
